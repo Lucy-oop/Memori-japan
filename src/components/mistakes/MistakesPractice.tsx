@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { SakuraFall } from "@/components/illustrations/SakuraFall";
 import { CardIllustration } from "@/components/study/CardIllustration";
 import { GoiSession } from "@/components/study/GoiSession";
 import { GrammarQuiz } from "@/components/study/GrammarQuiz";
@@ -9,6 +11,7 @@ import { KanjiSession } from "@/components/study/KanjiSession";
 import { SakubunSession } from "@/components/study/SakubunSession";
 import { StudyLoading, type SessionProps } from "@/components/study/StudyShell";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { softSpring } from "@/lib/motion";
 import { buildMistakes, loadAllContent, practiceGroups, type MistakeTrack, type PracticeKind } from "@/lib/mistakesList";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
 import { getProgressStore } from "@/lib/progress/store";
@@ -77,7 +80,13 @@ export function MistakesPractice({
   const total = tally.right + tally.close + tally.wrong;
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-3 px-4 py-8">
-      <section className="relative overflow-hidden rounded-card border border-hairline bg-surface shadow-card dark:shadow-none">
+      {tally.right > 0 && <SakuraFall />}
+      <motion.section
+        initial={{ opacity: 0, y: 16, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={softSpring}
+        className="relative overflow-hidden rounded-[28px] bg-surface shadow-card dark:border dark:border-hairline dark:shadow-none"
+      >
         <div className="relative h-48">
           <CardIllustration src="/bg1.png" className="h-48" position="50% 45%" fade="to bottom" />
         </div>
@@ -94,7 +103,7 @@ export function MistakesPractice({
           )}
           <p className="mt-3 text-sm text-ink-muted">{t("mistakes.doneBody")}</p>
         </div>
-      </section>
+      </motion.section>
       <Link
         href="/mistakes"
         className="flex min-h-14 items-center justify-center rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark dark:shadow-none"

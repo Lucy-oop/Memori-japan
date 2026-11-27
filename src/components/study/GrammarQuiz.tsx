@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, X } from "lucide-react";
 import type { GrammarPattern } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { snappyTap, softSpring } from "@/lib/motion";
 import { getAutoplay } from "@/lib/speech";
 import { PrimaryButton } from "./FlashCard";
 import { GrammarSummary } from "./GrammarSummary";
@@ -79,13 +80,13 @@ export function GrammarQuiz(props: SessionProps) {
 
   return (
     <StudyShell track="grammar" level={badge ?? props.level} closeHref={closeHref} count={{ n: index + 1, total: items.length }} progress={(index + (answered ? 1 : 0)) / items.length}>
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pb-4">
+      <div className="-mx-1.5 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1.5 pt-0.5 pb-4">
         <motion.section
           key={q.id}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="rounded-card border border-hairline bg-surface p-5 shadow-card dark:shadow-none"
+          className="rounded-[28px] bg-surface p-5 shadow-card dark:border dark:border-hairline dark:shadow-none"
         >
           <p className="text-xs font-semibold text-ink-muted">{t("grammar.choose")}</p>
           <p lang="ja" className="text-jp mt-2 text-xl text-ink">
@@ -109,30 +110,33 @@ export function GrammarQuiz(props: SessionProps) {
 
         <AnimatePresence>
           {answered && (
-            <motion.section
+            <motion.div
               ref={panelRef}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, ease: "easeOut" }}
-              className={`rounded-card border p-5 ${right ? "border-correct/30 bg-correct-soft dark:border-correct/50 dark:bg-surface" : "border-wrong/25 bg-wrong-soft dark:border-wrong/50 dark:bg-surface"}`}
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={softSpring}
+              className="overflow-hidden"
             >
-              <p className={`flex items-center gap-2 font-bold ${right ? "text-correct dark:text-[#A3C8AD]" : "text-wrong dark:text-[#EE9A8C]"}`}>
-                {right ? <Check size={20} aria-hidden /> : <X size={20} aria-hidden />}
-                {t(right ? "grammar.right" : "grammar.wrong")}
-              </p>
-
-              <div className="mt-3 flex items-start gap-1">
-                <p lang="ja" className="text-jp flex-1 text-ink">
-                  <Highlighted text={q.full} part={q.options[q.answer]} className="font-semibold text-grammar dark:text-[#9DB0C6]" />
+              <NoteCard tone={right ? "right" : "wrong"}>
+                <p className={`flex items-center gap-2 font-bold ${right ? "text-correct dark:text-[#A3C8AD]" : "text-wrong dark:text-[#EE9A8C]"}`}>
+                  {right ? <Check size={20} aria-hidden /> : <X size={20} aria-hidden />}
+                  {t(right ? "grammar.right" : "grammar.wrong")}
                 </p>
-                <SpeakButton size={18} onClick={() => void speak(q.full)} />
-              </div>
-              <NoVoiceNote show={noVoice} />
-              <p lang="my" className="text-my text-sm text-ink">{q.translationMy}</p>
-              <p lang="en" className="text-sm text-ink-muted">{q.translationEn}</p>
 
-              <PatternNote pattern={pattern} locale={locale} />
-            </motion.section>
+                <div className="mt-3 flex items-start gap-1">
+                  <p lang="ja" className="text-jp flex-1 text-ink">
+                    <Highlighted text={q.full} part={q.options[q.answer]} className="font-semibold text-grammar dark:text-[#9DB0C6]" />
+                  </p>
+                  <SpeakButton size={18} onClick={() => void speak(q.full)} />
+                </div>
+                <NoVoiceNote show={noVoice} />
+                <p lang="my" className="text-my text-sm text-ink">{q.translationMy}</p>
+                <p lang="en" className="text-sm text-ink-muted">{q.translationEn}</p>
+
+                <PatternNote pattern={pattern} locale={locale} />
+              </NoteCard>
+            </motion.div>
           )}
         </AnimatePresence>
       </div>
@@ -187,33 +191,67 @@ function Choice({
   onClick: () => void;
 }) {
   const styles = {
-    idle: "border-hairline bg-surface text-ink hover:border-peach shadow-card dark:shadow-none",
-    right: "border-correct bg-correct-soft text-correct dark:bg-correct/20 dark:text-[#A3C8AD]",
-    wrong: "border-wrong bg-wrong-soft text-wrong dark:bg-wrong/15 dark:text-[#EE9A8C]",
-    dim: "border-hairline bg-surface text-ink-muted opacity-60",
+    idle: "bg-surface text-ink shadow-card hover:bg-washi dark:border dark:border-hairline dark:shadow-none",
+    right: "bg-correct-soft text-correct ring-2 ring-correct/60 dark:bg-correct/20 dark:text-[#A3C8AD]",
+    wrong: "bg-wrong-soft text-wrong ring-2 ring-wrong/50 dark:bg-wrong/15 dark:text-[#EE9A8C]",
+    dim: "bg-surface/70 text-ink-muted opacity-60 dark:border dark:border-hairline",
+  }[state];
+  // Right: a soft pop. Your wrong pick: a gentle shake.
+  const feedback =
+    state === "right"
+      ? { scale: [1, 0.98, 1.01, 1], x: 0, transition: { duration: 0.42 } }
+      : state === "wrong"
+        ? { x: [0, -6, 6, -4, 4, 0], scale: 1, transition: { duration: 0.42 } }
+        : { scale: 1, x: 0 };
+  const medallion = {
+    idle: "bg-sand text-ink-muted",
+    right: "bg-correct text-white",
+    wrong: "bg-wrong text-white",
+    dim: "bg-sand text-ink-muted",
   }[state];
   return (
-    <button
+    <motion.button
       type="button"
       onClick={onClick}
       disabled={disabled}
       aria-keyshortcuts={String(n)}
-      className={`flex min-h-14 w-full items-center gap-3 rounded-choice border px-4 text-left transition-colors active:scale-[0.99] ${styles}`}
+      animate={feedback}
+      whileTap={disabled ? undefined : snappyTap}
+      className={`flex min-h-14 w-full items-center gap-3 rounded-[22px] px-3.5 py-2 text-left transition-colors ${styles}`}
     >
-      <span className="tabular grid size-7 shrink-0 place-items-center rounded-full bg-sand text-xs font-bold text-ink-muted">
-        {state === "right" ? <Check size={16} className="text-correct" aria-hidden /> : state === "wrong" ? <X size={16} className="text-wrong" aria-hidden /> : n}
+      <span className={`tabular grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${medallion}`}>
+        {state === "right" ? <Check size={16} strokeWidth={3} aria-hidden /> : state === "wrong" ? <X size={16} strokeWidth={3} aria-hidden /> : n}
       </span>
       <span lang="ja" className="text-jp flex-1 text-lg">
         {label}
       </span>
-    </button>
+    </motion.button>
+  );
+}
+
+/** Warm stationery note card: faint ruled paper and a strip of washi tape. */
+export function NoteCard({ tone, children }: { tone: "right" | "wrong" | "plain"; children: React.ReactNode }) {
+  const tape = { right: "bg-correct/25", wrong: "bg-peach/80 dark:bg-terracotta/30", plain: "bg-peach/80 dark:bg-terracotta/30" }[tone];
+  return (
+    <div className="relative pt-3">
+      <span aria-hidden className={`absolute top-0.5 left-8 z-10 h-5 w-20 -rotate-3 rounded-[3px] ${tape}`} />
+      <div
+        className="relative rounded-[24px] bg-[#FFFCF6] p-5 shadow-card dark:border dark:border-hairline dark:bg-surface dark:shadow-none"
+        style={{
+          backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 29px, color-mix(in srgb, var(--border-hairline) 35%, transparent) 29px 30px)",
+          backgroundPosition: "0 20px",
+        }}
+      >
+        {children}
+      </div>
+    </div>
   );
 }
 
 /** Pattern, how it attaches, meaning and the explanation in the UI language. */
 export function PatternNote({ pattern, locale }: { pattern: GrammarPattern; locale: string }) {
   return (
-    <div className="mt-4 rounded-panel border border-hairline bg-surface p-4">
+    <div className="mt-4 rounded-[18px] bg-washi p-4 dark:bg-sand">
       <p lang="ja" className="font-serif-jp text-xl font-semibold text-grammar dark:text-[#9DB0C6]">
         {pattern.pattern}
       </p>

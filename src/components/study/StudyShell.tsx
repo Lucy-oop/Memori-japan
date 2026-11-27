@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { softSpring } from "@/lib/motion";
 
 export type StudyTrack = "kanji" | "goi" | "grammar" | "sakubun";
 
@@ -49,13 +51,18 @@ export function StudyShell({
           <span className="rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-ink-muted">{level}</span>
         </p>
         {count && (
-          <span className="tabular text-sm font-semibold text-ink-muted">
+          <span className="tabular rounded-full bg-sand px-2.5 py-1 text-xs font-bold text-ink-muted">
             {count.n} / {count.total}
           </span>
         )}
       </header>
-      <div className="mb-3 h-1.5 shrink-0 overflow-hidden rounded-full bg-hairline" aria-hidden>
-        <div className="h-full rounded-full bg-terracotta transition-[width] duration-300" style={{ width: `${progress * 100}%` }} />
+      <div className="mb-3 h-1 shrink-0 overflow-hidden rounded-full bg-sand" aria-hidden>
+        <motion.div
+          className="h-full origin-left rounded-full bg-terracotta"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: progress }}
+          transition={softSpring}
+        />
       </div>
       {children}
     </main>

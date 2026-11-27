@@ -1,6 +1,8 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { snappyTap } from "@/lib/motion";
 import type { MessageKey } from "@/lib/i18n/dictionary";
 import { durationParts } from "@/lib/plan";
 import type { Grade } from "@/lib/srs/scheduler";
@@ -47,17 +49,18 @@ export function RatingBar({
         const due = dueByGrade[grade];
         const parts = due ? durationParts(due.getTime() - now.getTime()) : null;
         return (
-          <button
+          <motion.button
             key={grade}
+            whileTap={disabled ? undefined : snappyTap}
             type="button"
             disabled={disabled}
             onClick={() => onRate(grade)}
             aria-keyshortcuts={String(grade)}
-            className={`flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-choice border px-1 transition-transform active:scale-95 disabled:opacity-60 ${className}`}
+            className={`flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-[20px] border px-1 disabled:opacity-60 ${className}`}
           >
             <span className="text-sm font-bold">{t(label)}</span>
             <span className="tabular text-xs opacity-80">{parts ? t(parts.key, { n: parts.n }) : "…"}</span>
-          </button>
+          </motion.button>
         );
       })}
     </div>

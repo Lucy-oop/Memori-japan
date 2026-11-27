@@ -6,9 +6,10 @@ import { Eye, EyeOff, Lightbulb, PencilLine } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
 import type { GrammarResult } from "@/lib/grammar/progress";
+import { snappyTap, softSpring } from "@/lib/motion";
 import { getAutoplay } from "@/lib/speech";
 import { PrimaryButton } from "./FlashCard";
-import { PatternNote } from "./GrammarQuiz";
+import { NoteCard, PatternNote } from "./GrammarQuiz";
 import { GrammarSummary } from "./GrammarSummary";
 import { Highlighted } from "./Highlighted";
 import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
@@ -17,10 +18,29 @@ import { useGrammarLesson } from "./useGrammarLesson";
 
 const HIDE_EN_KEY = "memori-sakubun-hide-en";
 
-const GRADES: { result: GrammarResult; label: MessageKey; className: string }[] = [
-  { result: "wrong", label: "sakubun.missed", className: "bg-wrong-soft text-wrong border-wrong/25 dark:bg-wrong/15 dark:text-[#EE9A8C] dark:border-wrong/50" },
-  { result: "close", label: "sakubun.close", className: "bg-hard-soft text-hard border-hard/25 dark:bg-hard/15 dark:text-[#E3B57E] dark:border-hard/50" },
-  { result: "right", label: "sakubun.got", className: "bg-correct-soft text-correct border-correct/25 dark:bg-correct/20 dark:text-[#A3C8AD] dark:border-correct/60" },
+const GRADES: {
+  result: GrammarResult;
+  label: MessageKey;
+  className: string;
+}[] = [
+  {
+    result: "wrong",
+    label: "sakubun.missed",
+    className:
+      "bg-wrong-soft text-wrong border-wrong/25 dark:bg-wrong/15 dark:text-[#EE9A8C] dark:border-wrong/50",
+  },
+  {
+    result: "close",
+    label: "sakubun.close",
+    className:
+      "bg-hard-soft text-hard border-hard/25 dark:bg-hard/15 dark:text-[#E3B57E] dark:border-hard/50",
+  },
+  {
+    result: "right",
+    label: "sakubun.got",
+    className:
+      "bg-correct-soft text-correct border-correct/25 dark:bg-correct/20 dark:text-[#A3C8AD] dark:border-correct/60",
+  },
 ];
 
 /**
@@ -71,7 +91,13 @@ export function SakubunSession(props: SessionProps) {
     async (result: GrammarResult) => {
       if (!item || !revealed || busy) return;
       setBusy(true);
-      await record({ itemId: item.s.id, kind: "sakubun", result, choice: null, durationMs: Date.now() - shownAt.current });
+      await record({
+        itemId: item.s.id,
+        kind: "sakubun",
+        result,
+        choice: null,
+        durationMs: Date.now() - shownAt.current,
+      });
       setRevealed(false);
       setHints(false);
       setIndex((n) => n + 1);
@@ -100,30 +126,51 @@ export function SakubunSession(props: SessionProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished]);
 
-  if (!lesson || (finished && onDone)) return <StudyLoading track="sakubun" level={badge ?? props.level} closeHref={closeHref} />;
-  if (!item) return <GrammarSummary kind="sakubun" tally={tally} total={items.length} />;
+  if (!lesson || (finished && onDone))
+    return (
+      <StudyLoading
+        track="sakubun"
+        level={badge ?? props.level}
+        closeHref={closeHref}
+      />
+    );
+  if (!item)
+    return <GrammarSummary kind="sakubun" tally={tally} total={items.length} />;
 
   const { pattern, s } = item;
 
   return (
-    <StudyShell track="sakubun" level={badge ?? props.level} closeHref={closeHref} count={{ n: index + 1, total: items.length }} progress={index / items.length}>
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pb-4">
+    <StudyShell
+      track="sakubun"
+      level={badge ?? props.level}
+      closeHref={closeHref}
+      count={{ n: index + 1, total: items.length }}
+      progress={index / items.length}
+    >
+      <div className="-mx-1.5 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1.5 pt-0.5 pb-4">
         <motion.section
           key={s.id}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="rounded-card border border-hairline bg-surface p-5 shadow-card dark:shadow-none"
+          className="rounded-[28px] bg-surface p-5 shadow-card dark:border dark:border-hairline dark:shadow-none"
         >
           <p className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
             <PencilLine size={14} aria-hidden />
             {t("sakubun.prompt")}
           </p>
-          <p lang="my" className="text-my mt-3 text-[1.35rem] font-semibold text-ink">
+          <p
+            lang="my"
+            className="text-my mt-3 text-[1.35rem] font-semibold text-ink"
+          >
             {s.my}
           </p>
           <div className="mt-1 flex items-start gap-2">
-            <p lang="en" className={`flex-1 text-sm text-ink-muted ${hideEn ? "select-none blur-sm" : ""}`} aria-hidden={hideEn}>
+            <p
+              lang="en"
+              className={`flex-1 text-sm text-ink-muted ${hideEn ? "select-none blur-sm" : ""}`}
+              aria-hidden={hideEn}
+            >
               {s.en}
             </p>
             <button
@@ -133,7 +180,11 @@ export function SakubunSession(props: SessionProps) {
               aria-pressed={hideEn}
               className="-mt-2.5 -mr-2 grid size-10 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-sand"
             >
-              {hideEn ? <Eye size={18} aria-hidden /> : <EyeOff size={18} aria-hidden />}
+              {hideEn ? (
+                <Eye size={18} aria-hidden />
+              ) : (
+                <EyeOff size={18} aria-hidden />
+              )}
             </button>
           </div>
 
@@ -141,10 +192,20 @@ export function SakubunSession(props: SessionProps) {
             (hints || revealed ? (
               <ul className="mt-3 flex flex-wrap gap-2">
                 {s.hints.map((h) => (
-                  <li key={h.ja} className="rounded-full border border-hairline bg-washi px-3 py-1 text-sm">
-                    <span lang="ja" className="text-jp text-ink">{h.ja}</span>
+                  <li
+                    key={h.ja}
+                    className="rounded-full border border-hairline bg-washi px-3 py-1 text-sm"
+                  >
+                    <span lang="ja" className="text-jp text-ink">
+                      {h.ja}
+                    </span>
                     {h.reading !== h.ja && (
-                      <span lang="ja" className="text-jp ml-1.5 text-xs text-ink-muted">{h.reading}</span>
+                      <span
+                        lang="ja"
+                        className="text-jp ml-1.5 text-xs text-ink-muted"
+                      >
+                        {h.reading}
+                      </span>
                     )}
                   </li>
                 ))}
@@ -160,41 +221,58 @@ export function SakubunSession(props: SessionProps) {
               </button>
             ))}
 
-          {!revealed && <p className="mt-4 text-xs text-ink-muted">{t("sakubun.paper")}</p>}
+          {!revealed && (
+            <p className="mt-4 text-xs text-ink-muted">{t("sakubun.paper")}</p>
+          )}
         </motion.section>
 
         <AnimatePresence>
           {revealed && (
-            <motion.section
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, ease: "easeOut" }}
-              className="rounded-card border border-hairline bg-grammar-soft p-5 dark:bg-surface"
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={softSpring}
+              className="overflow-hidden"
             >
-              <p className="text-xs font-semibold text-ink-muted">{t("sakubun.model")}</p>
-              <div className="mt-1 flex items-start gap-1">
-                <p lang="ja" className="text-jp flex-1 text-xl text-ink">
-                  <Highlighted text={s.answer} part={s.highlight} className="font-semibold text-grammar underline decoration-grammar/40 decoration-2 underline-offset-4 dark:text-[#9DB0C6]" />
+              <NoteCard tone="plain">
+                <p className="text-xs font-semibold text-ink-muted">
+                  {t("sakubun.model")}
                 </p>
-                <SpeakButton onClick={() => void speak(s.answer)} />
-              </div>
-              <NoVoiceNote show={noVoice} />
-
-              {s.alternatives.length > 0 && (
-                <div className="mt-3">
-                  <p className="text-xs font-semibold text-ink-muted">{t("sakubun.alsoRight")}</p>
-                  <ul className="mt-1 flex flex-col gap-1">
-                    {s.alternatives.map((a) => (
-                      <li key={a} lang="ja" className="text-jp text-sm text-ink">
-                        {a}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="mt-1 flex items-start gap-1">
+                  <p lang="ja" className="text-jp flex-1 text-xl text-ink">
+                    <Highlighted
+                      text={s.answer}
+                      part={s.highlight}
+                      className="font-semibold text-grammar underline decoration-grammar/40 decoration-2 underline-offset-4 dark:text-[#9DB0C6]"
+                    />
+                  </p>
+                  <SpeakButton onClick={() => void speak(s.answer)} />
                 </div>
-              )}
+                <NoVoiceNote show={noVoice} />
 
-              <PatternNote pattern={pattern} locale={locale} />
-            </motion.section>
+                {s.alternatives.length > 0 && (
+                  <div className="mt-3">
+                    <p className="text-xs font-semibold text-ink-muted">
+                      {t("sakubun.alsoRight")}
+                    </p>
+                    <ul className="mt-1 flex flex-col gap-1">
+                      {s.alternatives.map((a) => (
+                        <li
+                          key={a}
+                          lang="ja"
+                          className="text-jp text-sm text-ink"
+                        >
+                          {a}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <PatternNote pattern={pattern} locale={locale} />
+              </NoteCard>
+            </motion.div>
           )}
         </AnimatePresence>
       </div>
@@ -204,22 +282,27 @@ export function SakubunSession(props: SessionProps) {
           <>
             <div className="grid grid-cols-3 gap-2">
               {GRADES.map((g, i) => (
-                <button
+                <motion.button
                   key={g.result}
                   type="button"
                   disabled={busy}
                   onClick={() => void grade(g.result)}
                   aria-keyshortcuts={String(i + 1)}
-                  className={`flex min-h-14 items-center justify-center rounded-choice border px-2 text-sm font-bold transition-transform active:scale-95 disabled:opacity-60 ${g.className}`}
+                  whileTap={snappyTap}
+                  className={`flex min-h-14 items-center justify-center rounded-full border px-2 text-sm font-bold disabled:opacity-60 ${g.className}`}
                 >
                   {t(g.label)}
-                </button>
+                </motion.button>
               ))}
             </div>
-            <p className="mt-2 text-center text-xs text-ink-muted">{t("sakubun.gradeHint")}</p>
+            <p className="mt-2 text-center text-xs text-ink-muted">
+              {t("sakubun.gradeHint")}
+            </p>
           </>
         ) : (
-          <PrimaryButton onClick={reveal}>{t("study.showAnswer")}</PrimaryButton>
+          <PrimaryButton onClick={reveal}>
+            {t("study.showAnswer")}
+          </PrimaryButton>
         )}
       </div>
     </StudyShell>

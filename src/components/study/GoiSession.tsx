@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Lightbulb } from "lucide-react";
 import type { GoiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { getAutoplay } from "@/lib/speech";
-import { FlashCard } from "./FlashCard";
+import { snappyTap } from "@/lib/motion";
+import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { Highlighted } from "./Highlighted";
 import { SessionSummary } from "./SessionSummary";
 import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
@@ -38,6 +39,10 @@ export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, 
 
   const written = current.kanji ?? current.kana;
 
+  const pos = (
+    <span className="rounded-full bg-goi-soft px-3 py-1 text-xs font-bold text-goi dark:bg-goi/15">{t(`pos.${current.pos}`)}</span>
+  );
+
   return (
     <StudyShell track="goi" level={badge ?? level} closeHref={closeHref} count={{ n: s.doneCount + 1, total: s.total }} progress={s.total ? s.doneCount / s.total : 0}>
       <FlashCard
@@ -48,29 +53,27 @@ export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, 
         dueByGrade={s.dueByGrade}
         now={s.now}
         busy={s.busy}
+        step={{ n: s.doneCount + 1, total: s.total }}
         illustration="/bg2.png"
-      >
-        {/* Front: what the learner recalls *from*. Stays on top after reveal. */}
-        <motion.div layout="position" className="flex flex-col items-center gap-3 text-center">
-          <span className="rounded-full bg-goi-soft px-3 py-1 text-xs font-bold text-goi dark:bg-goi/15">
-            {t(`pos.${current.pos}`)}
-          </span>
-          <p lang="my" className={`text-my font-semibold text-ink ${s.revealed ? "text-xl" : "text-[1.75rem]"}`}>
-            {current.meaningMy}
-          </p>
-          <p lang="en" className="-mt-2 text-ink-muted">
-            {current.meaningEn}
-          </p>
-
-          {!s.revealed && (
-            <button
+        front={
+          /* What the learner recalls *from*. */
+          <div className="flex flex-col items-center gap-3 text-center">
+            {pos}
+            <p lang="my" className="text-my text-[1.75rem] font-semibold text-ink">
+              {current.meaningMy}
+            </p>
+            <p lang="en" className="-mt-2 text-ink-muted">
+              {current.meaningEn}
+            </p>
+            <motion.button
               type="button"
+              whileTap={snappyTap}
               onClick={(e) => {
                 e.stopPropagation();
                 setHint(true);
               }}
               disabled={hint}
-              className="mt-2 flex min-h-11 items-center gap-2 rounded-full border border-hairline bg-washi px-4 text-sm font-semibold text-ink-muted transition-colors enabled:hover:border-peach"
+              className="mt-2 flex min-h-11 items-center gap-2 rounded-full bg-sand px-4 text-sm font-semibold text-ink-muted transition-colors enabled:hover:bg-hairline"
             >
               <Lightbulb size={16} aria-hidden className="text-hard" />
               {hint ? (
@@ -80,53 +83,53 @@ export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, 
               ) : (
                 t("goi.hint")
               )}
-            </button>
-          )}
-        </motion.div>
+            </motion.button>
+          </div>
+        }
+        back={
+          <div className="flex flex-col gap-5">
+            {/* The prompt, small, so the back stands alone. */}
+            <div className="flex flex-col items-center gap-1.5 text-center">
+              {pos}
+              <p lang="my" className="text-my font-semibold text-ink">
+                {current.meaningMy}
+              </p>
+              <p lang="en" className="-mt-1 text-sm text-ink-muted">
+                {current.meaningEn}
+              </p>
+            </div>
 
-        <AnimatePresence>
-          {s.revealed && (
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="mt-5 flex flex-col gap-4"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* The recalled answer is the spoken word: kana big, kanji form underneath. */}
-              <div className="flex flex-col items-center border-t border-hairline pt-5">
-                <div className="flex items-center gap-1">
-                  <p lang="ja" className="text-jp text-[2.5rem] leading-tight font-semibold text-ink">
-                    {current.kana}
-                  </p>
-                  <SpeakButton onClick={() => void speak(current.kana)} />
-                </div>
-                {current.kanji && (
-                  <p lang="ja" className="font-serif-jp text-2xl font-semibold text-ink-muted">
-                    {current.kanji}
-                  </p>
-                )}
+            {/* The recalled answer is the spoken word: kana big, kanji form underneath. */}
+            <div className="flex flex-col items-center">
+              <div className="flex items-center gap-1 pl-11">
+                <p lang="ja" className="text-jp text-[2.5rem] leading-tight font-semibold text-ink">
+                  {current.kana}
+                </p>
+                <SpeakButton onClick={() => void speak(current.kana)} />
               </div>
+              {current.kanji && (
+                <p lang="ja" className="font-serif-jp text-2xl font-semibold text-ink-muted">
+                  {current.kanji}
+                </p>
+              )}
               <NoVoiceNote show={noVoice} />
+            </div>
 
-              <section className="rounded-panel border border-hairline bg-washi/60 p-3">
+            <Timeline>
+              <TimelineItem label={t("goi.example")}>
                 <div className="flex items-start gap-1">
                   <p lang="ja" className="text-jp flex-1 text-lg text-ink">
                     <Highlighted text={current.example.ja} part={written} className="font-semibold text-goi" />
                   </p>
                   <SpeakButton size={18} onClick={() => void speak(current.example.ja)} />
                 </div>
-                <p lang="my" className="text-my mt-1 text-sm text-ink">
-                  {current.example.my}
-                </p>
-                <p lang="en" className="text-sm text-ink-muted">
-                  {current.example.en}
-                </p>
-              </section>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </FlashCard>
+                <p lang="my" className="text-my text-sm text-ink">{current.example.my}</p>
+                <p lang="en" className="text-sm text-ink-muted">{current.example.en}</p>
+              </TimelineItem>
+            </Timeline>
+          </div>
+        }
+      />
     </StudyShell>
   );
 }

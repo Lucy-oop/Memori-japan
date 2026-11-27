@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { PencilLine } from "lucide-react";
+import { motion } from "framer-motion";
+import { SakuraFall } from "@/components/illustrations/SakuraFall";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { softSpring } from "@/lib/motion";
 import { CardIllustration } from "./CardIllustration";
 import type { GrammarTally } from "./useGrammarLesson";
 
@@ -13,7 +16,13 @@ export function GrammarSummary({ kind, tally, total }: { kind: "mc" | "sakubun";
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-3 px-4 py-8">
-      <section className="relative overflow-hidden rounded-card border border-hairline bg-surface shadow-card dark:shadow-none">
+      {!empty && <SakuraFall />}
+      <motion.section
+        initial={{ opacity: 0, y: 16, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={softSpring}
+        className="relative overflow-hidden rounded-[28px] bg-surface shadow-card dark:border dark:border-hairline dark:shadow-none"
+      >
         <div className="relative h-52">
           <CardIllustration src="/bg3.png" className="h-52" position="50% 45%" fade="to bottom" />
         </div>
@@ -38,7 +47,7 @@ export function GrammarSummary({ kind, tally, total }: { kind: "mc" | "sakubun";
             </dl>
           )}
         </div>
-      </section>
+      </motion.section>
 
       {kind === "mc" && !empty && (
         <Link

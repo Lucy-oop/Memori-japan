@@ -5,21 +5,26 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, MoonStar, RotateCcw, Settings } from "lucide-react";
 import { SakuraMark } from "@/components/brand/SakuraMark";
+import { SakuraFall } from "@/components/illustrations/SakuraFall";
 import { CardIllustration } from "@/components/study/CardIllustration";
 import { Highlighted } from "@/components/study/Highlighted";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { CLEAR_STREAK } from "@/lib/mistakes";
+import { fadeUp, snappyTap, softSpring, stagger } from "@/lib/motion";
 import { buildMistakes, loadAllContent, type MistakeEntry, type MistakeTrack } from "@/lib/mistakesList";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
 import { getProgressStore } from "@/lib/progress/store";
 
 type Filter = "all" | MistakeTrack;
 
-const FILTERS: { key: Filter; glyph?: string; active: string }[] = [
-  { key: "all", active: "bg-terracotta text-white border-terracotta" },
-  { key: "goi", glyph: "語", active: "bg-goi-soft text-goi border-goi/40 dark:bg-goi/15" },
-  { key: "kanji", glyph: "漢", active: "bg-kanji-soft text-kanji border-kanji/40 dark:bg-kanji/15" },
-  { key: "grammar", glyph: "文", active: "bg-grammar-soft text-grammar border-grammar/30 dark:bg-grammar/30 dark:text-[#9DB0C6]" },
+const MotionLink = motion.create(Link);
+
+/** `fill` is the sliding highlight, `text` the label colour while active. */
+const FILTERS: { key: Filter; glyph?: string; fill: string; text: string }[] = [
+  { key: "all", fill: "bg-terracotta", text: "text-white" },
+  { key: "goi", glyph: "語", fill: "bg-goi-soft dark:bg-goi/20", text: "text-goi" },
+  { key: "kanji", glyph: "漢", fill: "bg-kanji-soft dark:bg-kanji/20", text: "text-kanji" },
+  { key: "grammar", glyph: "文", fill: "bg-grammar-soft dark:bg-grammar/40", text: "text-grammar dark:text-[#9DB0C6]" },
 ];
 
 export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
@@ -85,31 +90,35 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
       ) : (
         <>
           <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none]" role="tablist" aria-label={t("mistakes.filter")}>
-            <div className="flex w-max gap-2">
+            <div className="flex w-max gap-2 py-1">
               {FILTERS.map((f) => {
                 const active = filter === f.key;
                 return (
-                  <button
+                  <motion.button
                     key={f.key}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    whileTap={snappyTap}
                     onClick={() => {
                       setFilter(f.key);
                       setOpen(null);
                     }}
-                    className={`flex min-h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors ${
-                      active ? f.active : "border-hairline bg-surface text-ink-muted hover:text-ink"
+                    className={`relative flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
+                      active ? f.text : "bg-surface text-ink-muted shadow-card hover:text-ink dark:border dark:border-hairline dark:shadow-none"
                     }`}
                   >
+                    {active && (
+                      <motion.span layoutId="mistakes-filter" transition={softSpring} className={`absolute inset-0 rounded-full ${f.fill}`} aria-hidden />
+                    )}
                     {f.glyph && (
-                      <span lang="ja" className="font-serif-jp text-base">
+                      <span lang="ja" className="relative font-serif-jp text-base">
                         {f.glyph}
                       </span>
                     )}
-                    {t(f.key === "all" ? "mistakes.all" : `track.${f.key}`)}
-                    <span className="tabular opacity-80">{counts[f.key]}</span>
-                  </button>
+                    <span className="relative">{t(f.key === "all" ? "mistakes.all" : `track.${f.key}`)}</span>
+                    <span className="tabular relative opacity-80">{counts[f.key]}</span>
+                  </motion.button>
                 );
               })}
             </div>
@@ -123,13 +132,14 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
             <>
               {ready > 0 ? (
                 <div>
-                  <Link
+                  <MotionLink
                     href={practiceHref(false)}
+                    whileTap={snappyTap}
                     className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark dark:shadow-none"
                   >
                     <RotateCcw size={20} aria-hidden />
                     <span className="tabular">{t("mistakes.practice", { n: ready })}</span>
-                  </Link>
+                  </MotionLink>
                   {waiting > 0 && (
                     <p className="mt-2 text-center text-xs text-ink-muted">
                       {t("mistakes.skipped", { n: waiting })}{" "}
@@ -151,13 +161,13 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
                 </div>
               )}
 
-              <ul className="flex flex-col gap-2.5">
+              <motion.ul key={filter} variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3">
                 {shown.map((e) => (
-                  <li key={e.id}>
+                  <motion.li key={e.id} variants={fadeUp} layout="position">
                     <MistakeRow entry={e} open={open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
             </>
           )}
         </>
@@ -179,7 +189,7 @@ function MistakeRow({ entry: e, open, onToggle }: { entry: MistakeEntry; open: b
   const today = !e.ready;
 
   return (
-    <div className={`rounded-panel border border-hairline bg-surface shadow-card dark:shadow-none ${today ? "opacity-75" : ""}`}>
+    <div className={`rounded-[24px] bg-surface shadow-card dark:border dark:border-hairline dark:shadow-none ${today ? "opacity-75" : ""}`}>
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full flex-col gap-1.5 p-4 text-left">
         <span className="flex items-center gap-2">
           <span className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold ${badge.tone}`}>
@@ -203,11 +213,11 @@ function MistakeRow({ entry: e, open, onToggle }: { entry: MistakeEntry; open: b
               {t("mistakes.leech")}
             </span>
           )}
-          <span className="ml-auto flex items-center gap-1.5" aria-label={t("mistakes.progress", { n: e.streak, total: CLEAR_STREAK })}>
+          <span className="ml-auto flex items-center gap-1.5 rounded-full bg-sand px-2.5 py-1" aria-label={t("mistakes.progress", { n: e.streak, total: CLEAR_STREAK })}>
             {Array.from({ length: CLEAR_STREAK }, (_, i) => (
-              <span key={i} className={`size-2 rounded-full ${i < e.streak ? "bg-correct" : "border border-ink-muted/40"}`} />
+              <span key={i} className={`size-2 rounded-full ${i < e.streak ? "bg-correct" : "bg-surface ring-1 ring-ink-muted/35"}`} />
             ))}
-            <span className="tabular" aria-hidden>
+            <span className="tabular font-semibold" aria-hidden>
               {e.streak}/{CLEAR_STREAK}
             </span>
           </span>
@@ -230,7 +240,7 @@ function MistakeRow({ entry: e, open, onToggle }: { entry: MistakeEntry; open: b
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="mx-4 mb-4 rounded-panel bg-washi p-3 text-sm">
+            <div className="mx-4 mb-4 rounded-[18px] bg-washi p-3 text-sm dark:bg-sand/60">
               <RowDetail entry={e} locale={locale} />
             </div>
           </motion.div>
@@ -323,7 +333,13 @@ function RowDetail({ entry: e, locale }: { entry: MistakeEntry; locale: string }
 function AllClear() {
   const { t } = useLocale();
   return (
-    <section className="relative mt-4 overflow-hidden rounded-card border border-hairline bg-surface pb-44 shadow-card dark:shadow-none">
+    <motion.section
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={softSpring}
+      className="relative mt-4 overflow-hidden rounded-[28px] bg-surface pb-44 shadow-card dark:border dark:border-hairline dark:shadow-none"
+    >
+      <SakuraFall />
       <div className="flex flex-col items-center gap-2 px-6 pt-10 text-center">
         <SakuraMark size={48} title="" />
         <h2 className="mt-2 text-2xl font-bold text-ink">{t("mistakes.emptyTitle")}</h2>
@@ -333,6 +349,6 @@ function AllClear() {
         </Link>
       </div>
       <CardIllustration src="/bg1.png" className="h-44" position="50% 70%" />
-    </section>
+    </motion.section>
   );
 }

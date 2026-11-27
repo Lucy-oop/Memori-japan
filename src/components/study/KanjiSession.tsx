@@ -1,11 +1,10 @@
 "use client";
 
 import { useCallback, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import type { KanjiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { getAutoplay } from "@/lib/speech";
-import { FlashCard } from "./FlashCard";
+import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { SessionSummary } from "./SessionSummary";
 import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
@@ -38,47 +37,40 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge
         dueByGrade={s.dueByGrade}
         now={s.now}
         busy={s.busy}
-      >
-        <motion.h2
-          layout="position"
-          lang="ja"
-          className="text-center font-serif-jp text-[3.5rem] leading-tight font-semibold tracking-wide text-ink"
-        >
-          {current.compound}
-        </motion.h2>
-
-        <AnimatePresence>
-          {s.revealed && (
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="mt-4 flex flex-col gap-4"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-center gap-2">
+        step={{ n: s.doneCount + 1, total: s.total }}
+        front={
+          <h2 lang="ja" className="text-center font-serif-jp text-[3.5rem] leading-tight font-semibold tracking-wide text-ink">
+            {current.compound}
+          </h2>
+        }
+        back={
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-col items-center text-center">
+              <h2 lang="ja" className="font-serif-jp text-[3rem] leading-tight font-semibold tracking-wide text-ink">
+                {current.compound}
+              </h2>
+              <div className="flex items-center gap-1 pl-11">
                 <p lang="ja" className="text-jp text-2xl text-ink">
                   {current.reading}
                 </p>
                 <SpeakButton onClick={() => void speak(current.reading)} />
               </div>
               <NoVoiceNote show={noVoice} />
+              <p lang="my" className="text-my mt-1 text-lg font-semibold text-ink">
+                {current.meaningMy}
+              </p>
+              <p lang="en" className="text-ink-muted">
+                {current.meaningEn}
+              </p>
+            </div>
 
-              <div className="text-center">
-                <p lang="my" className="text-my text-lg font-semibold text-ink">
-                  {current.meaningMy}
-                </p>
-                <p lang="en" className="text-ink-muted">
-                  {current.meaningEn}
-                </p>
-              </div>
-
-              <section className="rounded-panel border border-hairline bg-washi/60 p-3">
-                <p className="mb-2 text-xs font-semibold text-ink-muted">{t("kanji.parts")}</p>
-                <ul className="flex flex-col gap-2.5">
-                  {current.parts.map((p, i) => (
-                    <li key={`${p.char}-${i}`} className="flex items-start gap-3">
-                      <span lang="ja" className="w-10 shrink-0 text-center font-serif-jp text-3xl leading-none font-semibold text-kanji">
+            <section>
+              <p className="mb-3 text-xs font-semibold text-ink-muted">{t("kanji.parts")}</p>
+              <Timeline>
+                {current.parts.map((p, i) => (
+                  <TimelineItem key={`${p.char}-${i}`}>
+                    <div className="flex items-start gap-3">
+                      <span lang="ja" className="w-9 shrink-0 font-serif-jp text-3xl leading-none font-semibold text-kanji">
                         {p.char}
                       </span>
                       <div className="min-w-0">
@@ -103,14 +95,14 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge
                           )}
                         </p>
                       </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </FlashCard>
+                    </div>
+                  </TimelineItem>
+                ))}
+              </Timeline>
+            </section>
+          </div>
+        }
+      />
     </StudyShell>
   );
 }

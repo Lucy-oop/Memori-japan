@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { SakuraFall } from "@/components/illustrations/SakuraFall";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { softSpring } from "@/lib/motion";
 import { durationParts } from "@/lib/plan";
 import { CardIllustration } from "./CardIllustration";
 
@@ -26,7 +29,13 @@ export function SessionSummary({ stats, emptyBody }: { stats: SessionStats; empt
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-5 px-4 py-8">
-      <section className="relative overflow-hidden rounded-card border border-hairline bg-surface shadow-card dark:shadow-none">
+      {!empty && <SakuraFall />}
+      <motion.section
+        initial={{ opacity: 0, y: 16, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={softSpring}
+        className="relative overflow-hidden rounded-[28px] bg-surface shadow-card dark:border dark:border-hairline dark:shadow-none"
+      >
         <div className="relative h-52">
           <CardIllustration src="/bg1.png" className="h-52" position="50% 45%" fade="to bottom" />
         </div>
@@ -49,7 +58,7 @@ export function SessionSummary({ stats, emptyBody }: { stats: SessionStats; empt
             </>
           )}
         </div>
-      </section>
+      </motion.section>
       <Link
         href="/"
         className="flex min-h-14 items-center justify-center rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark dark:shadow-none"
