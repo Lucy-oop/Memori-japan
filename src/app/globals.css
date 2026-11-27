@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Dark mode follows the `.dark` class that next-themes puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif-jp: var(--font-shippori-mincho), "Noto Serif JP", serif;
+  --font-sans-ui: var(--font-plus-jakarta), var(--font-noto-sans-jp), var(--font-noto-sans-myanmar), sans-serif;
+  --font-myanmar: var(--font-noto-sans-myanmar), sans-serif;
+  --font-jp: var(--font-noto-sans-jp), sans-serif;
+
+  --radius-card: 1.75rem;   /* 28px */
+  --radius-panel: 1.25rem;  /* 20px */
+  --radius-choice: 1rem;    /* 16px */
+
+  --color-washi: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-sand: var(--bg-subtle);
+  --color-hairline: var(--border-hairline);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+
+  --color-terracotta: var(--accent-primary);
+  --color-terracotta-dark: var(--accent-primary-hover);
+  --color-peach: var(--accent-peach);
+  --color-sage: var(--accent-sage);
+  --color-navy: var(--accent-navy);
+
+  /* Track Identities */
+  --color-goi: #C86140;
+  --color-goi-soft: #FCECE4;
+  --color-kanji: #5D7C66;
+  --color-kanji-soft: #E9F1EB;
+  --color-grammar: #2B394A;
+  --color-grammar-soft: #E8EDF3;
+
+  /* Semantic Feedback */
+  --color-correct: #4F775C;
+  --color-correct-soft: #E7F2EA;
+  --color-wrong: #C44D3A;
+  --color-wrong-soft: #FCE9E6;
+  --color-hard: #B87A35;
+  --color-hard-soft: #FBF1E2;
+  --color-easy: #4A6B82;
+  --color-easy-soft: #E8F0F5;
+
+  --shadow-card: 0 12px 32px -8px rgba(47, 43, 39, 0.08);
+  --shadow-cta: 0 6px 16px -4px rgba(216, 107, 73, 0.35);
+}
+
+:root {
+  --bg-canvas: #FAF6EE;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2EBE0;
+  --border-hairline: #E8DFD3;
+  --text-primary: #2F2B27;
+  --text-secondary: #7D746B;
+  --accent-primary: #D86B49;
+  --accent-primary-hover: #C15838;
+  --accent-peach: #F7C6A5;
+  --accent-sage: #7E9A85;
+  --accent-navy: #2B394A;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #1A1816;
+  --bg-surface: #24211E;
+  --bg-subtle: #2E2A26;
+  --border-hairline: #38332E;
+  --text-primary: #F4EFE6;
+  --text-secondary: #A99F94;
+  --accent-primary: #E37C5B;
+  --accent-primary-hover: #EC9072;
+  --accent-peach: #4A3328;
+  --accent-sage: #8CA993;
+  --accent-navy: #3B4D63;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-washi);
+    color: var(--color-ink);
+    font-family: var(--font-sans-ui);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Japanese sentences: Noto Sans JP, generous leading. */
+.text-jp {
+  font-family: var(--font-jp);
+  line-height: 1.65;
+}
+
+/*
+ * Burmese must never clip its stacked characters, so line-height 1.8 wins
+ * over any utility. Covers explicit `.text-my` and anything inside lang="my"
+ * (the whole UI when the locale is မြန်မာ). Japanese inside a Burmese page
+ * opts out by carrying lang="ja".
+ */
+.text-my {
+  font-family: var(--font-myanmar);
+  line-height: 1.8 !important;
+}
+
+:lang(my) {
+  line-height: 1.8 !important;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
