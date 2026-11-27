@@ -1,7 +1,7 @@
 // Flat washi landscape: rising terracotta sun, three mountain layers, pines.
 // Colours come from --ill-* tokens so it follows light/dark mode.
 
-function pinePath(x: number, base: number, h: number) {
+export function pinePath(x: number, base: number, h: number) {
   const w = h * 0.55;
   const p = (dx: number, dy: number) => `${(x + dx * w).toFixed(1)} ${(base - dy * h).toFixed(1)}`;
   return [

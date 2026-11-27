@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { motion } from "framer-motion";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n/dictionary";
+import { softSpring } from "@/lib/motion";
 
 function Segmented<T extends string>({
   label,
@@ -17,6 +19,7 @@ function Segmented<T extends string>({
   options: { value: T; label: React.ReactNode; lang?: string }[];
   onChange: (value: T) => void;
 }) {
+  const pill = useId();
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex rounded-full bg-sand p-1">
       {options.map((opt) => {
@@ -29,11 +32,20 @@ function Segmented<T extends string>({
             aria-checked={active}
             lang={opt.lang}
             onClick={() => onChange(opt.value)}
-            className={`flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors ${
-              active ? "bg-surface text-ink shadow-card" : "text-ink-muted hover:text-ink"
+            className={`relative flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors ${
+              active ? "text-ink" : "text-ink-muted hover:text-ink"
             }`}
           >
-            {opt.label}
+            {/* The selected pill glides between options. */}
+            {active && (
+              <motion.span
+                layoutId={`seg-${pill}`}
+                transition={softSpring}
+                className="absolute inset-0 rounded-full bg-surface shadow-card"
+                aria-hidden
+              />
+            )}
+            <span className="relative flex items-center gap-1.5">{opt.label}</span>
           </button>
         );
       })}

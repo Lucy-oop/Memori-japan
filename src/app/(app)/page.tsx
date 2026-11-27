@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Settings } from "lucide-react";
 import { loadLevel } from "@/content";
 import { Wordmark } from "@/components/brand/SakuraMark";
-import { Greeting } from "@/components/home/Greeting";
 import { TodayPanel } from "@/components/home/TodayPanel";
 import { getT } from "@/lib/i18n/server";
 import { computeToday } from "@/lib/plan";
@@ -51,14 +50,13 @@ export default async function HomePage() {
         </div>
       </header>
 
-      <Greeting name={name} />
-
       <TodayPanel
         mode={session.mode}
         level={level}
         plan={plan}
         dailyNewLimit={profile.dailyNewLimit}
         initial={initial}
+        name={name}
       />
     </main>
   );

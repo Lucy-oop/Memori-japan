@@ -70,6 +70,21 @@
   --ill-near: #BCC9B5;
   --ill-hill: #A3B7A6;
   --ill-pine: #6F8B76;
+
+  /* Home nature scene: warm peach dusk (light) / dusk-navy twilight (dark) */
+  --scene-sky-top: #FDF4E8;
+  --scene-sky-mid: #FADBC4;
+  --scene-sky-bottom: #F4C3A3;
+  --scene-glow: #F6A57E;
+  --scene-sun: #E07A55;
+  --scene-cloud: #FFF8F0;
+  --scene-far: #E5B192;
+  --scene-mid: #C98C70;
+  --scene-near: #A7B9A3;
+  --scene-hill: #8CA390;
+  --scene-pine: #4D6656;
+  --scene-petal: #F2A88A;
+  --scene-stars: 0;
   color-scheme: light;
 }
 
@@ -94,6 +109,20 @@
   --ill-near: #2E3830;
   --ill-hill: #344338;
   --ill-pine: #4B6453;
+
+  --scene-sky-top: #121924;
+  --scene-sky-mid: #1E2A3B;
+  --scene-sky-bottom: #4A3A48;
+  --scene-glow: #C8694A;
+  --scene-sun: #D9775A;
+  --scene-cloud: #33405A;
+  --scene-far: #2E3B50;
+  --scene-mid: #263244;
+  --scene-near: #1E2A30;
+  --scene-hill: #18222A;
+  --scene-pine: #0E161B;
+  --scene-petal: #E9A88C;
+  --scene-stars: 1;
   color-scheme: dark;
 }
 
