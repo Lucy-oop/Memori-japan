@@ -41,7 +41,7 @@ export function MountainHero({
   const compact = variant === "compact";
   return (
     <svg
-      viewBox={compact ? "0 200 390 160" : "0 0 390 360"}
+      viewBox={compact ? "0 200 390 160" : "0 120 390 240"}
       preserveAspectRatio="xMidYMax slice"
       className={className}
       aria-hidden
@@ -51,7 +51,7 @@ export function MountainHero({
         <circle cx="306" cy="238" r="18" fill="var(--ill-sun)" />
       ) : (
         <>
-          {/* Low enough to stay whole when the box is short and the top is cropped. */}
+          {/* Viewbox starts at y=120: just above the far ridge (140) and sun top (162). */}
           <circle cx="292" cy="192" r="30" fill="var(--ill-sun)" />
           <path
             d="M0 236 Q40 196 72 206 T150 160 Q190 140 222 186 T300 196 Q350 168 390 210 V360 H0 Z"
