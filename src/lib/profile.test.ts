@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { decodeDemoProfile, encodeDemoProfile, parseOnboarding } from "./profile";
+
+const valid = { targetLevel: "N3", startWeek: 2, startDay: 5, dailyNewLimit: 20 };
+
+describe("parseOnboarding", () => {
+  it("accepts valid input", () => {
+    expect(parseOnboarding(valid)).toEqual(valid);
+  });
+
+  it.each([
+    ["unknown level", { ...valid, targetLevel: "N1" }],
+    ["week out of range", { ...valid, startWeek: 7 }],
+    ["day out of range", { ...valid, startDay: 0 }],
+    ["fractional week", { ...valid, startWeek: 1.5 }],
+    ["day as string", { ...valid, startDay: "3" }],
+    ["unlisted daily limit", { ...valid, dailyNewLimit: 25 }],
+  ])("rejects %s", (_, input) => {
+    expect(parseOnboarding(input)).toBeNull();
+  });
+
+  it("rejects non-objects", () => {
+    expect(parseOnboarding(null)).toBeNull();
+    expect(parseOnboarding("N3")).toBeNull();
+  });
+});
+
+describe("demo profile cookie", () => {
+  it("round-trips onboarding choices", () => {
+    const input = parseOnboarding(valid)!;
+    expect(decodeDemoProfile(encodeDemoProfile(input), "Demo")).toEqual({
+      ...input,
+      displayName: "Demo",
+      onboarded: true,
+    });
+  });
+
+  it("falls back to an un-onboarded profile on missing or tampered cookies", () => {
+    expect(decodeDemoProfile(undefined, "Demo").onboarded).toBe(false);
+    expect(decodeDemoProfile("{not json", "Demo").onboarded).toBe(false);
+    expect(decodeDemoProfile(JSON.stringify({ ...valid, startWeek: 99 }), "Demo").onboarded).toBe(false);
+  });
+});

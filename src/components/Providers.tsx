@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "next-themes";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n/dictionary";
@@ -13,7 +14,9 @@ export function Providers({
 }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      <LocaleProvider initialLocale={locale}>{children}</LocaleProvider>
+      <MotionConfig reducedMotion="user">
+        <LocaleProvider initialLocale={locale}>{children}</LocaleProvider>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

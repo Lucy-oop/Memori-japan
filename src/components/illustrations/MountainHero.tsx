@@ -1,0 +1,55 @@
+// Flat washi landscape: rising terracotta sun, three mountain layers, pines.
+// Colours come from --ill-* tokens so it follows light/dark mode.
+
+function pinePath(x: number, base: number, h: number) {
+  const w = h * 0.55;
+  const p = (dx: number, dy: number) => `${(x + dx * w).toFixed(1)} ${(base - dy * h).toFixed(1)}`;
+  return [
+    `M${p(0, 1)}`,
+    `L${p(0.22, 0.68)}`, `L${p(0.12, 0.68)}`,
+    `L${p(0.36, 0.36)}`, `L${p(0.22, 0.36)}`,
+    `L${p(0.5, 0.08)}`, `L${p(0.06, 0.08)}`,
+    `L${p(0.06, 0)}`, `L${p(-0.06, 0)}`, `L${p(-0.06, 0.08)}`,
+    `L${p(-0.5, 0.08)}`,
+    `L${p(-0.22, 0.36)}`, `L${p(-0.36, 0.36)}`,
+    `L${p(-0.12, 0.68)}`, `L${p(-0.22, 0.68)}`,
+    "Z",
+  ].join(" ");
+}
+
+const PINES: [x: number, base: number, h: number][] = [
+  [30, 318, 46],
+  [56, 322, 62],
+  [82, 320, 40],
+  [318, 314, 52],
+  [344, 318, 70],
+  [370, 316, 44],
+];
+
+export function MountainHero({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 390 360"
+      preserveAspectRatio="xMidYMax slice"
+      className={className}
+      aria-hidden
+    >
+      {/* No sky here: the parent paints it, so the scenery can sit low. */}
+      {/* Low enough to stay whole when the box is short and the top is cropped. */}
+      <circle cx="292" cy="192" r="30" fill="var(--ill-sun)" />
+      <path
+        d="M0 236 Q40 196 72 206 T150 160 Q190 140 222 186 T300 196 Q350 168 390 210 V360 H0 Z"
+        fill="var(--ill-far)"
+      />
+      <path
+        d="M0 270 Q60 226 120 252 T236 240 Q300 214 390 250 V360 H0 Z"
+        fill="var(--ill-mid)"
+      />
+      <path d="M0 302 Q96 268 196 292 T390 286 V360 H0 Z" fill="var(--ill-near)" />
+      <path d="M0 330 Q120 304 230 324 T390 318 V360 H0 Z" fill="var(--ill-hill)" />
+      {PINES.map(([x, base, h]) => (
+        <path key={x} d={pinePath(x, base, h)} fill="var(--ill-pine)" />
+      ))}
+    </svg>
+  );
+}

@@ -2,12 +2,18 @@
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { LOCALE_COOKIE, dictionaries, type Locale, type MessageKey } from "./dictionary";
+import {
+  LOCALE_COOKIE,
+  translate,
+  type Locale,
+  type MessageKey,
+  type TranslateVars,
+} from "./dictionary";
 
 type LocaleContextValue = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  t: (key: MessageKey) => string;
+  t: (key: MessageKey, vars?: TranslateVars) => string;
 };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -34,7 +40,7 @@ export function LocaleProvider({
   );
 
   const value = useMemo<LocaleContextValue>(
-    () => ({ locale, setLocale, t: (key) => dictionaries[locale][key] }),
+    () => ({ locale, setLocale, t: (key, vars) => translate(locale, key, vars) }),
     [locale, setLocale],
   );
 

@@ -1,5 +1,4 @@
-// TEMPORARY base check page — shows tokens, fonts, theme and language working.
-// Replaced when we design the real screens (starting with sign-in).
+// Styleguide: tokens, fonts, theme and language at a glance (public, /styleguide).
 "use client";
 
 import { Wordmark } from "@/components/brand/SakuraMark";
@@ -16,7 +15,7 @@ const SWATCHES = [
   ["easy", "bg-easy", "bg-easy-soft"],
 ] as const;
 
-export default function BaseCheckPage() {
+export default function StyleguidePage() {
   const { t } = useLocale();
 
   return (

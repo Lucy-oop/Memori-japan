@@ -60,6 +60,16 @@
   --accent-peach: #F7C6A5;
   --accent-sage: #7E9A85;
   --accent-navy: #2B394A;
+
+  /* Hero illustration (layered mountains, pines, rising sun) */
+  --ill-sky-top: #FAF6EE;
+  --ill-sky-bottom: #F6E2D1;
+  --ill-sun: #E2845F;
+  --ill-far: #EAD7C3;
+  --ill-mid: #DCC3AA;
+  --ill-near: #BCC9B5;
+  --ill-hill: #A3B7A6;
+  --ill-pine: #6F8B76;
   color-scheme: light;
 }
 
@@ -75,6 +85,15 @@
   --accent-peach: #4A3328;
   --accent-sage: #8CA993;
   --accent-navy: #3B4D63;
+
+  --ill-sky-top: #1A1816;
+  --ill-sky-bottom: #2B221D;
+  --ill-sun: #C8694A;
+  --ill-far: #312A25;
+  --ill-mid: #3A322B;
+  --ill-near: #2E3830;
+  --ill-hill: #344338;
+  --ill-pine: #4B6453;
   color-scheme: dark;
 }
 
