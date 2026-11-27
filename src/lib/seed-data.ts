@@ -8,3 +8,6 @@ export const DEMO_COOKIE = "memori-demo";
 export const DEMO_PROFILE_COOKIE = "memori-demo-profile";
 
 export const DEMO_DISPLAY_NAME = "Demo learner";
+
+/** Sizes of the sample content (the items themselves arrive with the study screens). */
+export const SEED_COUNTS = { kanji: 12, goi: 12, grammar: 10 } as const;

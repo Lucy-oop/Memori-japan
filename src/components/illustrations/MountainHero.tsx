@@ -26,21 +26,39 @@ const PINES: [x: number, base: number, h: number][] = [
   [370, 316, 44],
 ];
 
-export function MountainHero({ className }: { className?: string }) {
+/**
+ * `full`: tall hero (login). `compact`: short strip inside a card (Home) —
+ * drops the far ridge, whose peaks would be cropped into a hard edge, and
+ * uses a smaller sun that sits low behind the middle ridge.
+ */
+export function MountainHero({
+  className,
+  variant = "full",
+}: {
+  className?: string;
+  variant?: "full" | "compact";
+}) {
+  const compact = variant === "compact";
   return (
     <svg
-      viewBox="0 0 390 360"
+      viewBox={compact ? "0 200 390 160" : "0 0 390 360"}
       preserveAspectRatio="xMidYMax slice"
       className={className}
       aria-hidden
     >
       {/* No sky here: the parent paints it, so the scenery can sit low. */}
-      {/* Low enough to stay whole when the box is short and the top is cropped. */}
-      <circle cx="292" cy="192" r="30" fill="var(--ill-sun)" />
-      <path
-        d="M0 236 Q40 196 72 206 T150 160 Q190 140 222 186 T300 196 Q350 168 390 210 V360 H0 Z"
-        fill="var(--ill-far)"
-      />
+      {compact ? (
+        <circle cx="306" cy="238" r="18" fill="var(--ill-sun)" />
+      ) : (
+        <>
+          {/* Low enough to stay whole when the box is short and the top is cropped. */}
+          <circle cx="292" cy="192" r="30" fill="var(--ill-sun)" />
+          <path
+            d="M0 236 Q40 196 72 206 T150 160 Q190 140 222 186 T300 196 Q350 168 390 210 V360 H0 Z"
+            fill="var(--ill-far)"
+          />
+        </>
+      )}
       <path
         d="M0 270 Q60 226 120 252 T236 240 Q300 214 390 250 V360 H0 Z"
         fill="var(--ill-mid)"

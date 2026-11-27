@@ -66,9 +66,34 @@ const en = {
   "onb.finish": "Start studying",
 
   "home.demoBadge": "Demo mode",
-  "home.placeholder": "The home screen comes next. Your plan:",
   "home.dailyLimit": "{n} new cards a day",
   "home.signOut": "Sign out",
+  "home.todayLesson": "Today's lesson",
+  "home.minutes": "About {n} min",
+  "home.start": "Start today",
+  "home.allDone": "All done for today",
+  "home.progress": "{done} of {total} done",
+  "home.due": "{n} due",
+  "home.new": "+{n} new",
+  "home.questions": "{n} questions",
+  "home.mistakes": "{n} mistakes to review",
+  "greet.morning": "Good morning, {name}",
+  "greet.afternoon": "Good afternoon, {name}",
+  "greet.evening": "Good evening, {name}",
+
+  "track.kanji": "Kanji",
+  "track.goi": "Goi",
+  "track.grammar": "Grammar",
+
+  "nav.label": "Main",
+  "nav.home": "Home",
+  "nav.study": "Study",
+  "nav.mistakes": "Mistakes",
+  "nav.me": "Me",
+
+  "me.plan": "Your plan",
+  "soon.title": "Coming next",
+  "soon.body": "We'll design this screen together next.",
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -131,9 +156,34 @@ const my: Record<MessageKey, string> = {
   "onb.finish": "စတင်လေ့လာရန်",
 
   "home.demoBadge": "Demo mode",
-  "home.placeholder": "ပင်မစာမျက်နှာကို နောက်တစ်ဆင့်တွင် တည်ဆောက်ပါမည်။ သင့်အစီအစဉ်:",
   "home.dailyLimit": "တစ်နေ့ ကတ်အသစ် {n} ခု",
   "home.signOut": "အကောင့်မှ ထွက်ရန်",
+  "home.todayLesson": "ယနေ့ သင်ခန်းစာ",
+  "home.minutes": "{n} မိနစ်ခန့်",
+  "home.start": "ယနေ့ စတင်ရန်",
+  "home.allDone": "ယနေ့အတွက် ပြီးပါပြီ",
+  "home.progress": "{total} ခုအနက် {done} ခု ပြီးပြီ",
+  "home.due": "ပြန်ကျင့် {n}",
+  "home.new": "အသစ် +{n}",
+  "home.questions": "မေးခွန်း {n} ခု",
+  "home.mistakes": "ပြန်လေ့ကျင့်ရန် အမှား {n} ခု",
+  "greet.morning": "မင်္ဂလာနံနက်ခင်းပါ {name}",
+  "greet.afternoon": "မင်္ဂလာနေ့လယ်ခင်းပါ {name}",
+  "greet.evening": "မင်္ဂလာညနေခင်းပါ {name}",
+
+  "track.kanji": "ခန်းဂျိ",
+  "track.goi": "ဝေါဟာရ",
+  "track.grammar": "သဒ္ဒါ",
+
+  "nav.label": "ပင်မ မီနူး",
+  "nav.home": "ပင်မ",
+  "nav.study": "လေ့လာရန်",
+  "nav.mistakes": "အမှားများ",
+  "nav.me": "ကျွန်ုပ်",
+
+  "me.plan": "သင့်အစီအစဉ်",
+  "soon.title": "မကြာမီ လာမည်",
+  "soon.body": "ဤစာမျက်နှာကို နောက်တစ်ဆင့်တွင် အတူတကွ ဒီဇိုင်းဆွဲပါမည်။",
 };
 
 export const dictionaries: Record<Locale, Record<MessageKey, string>> = { en, my };
