@@ -99,18 +99,19 @@ export function GoiSession({
               className="mt-5 flex flex-col gap-4"
               onClick={(e) => e.stopPropagation()}
             >
+              {/* The recalled answer is the spoken word: kana big, kanji form underneath. */}
               <div className="flex flex-col items-center border-t border-hairline pt-5">
-                <p lang="ja" className="font-serif-jp text-[3rem] leading-tight font-semibold text-ink">
-                  {written}
-                </p>
                 <div className="flex items-center gap-1">
-                  {current.kanji && (
-                    <p lang="ja" className="text-jp text-xl text-ink-muted">
-                      {current.kana}
-                    </p>
-                  )}
+                  <p lang="ja" className="text-jp text-[2.5rem] leading-tight font-semibold text-ink">
+                    {current.kana}
+                  </p>
                   <SpeakButton onClick={() => void speak(current.kana)} />
                 </div>
+                {current.kanji && (
+                  <p lang="ja" className="font-serif-jp text-2xl font-semibold text-ink-muted">
+                    {current.kanji}
+                  </p>
+                )}
               </div>
               <NoVoiceNote show={noVoice} />
 
