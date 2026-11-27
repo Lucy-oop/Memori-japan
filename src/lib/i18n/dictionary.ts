@@ -90,6 +90,9 @@ const en = {
   "nav.study": "Study",
   "nav.mistakes": "Mistakes",
   "nav.me": "Me",
+  "nav.translate": "Translate",
+  "nav.stats": "Stats",
+  "home.settings": "Settings",
 
   "me.plan": "Your plan",
   "me.level": "Active level",
@@ -215,6 +218,9 @@ const my: Record<MessageKey, string> = {
   "nav.study": "လေ့လာရန်",
   "nav.mistakes": "အမှားများ",
   "nav.me": "ကျွန်ုပ်",
+  "nav.translate": "ဘာသာပြန်",
+  "nav.stats": "မှတ်တမ်း",
+  "home.settings": "ဆက်တင်များ",
 
   "me.plan": "သင့်အစီအစဉ်",
   "me.level": "လက်ရှိ လေ့လာနေသော အဆင့်",

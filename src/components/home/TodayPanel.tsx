@@ -90,6 +90,7 @@ export function TodayPanel({
           glyph="漢"
           label={t("track.kanji")}
           accent="text-kanji"
+          tint="bg-kanji-soft border-kanji/25 dark:border-kanji/45"
           lines={[t("home.due", { n: summary.kanji.due }), t("home.new", { n: summary.kanji.new })]}
         />
         <TrackTile
@@ -97,6 +98,7 @@ export function TodayPanel({
           glyph="語"
           label={t("track.goi")}
           accent="text-goi"
+          tint="bg-goi-soft border-goi/25 dark:border-goi/45"
           lines={[t("home.due", { n: summary.goi.due }), t("home.new", { n: summary.goi.new })]}
         />
         <TrackTile
@@ -104,6 +106,7 @@ export function TodayPanel({
           glyph="文"
           label={t("track.grammar")}
           accent="text-grammar dark:text-[#9DB0C6]"
+          tint="bg-grammar-soft border-grammar/20 dark:border-[#9DB0C6]/40"
           lines={[t("home.questions", { n: summary.grammarQuestions })]}
         />
       </section>
@@ -127,18 +130,21 @@ function TrackTile({
   glyph,
   label,
   accent,
+  tint,
   lines,
 }: {
   href: string;
   glyph: string;
   label: string;
   accent: string;
+  /** Soft track wash in light mode; dark mode keeps the neutral surface (the -soft hues are light-only). */
+  tint: string;
   lines: string[];
 }) {
   return (
     <Link
       href={href}
-      className="flex flex-col rounded-panel border border-hairline bg-surface p-3.5 shadow-card transition-colors hover:border-peach dark:shadow-none"
+      className={`flex flex-col rounded-panel border p-3.5 shadow-card transition-colors hover:border-peach dark:bg-surface dark:shadow-none ${tint}`}
     >
       <span lang="ja" className={`font-serif-jp text-3xl leading-none font-semibold ${accent}`}>
         {glyph}

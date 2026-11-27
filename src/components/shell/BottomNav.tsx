@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, House, RotateCcw, UserRound, type LucideIcon } from "lucide-react";
+import { BookOpen, ChartColumn, House, Languages, RotateCcw, type LucideIcon } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
 
 const TABS: { href: string; label: MessageKey; icon: LucideIcon }[] = [
   { href: "/", label: "nav.home", icon: House },
   { href: "/study", label: "nav.study", icon: BookOpen },
+  { href: "/translate", label: "nav.translate", icon: Languages },
   { href: "/mistakes", label: "nav.mistakes", icon: RotateCcw },
-  { href: "/me", label: "nav.me", icon: UserRound },
+  { href: "/stats", label: "nav.stats", icon: ChartColumn },
 ];
 
 /** Full-screen study sessions hide the nav so the rating buttons own the bottom edge. */
@@ -32,9 +33,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t("nav.label")}
-      className="nav-pill fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),0.75rem)] z-40 mx-auto w-[min(calc(100%-2rem),24rem)] rounded-full border border-hairline bg-surface/80 p-1.5 shadow-card backdrop-blur-md dark:shadow-none"
+      className="nav-pill fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),0.75rem)] z-40 mx-auto w-[min(calc(100%-1.5rem),26rem)] rounded-full border border-hairline bg-surface/80 p-1.5 shadow-card backdrop-blur-md dark:shadow-none"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-5">
         {TABS.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (
@@ -47,7 +48,7 @@ export function BottomNav() {
                 }`}
               >
                 <Icon size={21} strokeWidth={active ? 2.4 : 2} aria-hidden />
-                <span className="leading-tight">{t(label)}</span>
+                <span className="max-w-full truncate px-0.5 leading-tight">{t(label)}</span>
               </Link>
             </li>
           );
