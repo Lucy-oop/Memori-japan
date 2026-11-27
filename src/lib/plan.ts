@@ -58,6 +58,7 @@ export function computeToday({
   kanji,
   goi,
   now,
+  mistakes = 0,
 }: {
   content: LevelContent;
   plan: LevelPlan;
@@ -65,6 +66,8 @@ export function computeToday({
   kanji: ProgressSnapshot;
   goi: ProgressSnapshot;
   now: Date;
+  /** Items waiting in /mistakes (grammar MC + 作文). */
+  mistakes?: number;
 }): TodayView {
   const kanjiIds = inPlanOrder(content.kanji, plan.startWeek, plan.startDay).map((k) => k.id);
   const goiIds = inPlanOrder(content.goi, plan.startWeek, plan.startDay).map((g) => g.id);
@@ -78,7 +81,7 @@ export function computeToday({
     kanji: trackToday(kanjiIds, kanji, now),
     goi: trackToday(goiIds, goi, now),
     grammarQuestions,
-    mistakes: 0,
+    mistakes,
   });
   return { lesson, summary, kanjiIds, goiIds };
 }

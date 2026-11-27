@@ -19,7 +19,7 @@ function formatClock(ms: number) {
 }
 
 /** End-of-session card, or "All caught up" when there was nothing to study. */
-export function SessionSummary({ stats }: { stats: SessionStats }) {
+export function SessionSummary({ stats, emptyBody }: { stats: SessionStats; emptyBody: string }) {
   const { t } = useLocale();
   const empty = stats.reviews === 0;
   const next = stats.nextDue ? durationParts(new Date(stats.nextDue).getTime() - Date.now()) : null;
@@ -33,7 +33,7 @@ export function SessionSummary({ stats }: { stats: SessionStats }) {
         <div className="relative px-6 pb-6 text-center">
           <h1 className="text-2xl font-bold text-ink">{t(empty ? "empty.title" : "summary.title")}</h1>
           {empty ? (
-            <p className="mt-2 text-ink-muted">{t("empty.body")}</p>
+            <p className="mt-2 text-ink-muted">{emptyBody}</p>
           ) : (
             <>
               <dl className="mt-5 grid grid-cols-3 gap-2">

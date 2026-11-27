@@ -1,0 +1,70 @@
+"use client";
+
+import Link from "next/link";
+import { X } from "lucide-react";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+
+export type StudyTrack = "kanji" | "goi" | "grammar" | "sakubun";
+
+const TRACKS: Record<StudyTrack, { glyph: string; color: string; label: "track.kanji" | "track.goi" | "track.grammar" | "track.sakubun" }> = {
+  kanji: { glyph: "漢", color: "text-kanji", label: "track.kanji" },
+  goi: { glyph: "語", color: "text-goi", label: "track.goi" },
+  grammar: { glyph: "文", color: "text-grammar dark:text-[#9DB0C6]", label: "track.grammar" },
+  sakubun: { glyph: "作", color: "text-grammar dark:text-[#9DB0C6]", label: "track.sakubun" },
+};
+
+/** Full-height study screen: close button, track name + level, count, progress bar. */
+export function StudyShell({
+  track,
+  level,
+  count,
+  progress = 0,
+  children,
+}: {
+  track: StudyTrack;
+  level: string;
+  count: { n: number; total: number } | null;
+  progress?: number;
+  children: React.ReactNode;
+}) {
+  const { t } = useLocale();
+  const { glyph, color, label } = TRACKS[track];
+  return (
+    <main className="mx-auto flex h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),0.75rem)]">
+      <header className="flex h-12 shrink-0 items-center gap-3">
+        <Link
+          href="/"
+          aria-label={t("study.close")}
+          className="-ml-2 grid size-11 place-items-center rounded-full text-ink-muted transition-colors hover:bg-sand hover:text-ink"
+        >
+          <X size={22} aria-hidden />
+        </Link>
+        <p className="flex flex-1 items-center gap-2 font-bold text-ink">
+          <span lang="ja" className={`font-serif-jp text-xl ${color}`}>
+            {glyph}
+          </span>
+          {t(label)}
+          <span className="rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-ink-muted">{level}</span>
+        </p>
+        {count && (
+          <span className="tabular text-sm font-semibold text-ink-muted">
+            {count.n} / {count.total}
+          </span>
+        )}
+      </header>
+      <div className="mb-3 h-1.5 shrink-0 overflow-hidden rounded-full bg-hairline" aria-hidden>
+        <div className="h-full rounded-full bg-terracotta transition-[width] duration-300" style={{ width: `${progress * 100}%` }} />
+      </div>
+      {children}
+    </main>
+  );
+}
+
+export function StudyLoading({ track, level }: { track: StudyTrack; level: string }) {
+  const { t } = useLocale();
+  return (
+    <StudyShell track={track} level={level} count={null}>
+      <div className="grid flex-1 place-items-center text-ink-muted">{t("study.loading")}</div>
+    </StudyShell>
+  );
+}

@@ -8,6 +8,8 @@ import { MountainHero } from "@/components/illustrations/MountainHero";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { computeToday, type TodayView } from "@/lib/plan";
 import type { JlptLevel, LevelPlan } from "@/lib/profile";
+import { countMistakes } from "@/lib/grammar/progress";
+import { getGrammarStore } from "@/lib/progress/grammarStore";
 import { getProgressStore } from "@/lib/progress/store";
 import { ProgressRing } from "./ProgressRing";
 
@@ -35,8 +37,15 @@ export function TodayPanel({
     let cancelled = false;
     const store = getProgressStore(mode);
     (async () => {
-      const [content, kanji, goi] = await Promise.all([loadLevel(level), store.load("kanji"), store.load("goi")]);
-      if (!cancelled) setView(computeToday({ content, plan, dailyNewLimit, kanji, goi, now: new Date() }));
+      const [content, kanji, goi, grammar] = await Promise.all([
+        loadLevel(level),
+        store.load("kanji"),
+        store.load("goi"),
+        getGrammarStore(mode).load(),
+      ]);
+      if (!cancelled) {
+        setView(computeToday({ content, plan, dailyNewLimit, kanji, goi, now: new Date(), mistakes: countMistakes(grammar) }));
+      }
     })();
     return () => {
       cancelled = true;
