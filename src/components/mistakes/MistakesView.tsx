@@ -1,0 +1,338 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, MoonStar, RotateCcw, Settings } from "lucide-react";
+import { SakuraMark } from "@/components/brand/SakuraMark";
+import { CardIllustration } from "@/components/study/CardIllustration";
+import { Highlighted } from "@/components/study/Highlighted";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { CLEAR_STREAK } from "@/lib/mistakes";
+import { buildMistakes, loadAllContent, type MistakeEntry, type MistakeTrack } from "@/lib/mistakesList";
+import { getGrammarStore } from "@/lib/progress/grammarStore";
+import { getProgressStore } from "@/lib/progress/store";
+
+type Filter = "all" | MistakeTrack;
+
+const FILTERS: { key: Filter; glyph?: string; active: string }[] = [
+  { key: "all", active: "bg-terracotta text-white border-terracotta" },
+  { key: "goi", glyph: "語", active: "bg-goi-soft text-goi border-goi/40 dark:bg-goi/15" },
+  { key: "kanji", glyph: "漢", active: "bg-kanji-soft text-kanji border-kanji/40 dark:bg-kanji/15" },
+  { key: "grammar", glyph: "文", active: "bg-grammar-soft text-grammar border-grammar/30 dark:bg-grammar/30 dark:text-[#9DB0C6]" },
+];
+
+export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
+  const { t } = useLocale();
+  const [entries, setEntries] = useState<MistakeEntry[] | null>(null);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [open, setOpen] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const progress = getProgressStore(mode);
+      const [contents, kanji, goi, grammar] = await Promise.all([
+        loadAllContent(),
+        progress.load("kanji"),
+        progress.load("goi"),
+        getGrammarStore(mode).load(),
+      ]);
+      if (!cancelled) setEntries(buildMistakes({ contents, kanji, goi, grammar, now: new Date() }));
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [mode]);
+
+  const counts = useMemo(() => {
+    const c: Record<Filter, number> = { all: 0, goi: 0, kanji: 0, grammar: 0 };
+    for (const e of entries ?? []) {
+      c.all++;
+      c[e.track]++;
+    }
+    return c;
+  }, [entries]);
+
+  const shown = (entries ?? []).filter((e) => filter === "all" || e.track === filter);
+  const ready = shown.filter((e) => e.ready).length;
+  const waiting = shown.length - ready;
+  const practiceHref = (includeToday: boolean) =>
+    `/mistakes/practice?track=${filter}${includeToday ? "&today=1" : ""}`;
+
+  return (
+    <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-32">
+      <header className="flex items-start justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-ink">{t("nav.mistakes")}</h1>
+          {entries && entries.length > 0 && (
+            <p className="tabular text-sm text-ink-muted">{t("mistakes.toClear", { n: entries.length })}</p>
+          )}
+        </div>
+        <Link
+          href="/me"
+          aria-label={t("home.settings")}
+          className="-mr-2 flex size-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sand hover:text-ink"
+        >
+          <Settings size={22} aria-hidden />
+        </Link>
+      </header>
+
+      {entries === null ? (
+        <p className="py-16 text-center text-ink-muted">{t("study.loading")}</p>
+      ) : entries.length === 0 ? (
+        <AllClear />
+      ) : (
+        <>
+          <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none]" role="tablist" aria-label={t("mistakes.filter")}>
+            <div className="flex w-max gap-2">
+              {FILTERS.map((f) => {
+                const active = filter === f.key;
+                return (
+                  <button
+                    key={f.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setFilter(f.key);
+                      setOpen(null);
+                    }}
+                    className={`flex min-h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors ${
+                      active ? f.active : "border-hairline bg-surface text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {f.glyph && (
+                      <span lang="ja" className="font-serif-jp text-base">
+                        {f.glyph}
+                      </span>
+                    )}
+                    {t(f.key === "all" ? "mistakes.all" : `track.${f.key}`)}
+                    <span className="tabular opacity-80">{counts[f.key]}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {shown.length === 0 ? (
+            <p className="rounded-panel border border-dashed border-hairline py-8 text-center text-sm text-ink-muted">
+              {t("mistakes.filterEmpty")}
+            </p>
+          ) : (
+            <>
+              {ready > 0 ? (
+                <div>
+                  <Link
+                    href={practiceHref(false)}
+                    className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark dark:shadow-none"
+                  >
+                    <RotateCcw size={20} aria-hidden />
+                    <span className="tabular">{t("mistakes.practice", { n: ready })}</span>
+                  </Link>
+                  {waiting > 0 && (
+                    <p className="mt-2 text-center text-xs text-ink-muted">
+                      {t("mistakes.skipped", { n: waiting })}{" "}
+                      <Link href={practiceHref(true)} className="font-semibold text-terracotta underline underline-offset-2">
+                        {t("mistakes.include")}
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <div className="rounded-panel bg-sand px-4 py-3 text-center">
+                  <p className="flex items-center justify-center gap-2 text-sm text-ink">
+                    <MoonStar size={16} aria-hidden className="text-ink-muted" />
+                    {t("mistakes.allToday")}
+                  </p>
+                  <Link href={practiceHref(true)} className="mt-1 inline-block text-sm font-semibold text-terracotta underline underline-offset-2">
+                    {t("mistakes.practiceAnyway")}
+                  </Link>
+                </div>
+              )}
+
+              <ul className="flex flex-col gap-2.5">
+                {shown.map((e) => (
+                  <li key={e.id}>
+                    <MistakeRow entry={e} open={open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </>
+      )}
+    </main>
+  );
+}
+
+const BADGE: Record<MistakeEntry["kind"], { glyph: string; label: "track.kanji" | "track.goi" | "mistakes.quiz" | "track.sakubunShort"; tone: string }> = {
+  kanji: { glyph: "漢", label: "track.kanji", tone: "bg-kanji-soft text-kanji dark:bg-kanji/15" },
+  goi: { glyph: "語", label: "track.goi", tone: "bg-goi-soft text-goi dark:bg-goi/15" },
+  mc: { glyph: "文", label: "mistakes.quiz", tone: "bg-grammar-soft text-grammar dark:bg-grammar/30 dark:text-[#9DB0C6]" },
+  sakubun: { glyph: "作", label: "track.sakubunShort", tone: "bg-grammar-soft text-grammar dark:bg-grammar/30 dark:text-[#9DB0C6]" },
+};
+
+function MistakeRow({ entry: e, open, onToggle }: { entry: MistakeEntry; open: boolean; onToggle: () => void }) {
+  const { t, locale } = useLocale();
+  const badge = BADGE[e.kind];
+  const today = !e.ready;
+
+  return (
+    <div className={`rounded-panel border border-hairline bg-surface shadow-card dark:shadow-none ${today ? "opacity-75" : ""}`}>
+      <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full flex-col gap-1.5 p-4 text-left">
+        <span className="flex items-center gap-2">
+          <span className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold ${badge.tone}`}>
+            <span lang="ja" className="font-serif-jp">{badge.glyph}</span>
+            {t(badge.label)}
+          </span>
+          {(e.kind === "mc" || e.kind === "sakubun") && (
+            <span lang="ja" className="font-serif-jp text-sm font-semibold text-grammar dark:text-[#9DB0C6]">
+              {e.pattern.pattern}
+            </span>
+          )}
+          <ChevronDown size={18} aria-hidden className={`ml-auto shrink-0 text-ink-muted transition-transform ${open ? "rotate-180" : ""}`} />
+        </span>
+
+        <RowMain entry={e} />
+
+        <span className="mt-0.5 flex items-center gap-2 text-xs text-ink-muted">
+          <span className="tabular text-wrong dark:text-[#EE9A8C]">✗ {t(e.misses === 1 ? "mistakes.miss" : "mistakes.misses", { n: e.misses })}</span>
+          {e.leech && (
+            <span className="rounded-full border border-hard/40 bg-hard-soft px-2 py-0.5 font-bold text-hard dark:bg-hard/15 dark:text-[#E3B57E]">
+              {t("mistakes.leech")}
+            </span>
+          )}
+          <span className="ml-auto flex items-center gap-1.5" aria-label={t("mistakes.progress", { n: e.streak, total: CLEAR_STREAK })}>
+            {Array.from({ length: CLEAR_STREAK }, (_, i) => (
+              <span key={i} className={`size-2 rounded-full ${i < e.streak ? "bg-correct" : "border border-ink-muted/40"}`} />
+            ))}
+            <span className="tabular" aria-hidden>
+              {e.streak}/{CLEAR_STREAK}
+            </span>
+          </span>
+        </span>
+
+        {today && (
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
+            <MoonStar size={14} aria-hidden />
+            {t(e.streak > 0 ? "mistakes.reviewedToday" : "mistakes.missedToday")}
+          </span>
+        )}
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <div className="mx-4 mb-4 rounded-panel bg-washi p-3 text-sm">
+              <RowDetail entry={e} locale={locale} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** The missed item at a glance. */
+function RowMain({ entry: e }: { entry: MistakeEntry }) {
+  switch (e.kind) {
+    case "kanji":
+      return (
+        <span className="flex items-baseline gap-3">
+          <span lang="ja" className="font-serif-jp text-2xl font-semibold text-ink">{e.card.compound}</span>
+          <span lang="my" className="text-my truncate text-sm text-ink-muted">{e.card.meaningMy}</span>
+        </span>
+      );
+    case "goi":
+      return (
+        <span className="flex items-baseline gap-3">
+          <span lang="ja" className="text-jp text-xl font-semibold text-ink">{e.card.kana}</span>
+          {e.card.kanji && <span lang="ja" className="font-serif-jp text-sm text-ink-muted">{e.card.kanji}</span>}
+          <span lang="my" className="text-my truncate text-sm text-ink-muted">{e.card.meaningMy}</span>
+        </span>
+      );
+    case "mc":
+      return (
+        <span lang="ja" className="text-jp text-ink">
+          {e.q.sentence}
+        </span>
+      );
+    case "sakubun":
+      return (
+        <span lang="my" className="text-my text-ink">
+          {e.s.my}
+        </span>
+      );
+  }
+}
+
+/** Tap to peek at the answer. Looking doesn't count as practice. */
+function RowDetail({ entry: e, locale }: { entry: MistakeEntry; locale: string }) {
+  const explain = (p: { explanationMy: string; explanationEn: string }) =>
+    locale === "my" ? <p lang="my" className="text-my mt-2 text-ink">{p.explanationMy}</p> : <p lang="en" className="mt-2 text-ink">{p.explanationEn}</p>;
+  switch (e.kind) {
+    case "kanji":
+      return (
+        <>
+          <p lang="ja" className="text-jp text-lg text-ink">{e.card.reading}</p>
+          <p lang="my" className="text-my text-ink">{e.card.meaningMy}</p>
+          <p lang="en" className="text-ink-muted">{e.card.meaningEn}</p>
+        </>
+      );
+    case "goi":
+      return (
+        <>
+          <p lang="my" className="text-my text-ink">{e.card.meaningMy}</p>
+          <p lang="en" className="text-ink-muted">{e.card.meaningEn}</p>
+          <p lang="ja" className="text-jp mt-2 text-ink">
+            <Highlighted text={e.card.example.ja} part={e.card.kanji ?? e.card.kana} className="font-semibold text-goi" />
+          </p>
+          <p lang="my" className="text-my text-ink-muted">{e.card.example.my}</p>
+        </>
+      );
+    case "mc":
+      return (
+        <>
+          <p lang="ja" className="text-jp text-ink">
+            <Highlighted text={e.q.full} part={e.q.options[e.q.answer]} className="font-semibold text-correct dark:text-[#A3C8AD]" />
+          </p>
+          <p lang="my" className="text-my text-ink-muted">{e.q.translationMy}</p>
+          {explain(e.pattern)}
+        </>
+      );
+    case "sakubun":
+      return (
+        <>
+          <p lang="ja" className="text-jp text-lg text-ink">
+            <Highlighted text={e.s.answer} part={e.s.highlight} className="font-semibold text-grammar underline decoration-grammar/40 underline-offset-4 dark:text-[#9DB0C6]" />
+          </p>
+          <p lang="en" className="text-ink-muted">{e.s.en}</p>
+          {explain(e.pattern)}
+        </>
+      );
+  }
+}
+
+function AllClear() {
+  const { t } = useLocale();
+  return (
+    <section className="relative mt-4 overflow-hidden rounded-card border border-hairline bg-surface pb-44 shadow-card dark:shadow-none">
+      <div className="flex flex-col items-center gap-2 px-6 pt-10 text-center">
+        <SakuraMark size={48} title="" />
+        <h2 className="mt-2 text-2xl font-bold text-ink">{t("mistakes.emptyTitle")}</h2>
+        <p className="max-w-[18rem] text-ink-muted">{t("mistakes.emptyBody")}</p>
+        <Link href="/" className="mt-4 flex min-h-12 items-center rounded-full bg-sand px-6 font-semibold text-ink transition-colors hover:bg-hairline">
+          {t("summary.home")}
+        </Link>
+      </div>
+      <CardIllustration src="/bg1.png" className="h-44" position="50% 70%" />
+    </section>
+  );
+}

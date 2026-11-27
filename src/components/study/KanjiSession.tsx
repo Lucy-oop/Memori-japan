@@ -1,41 +1,35 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { KanjiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import type { JlptLevel, LevelPlan } from "@/lib/profile";
 import { getAutoplay } from "@/lib/speech";
 import { FlashCard } from "./FlashCard";
 import { SessionSummary } from "./SessionSummary";
 import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
-import { StudyLoading, StudyShell } from "./StudyShell";
+import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useSrsSession } from "./useSrsSession";
 
-export function KanjiSession({
-  mode,
-  level,
-  plan,
-  dailyNewLimit,
-}: {
-  mode: "demo" | "supabase";
-  level: JlptLevel;
-  plan: LevelPlan;
-  dailyNewLimit: number;
-}) {
+export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, closeHref, onDone }: SessionProps) {
   const { t } = useLocale();
   const { speak, noVoice } = useSpeech();
   const onReveal = useCallback((c: KanjiCard) => {
     if (getAutoplay()) void speak(c.reading);
   }, [speak]);
-  const s = useSrsSession<KanjiCard>({ track: "kanji", mode, level, plan, dailyNewLimit, onReveal });
+  const s = useSrsSession<KanjiCard>({ track: "kanji", mode, level, plan, dailyNewLimit, onReveal, fixedIds });
+  const done = s.phase === "done" || (s.phase === "study" && !s.current);
+  useEffect(() => {
+    if (done && onDone) onDone({ right: s.stats.reviews - s.stats.again, close: 0, wrong: s.stats.again });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
   const current = s.current;
 
-  if (s.phase === "loading") return <StudyLoading track="kanji" level={level} />;
+  if (s.phase === "loading" || (done && onDone)) return <StudyLoading track="kanji" level={badge ?? level} closeHref={closeHref} />;
   if (s.phase === "done" || !current) return <SessionSummary stats={s.stats} emptyBody={t("empty.kanji")} />;
 
   return (
-    <StudyShell track="kanji" level={level} count={{ n: s.doneCount + 1, total: s.total }} progress={s.total ? s.doneCount / s.total : 0}>
+    <StudyShell track="kanji" level={badge ?? level} closeHref={closeHref} count={{ n: s.doneCount + 1, total: s.total }} progress={s.total ? s.doneCount / s.total : 0}>
       <FlashCard
         cardKey={`${current.id}-${s.doneCount}`}
         revealed={s.revealed}

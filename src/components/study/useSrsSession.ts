@@ -5,8 +5,9 @@
 // cards. The session components only render the card faces.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { loadLevel } from "@/content";
+import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import type { LevelContent } from "@/content/types";
+import { applyMistake, gradeResult } from "@/lib/mistakes";
 import { computeToday, type TodayView } from "@/lib/plan";
 import type { JlptLevel, LevelPlan } from "@/lib/profile";
 import { getProgressStore, newClientId, type Track } from "@/lib/progress/store";
@@ -28,6 +29,7 @@ export function useSrsSession<C extends { id: string }>({
   plan,
   dailyNewLimit,
   onReveal,
+  fixedIds,
 }: {
   track: Track;
   mode: "demo" | "supabase";
@@ -36,6 +38,8 @@ export function useSrsSession<C extends { id: string }>({
   dailyNewLimit: number;
   /** Runs when the answer is shown (e.g. autoplay audio). */
   onReveal?: (card: C) => void;
+  /** Mistakes practice: study exactly these cards (any level), no new cards. */
+  fixedIds?: string[];
 }) {
   const store = useMemo(() => getProgressStore(mode), [mode]);
 
@@ -57,15 +61,26 @@ export function useSrsSession<C extends { id: string }>({
       const [content, kanji, goi] = await Promise.all([loadLevel(level), store.load("kanji"), store.load("goi")]);
       if (cancelled) return;
       const start = new Date();
-      const view = computeToday({ content, plan, dailyNewLimit, kanji, goi, now: start });
       const snap = track === "kanji" ? kanji : goi;
-      const q = buildQueue({
-        orderedIds: DECK[track].ids(view),
-        states: snap.states,
-        now: start,
-        newAllowance: view.summary[track].new,
-      });
-      setCards(Object.fromEntries(DECK[track].cards(content).map((c) => [c.id, c as C])));
+      let q: QueueItem[];
+      let deck: { id: string }[];
+      if (fixedIds) {
+        const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? content : loadLevel(l))));
+        if (cancelled) return;
+        deck = all.flatMap((c) => DECK[track].cards(c));
+        const known = new Set(deck.map((c) => c.id));
+        q = fixedIds.filter((id) => known.has(id)).map((cardId) => ({ cardId, isNew: false }));
+      } else {
+        const view = computeToday({ content, plan, dailyNewLimit, kanji, goi, now: start });
+        deck = DECK[track].cards(content);
+        q = buildQueue({
+          orderedIds: DECK[track].ids(view),
+          states: snap.states,
+          now: start,
+          newAllowance: view.summary[track].new,
+        });
+      }
+      setCards(Object.fromEntries(deck.map((c) => [c.id, c as C])));
       setStates(snap.states);
       setQueue(q);
       setNow(start);
@@ -77,6 +92,8 @@ export function useSrsSession<C extends { id: string }>({
     return () => {
       cancelled = true;
     };
+    // fixedIds is read once per mount (the page keys the session).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [track, level, plan, dailyNewLimit, store]);
 
   const current: C | undefined = queue[0] ? cards[queue[0].cardId] : undefined;
@@ -97,7 +114,14 @@ export function useSrsSession<C extends { id: string }>({
       if (!current || !revealed || busy) return;
       setBusy(true);
       const at = new Date();
-      const out = await reviewCard(states[current.id] ?? null, current.id, grade, at);
+      const prev = states[current.id] ?? null;
+      const out = await reviewCard(prev, current.id, grade, at);
+      // Mistakes list: Again only counts once the card has been learnt (reached
+      // Review at least once: state Review or Relearning). New / learning cards
+      // that are missed aren't mistakes yet.
+      const result = gradeResult(grade);
+      out.card.mistake =
+        result === "wrong" && out.stateBefore < 2 ? prev?.mistake : applyMistake(prev?.mistake, result, at);
       await store.save({
         track,
         cardId: current.id,

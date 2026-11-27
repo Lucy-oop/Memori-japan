@@ -19,9 +19,11 @@ export function StudyShell({
   level,
   count,
   progress = 0,
+  closeHref = "/",
   children,
 }: {
   track: StudyTrack;
+  closeHref?: string;
   level: string;
   count: { n: number; total: number } | null;
   progress?: number;
@@ -33,7 +35,7 @@ export function StudyShell({
     <main className="mx-auto flex h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),0.75rem)]">
       <header className="flex h-12 shrink-0 items-center gap-3">
         <Link
-          href="/"
+          href={closeHref}
           aria-label={t("study.close")}
           className="-ml-2 grid size-11 place-items-center rounded-full text-ink-muted transition-colors hover:bg-sand hover:text-ink"
         >
@@ -60,11 +62,26 @@ export function StudyShell({
   );
 }
 
-export function StudyLoading({ track, level }: { track: StudyTrack; level: string }) {
+export function StudyLoading({ track, level, closeHref }: { track: StudyTrack; level: string; closeHref?: string }) {
   const { t } = useLocale();
   return (
-    <StudyShell track={track} level={level} count={null}>
+    <StudyShell track={track} level={level} count={null} closeHref={closeHref}>
       <div className="grid flex-1 place-items-center text-ink-muted">{t("study.loading")}</div>
     </StudyShell>
   );
 }
+
+/** Shared props of every study session. The extras are for Mistakes practice. */
+export type SessionProps = {
+  mode: "demo" | "supabase";
+  level: import("@/lib/profile").JlptLevel;
+  plan: import("@/lib/profile").LevelPlan;
+  dailyNewLimit: number;
+  /** Study exactly these items (any level) instead of today's lesson. */
+  fixedIds?: string[];
+  /** Header chip text (defaults to the level). */
+  badge?: string;
+  closeHref?: string;
+  /** Called instead of showing the summary when the round ends. */
+  onDone?: (tally: { right: number; close: number; wrong: number }) => void;
+};

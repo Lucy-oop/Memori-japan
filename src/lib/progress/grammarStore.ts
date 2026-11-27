@@ -5,7 +5,7 @@
 // - supabase: grammar_states + grammar_attempts (RLS). Failed writes are
 //   queued locally and re-sent; client_id makes re-sends safe.
 
-import type { GrammarItemState, GrammarResult } from "@/lib/grammar/progress";
+import { normalize, type GrammarItemState, type GrammarResult } from "@/lib/grammar/progress";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 export type GrammarAttempt = {
@@ -51,7 +51,8 @@ type DemoData = { states: GrammarStates; log: Omit<GrammarAttempt, "state">[] };
 
 const demoStore: GrammarStore = {
   async load() {
-    return readJson<DemoData>(DEMO_KEY, { states: {}, log: [] }).states;
+    const { states } = readJson<DemoData>(DEMO_KEY, { states: {}, log: [] });
+    return Object.fromEntries(Object.entries(states).map(([k, v]) => [k, normalize(v)]));
   },
   async save({ state, ...attempt }) {
     const data = readJson<DemoData>(DEMO_KEY, { states: {}, log: [] });
@@ -74,6 +75,8 @@ type StateRow = {
   in_mistakes: boolean;
   last_result: GrammarResult;
   last_answered_at: string;
+  misses: number | null;
+  last_step_on: string | null;
 };
 
 const fromRow = (r: StateRow): GrammarItemState => ({
@@ -84,6 +87,8 @@ const fromRow = (r: StateRow): GrammarItemState => ({
   inMistakes: r.in_mistakes,
   lastResult: r.last_result,
   lastAt: new Date(r.last_answered_at).toISOString(),
+  misses: r.misses ?? (r.in_mistakes ? 1 : 0),
+  lastStepOn: r.last_step_on,
 });
 
 async function send(a: GrammarAttempt) {
@@ -98,6 +103,8 @@ async function send(a: GrammarAttempt) {
       in_mistakes: s.inMistakes,
       last_result: s.lastResult,
       last_answered_at: s.lastAt,
+      misses: s.misses,
+      last_step_on: s.lastStepOn,
     },
     { onConflict: "user_id,item_id" },
   );
@@ -141,7 +148,7 @@ if (typeof window !== "undefined") window.addEventListener("online", () => void 
 
 function withPending(states: GrammarStates): GrammarStates {
   const out = { ...states };
-  for (const a of readJson<GrammarAttempt[]>(QUEUE_KEY, [])) out[a.state.itemId] = a.state;
+  for (const a of readJson<GrammarAttempt[]>(QUEUE_KEY, [])) out[a.state.itemId] = normalize(a.state);
   return out;
 }
 
@@ -155,7 +162,8 @@ const supabaseStore: GrammarStore = {
       writeJson(CACHE_KEY, states);
       return withPending(states);
     } catch {
-      return withPending(readJson<GrammarStates>(CACHE_KEY, {}));
+      const cached = readJson<GrammarStates>(CACHE_KEY, {});
+      return withPending(Object.fromEntries(Object.entries(cached).map(([k, v]) => [k, normalize(v)])));
     }
   },
   async save(a) {

@@ -5,13 +5,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, X } from "lucide-react";
 import type { GrammarPattern } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import type { JlptLevel, LevelPlan } from "@/lib/profile";
 import { getAutoplay } from "@/lib/speech";
 import { PrimaryButton } from "./FlashCard";
 import { GrammarSummary } from "./GrammarSummary";
 import { Highlighted } from "./Highlighted";
 import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
-import { StudyLoading, StudyShell } from "./StudyShell";
+import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useGrammarLesson } from "./useGrammarLesson";
 
 const BLANK = "（　）";
@@ -21,14 +20,12 @@ const BLANK = "（　）";
  * (sage = right, vermilion = your wrong pick) and slides in the explanation.
  * No intro card: the pattern is explained only after answering.
  */
-export function GrammarQuiz(props: { mode: "demo" | "supabase"; level: JlptLevel; plan: LevelPlan; dailyNewLimit: number }) {
+export function GrammarQuiz(props: SessionProps) {
+  const { badge, closeHref, onDone } = props;
   const { t, locale } = useLocale();
-  const { patterns, record, tally } = useGrammarLesson(props);
+  const { items: lesson, record, tally } = useGrammarLesson(props);
   const { speak, noVoice } = useSpeech();
-  const items = useMemo(
-    () => (patterns ?? []).flatMap((p) => p.questions.map((q) => ({ pattern: p, q }))),
-    [patterns],
-  );
+  const items = useMemo(() => lesson?.quiz ?? [], [lesson]);
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
   const shownAt = useRef(Date.now());
@@ -68,14 +65,20 @@ export function GrammarQuiz(props: { mode: "demo" | "supabase"; level: JlptLevel
     return () => window.removeEventListener("keydown", onKey);
   }, [answered, choose, next]);
 
-  if (!patterns) return <StudyLoading track="grammar" level={props.level} />;
+  const finished = lesson !== null && !item;
+  useEffect(() => {
+    if (finished && onDone) onDone(tally);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished]);
+
+  if (!lesson || (finished && onDone)) return <StudyLoading track="grammar" level={badge ?? props.level} closeHref={closeHref} />;
   if (!item) return <GrammarSummary kind="mc" tally={tally} total={items.length} />;
 
   const { pattern, q } = item;
   const right = chosen === q.answer;
 
   return (
-    <StudyShell track="grammar" level={props.level} count={{ n: index + 1, total: items.length }} progress={(index + (answered ? 1 : 0)) / items.length}>
+    <StudyShell track="grammar" level={badge ?? props.level} closeHref={closeHref} count={{ n: index + 1, total: items.length }} progress={(index + (answered ? 1 : 0)) / items.length}>
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pb-4">
         <motion.section
           key={q.id}

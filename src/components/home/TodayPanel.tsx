@@ -43,9 +43,12 @@ export function TodayPanel({
         store.load("goi"),
         getGrammarStore(mode).load(),
       ]);
-      if (!cancelled) {
-        setView(computeToday({ content, plan, dailyNewLimit, kanji, goi, now: new Date(), mistakes: countMistakes(grammar) }));
-      }
+      if (cancelled) return;
+      const flashcardMistakes = [...Object.values(kanji.states), ...Object.values(goi.states)].filter(
+        (c) => c.mistake?.inMistakes,
+      ).length;
+      const mistakes = countMistakes(grammar) + flashcardMistakes;
+      setView(computeToday({ content, plan, dailyNewLimit, kanji, goi, now: new Date(), mistakes }));
     })();
     return () => {
       cancelled = true;

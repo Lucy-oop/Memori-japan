@@ -5,33 +5,27 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Lightbulb } from "lucide-react";
 import type { GoiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import type { JlptLevel, LevelPlan } from "@/lib/profile";
 import { getAutoplay } from "@/lib/speech";
 import { FlashCard } from "./FlashCard";
 import { Highlighted } from "./Highlighted";
 import { SessionSummary } from "./SessionSummary";
 import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
-import { StudyLoading, StudyShell } from "./StudyShell";
+import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useSrsSession } from "./useSrsSession";
 
 /** Goi: Burmese meaning on the front → recall the Japanese word → reveal → rate (FSRS). */
-export function GoiSession({
-  mode,
-  level,
-  plan,
-  dailyNewLimit,
-}: {
-  mode: "demo" | "supabase";
-  level: JlptLevel;
-  plan: LevelPlan;
-  dailyNewLimit: number;
-}) {
+export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, closeHref, onDone }: SessionProps) {
   const { t } = useLocale();
   const { speak, noVoice } = useSpeech();
   const onReveal = useCallback((c: GoiCard) => {
     if (getAutoplay()) void speak(c.kana);
   }, [speak]);
-  const s = useSrsSession<GoiCard>({ track: "goi", mode, level, plan, dailyNewLimit, onReveal });
+  const s = useSrsSession<GoiCard>({ track: "goi", mode, level, plan, dailyNewLimit, onReveal, fixedIds });
+  const done = s.phase === "done" || (s.phase === "study" && !s.current);
+  useEffect(() => {
+    if (done && onDone) onDone({ right: s.stats.reviews - s.stats.again, close: 0, wrong: s.stats.again });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
   const current = s.current;
 
   // The first-kana hint resets with every card.
@@ -39,13 +33,13 @@ export function GoiSession({
   const cardKey = current ? `${current.id}-${s.doneCount}` : "";
   useEffect(() => setHint(false), [cardKey]);
 
-  if (s.phase === "loading") return <StudyLoading track="goi" level={level} />;
+  if (s.phase === "loading" || (done && onDone)) return <StudyLoading track="goi" level={badge ?? level} closeHref={closeHref} />;
   if (s.phase === "done" || !current) return <SessionSummary stats={s.stats} emptyBody={t("empty.goi")} />;
 
   const written = current.kanji ?? current.kana;
 
   return (
-    <StudyShell track="goi" level={level} count={{ n: s.doneCount + 1, total: s.total }} progress={s.total ? s.doneCount / s.total : 0}>
+    <StudyShell track="goi" level={badge ?? level} closeHref={closeHref} count={{ n: s.doneCount + 1, total: s.total }} progress={s.total ? s.doneCount / s.total : 0}>
       <FlashCard
         cardKey={cardKey}
         revealed={s.revealed}

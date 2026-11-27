@@ -1,7 +1,11 @@
-import { ComingSoon } from "@/components/shell/ComingSoon";
-import { getT } from "@/lib/i18n/server";
+import type { Metadata } from "next";
+import { MistakesView } from "@/components/mistakes/MistakesView";
+import { getSession } from "@/lib/session";
+
+export const metadata: Metadata = { title: "Mistakes" };
 
 export default async function MistakesPage() {
-  const t = await getT();
-  return <ComingSoon title={t("nav.mistakes")} />;
+  const session = await getSession();
+  if (!session) return null;
+  return <MistakesView mode={session.mode} />;
 }

@@ -6,14 +6,13 @@ import { Eye, EyeOff, Lightbulb, PencilLine } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
 import type { GrammarResult } from "@/lib/grammar/progress";
-import type { JlptLevel, LevelPlan } from "@/lib/profile";
 import { getAutoplay } from "@/lib/speech";
 import { PrimaryButton } from "./FlashCard";
 import { PatternNote } from "./GrammarQuiz";
 import { GrammarSummary } from "./GrammarSummary";
 import { Highlighted } from "./Highlighted";
 import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
-import { StudyLoading, StudyShell } from "./StudyShell";
+import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useGrammarLesson } from "./useGrammarLesson";
 
 const HIDE_EN_KEY = "memori-sakubun-hide-en";
@@ -28,11 +27,12 @@ const GRADES: { result: GrammarResult; label: MessageKey; className: string }[] 
  * 作文: a Burmese sentence → the learner writes the Japanese on paper or in
  * their head (no typing) → Show answer → grade yourself Missed / Close / Got it.
  */
-export function SakubunSession(props: { mode: "demo" | "supabase"; level: JlptLevel; plan: LevelPlan; dailyNewLimit: number }) {
+export function SakubunSession(props: SessionProps) {
+  const { badge, closeHref, onDone } = props;
   const { t, locale } = useLocale();
-  const { patterns, record, tally } = useGrammarLesson(props);
+  const { items: lesson, record, tally } = useGrammarLesson(props);
   const { speak, noVoice } = useSpeech();
-  const items = useMemo(() => (patterns ?? []).flatMap((p) => p.sakubun.map((s) => ({ pattern: p, s }))), [patterns]);
+  const items = useMemo(() => lesson?.sakubun ?? [], [lesson]);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [hints, setHints] = useState(false);
@@ -94,13 +94,19 @@ export function SakubunSession(props: { mode: "demo" | "supabase"; level: JlptLe
     return () => window.removeEventListener("keydown", onKey);
   }, [revealed, reveal, grade]);
 
-  if (!patterns) return <StudyLoading track="sakubun" level={props.level} />;
+  const finished = lesson !== null && !item;
+  useEffect(() => {
+    if (finished && onDone) onDone(tally);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished]);
+
+  if (!lesson || (finished && onDone)) return <StudyLoading track="sakubun" level={badge ?? props.level} closeHref={closeHref} />;
   if (!item) return <GrammarSummary kind="sakubun" tally={tally} total={items.length} />;
 
   const { pattern, s } = item;
 
   return (
-    <StudyShell track="sakubun" level={props.level} count={{ n: index + 1, total: items.length }} progress={index / items.length}>
+    <StudyShell track="sakubun" level={badge ?? props.level} closeHref={closeHref} count={{ n: index + 1, total: items.length }} progress={index / items.length}>
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pb-4">
         <motion.section
           key={s.id}

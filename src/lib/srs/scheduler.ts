@@ -3,6 +3,7 @@
 // the scheduler rejects string dates.
 
 import { DefaultScheduler, Rating } from "ts-fsrs";
+import type { MistakeState } from "@/lib/mistakes";
 
 export type Grade = 1 | 2 | 3 | 4;
 export const GRADES: Grade[] = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy] as Grade[];
@@ -41,6 +42,8 @@ export type StoredCard = {
   learningStep: number;
   reps: number;
   lapses: number;
+  /** Mistakes-list state (not FSRS). Absent until the card is first missed. */
+  mistake?: MistakeState;
 };
 
 let scheduler: Promise<Scheduler> | null = null;
@@ -67,7 +70,10 @@ export function toStored(card: FsrsCard): StoredCard {
   };
 }
 
-export function fromStored(s: StoredCard): FsrsCard {
+export function fromStored(stored: StoredCard): FsrsCard {
+  // The mistakes state isn't an FSRS field; keep it out of the scheduler.
+  const { mistake, ...s } = stored;
+  void mistake;
   return {
     ...s,
     dueAt: new Date(s.dueAt),

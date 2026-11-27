@@ -104,6 +104,10 @@ type CardRow = {
   learning_step: number;
   reps: number;
   lapses: number;
+  in_mistakes: boolean | null;
+  mistake_streak: number | null;
+  misses: number | null;
+  last_step_on: string | null;
 };
 
 function fromRow(r: CardRow): StoredCard {
@@ -120,6 +124,12 @@ function fromRow(r: CardRow): StoredCard {
     learningStep: r.learning_step,
     reps: r.reps,
     lapses: r.lapses,
+    mistake: {
+      inMistakes: r.in_mistakes ?? false,
+      streak: r.mistake_streak ?? 0,
+      misses: r.misses ?? 0,
+      lastStepOn: r.last_step_on,
+    },
   };
 }
 
@@ -138,6 +148,10 @@ function toRow(track: Track, c: StoredCard) {
     learning_step: c.learningStep,
     reps: c.reps,
     lapses: c.lapses,
+    in_mistakes: c.mistake?.inMistakes ?? false,
+    mistake_streak: c.mistake?.streak ?? 0,
+    misses: c.mistake?.misses ?? 0,
+    last_step_on: c.mistake?.lastStepOn ?? null,
   };
 }
 
