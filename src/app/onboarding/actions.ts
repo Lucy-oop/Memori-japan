@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale } from "@/lib/i18n/dictionary";
-import { encodeDemoProfile, parseOnboarding } from "@/lib/profile";
+import { demoStateFromOnboarding, encodeDemoState, parseOnboarding } from "@/lib/profile";
 import { DEMO_PROFILE_COOKIE } from "@/lib/seed-data";
 import { getSession } from "@/lib/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -16,7 +16,7 @@ export async function completeOnboarding(raw: unknown): Promise<{ error: "error.
   const store = await cookies();
 
   if (session.mode === "demo") {
-    store.set(DEMO_PROFILE_COOKIE, encodeDemoProfile(input), {
+    store.set(DEMO_PROFILE_COOKIE, encodeDemoState(demoStateFromOnboarding(input)), {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,
       sameSite: "lax",
@@ -35,6 +35,13 @@ export async function completeOnboarding(raw: unknown): Promise<{ error: "error.
       onboarded_at: new Date().toISOString(),
     });
     if (error) return { error: "error.generic" };
+    // The level's own plan row. Ignored if the level_plans migration hasn't run yet.
+    await supabase.from("level_plans").upsert({
+      user_id: session.userId,
+      level: input.targetLevel,
+      start_week: input.startWeek,
+      start_day: input.startDay,
+    });
   }
 
   redirect("/");

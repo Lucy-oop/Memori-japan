@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import { ComingSoon } from "@/components/shell/ComingSoon";
 import { getT } from "@/lib/i18n/server";
 
-const TITLES = { today: "home.start", kanji: "track.kanji", goi: "track.goi", grammar: "track.grammar" } as const;
+const TITLES = { today: "home.start", goi: "track.goi", grammar: "track.grammar" } as const;
 
-// TEMPORARY: real /study/kanji, /study/goi, /study/grammar pages replace this.
+// TEMPORARY: real /study/goi and /study/grammar pages replace this (/study/kanji is real).
 export default async function StudyTrackPage({ params }: { params: Promise<{ track: string }> }) {
   const { track } = await params;
   if (!(track in TITLES)) notFound();

@@ -1,20 +1,25 @@
-// What Home shows for "today". Pure, so it can be unit-tested.
-//
-// Until the study tracks exist, the card pools come from the sample seed
-// content sizes (12 Kanji, 12 Goi, 10 Grammar questions) and nothing is due
-// or done yet. When Kanji/Goi/Grammar are built, the caller passes real
-// FSRS due counts, remaining new cards and today's finished items instead.
+// What Home and the study sessions treat as "today". Pure, so it's unit-tested.
 
-export type TrackCounts = { due: number; new: number };
+export type TrackToday = {
+  /** Cards due for review right now. */
+  due: number;
+  /** Cards of the active level never studied yet. */
+  newAvailable: number;
+  /** Distinct cards first studied today. */
+  introducedToday: number;
+  /** Distinct cards reviewed today (new or not). */
+  reviewedToday: number;
+};
 
 export type TodayInput = {
   dailyNewLimit: number;
-  kanji: { due: number; newAvailable: number };
-  goi: { due: number; newAvailable: number };
+  kanji: TrackToday;
+  goi: TrackToday;
   grammarQuestions: number;
   mistakes: number;
-  done: number;
 };
+
+export type TrackCounts = { due: number; new: number };
 
 export type TodaySummary = {
   kanji: TrackCounts;
@@ -30,19 +35,37 @@ export type TodaySummary = {
 const SECONDS_PER_CARD = 15;
 const SECONDS_PER_QUESTION = 40;
 
-export function summarizeToday(input: TodayInput): TodaySummary {
-  // The daily new-card limit covers Kanji + Goi together; split it, and give
-  // any share one track can't use to the other.
-  const half = Math.ceil(input.dailyNewLimit / 2);
-  let kanjiNew = Math.min(input.kanji.newAvailable, half);
-  const goiNew =Math.min(input.goi.newAvailable, input.dailyNewLimit - kanjiNew);
-  kanjiNew = Math.min(input.kanji.newAvailable, input.dailyNewLimit - goiNew);
+/**
+ * Splits the daily new-card limit (Kanji + Goi together) into a share per
+ * track. Shares are computed on the whole day's limit and availability, so
+ * studying some Kanji doesn't re-split what is left.
+ */
+export function newCardShares(dailyNewLimit: number, kanjiPool: number, goiPool: number) {
+  const half = Math.ceil(dailyNewLimit / 2);
+  let kanji = Math.min(kanjiPool, half);
+  const goi = Math.min(goiPool, dailyNewLimit - kanji);
+  kanji = Math.min(kanjiPool, dailyNewLimit - goi);
+  return { kanji, goi };
+}
 
-  const cards = input.kanji.due + kanjiNew + input.goi.due + goiNew;
-  const total = cards + input.grammarQuestions;
-  const done = Math.min(input.done, total);
-  const remainingSeconds =
-    Math.max(cards - done, 0) * SECONDS_PER_CARD + input.grammarQuestions * SECONDS_PER_QUESTION;
+function remainingNew(share: number, t: TrackToday) {
+  return Math.max(0, Math.min(share - t.introducedToday, t.newAvailable));
+}
+
+export function summarizeToday(input: TodayInput): TodaySummary {
+  // Pools as they were at the start of the day.
+  const shares = newCardShares(
+    input.dailyNewLimit,
+    input.kanji.newAvailable + input.kanji.introducedToday,
+    input.goi.newAvailable + input.goi.introducedToday,
+  );
+  const kanjiNew = remainingNew(shares.kanji, input.kanji);
+  const goiNew = remainingNew(shares.goi, input.goi);
+
+  const cardsLeft = input.kanji.due + kanjiNew + input.goi.due + goiNew;
+  const done = input.kanji.reviewedToday + input.goi.reviewedToday;
+  const remaining = cardsLeft + input.grammarQuestions;
+  const seconds = cardsLeft * SECONDS_PER_CARD + input.grammarQuestions * SECONDS_PER_QUESTION;
 
   return {
     kanji: { due: input.kanji.due, new: kanjiNew },
@@ -50,7 +73,9 @@ export function summarizeToday(input: TodayInput): TodaySummary {
     grammarQuestions: input.grammarQuestions,
     mistakes: input.mistakes,
     done,
-    total,
-    minutes: done >= total ? 0 : Math.max(1, Math.round(remainingSeconds / 60)),
+    total: done + remaining,
+    minutes: remaining === 0 ? 0 : Math.max(1, Math.round(seconds / 60)),
   };
 }
+
+export const EMPTY_TRACK: TrackToday = { due: 0, newAvailable: 0, introducedToday: 0, reviewedToday: 0 };

@@ -2,7 +2,10 @@
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { signOut } from "@/app/actions";
+import { AutoplayToggle } from "@/components/settings/AutoplayToggle";
+import { LevelSwitcher } from "@/components/settings/LevelSwitcher";
 import { LocaleSwitch, ThemeSwitch } from "@/components/settings/PreferenceSwitches";
+import { AVAILABLE_LEVELS } from "@/content";
 import { getT } from "@/lib/i18n/server";
 import { getSession } from "@/lib/session";
 
@@ -26,8 +29,14 @@ export default async function MePage() {
         {session.mode === "demo" && <p className="mt-2 text-sm text-ink-muted">{t("home.demoBadge")}</p>}
       </section>
 
+      <section className="flex flex-col gap-3 rounded-card border border-hairline bg-surface p-5 shadow-card dark:shadow-none">
+        <p className="text-sm font-semibold text-ink-muted">{t("me.level")}</p>
+        <LevelSwitcher active={profile.targetLevel} plans={profile.plans} available={AVAILABLE_LEVELS} />
+      </section>
+
       <section className="flex flex-col items-start gap-3 rounded-card border border-hairline bg-surface p-5 shadow-card dark:shadow-none">
-        <p className="text-sm font-semibold text-ink-muted">{t("settings.language")}</p>
+        <AutoplayToggle />
+        <p className="mt-2 text-sm font-semibold text-ink-muted">{t("settings.language")}</p>
         <LocaleSwitch />
         <p className="mt-2 text-sm font-semibold text-ink-muted">{t("settings.theme")}</p>
         <ThemeSwitch />

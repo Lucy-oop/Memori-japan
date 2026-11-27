@@ -13,6 +13,9 @@ const TABS: { href: string; label: MessageKey; icon: LucideIcon }[] = [
   { href: "/me", label: "nav.me", icon: UserRound },
 ];
 
+/** Full-screen study sessions hide the nav so the rating buttons own the bottom edge. */
+const FOCUS_ROUTES = ["/study/kanji"];
+
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -24,6 +27,7 @@ function isActive(pathname: string, href: string) {
 export function BottomNav() {
   const pathname = usePathname();
   const { t } = useLocale();
+  if (FOCUS_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`))) return null;
 
   return (
     <nav
