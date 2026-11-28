@@ -1,6 +1,6 @@
 import type { KanjiCard, KanjiPart } from "../types";
 
-// N3 Kanji compounds, weeks 1–5. Original selection organised by daily theme.
+// N3 Kanji compounds, weeks 1–6. Original selection organised by daily theme.
 // Burmese is a draft pending native-speaker review.
 
 const P = (char: string, meaningEn: string, meaningMy: string, on: string[], kun: string[] = []): KanjiPart => ({
@@ -1065,6 +1065,220 @@ export const N3_KANJI: KanjiCard[] = [
     parts: [
       P("実", "truth, fruit", "အမှန်၊ အသီး", ["ジツ"], ["み", "みの・る"]),
       P("験", "test, effect", "စစ်ဆေးသည်", ["ケン", "ゲン"]),
+    ],
+  },
+  // Week 6 · Day 1 — media & entertainment
+  {
+    id: "n3-k-bangumi", level: "N3", week: 6, day: 1,
+    compound: "番組", reading: "ばんぐみ",
+    meaningEn: "(TV / radio) programme", meaningMy: "အစီအစဉ် (တီဗီ၊ ရေဒီယို)",
+    parts: [
+      P("番", "number, turn", "အလှည့်၊ နံပါတ်", ["バン"]),
+      P("組", "group, assemble", "အဖွဲ့၊ တပ်ဆင်သည်", ["ソ"], ["く・む", "くみ"]),
+    ],
+  },
+  {
+    id: "n3-k-eiga", level: "N3", week: 6, day: 1,
+    compound: "映画", reading: "えいが",
+    meaningEn: "film, movie", meaningMy: "ရုပ်ရှင်",
+    parts: [
+      P("映", "reflect, project", "ထင်ဟပ်သည်၊ ပြသသည်", ["エイ"], ["うつ・る"]),
+      P("画", "picture", "ပုံ", ["ガ", "カク"]),
+    ],
+  },
+  {
+    id: "n3-k-housou", level: "N3", week: 6, day: 1,
+    compound: "放送", reading: "ほうそう",
+    meaningEn: "broadcast", meaningMy: "ထုတ်လွှင့်ခြင်း",
+    parts: [
+      P("放", "release", "လွှတ်သည်", ["ホウ"], ["はな・す"]),
+      P("送", "send", "ပို့သည်", ["ソウ"], ["おく・る"]),
+    ],
+  },
+  {
+    id: "n3-k-shinbun", level: "N3", week: 6, day: 1,
+    compound: "新聞", reading: "しんぶん",
+    meaningEn: "newspaper", meaningMy: "သတင်းစာ",
+    parts: [
+      P("新", "new", "အသစ်", ["シン"], ["あたら・しい"]),
+      P("聞", "hear", "ကြားသည်", ["ブン", "モン"], ["き・く"]),
+    ],
+  },
+  // Week 6 · Day 2 — childcare & home
+  {
+    id: "n3-k-ikuji", level: "N3", week: 6, day: 2,
+    compound: "育児", reading: "いくじ",
+    meaningEn: "childcare", meaningMy: "ကလေး ပြုစုပျိုးထောင်ခြင်း",
+    parts: [
+      P("育", "raise", "ပျိုးထောင်သည်", ["イク"], ["そだ・つ", "そだ・てる"]),
+      P("児", "child", "ကလေး", ["ジ", "ニ"]),
+    ],
+  },
+  {
+    id: "n3-k-hoikuen", level: "N3", week: 6, day: 2,
+    compound: "保育園", reading: "ほいくえん",
+    meaningEn: "nursery, daycare", meaningMy: "မူကြိုကျောင်း",
+    parts: [
+      P("保", "keep", "ထိန်းသိမ်းသည်", ["ホ"], ["たも・つ"]),
+      P("育", "raise", "ပျိုးထောင်သည်", ["イク"], ["そだ・つ", "そだ・てる"]),
+      P("園", "garden", "ဥယျာဉ်", ["エン"], ["その"]),
+    ],
+  },
+  {
+    id: "n3-k-kaji", level: "N3", week: 6, day: 2,
+    compound: "家事", reading: "かじ",
+    meaningEn: "housework", meaningMy: "အိမ်အလုပ်",
+    parts: [
+      P("家", "house", "အိမ်", ["カ", "ケ"], ["いえ", "や"]),
+      P("事", "matter, thing", "ကိစ္စ", ["ジ"], ["こと"]),
+    ],
+  },
+  {
+    id: "n3-k-souji", level: "N3", week: 6, day: 2,
+    compound: "掃除", reading: "そうじ",
+    meaningEn: "cleaning", meaningMy: "သန့်ရှင်းရေး",
+    parts: [
+      P("掃", "sweep", "တံမြက်လှည်းသည်", ["ソウ"], ["は・く"]),
+      P("除", "remove", "ဖယ်ရှားသည်", ["ジョ"], ["のぞ・く"]),
+    ],
+  },
+  // Week 6 · Day 3 — disasters
+  {
+    id: "n3-k-jishin", level: "N3", week: 6, day: 3,
+    compound: "地震", reading: "じしん",
+    meaningEn: "earthquake", meaningMy: "ငလျင်",
+    parts: [
+      P("地", "ground, land", "မြေ", ["チ", "ジ"]),
+      P("震", "shake", "တုန်ခါသည်", ["シン"], ["ふる・える"]),
+    ],
+  },
+  {
+    id: "n3-k-tsunami", level: "N3", week: 6, day: 3,
+    compound: "津波", reading: "つなみ",
+    meaningEn: "tsunami", meaningMy: "ဆူနာမီ",
+    parts: [P("津", "harbour", "ဆိပ်ကမ်း", ["シン"], ["つ"]), P("波", "wave", "လှိုင်း", ["ハ"], ["なみ"])],
+  },
+  {
+    id: "n3-k-teiden", level: "N3", week: 6, day: 3,
+    compound: "停電", reading: "ていでん",
+    meaningEn: "power cut", meaningMy: "မီးပြတ်ခြင်း",
+    parts: [P("停", "stop", "ရပ်တန့်သည်", ["テイ"]), P("電", "electricity", "လျှပ်စစ်", ["デン"])],
+  },
+  {
+    id: "n3-k-bousai", level: "N3", week: 6, day: 3,
+    compound: "防災", reading: "ぼうさい",
+    meaningEn: "disaster prevention", meaningMy: "ဘေးအန္တရာယ် ကာကွယ်ရေး",
+    parts: [
+      P("防", "prevent", "ကာကွယ်သည်", ["ボウ"], ["ふせ・ぐ"]),
+      P("災", "disaster", "ဘေးအန္တရာယ်", ["サイ"], ["わざわ・い"]),
+    ],
+  },
+  // Week 6 · Day 4 — art, music & books
+  {
+    id: "n3-k-bijutsu", level: "N3", week: 6, day: 4,
+    compound: "美術", reading: "びじゅつ",
+    meaningEn: "fine art", meaningMy: "အနုပညာ",
+    parts: [
+      P("美", "beauty", "လှပသော", ["ビ"], ["うつく・しい"]),
+      P("術", "art, technique", "အတတ်ပညာ", ["ジュツ"]),
+    ],
+  },
+  {
+    id: "n3-k-ongaku", level: "N3", week: 6, day: 4,
+    compound: "音楽", reading: "おんがく",
+    meaningEn: "music", meaningMy: "ဂီတ",
+    parts: [
+      P("音", "sound", "အသံ", ["オン"], ["おと"]),
+      P("楽", "music, comfort", "ဂီတ၊ ပျော်ရွှင်သော", ["ガク", "ラク"], ["たの・しい"]),
+    ],
+  },
+  {
+    id: "n3-k-sakuhin", level: "N3", week: 6, day: 4,
+    compound: "作品", reading: "さくひん",
+    meaningEn: "work (of art)", meaningMy: "လက်ရာ",
+    parts: [
+      P("作", "make", "ပြုလုပ်သည်", ["サク", "サ"], ["つく・る"]),
+      P("品", "goods, quality", "ပစ္စည်း", ["ヒン"], ["しな"]),
+    ],
+  },
+  {
+    id: "n3-k-shousetsu", level: "N3", week: 6, day: 4,
+    compound: "小説", reading: "しょうせつ",
+    meaningEn: "novel", meaningMy: "ဝတ္ထု",
+    parts: [
+      P("小", "small", "သေးငယ်သော", ["ショウ"], ["ちい・さい", "こ"]),
+      P("説", "explain, theory", "ရှင်းပြသည်", ["セツ"], ["と・く"]),
+    ],
+  },
+  // Week 6 · Day 5 — character & behaviour
+  {
+    id: "n3-k-shinsetsu", level: "N3", week: 6, day: 5,
+    compound: "親切", reading: "しんせつ",
+    meaningEn: "kindness", meaningMy: "ကြင်နာခြင်း",
+    parts: [
+      P("親", "parent, intimate", "မိဘ၊ ရင်းနှီးသော", ["シン"], ["おや", "した・しい"]),
+      P("切", "cut, earnest", "ဖြတ်သည်", ["セツ"], ["き・る"]),
+    ],
+  },
+  {
+    id: "n3-k-shoujiki", level: "N3", week: 6, day: 5,
+    compound: "正直", reading: "しょうじき",
+    meaningEn: "honesty", meaningMy: "ရိုးသားခြင်း",
+    parts: [
+      P("正", "correct", "မှန်ကန်သော", ["セイ", "ショウ"], ["ただ・しい"]),
+      P("直", "straight, fix", "ဖြောင့်သော၊ ပြင်သည်", ["チョク", "ジキ"], ["なお・す", "す・ぐ"]),
+    ],
+  },
+  {
+    id: "n3-k-gaman", level: "N3", week: 6, day: 5,
+    compound: "我慢", reading: "がまん",
+    meaningEn: "patience, putting up with", meaningMy: "သည်းခံခြင်း",
+    parts: [P("我", "self", "ကိုယ်", ["ガ"], ["われ"]), P("慢", "lazy, endure", "ပေါ့ဆသော", ["マン"])],
+  },
+  {
+    id: "n3-k-sunao", level: "N3", week: 6, day: 5,
+    compound: "素直", reading: "すなお",
+    meaningEn: "obedient, open-minded", meaningMy: "ရိုးရိုးဖြောင့်ဖြောင့် ရှိခြင်း",
+    parts: [
+      P("素", "element, plain", "မူလ၊ ရိုးရှင်းသော", ["ソ", "ス"], ["もと"]),
+      P("直", "straight, fix", "ဖြောင့်သော၊ ပြင်သည်", ["チョク", "ジキ"], ["なお・す", "す・ぐ"]),
+    ],
+  },
+  // Week 6 · Day 6 — adverbs & connectors
+  {
+    id: "n3-k-hitsuyou", level: "N3", week: 6, day: 6,
+    compound: "必要", reading: "ひつよう",
+    meaningEn: "necessity", meaningMy: "လိုအပ်ခြင်း",
+    parts: [
+      P("必", "certain", "မလွဲမသွေ", ["ヒツ"], ["かなら・ず"]),
+      P("要", "need, main point", "လိုအပ်သည်", ["ヨウ"], ["い・る"]),
+    ],
+  },
+  {
+    id: "n3-k-kankei", level: "N3", week: 6, day: 6,
+    compound: "関係", reading: "かんけい",
+    meaningEn: "relationship, connection", meaningMy: "ဆက်စပ်မှု",
+    parts: [
+      P("関", "barrier, related", "ဂိတ်၊ ဆက်စပ်သည်", ["カン"], ["せき"]),
+      P("係", "relate, in charge", "ဆက်စပ်သည်", ["ケイ"], ["かか・る", "かかり"]),
+    ],
+  },
+  {
+    id: "n3-k-kekkyoku", level: "N3", week: 6, day: 6,
+    compound: "結局", reading: "けっきょく",
+    meaningEn: "in the end", meaningMy: "နောက်ဆုံးတွင်",
+    parts: [
+      P("結", "tie", "ချည်နှောင်သည်", ["ケツ"], ["むす・ぶ"]),
+      P("局", "office, bureau", "ရုံး၊ ဌာန", ["キョク"]),
+    ],
+  },
+  {
+    id: "n3-k-tokubetsu", level: "N3", week: 6, day: 6,
+    compound: "特別", reading: "とくべつ",
+    meaningEn: "special", meaningMy: "အထူး",
+    parts: [
+      P("特", "special", "အထူး", ["トク"]),
+      P("別", "separate, another", "ခွဲခွာသည်၊ တခြား", ["ベツ"], ["わか・れる"]),
     ],
   },
 ];
