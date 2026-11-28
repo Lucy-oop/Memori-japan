@@ -12,7 +12,7 @@ import { SakubunSession } from "@/components/study/SakubunSession";
 import { StudyLoading, type SessionProps } from "@/components/study/StudyShell";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { softSpring } from "@/lib/motion";
-import { buildMistakes, loadAllContent, practiceGroups, type MistakeTrack, type PracticeKind } from "@/lib/mistakesList";
+import { buildMistakes, loadAllContentWithMine, practiceGroups, type MistakeTrack, type PracticeKind } from "@/lib/mistakesList";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
 import { getProgressStore } from "@/lib/progress/store";
 
@@ -45,7 +45,7 @@ export function MistakesPractice({
     (async () => {
       const progress = getProgressStore(base.mode);
       const [contents, kanji, goi, grammar] = await Promise.all([
-        loadAllContent(),
+        loadAllContentWithMine(base.mode),
         progress.load("kanji"),
         progress.load("goi"),
         getGrammarStore(base.mode).load(),

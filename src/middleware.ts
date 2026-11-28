@@ -34,6 +34,8 @@ export async function middleware(request: NextRequest) {
 
   const isPublic = PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(p));
 
+  // API callers get a JSON 401, not an HTML redirect.
+  if (!signedIn && pathname.startsWith("/api/")) return NextResponse.json({ error: "auth" }, { status: 401 });
   if (!signedIn && !isPublic) return redirectKeepingCookies(request, response, "/login");
   if (signedIn && pathname === "/login") return redirectKeepingCookies(request, response, "/");
   return response;

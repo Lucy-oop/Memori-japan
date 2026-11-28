@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import type { LevelContent } from "@/content/types";
 import { applyMistake, gradeResult } from "@/lib/mistakes";
+import { loadMyWords } from "@/lib/progress/myWordsStore";
 import { computeToday, type TodayView } from "@/lib/plan";
 import type { JlptLevel, LevelPlan } from "@/lib/profile";
 import { getProgressStore, newClientId, type Track } from "@/lib/progress/store";
@@ -55,27 +56,35 @@ export function useSrsSession<C extends { id: string }>({
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [content, kanji, goi] = await Promise.all([loadLevel(level), store.load("kanji"), store.load("goi")]);
+      const [content, kanji, goi, mine] = await Promise.all([
+        loadLevel(level),
+        store.load("kanji"),
+        store.load("goi"),
+        loadMyWords(mode, level),
+      ]);
+      const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? content : loadLevel(l))));
       if (cancelled) return;
       const start = new Date();
       const snap = track === "kanji" ? kanji : goi;
+      // Every card this session might show: all built-in levels + personal words.
+      const deck: { id: string }[] = [...all, mine.personal].flatMap((c) => DECK[track].cards(c));
+      const known = new Set(deck.map((c) => c.id));
       let q: QueueItem[];
-      let deck: { id: string }[];
       if (fixedIds) {
-        const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? content : loadLevel(l))));
-        if (cancelled) return;
-        deck = all.flatMap((c) => DECK[track].cards(c));
-        const known = new Set(deck.map((c) => c.id));
         q = fixedIds.filter((id) => known.has(id)).map((cardId) => ({ cardId, isNew: false }));
       } else {
         const view = computeToday({ content, plan, dailyNewLimit, kanji, goi, now: start });
-        deck = DECK[track].cards(content);
+        // Words saved from the Study Lens are pinned: their reviews come due like
+        // any card, and unseen ones are added on top of today's new-card limit.
+        const pinned = mine.pinned[track].filter((id) => known.has(id));
         q = buildQueue({
-          orderedIds: DECK[track].ids(view),
+          orderedIds: [...DECK[track].ids(view), ...pinned],
           states: snap.states,
           now: start,
           newAllowance: view.summary[track].new,
         });
+        const queued = new Set(q.map((i) => i.cardId));
+        for (const id of pinned) if (!snap.states[id] && !queued.has(id)) q.push({ cardId: id, isNew: true });
       }
       setCards(Object.fromEntries(deck.map((c) => [c.id, c as C])));
       setStates(snap.states);
@@ -91,7 +100,7 @@ export function useSrsSession<C extends { id: string }>({
     };
     // fixedIds is read once per mount (the page keys the session).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [track, level, plan, dailyNewLimit, store]);
+  }, [track, mode, level, plan, dailyNewLimit, store]);
 
   const current: C | undefined = queue[0] ? cards[queue[0].cardId] : undefined;
   const doneCount = stats.reviews;

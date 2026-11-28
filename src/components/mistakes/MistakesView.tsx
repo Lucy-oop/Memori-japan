@@ -11,7 +11,7 @@ import { Highlighted } from "@/components/study/Highlighted";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { CLEAR_STREAK } from "@/lib/mistakes";
 import { fadeUp, snappyTap, softSpring, stagger } from "@/lib/motion";
-import { buildMistakes, loadAllContent, type MistakeEntry, type MistakeTrack } from "@/lib/mistakesList";
+import { buildMistakes, loadAllContentWithMine, type MistakeEntry, type MistakeTrack } from "@/lib/mistakesList";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
 import { getProgressStore } from "@/lib/progress/store";
 
@@ -38,7 +38,7 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
     (async () => {
       const progress = getProgressStore(mode);
       const [contents, kanji, goi, grammar] = await Promise.all([
-        loadAllContent(),
+        loadAllContentWithMine(mode),
         progress.load("kanji"),
         progress.load("goi"),
         getGrammarStore(mode).load(),

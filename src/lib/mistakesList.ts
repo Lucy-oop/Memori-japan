@@ -83,3 +83,10 @@ export function practiceGroups(entries: MistakeEntry[]): { kind: PracticeKind; i
 export async function loadAllContent(): Promise<LevelContent[]> {
   return Promise.all(AVAILABLE_LEVELS.map((l) => loadLevel(l)));
 }
+
+/** Built-in levels plus the learner's personal words (saved from the Study Lens). */
+export async function loadAllContentWithMine(mode: "demo" | "supabase"): Promise<LevelContent[]> {
+  const { loadMyWords } = await import("@/lib/progress/myWordsStore");
+  const [levels, mine] = await Promise.all([loadAllContent(), loadMyWords(mode, AVAILABLE_LEVELS[0])]);
+  return [...levels, mine.personal];
+}

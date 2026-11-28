@@ -1,0 +1,414 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { Camera, ChevronDown, ImageUp, LoaderCircle, Settings, Sparkles, Trash2, WifiOff, X } from "lucide-react";
+import type { LevelContent } from "@/content/types";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import type { MessageKey } from "@/lib/i18n/dictionary";
+import { loadAllContent } from "@/lib/mistakesList";
+import { fadeUp, snappyTap, softSpring, stagger } from "@/lib/motion";
+import { getMyWordsStore, newPersonalId, type MyWord } from "@/lib/progress/myWordsStore";
+import { compressImage } from "@/lib/translate/compress";
+import { matchGrammar, matchVocab } from "@/lib/translate/match";
+import { looksLikeZawgyi, MAX_TEXT, type QuotaInfo, type TranslateResult } from "@/lib/translate/types";
+import { ResultCard, type GrammarView, type VocabView } from "./ResultCard";
+
+type Mode = "text" | "image";
+type Recent = { id: string; at: string; sample: boolean; result: TranslateResult };
+
+const RECENT_KEY = "memori-lens-recent-v1";
+const ERRORS: Record<string, MessageKey> = {
+  quota: "lens.err.quota",
+  refused: "lens.err.refused",
+  failed: "lens.err.failed",
+  setup: "lens.err.setup",
+  invalid: "lens.err.invalid",
+  cancelled: "lens.err.failed",
+  auth: "lens.err.failed",
+  offline: "lens.err.offline",
+  image: "lens.err.image",
+};
+
+function readRecent(): Recent[] {
+  try {
+    return JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]") as Recent[];
+  } catch {
+    return [];
+  }
+}
+
+const wordKey = (w: { word: string; reading: string }) => `${w.word}|${w.reading}`;
+
+export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) {
+  const { t, locale } = useLocale();
+  const words = useMemo(() => getMyWordsStore(sessionMode), [sessionMode]);
+
+  const [mode, setMode] = useState<Mode>("text");
+  const [text, setText] = useState("");
+  const [image, setImage] = useState<{ data: string; previewUrl: string } | null>(null);
+  const [quota, setQuota] = useState<QuotaInfo | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [current, setCurrent] = useState<Recent | null>(null);
+  const [recent, setRecent] = useState<Recent[]>([]);
+  const [contents, setContents] = useState<LevelContent[]>([]);
+  const [mine, setMine] = useState<MyWord[]>([]);
+  const [busyKey, setBusyKey] = useState<string | null>(null);
+  const [online, setOnline] = useState(true);
+  const [showMine, setShowMine] = useState(false);
+  const cameraRef = useRef<HTMLInputElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setRecent(readRecent());
+    void loadAllContent().then(setContents);
+    void words.list().then(setMine);
+    void fetch("/api/translate")
+      .then((r) => r.json())
+      .then((b: { quota?: QuotaInfo; error?: string }) => (b.quota ? setQuota(b.quota) : b.error && setError(b.error)))
+      .catch(() => undefined);
+    const sync = () => setOnline(navigator.onLine);
+    sync();
+    window.addEventListener("online", sync);
+    window.addEventListener("offline", sync);
+    return () => {
+      window.removeEventListener("online", sync);
+      window.removeEventListener("offline", sync);
+    };
+  }, [words]);
+
+  const zawgyi = mode === "text" && looksLikeZawgyi(text);
+  const outOfCredits = quota !== null && !quota.sample && quota.remaining <= 0;
+  const ready = mode === "text" ? text.trim().length > 0 : image !== null;
+  const canSubmit = ready && !loading && online && !outOfCredits;
+
+  const resetTime = quota
+    ? new Intl.DateTimeFormat(locale === "my" ? "my-MM" : "en", { hour: "numeric", minute: "2-digit" }).format(new Date(quota.resetsAt))
+    : "";
+
+  const pickImage = async (file: File | undefined) => {
+    if (!file) return;
+    setError(null);
+    try {
+      const { data, previewUrl } = await compressImage(file);
+      setImage({ data, previewUrl });
+    } catch {
+      setError("image");
+    }
+  };
+
+  const submit = async () => {
+    if (!canSubmit) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const body =
+        mode === "text"
+          ? { mode: "text", text: text.trim(), zawgyi }
+          : { mode: "image", image: { data: image!.data, mediaType: "image/jpeg" } };
+      const res = await fetch("/api/translate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const json = (await res.json()) as { result?: TranslateResult; quota?: QuotaInfo; error?: string };
+      if (json.quota) setQuota(json.quota);
+      if (!res.ok || !json.result) {
+        setError(json.error ?? "failed");
+        return;
+      }
+      const entry: Recent = { id: crypto.randomUUID(), at: new Date().toISOString(), sample: Boolean(json.quota?.sample), result: json.result };
+      setCurrent(entry);
+      const next = [entry, ...readRecent()].slice(0, 10);
+      setRecent(next);
+      try {
+        localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      } catch {
+        // Not remembered; fine.
+      }
+    } catch {
+      setError(navigator.onLine ? "failed" : "offline");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const savedByKey = useMemo(() => new Map(mine.map((w) => [wordKey(w), w])), [mine]);
+
+  const vocab: VocabView[] = useMemo(
+    () =>
+      (current?.result.vocab ?? []).map((v) => ({
+        ...v,
+        key: wordKey(v),
+        match: matchVocab(contents, v),
+        saved: savedByKey.has(wordKey(v)),
+      })),
+    [current, contents, savedByKey],
+  );
+  const grammar: GrammarView[] = useMemo(
+    () => (current?.result.grammar ?? []).map((g) => ({ ...g, match: matchGrammar(contents, g) })),
+    [current, contents],
+  );
+
+  const toggleSave = useCallback(
+    async (v: VocabView) => {
+      setBusyKey(v.key);
+      setError(null);
+      try {
+        const existing = savedByKey.get(v.key);
+        if (existing) {
+          await words.remove(existing);
+          setMine((m) => m.filter((w) => w.cardId !== existing.cardId));
+        } else {
+          const w: MyWord = {
+            cardId: v.match ? v.match.card.id : newPersonalId(),
+            track: v.match ? v.match.track : "goi",
+            builtin: Boolean(v.match),
+            word: v.word,
+            reading: v.reading,
+            pos: v.pos,
+            meaningMy: v.meaningMy,
+            meaningEn: v.meaningEn,
+            exampleJa: v.exampleJa,
+            exampleMy: v.exampleMy,
+            exampleEn: v.exampleEn,
+            createdAt: new Date().toISOString(),
+          };
+          await words.save(w);
+          setMine((m) => [w, ...m.filter((x) => x.cardId !== w.cardId)]);
+        }
+      } catch {
+        setError("save");
+      } finally {
+        setBusyKey(null);
+      }
+    },
+    [savedByKey, words],
+  );
+
+  const removeWord = async (w: MyWord) => {
+    setBusyKey(w.cardId);
+    try {
+      await words.remove(w);
+      setMine((m) => m.filter((x) => x.cardId !== w.cardId));
+    } catch {
+      setError("save");
+    } finally {
+      setBusyKey(null);
+    }
+  };
+
+  return (
+    <motion.main
+      variants={stagger}
+      initial="hidden"
+      animate="show"
+      className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-32"
+    >
+      <motion.header variants={fadeUp} className="flex items-start justify-between">
+        <div>
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-ink">
+            <Sparkles size={22} className="text-terracotta" aria-hidden />
+            {t("lens.title")}
+          </h1>
+          <p className="tabular text-sm text-ink-muted">
+            {quota === null
+              ? " "
+              : quota.sample
+                ? t("lens.sampleMode")
+                : t("lens.left", { n: quota.remaining, total: quota.limit, time: resetTime })}
+          </p>
+        </div>
+        <Link
+          href="/me"
+          aria-label={t("home.settings")}
+          className="-mr-2 flex size-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sand hover:text-ink"
+        >
+          <Settings size={22} aria-hidden />
+        </Link>
+      </motion.header>
+
+      <motion.div variants={fadeUp} role="radiogroup" aria-label={t("lens.inputMode")} className="inline-flex self-start rounded-full bg-sand p-1">
+        {(["text", "image"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            role="radio"
+            aria-checked={mode === m}
+            onClick={() => {
+              setMode(m);
+              setError(null);
+            }}
+            className={`relative flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold ${mode === m ? "text-ink" : "text-ink-muted"}`}
+          >
+            {mode === m && <motion.span layoutId="lens-mode" transition={softSpring} className="absolute inset-0 rounded-full bg-surface shadow-card" aria-hidden />}
+            <span className="relative">{t(m === "text" ? "lens.text" : "lens.image")}</span>
+          </button>
+        ))}
+      </motion.div>
+
+      <motion.div variants={fadeUp}>
+        {mode === "text" ? (
+          <div className="rounded-[24px] bg-surface p-4 shadow-card focus-within:ring-2 focus-within:ring-peach dark:border dark:border-hairline dark:shadow-none">
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value.slice(0, MAX_TEXT))}
+              rows={4}
+              placeholder={t("lens.placeholder")}
+              aria-label={t("lens.placeholder")}
+              className="text-jp w-full resize-none bg-transparent text-ink outline-none placeholder:text-ink-muted/70"
+            />
+            <div className="flex items-center justify-between text-xs text-ink-muted">
+              <span>{zawgyi ? t("lens.zawgyi") : " "}</span>
+              <span className="tabular">{text.length}/{MAX_TEXT}</span>
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-[24px] border-2 border-dashed border-hairline bg-washi/60 p-4">
+            {image ? (
+              <div className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element -- local data URL preview */}
+                <img src={image.previewUrl} alt={t("lens.preview")} className="max-h-72 w-full rounded-[16px] object-contain" />
+                <button
+                  type="button"
+                  onClick={() => setImage(null)}
+                  aria-label={t("lens.removeImage")}
+                  className="absolute top-2 right-2 grid size-10 place-items-center rounded-full bg-surface/90 text-ink shadow-card"
+                >
+                  <X size={18} aria-hidden />
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-3">
+                <motion.button type="button" whileTap={snappyTap} onClick={() => cameraRef.current?.click()}
+                  className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-[18px] bg-surface font-semibold text-ink shadow-card dark:shadow-none">
+                  <Camera size={26} className="text-terracotta" aria-hidden />
+                  {t("lens.camera")}
+                </motion.button>
+                <motion.button type="button" whileTap={snappyTap} onClick={() => fileRef.current?.click()}
+                  className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-[18px] bg-surface font-semibold text-ink shadow-card dark:shadow-none">
+                  <ImageUp size={26} className="text-terracotta" aria-hidden />
+                  {t("lens.upload")}
+                </motion.button>
+              </div>
+            )}
+            <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void pickImage(e.target.files?.[0])} />
+            <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => void pickImage(e.target.files?.[0])} />
+            <p className="mt-3 text-center text-xs text-ink-muted">{t("lens.imageHint")}</p>
+          </div>
+        )}
+      </motion.div>
+
+      <motion.div variants={fadeUp}>
+        <motion.button
+          type="button"
+          whileTap={canSubmit ? snappyTap : undefined}
+          onClick={() => void submit()}
+          disabled={!canSubmit}
+          className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark disabled:opacity-50 dark:shadow-none"
+        >
+          {loading ? <LoaderCircle size={20} className="animate-spin" aria-hidden /> : <Sparkles size={20} aria-hidden />}
+          {t(loading ? "lens.reading" : "lens.translate")}
+        </motion.button>
+        {!online && (
+          <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-ink-muted">
+            <WifiOff size={16} aria-hidden /> {t("lens.err.offline")}
+          </p>
+        )}
+        {outOfCredits && <p className="mt-2 text-center text-sm text-ink-muted">{t("lens.err.quota", { time: resetTime })}</p>}
+        {error && error !== "quota" && (
+          <p role="alert" className="mt-2 text-center text-sm text-wrong dark:text-[#EE9A8C]">
+            {t(error === "save" ? "lens.err.save" : (ERRORS[error] ?? "lens.err.failed"))}
+          </p>
+        )}
+      </motion.div>
+
+      <AnimatePresence mode="wait">
+        {current && (
+          <motion.div key={current.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={softSpring}>
+            <ResultCard
+              result={current.result}
+              sample={current.sample}
+              vocab={vocab}
+              grammar={grammar}
+              onToggleSave={(v) => void toggleSave(v)}
+              busyKey={busyKey}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {recent.filter((r) => r.id !== current?.id).length > 0 && (
+        <motion.section variants={fadeUp}>
+          <h2 className="mb-2 text-sm font-semibold text-ink-muted">{t("lens.recent")}</h2>
+          <ul className="flex flex-col gap-2">
+            {recent
+              .filter((r) => r.id !== current?.id)
+              .map((r) => (
+                <li key={r.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCurrent(r);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="w-full rounded-[18px] bg-surface px-4 py-3 text-left shadow-card transition-colors hover:bg-washi dark:border dark:border-hairline dark:shadow-none"
+                  >
+                    <p lang="ja" className="text-jp truncate text-ink">{r.result.japanese || r.result.english}</p>
+                    <p lang="my" className="text-my truncate text-sm text-ink-muted">{r.result.burmese}</p>
+                  </button>
+                </li>
+              ))}
+          </ul>
+        </motion.section>
+      )}
+
+      {mine.length > 0 && (
+        <motion.section variants={fadeUp} className="rounded-[24px] bg-surface shadow-card dark:border dark:border-hairline dark:shadow-none">
+          <button
+            type="button"
+            onClick={() => setShowMine((s) => !s)}
+            aria-expanded={showMine}
+            className="flex min-h-14 w-full items-center justify-between px-4 font-semibold text-ink"
+          >
+            <span>{t("lens.myWords", { n: mine.length })}</span>
+            <ChevronDown size={18} className={`text-ink-muted transition-transform ${showMine ? "rotate-180" : ""}`} aria-hidden />
+          </button>
+          <AnimatePresence initial={false}>
+            {showMine && (
+              <motion.ul
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={softSpring}
+                className="overflow-hidden"
+              >
+                {mine.map((w) => (
+                  <li key={w.cardId} className="flex items-center gap-3 border-t border-sand px-4 py-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="flex items-baseline gap-2">
+                        <span lang="ja" className="text-jp font-semibold text-ink">{w.word}</span>
+                        {w.word !== w.reading && <span lang="ja" className="text-jp text-xs text-ink-muted">{w.reading}</span>}
+                      </p>
+                      <p lang="my" className="text-my truncate text-sm text-ink-muted">{w.meaningMy}</p>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-sand px-2 py-0.5 text-[10px] font-bold text-ink-muted">
+                      {t(w.builtin ? (w.track === "goi" ? "track.goi" : "track.kanji") : "lens.personalShort")}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void removeWord(w)}
+                      disabled={busyKey === w.cardId}
+                      aria-label={t("lens.remove", { word: w.word })}
+                      className="grid size-10 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-wrong-soft hover:text-wrong disabled:opacity-50"
+                    >
+                      <Trash2 size={18} aria-hidden />
+                    </button>
+                  </li>
+                ))}
+              </motion.ul>
+            )}
+          </AnimatePresence>
+        </motion.section>
+      )}
+    </motion.main>
+  );
+}

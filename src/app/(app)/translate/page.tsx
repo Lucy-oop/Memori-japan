@@ -1,8 +1,11 @@
-import { ComingSoon } from "@/components/shell/ComingSoon";
-import { getT } from "@/lib/i18n/server";
+import type { Metadata } from "next";
+import { StudyLens } from "@/components/translate/StudyLens";
+import { getSession } from "@/lib/session";
 
-// TEMPORARY until the Translate screen is designed.
+export const metadata: Metadata = { title: "Study Lens" };
+
 export default async function TranslatePage() {
-  const t = await getT();
-  return <ComingSoon title={t("nav.translate")} />;
+  const session = await getSession();
+  if (!session) return null;
+  return <StudyLens mode={session.mode} />;
 }

@@ -14,12 +14,33 @@ import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useSrsSession } from "./useSrsSession";
 
 /** Goi: Burmese meaning on the front → recall the Japanese word → reveal → rate (FSRS). */
-export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, closeHref, onDone }: SessionProps) {
+export function GoiSession({
+  mode,
+  level,
+  plan,
+  dailyNewLimit,
+  fixedIds,
+  badge,
+  closeHref,
+  onDone,
+}: SessionProps) {
   const { t } = useLocale();
-  const s = useSrsSession<GoiCard>({ track: "goi", mode, level, plan, dailyNewLimit, fixedIds });
+  const s = useSrsSession<GoiCard>({
+    track: "goi",
+    mode,
+    level,
+    plan,
+    dailyNewLimit,
+    fixedIds,
+  });
   const done = s.phase === "done" || (s.phase === "study" && !s.current);
   useEffect(() => {
-    if (done && onDone) onDone({ right: s.stats.reviews - s.stats.again, close: 0, wrong: s.stats.again });
+    if (done && onDone)
+      onDone({
+        right: s.stats.reviews - s.stats.again,
+        close: 0,
+        wrong: s.stats.again,
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done]);
   const current = s.current;
@@ -31,17 +52,29 @@ export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, 
   // Never carry audio over to the next card or off the screen.
   useStopSpeechOn(cardKey);
 
-  if (s.phase === "loading" || (done && onDone)) return <StudyLoading track="goi" level={badge ?? level} closeHref={closeHref} />;
-  if (s.phase === "done" || !current) return <SessionSummary stats={s.stats} emptyBody={t("empty.goi")} />;
+  if (s.phase === "loading" || (done && onDone))
+    return (
+      <StudyLoading track="goi" level={badge ?? level} closeHref={closeHref} />
+    );
+  if (s.phase === "done" || !current)
+    return <SessionSummary stats={s.stats} emptyBody={t("empty.goi")} />;
 
   const written = current.kanji ?? current.kana;
 
   const pos = (
-    <span className="rounded-full bg-goi-soft px-3 py-1 text-xs font-bold text-goi dark:bg-goi/15">{t(`pos.${current.pos}`)}</span>
+    <span className="rounded-full bg-goi-soft px-3 py-1 text-xs font-bold text-goi dark:bg-goi/15">
+      {t(`pos.${current.pos}`)}
+    </span>
   );
 
   return (
-    <StudyShell track="goi" level={badge ?? level} closeHref={closeHref} count={{ n: s.doneCount + 1, total: s.total }} progress={s.total ? s.doneCount / s.total : 0}>
+    <StudyShell
+      track="goi"
+      level={badge ?? level}
+      closeHref={closeHref}
+      count={{ n: s.doneCount + 1, total: s.total }}
+      progress={s.total ? s.doneCount / s.total : 0}
+    >
       <FlashCard
         cardKey={cardKey}
         revealed={s.revealed}
@@ -56,7 +89,10 @@ export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, 
           /* What the learner recalls *from*. */
           <div className="flex flex-col items-center gap-3 text-center">
             {pos}
-            <p lang="my" className="text-my text-[1.75rem] font-semibold text-ink">
+            <p
+              lang="my"
+              className="text-my text-[1.75rem] font-semibold text-ink"
+            >
               {current.meaningMy}
             </p>
             <p lang="en" className="-mt-2 text-ink-muted">
@@ -99,31 +135,47 @@ export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, 
             {/* The recalled answer is the spoken word: kana big, kanji form underneath. */}
             <div className="flex flex-col items-center">
               <div className="flex items-center gap-1 pl-11">
-                <p lang="ja" className="text-jp text-[2.5rem] leading-tight font-semibold text-ink">
+                <p
+                  lang="ja"
+                  className="text-jp text-[2.5rem] leading-tight font-semibold text-ink"
+                >
                   {current.kana}
                 </p>
                 <SpeakButton text={current.kana} />
               </div>
               {current.kanji && (
-                <p lang="ja" className="font-serif-jp text-2xl font-semibold text-ink-muted">
+                <p
+                  lang="ja"
+                  className="font-serif-jp text-2xl font-semibold text-ink-muted"
+                >
                   {current.kanji}
                 </p>
               )}
               <NoVoiceNote />
             </div>
 
-            <Timeline>
-              <TimelineItem label={t("goi.example")}>
-                <div className="flex items-start gap-1">
-                  <p lang="ja" className="text-jp flex-1 text-lg text-ink">
-                    <Highlighted text={current.example.ja} part={written} className="font-semibold text-goi" />
+            {current.example.ja && (
+              <Timeline>
+                <TimelineItem label={t("goi.example")}>
+                  <div className="flex items-start gap-1">
+                    <p lang="ja" className="text-jp flex-1 text-lg text-ink">
+                      <Highlighted
+                        text={current.example.ja}
+                        part={written}
+                        className="font-semibold text-goi"
+                      />
+                    </p>
+                    <SpeakButton size={18} text={current.example.ja} />
+                  </div>
+                  <p lang="my" className="text-my text-sm text-ink">
+                    {current.example.my}
                   </p>
-                  <SpeakButton size={18} text={current.example.ja} />
-                </div>
-                <p lang="my" className="text-my text-sm text-ink">{current.example.my}</p>
-                <p lang="en" className="text-sm text-ink-muted">{current.example.en}</p>
-              </TimelineItem>
-            </Timeline>
+                  <p lang="en" className="text-sm text-ink-muted">
+                    {current.example.en}
+                  </p>
+                </TimelineItem>
+              </Timeline>
+            )}
           </div>
         }
       />
