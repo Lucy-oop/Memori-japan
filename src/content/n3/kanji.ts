@@ -1,6 +1,6 @@
 import type { KanjiCard, KanjiPart } from "../types";
 
-// N3 Kanji compounds, weeks 1–2. Original selection organised by daily theme.
+// N3 Kanji compounds, weeks 1–3. Original selection organised by daily theme.
 // Burmese is a draft pending native-speaker review.
 
 const P = (char: string, meaningEn: string, meaningMy: string, on: string[], kun: string[] = []): KanjiPart => ({
@@ -442,5 +442,200 @@ export const N3_KANJI: KanjiCard[] = [
       P("担", "carry, bear", "ထမ်းသည်", ["タン"], ["かつ・ぐ", "にな・う"]),
       P("当", "hit, appropriate", "ထိမှန်သည်၊ သင့်တော်သည်", ["トウ"], ["あ・たる"]),
     ],
+  },
+  // Week 3 · Day 1 — bank & post office
+  {
+    id: "n3-k-ginkou", level: "N3", week: 3, day: 1,
+    compound: "銀行", reading: "ぎんこう",
+    meaningEn: "bank", meaningMy: "ဘဏ်",
+    parts: [
+      P("銀", "silver", "ငွေ (သတ္တု)", ["ギン"]),
+      P("行", "go, carry out", "သွားသည်၊ ဆောင်ရွက်သည်", ["コウ", "ギョウ"], ["い・く", "おこな・う"]),
+    ],
+  },
+  {
+    id: "n3-k-yuubin", level: "N3", week: 3, day: 1,
+    compound: "郵便", reading: "ゆうびん",
+    meaningEn: "mail, post", meaningMy: "စာတိုက်၊ စာပို့",
+    parts: [
+      P("郵", "mail", "စာပို့", ["ユウ"]),
+      P("便", "convenience, mail", "အဆင်ပြေခြင်း၊ စာပို့", ["ビン", "ベン"], ["たよ・り"]),
+    ],
+  },
+  {
+    id: "n3-k-souryou", level: "N3", week: 3, day: 1,
+    compound: "送料", reading: "そうりょう",
+    meaningEn: "shipping fee", meaningMy: "ပို့ခ",
+    parts: [P("送", "send", "ပို့သည်", ["ソウ"], ["おく・る"]), K.料],
+  },
+  {
+    id: "n3-k-furikomi", level: "N3", week: 3, day: 1,
+    compound: "振込", reading: "ふりこみ",
+    meaningEn: "bank transfer", meaningMy: "ငွေလွှဲခြင်း",
+    parts: [P("振", "shake, swing", "ယမ်းသည်၊ လွှဲသည်", ["シン"], ["ふ・る"]), K.込],
+  },
+  // Week 3 · Day 2 — school & exams
+  {
+    id: "n3-k-jugyou", level: "N3", week: 3, day: 2,
+    compound: "授業", reading: "じゅぎょう",
+    meaningEn: "class, lesson", meaningMy: "စာသင်ချိန်",
+    parts: [P("授", "grant, teach", "ပေးအပ်သည်၊ သင်ပေးသည်", ["ジュ"], ["さず・ける"]), K.業],
+  },
+  {
+    id: "n3-k-shukudai", level: "N3", week: 3, day: 2,
+    compound: "宿題", reading: "しゅくだい",
+    meaningEn: "homework", meaningMy: "အိမ်စာ",
+    parts: [
+      P("宿", "lodging", "တည်းခိုရာ", ["シュク"], ["やど"]),
+      P("題", "topic, title", "ခေါင်းစဉ်", ["ダイ"]),
+    ],
+  },
+  {
+    id: "n3-k-shiken", level: "N3", week: 3, day: 2,
+    compound: "試験", reading: "しけん",
+    meaningEn: "exam", meaningMy: "စာမေးပွဲ",
+    parts: [
+      P("試", "try, test", "စမ်းသပ်သည်", ["シ"], ["こころ・みる", "ため・す"]),
+      P("験", "test, effect", "စစ်ဆေးသည်", ["ケン", "ゲン"]),
+    ],
+  },
+  {
+    id: "n3-k-kesseki", level: "N3", week: 3, day: 2,
+    compound: "欠席", reading: "けっせき",
+    meaningEn: "absence", meaningMy: "ပျက်ကွက်ခြင်း",
+    parts: [P("欠", "lack", "ချို့တဲ့သည်", ["ケツ"], ["か・ける"]), K.席],
+  },
+  // Week 3 · Day 3 — travel & hotels
+  {
+    id: "n3-k-ryokan", level: "N3", week: 3, day: 3,
+    compound: "旅館", reading: "りょかん",
+    meaningEn: "Japanese inn", meaningMy: "ဂျပန်ရိုးရာ တည်းခိုခန်း",
+    parts: [
+      P("旅", "travel", "ခရီး", ["リョ"], ["たび"]),
+      P("館", "building, hall", "အဆောက်အအုံ၊ ခန်းမ", ["カン"], ["やかた"]),
+    ],
+  },
+  {
+    id: "n3-k-kankou", level: "N3", week: 3, day: 3,
+    compound: "観光", reading: "かんこう",
+    meaningEn: "sightseeing", meaningMy: "လည်ပတ်ကြည့်ရှုခြင်း",
+    parts: [P("観", "view", "ကြည့်ရှုသည်", ["カン"]), P("光", "light", "အလင်း", ["コウ"], ["ひかり", "ひか・る"])],
+  },
+  {
+    id: "n3-k-kuukou", level: "N3", week: 3, day: 3,
+    compound: "空港", reading: "くうこう",
+    meaningEn: "airport", meaningMy: "လေဆိပ်",
+    parts: [
+      P("空", "sky, empty", "ကောင်းကင်၊ လွတ်သည်", ["クウ"], ["そら", "あ・く", "から"]),
+      P("港", "port", "ဆိပ်ကမ်း", ["コウ"], ["みなと"]),
+    ],
+  },
+  {
+    id: "n3-k-shukuhaku", level: "N3", week: 3, day: 3,
+    compound: "宿泊", reading: "しゅくはく",
+    meaningEn: "staying (at a hotel)", meaningMy: "တည်းခိုခြင်း",
+    parts: [
+      P("宿", "lodging", "တည်းခိုရာ", ["シュク"], ["やど"]),
+      P("泊", "stay overnight", "ညအိပ်တည်းသည်", ["ハク"], ["と・まる", "と・める"]),
+    ],
+  },
+  // Week 3 · Day 4 — phones & the internet
+  {
+    id: "n3-k-gamen", level: "N3", week: 3, day: 4,
+    compound: "画面", reading: "がめん",
+    meaningEn: "screen", meaningMy: "မျက်နှာပြင်",
+    parts: [
+      P("画", "picture", "ပုံ", ["ガ", "カク"]),
+      P("面", "face, surface", "မျက်နှာ၊ မျက်နှာပြင်", ["メン"], ["おもて", "つら"]),
+    ],
+  },
+  {
+    id: "n3-k-juuden", level: "N3", week: 3, day: 4,
+    compound: "充電", reading: "じゅうでん",
+    meaningEn: "charging (a battery)", meaningMy: "အားသွင်းခြင်း",
+    parts: [P("充", "fill", "ဖြည့်သည်", ["ジュウ"], ["あ・てる"]), P("電", "electricity", "လျှပ်စစ်", ["デン"])],
+  },
+  {
+    id: "n3-k-kensaku", level: "N3", week: 3, day: 4,
+    compound: "検索", reading: "けんさく",
+    meaningEn: "search (online)", meaningMy: "ရှာဖွေခြင်း",
+    parts: [P("検", "examine", "စစ်ဆေးသည်", ["ケン"]), P("索", "search, rope", "ရှာသည်", ["サク"])],
+  },
+  {
+    id: "n3-k-hozon", level: "N3", week: 3, day: 4,
+    compound: "保存", reading: "ほぞん",
+    meaningEn: "saving, storing", meaningMy: "သိမ်းဆည်းခြင်း",
+    parts: [
+      P("保", "keep", "ထိန်းသိမ်းသည်", ["ホ"], ["たも・つ"]),
+      P("存", "exist, keep", "တည်ရှိသည်", ["ソン", "ゾン"]),
+    ],
+  },
+  // Week 3 · Day 5 — hobbies, sports & events
+  {
+    id: "n3-k-shumi", level: "N3", week: 3, day: 5,
+    compound: "趣味", reading: "しゅみ",
+    meaningEn: "hobby", meaningMy: "ဝါသနာ",
+    parts: [
+      P("趣", "taste, charm", "အရသာ၊ စိတ်ဝင်စားမှု", ["シュ"], ["おもむき"]),
+      P("味", "taste", "အရသာ", ["ミ"], ["あじ"]),
+    ],
+  },
+  {
+    id: "n3-k-shiai", level: "N3", week: 3, day: 5,
+    compound: "試合", reading: "しあい",
+    meaningEn: "match, game", meaningMy: "ပြိုင်ပွဲ",
+    parts: [
+      P("試", "try, test", "စမ်းသပ်သည်", ["シ"], ["こころ・みる", "ため・す"]),
+      P("合", "fit, match", "ကိုက်ညီသည်", ["ゴウ", "ガッ"], ["あ・う"]),
+    ],
+  },
+  {
+    id: "n3-k-renshuu", level: "N3", week: 3, day: 5,
+    compound: "練習", reading: "れんしゅう",
+    meaningEn: "practice", meaningMy: "လေ့ကျင့်ခြင်း",
+    parts: [
+      P("練", "practise, knead", "လေ့ကျင့်သည်", ["レン"], ["ね・る"]),
+      P("習", "learn", "သင်ယူသည်", ["シュウ"], ["なら・う"]),
+    ],
+  },
+  {
+    id: "n3-k-yuushou", level: "N3", week: 3, day: 5,
+    compound: "優勝", reading: "ゆうしょう",
+    meaningEn: "winning the championship", meaningMy: "ဗိုလ်စွဲခြင်း",
+    parts: [
+      P("優", "excellent, gentle", "ထူးချွန်သည်၊ နူးညံ့သည်", ["ユウ"], ["やさ・しい", "すぐ・れる"]),
+      P("勝", "win", "နိုင်သည်", ["ショウ"], ["か・つ"]),
+    ],
+  },
+  // Week 3 · Day 6 — people & feelings
+  {
+    id: "n3-k-koibito", level: "N3", week: 3, day: 6,
+    compound: "恋人", reading: "こいびと",
+    meaningEn: "boyfriend / girlfriend", meaningMy: "ချစ်သူ",
+    parts: [
+      P("恋", "love", "ချစ်ခြင်း", ["レン"], ["こい", "こい・しい"]),
+      P("人", "person", "လူ", ["ジン", "ニン"], ["ひと"]),
+    ],
+  },
+  {
+    id: "n3-k-kekkon", level: "N3", week: 3, day: 6,
+    compound: "結婚", reading: "けっこん",
+    meaningEn: "marriage", meaningMy: "လက်ထပ်ခြင်း",
+    parts: [P("結", "tie", "ချည်နှောင်သည်", ["ケツ"], ["むす・ぶ"]), P("婚", "marriage", "အိမ်ထောင်", ["コン"])],
+  },
+  {
+    id: "n3-k-kansha", level: "N3", week: 3, day: 6,
+    compound: "感謝", reading: "かんしゃ",
+    meaningEn: "gratitude", meaningMy: "ကျေးဇူးတင်ခြင်း",
+    parts: [
+      P("感", "feel", "ခံစားသည်", ["カン"]),
+      P("謝", "thank, apologise", "ကျေးဇူးတင်သည်၊ တောင်းပန်သည်", ["シャ"], ["あやま・る"]),
+    ],
+  },
+  {
+    id: "n3-k-seikaku", level: "N3", week: 3, day: 6,
+    compound: "性格", reading: "せいかく",
+    meaningEn: "personality", meaningMy: "စရိုက်",
+    parts: [P("性", "nature", "သဘာဝ", ["セイ", "ショウ"]), P("格", "status, rule", "အဆင့်အတန်း", ["カク"])],
   },
 ];

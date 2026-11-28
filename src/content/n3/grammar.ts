@@ -1,4 +1,4 @@
-// N3 grammar, weeks 1–2 (days 1–6; day 7 is review). Original sentences.
+// N3 grammar, weeks 1–3 (days 1–6; day 7 is review). Original sentences.
 // Burmese text is a draft until reviewed by a native speaker.
 
 import type { GrammarPattern } from "../types";
@@ -422,6 +422,216 @@ export const N3_GRAMMAR: GrammarPattern[] = [
       { id: "n3-g-hazu-ga-nai-s1", my: "ဒီလောက် လွယ်တဲ့ စာမေးပွဲမှာ သူ ကျစရာ အကြောင်းမရှိဘူး။", en: "There's no way he'd fail such an easy exam.", answer: "こんなに簡単な試験に、彼が落ちるはずがない。", highlight: "落ちるはずがない", alternatives: ["こんな簡単な試験で、彼が落ちるはずがない。"], hints: [{ ja: "試験", reading: "しけん" }, { ja: "落ちる", reading: "おちる" }] },
       { id: "n3-g-hazu-ga-nai-s2", my: "ဒီလောက် ဈေးပေါတဲ့ စိန်က အစစ် ဖြစ်စရာ အကြောင်းမရှိဘူး။", en: "There's no way a diamond this cheap is real.", answer: "こんなに安いダイヤモンドが本物のはずがない。", highlight: "本物のはずがない", alternatives: ["こんなに安いダイヤが本物であるはずがない。"], hints: [{ ja: "本物", reading: "ほんもの" }] },
       { id: "n3-g-hazu-ga-nai-s3", my: "တံခါးကို သော့ခတ်ခဲ့တယ်။ ပွင့်နေစရာ အကြောင်းမရှိဘူး။", en: "I locked the door. There's no way it's open.", answer: "ドアに鍵をかけたから、開いているはずがない。", highlight: "開いているはずがない", alternatives: ["ちゃんと鍵をかけたので、ドアが開いているはずがない。"], hints: [{ ja: "鍵", reading: "かぎ" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D1 ---
+  {
+    id: "n3-g-koto-wa-nai", level: "N3", week: 3, day: 1,
+    pattern: "〜ことはない", formation: "V-る + ことはない",
+    meaningEn: "there's no need to ~", meaningMy: "~စရာ မလိုပါဘူး",
+    explanationEn: "Says an action is unnecessary, often to reassure someone (心配することはない).",
+    explanationMy: "တစ်ခုခု လုပ်ဖို့ မလိုဘူးလို့ ပြောတဲ့အခါ သုံးပါတယ်။ အများအားဖြင့် တစ်ဖက်လူ စိတ်သက်သာအောင် နှစ်သိမ့်ရာမှာ သုံးပါတယ် (心配することはない = စိတ်ပူစရာ မလိုဘူး)။",
+    questions: [
+      { id: "n3-g-koto-wa-nai-q1", sentence: "まだ時間があるから、そんなに急ぐ（　）。", options: ["ことはない", "はずがない", "わけだ", "ところだ"], answer: 0, full: "まだ時間があるから、そんなに急ぐことはない。", translationEn: "There's still time, so there's no need to rush like that.", translationMy: "အချိန် ရှိသေးတယ်၊ အဲဒီလောက် လောစရာ မလိုပါဘူး။" },
+      { id: "n3-g-koto-wa-nai-q2", sentence: "小さなミスだから、そんなに（　）ことはないよ。", options: ["落ち込んだ", "落ち込む", "落ち込んで", "落ち込み"], answer: 1, full: "小さなミスだから、そんなに落ち込むことはないよ。", translationEn: "It's only a small mistake, so there's no need to feel so down.", translationMy: "အမှား သေးသေးလေးပဲ၊ အဲဒီလောက် စိတ်ဓာတ်ကျစရာ မလိုပါဘူး။" },
+      { id: "n3-g-koto-wa-nai-q3", sentence: "電話で聞けばわかるから、わざわざ窓口まで行く（　）。", options: ["わけにはいかない", "ことになる", "ことはない", "ようにする"], answer: 2, full: "電話で聞けばわかるから、わざわざ窓口まで行くことはない。", translationEn: "You can find out by phone, so there's no need to go all the way to the counter.", translationMy: "ဖုန်းနဲ့ မေးရင် သိနိုင်တယ်၊ ကောင်တာအထိ တကူးတက သွားစရာ မလိုဘူး။" },
+    ],
+    sakubun: [
+      { id: "n3-g-koto-wa-nai-s1", my: "ငါ ကူညီပေးမှာပါ၊ စိတ်ပူစရာ မလိုပါဘူး။", en: "I'll help you, so there's no need to worry.", answer: "私が手伝うから、心配することはないよ。", highlight: "心配することはない", alternatives: ["手伝ってあげるから、心配することはない。"], hints: [{ ja: "心配", reading: "しんぱい" }] },
+      { id: "n3-g-koto-wa-nai-s2", my: "သူ့အမှားပါ၊ မင်း တောင်းပန်စရာ မလိုဘူး။", en: "It's his fault. There's no need for you to apologize.", answer: "彼のミスなんだから、あなたが謝ることはない。", highlight: "謝ることはない", alternatives: ["悪いのは彼だから、君が謝ることはないよ。"], hints: [{ ja: "謝る", reading: "あやまる" }] },
+      { id: "n3-g-koto-wa-nai-s3", my: "ဒီစာအုပ်ကို စာကြည့်တိုက်မှာ ငှားလို့ရတယ်၊ ဝယ်စရာ မလိုဘူး။", en: "You can borrow this book from the library. There's no need to buy it.", answer: "この本は図書館で借りられるから、買うことはない。", highlight: "買うことはない", alternatives: ["この本は図書館にあるので、わざわざ買うことはないよ。"], hints: [{ ja: "図書館", reading: "としょかん" }, { ja: "借りる", reading: "かりる" }] },
+    ],
+  },
+  {
+    id: "n3-g-wake-ni-wa-ikanai", level: "N3", week: 3, day: 1,
+    pattern: "〜わけにはいかない", formation: "V-る / V-ない + わけにはいかない",
+    meaningEn: "can't (afford to) ~; must ~ (with V-ない)", meaningMy: "~လို့ မဖြစ်ဘူး / မ~လို့ မဖြစ်ဘူး",
+    explanationEn: "You can't do something—not because it's physically impossible, but because of duty, common sense or the situation. V-ないわけにはいかない means you have to.",
+    explanationMy: "လုပ်လို့ မရတာက အစွမ်းမရှိလို့ မဟုတ်ဘဲ တာဝန်၊ လူမှုသဘော၊ အခြေအနေအရ မသင့်လို့ ဖြစ်ပါတယ်။ V-ないわけにはいかない ဆိုရင် မလုပ်လို့ မဖြစ်ဘူး (လုပ်ရမယ်) လို့ ဆိုလိုပါတယ်။",
+    questions: [
+      { id: "n3-g-wake-ni-wa-ikanai-q1", sentence: "明日は大事な試験があるので、休む（　）。", options: ["ことはない", "わけにはいかない", "はずだ", "ばかりいる"], answer: 1, full: "明日は大事な試験があるので、休むわけにはいかない。", translationEn: "I have an important exam tomorrow, so I can't take the day off.", translationMy: "မနက်ဖြန် အရေးကြီးတဲ့ စာမေးပွဲ ရှိလို့ ပျက်ကွက်လို့ မဖြစ်ဘူး။" },
+      { id: "n3-g-wake-ni-wa-ikanai-q2", sentence: "先輩に誘われたら、（　）わけにはいかない。", options: ["行く", "行った", "行かない", "行って"], answer: 2, full: "先輩に誘われたら、行かないわけにはいかない。", translationEn: "If a senior colleague invites me, I can't not go.", translationMy: "စီနီယာက ခေါ်ရင် မသွားလို့ မဖြစ်ဘူး။" },
+      { id: "n3-g-wake-ni-wa-ikanai-q3", sentence: "車で来たので、お酒を飲む（　）。", options: ["わけにはいかない", "わけだ", "ことにする", "ようにする"], answer: 0, full: "車で来たので、お酒を飲むわけにはいかない。", translationEn: "I came by car, so I can't drink alcohol.", translationMy: "ကားနဲ့ လာခဲ့တာမို့ အရက် သောက်လို့ မဖြစ်ဘူး။" },
+    ],
+    sakubun: [
+      { id: "n3-g-wake-ni-wa-ikanai-s1", my: "ဒါ ကုမ္ပဏီရဲ့ လျှို့ဝှက်ချက်မို့ ပြောပြလို့ မဖြစ်ဘူး။", en: "It's a company secret, so I can't tell you.", answer: "会社の秘密なので、話すわけにはいかない。", highlight: "話すわけにはいかない", alternatives: ["会社の秘密だから、教えるわけにはいかない。"], hints: [{ ja: "秘密", reading: "ひみつ" }] },
+      { id: "n3-g-wake-ni-wa-ikanai-s2", my: "ကလေးတွေ စောင့်နေလို့ စောစော မပြန်လို့ မဖြစ်ဘူး။", en: "My children are waiting, so I have to go home early.", answer: "子どもが待っているので、早く帰らないわけにはいかない。", highlight: "帰らないわけにはいかない", alternatives: ["子どもたちが待っているから、早く帰らないわけにはいかない。"], hints: [{ ja: "待つ", reading: "まつ" }] },
+      { id: "n3-g-wake-ni-wa-ikanai-s3", my: "ဆရာ ပေးထားတဲ့ အိမ်စာကို မလုပ်ဘဲ နေလို့ မဖြစ်ဘူး။", en: "I can't just not do the homework the teacher set.", answer: "先生に出された宿題を、やらないわけにはいかない。", highlight: "やらないわけにはいかない", alternatives: ["先生が出した宿題だから、しないわけにはいかない。"], hints: [{ ja: "宿題", reading: "しゅくだい" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D2 ---
+  {
+    id: "n3-g-you-to-suru", level: "N3", week: 3, day: 2,
+    pattern: "〜ようとする", formation: "V-(よ)う + とする",
+    meaningEn: "try to ~; be about to ~", meaningMy: "~ဖို့ ကြိုးစားသည် / ~တော့မလို့ လုပ်တုန်း",
+    explanationEn: "Volitional form + とする: trying to do something (often without success), or being just about to do it when something happens (出かけようとしたとき).",
+    explanationMy: "တစ်ခုခု လုပ်ဖို့ ကြိုးစားတာ (အများအားဖြင့် မအောင်မြင်ခဲ့)၊ ဒါမှမဟုတ် လုပ်တော့မယ့် အချိန်မှာ တခြားတစ်ခု ဖြစ်လာတာကို ပြပါတယ် (出かけようとしたとき = အပြင်ထွက်မလို့ လုပ်တုန်း)။",
+    questions: [
+      { id: "n3-g-you-to-suru-q1", sentence: "出かけ（　）としたとき、雨が降ってきた。", options: ["る", "よう", "ない", "て"], answer: 1, full: "出かけようとしたとき、雨が降ってきた。", translationEn: "Just as I was about to go out, it started to rain.", translationMy: "အပြင်ထွက်မလို့ လုပ်တုန်း မိုးရွာလာတယ်။" },
+      { id: "n3-g-you-to-suru-q2", sentence: "赤ちゃんが一人で（　）としている。", options: ["立とう", "立つ", "立って", "立った"], answer: 0, full: "赤ちゃんが一人で立とうとしている。", translationEn: "The baby is trying to stand up on its own.", translationMy: "ကလေးလေးက တစ်ယောက်တည်း မတ်တတ်ရပ်ဖို့ ကြိုးစားနေတယ်။" },
+      { id: "n3-g-you-to-suru-q3", sentence: "何度思い出そう（　）、彼の名前が出てこない。", options: ["ばかりで", "ことは", "ように", "としても"], answer: 3, full: "何度思い出そうとしても、彼の名前が出てこない。", translationEn: "However hard I try to remember, his name won't come to me.", translationMy: "ဘယ်နှခါ ပြန်စဉ်းစားကြည့်ကြည့် သူ့နာမည်ကို သတိမရဘူး။" },
+    ],
+    sakubun: [
+      { id: "n3-g-you-to-suru-s1", my: "အိပ်မလို့ လုပ်တုန်း ဖုန်းမြည်လာတယ်။", en: "Just as I was about to go to sleep, the phone rang.", answer: "寝ようとしたとき、電話が鳴った。", highlight: "寝ようとした", alternatives: ["寝ようとしたところに、電話がかかってきた。"], hints: [{ ja: "鳴る", reading: "なる" }] },
+      { id: "n3-g-you-to-suru-s2", my: "ပုလင်းအဖုံးကို ဖွင့်ဖို့ ကြိုးစားပေမဲ့ မပွင့်ဘူး။", en: "I tried to open the jar, but the lid wouldn't come off.", answer: "瓶のふたを開けようとしたが、開かなかった。", highlight: "開けようとした", alternatives: ["ふたを開けようとしたけど、全然開かなかった。"], hints: [{ ja: "瓶", reading: "びん" }] },
+      { id: "n3-g-you-to-suru-s3", my: "အိမ်က ကြောင်က စားပွဲပေါ် ခုန်တက်ဖို့ ကြိုးစားနေတယ်။", en: "Our cat is trying to jump onto the table.", answer: "うちの猫がテーブルに飛び乗ろうとしている。", highlight: "飛び乗ろうとしている", alternatives: ["猫がテーブルの上に飛び乗ろうとしている。"], hints: [{ ja: "飛び乗る", reading: "とびのる" }] },
+    ],
+  },
+  {
+    id: "n3-g-ba-hodo", level: "N3", week: 3, day: 2,
+    pattern: "〜ば〜ほど", formation: "V-ば + V-る + ほど / い-adj-ければ + い-adj + ほど",
+    meaningEn: "the more ~, the more ~", meaningMy: "~လေ ~လေ",
+    explanationEn: "As one thing increases, another changes with it. The same word is repeated: first the ば form, then the plain form + ほど (練習すればするほど).",
+    explanationMy: "တစ်ခု များလာလေ နောက်တစ်ခု ပြောင်းလာလေ ဆိုတဲ့ အဓိပ္ပာယ်ပါ။ စကားလုံး တစ်ခုတည်းကို ば ပုံစံ၊ ပြီးတော့ ရိုးရိုးပုံစံ + ほど ဆိုပြီး ထပ်သုံးပါတယ် (練習すればするほど = လေ့ကျင့်လေ … လေ)။",
+    questions: [
+      { id: "n3-g-ba-hodo-q1", sentence: "日本語は勉強すれば（　）ほど、おもしろくなる。", options: ["した", "する", "して", "しよう"], answer: 1, full: "日本語は勉強すればするほど、おもしろくなる。", translationEn: "The more you study Japanese, the more interesting it gets.", translationMy: "ဂျပန်စာက လေ့လာလေ စိတ်ဝင်စားဖို့ ကောင်းလာလေပဲ။" },
+      { id: "n3-g-ba-hodo-q2", sentence: "部屋は広ければ広い（　）いいというわけではない。", options: ["ほど", "ばかり", "だけ", "さえ"], answer: 0, full: "部屋は広ければ広いほどいいというわけではない。", translationEn: "It's not true that the bigger a room is, the better.", translationMy: "အခန်းက ကျယ်လေ ကောင်းလေလို့ မဆိုနိုင်ပါဘူး။" },
+      { id: "n3-g-ba-hodo-q3", sentence: "考えれば考える（　）、わからなくなってきた。", options: ["うちに", "ついでに", "たびに", "ほど"], answer: 3, full: "考えれば考えるほど、わからなくなってきた。", translationEn: "The more I thought about it, the less I understood.", translationMy: "စဉ်းစားလေ နားမလည်လေ ဖြစ်လာတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-ba-hodo-s1", my: "ဘာသာစကားက သုံးလေ ကျွမ်းကျင်လေပဲ။", en: "The more you use a language, the better you get at it.", answer: "言葉は使えば使うほど上手になる。", highlight: "使えば使うほど", alternatives: ["言語は使えば使うほど上手になります。"], hints: [{ ja: "上手", reading: "じょうず" }] },
+      { id: "n3-g-ba-hodo-s2", my: "ဈေးနှုန်းက သက်သာလေ ကောင်းလေပဲ။", en: "The cheaper, the better.", answer: "値段は安ければ安いほどいい。", highlight: "安ければ安いほど", alternatives: ["安ければ安いほどうれしい。"], hints: [{ ja: "値段", reading: "ねだん" }] },
+      { id: "n3-g-ba-hodo-s3", my: "ဒီသီချင်းကို နားထောင်လေ ကြိုက်လာလေပဲ။", en: "The more I listen to this song, the more I like it.", answer: "この歌は聞けば聞くほど好きになる。", highlight: "聞けば聞くほど", alternatives: ["この曲は聞けば聞くほど好きになる。"], hints: [{ ja: "歌", reading: "うた" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D3 ---
+  {
+    id: "n3-g-toori-ni", level: "N3", week: 3, day: 3,
+    pattern: "〜とおり（に）", formation: "V-る / V-た + とおり（に） / N の + とおり（に） / N + どおり（に）",
+    meaningEn: "as ~; exactly the way ~", meaningMy: "~အတိုင်း",
+    explanationEn: "Something is done or happens exactly as said or shown (説明のとおりに, 思ったとおり). Straight after a noun it becomes どおり (予定どおり).",
+    explanationMy: "ပြောထား၊ ပြထားတဲ့အတိုင်း တိတိကျကျ လုပ်တာ၊ ဖြစ်တာကို ပြပါတယ် (説明のとおりに = ရှင်းပြထားတဲ့အတိုင်း)။ နာမ်နောက် တိုက်ရိုက်ဆက်ရင် どおり ဖြစ်ပါတယ် (予定どおり = အစီအစဉ်အတိုင်း)။",
+    questions: [
+      { id: "n3-g-toori-ni-q1", sentence: "先生が言った（　）に、もう一度やってみてください。", options: ["とおり", "ほど", "ばかり", "うち"], answer: 0, full: "先生が言ったとおりに、もう一度やってみてください。", translationEn: "Please try once more, just as the teacher said.", translationMy: "ဆရာ ပြောခဲ့တဲ့အတိုင်း နောက်တစ်ခါ လုပ်ကြည့်ပါ။" },
+      { id: "n3-g-toori-ni-q2", sentence: "電車は予定（　）、九時に東京駅に着いた。", options: ["ように", "どおり", "ほど", "まま"], answer: 1, full: "電車は予定どおり、九時に東京駅に着いた。", translationEn: "The train arrived at Tokyo Station at nine, right on schedule.", translationMy: "ရထားက အစီအစဉ်အတိုင်း ကိုးနာရီမှာ တိုကျိုဘူတာ ရောက်တယ်။" },
+      { id: "n3-g-toori-ni-q3", sentence: "地図の（　）に歩いたのに、道に迷ってしまった。", options: ["ほど", "まま", "ため", "とおり"], answer: 3, full: "地図のとおりに歩いたのに、道に迷ってしまった。", translationEn: "I walked exactly as the map showed, but I still got lost.", translationMy: "မြေပုံအတိုင်း လမ်းလျှောက်ခဲ့ပေမဲ့ လမ်းပျောက်သွားတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-toori-ni-s1", my: "လမ်းညွှန်စာအုပ်ထဲက အတိုင်း စက်ကို တပ်ဆင်လိုက်တယ်။", en: "I put the machine together exactly as the manual said.", answer: "説明書のとおりに、機械を組み立てた。", highlight: "説明書のとおりに", alternatives: ["説明書どおりに機械を組み立てた。"], hints: [{ ja: "説明書", reading: "せつめいしょ" }, { ja: "組み立てる", reading: "くみたてる" }] },
+      { id: "n3-g-toori-ni-s2", my: "ထင်ထားတဲ့အတိုင်းပဲ စာမေးပွဲက ခက်တယ်။", en: "Just as I thought, the exam was hard.", answer: "思ったとおり、試験は難しかった。", highlight: "思ったとおり", alternatives: ["思っていたとおり、試験は難しかった。"], hints: [{ ja: "試験", reading: "しけん" }] },
+      { id: "n3-g-toori-ni-s3", my: "ငါ ပြောတဲ့အတိုင်း လိုက်ရေးပါ။", en: "Write it down exactly as I say it.", answer: "私が言うとおりに書いてください。", highlight: "言うとおりに", alternatives: ["私の言うとおりに書いてください。"], hints: [] },
+    ],
+  },
+  {
+    id: "n3-g-mama", level: "N3", week: 3, day: 3,
+    pattern: "〜まま", formation: "V-た / V-ない + まま / N の + まま / い-adj / な-adj な + まま",
+    meaningEn: "as it is; still ~ (unchanged)", meaningMy: "~ထားလျက်၊ ~အတိုင်း (မပြောင်းဘဲ)",
+    explanationEn: "A state stays unchanged while something else happens—often when it would normally change (電気をつけたまま寝た).",
+    explanationMy: "အခြေအနေ တစ်ခု မပြောင်းလဲဘဲ ဆက်ရှိနေစဉ် တခြားတစ်ခု ဖြစ်တာကို ပြပါတယ်။ ပုံမှန်ဆို ပြောင်းသင့်တာ မပြောင်းခဲ့တဲ့အခါ အသုံးများပါတယ် (電気をつけたまま寝た = မီးဖွင့်ထားလျက် အိပ်ပျော်သွားတယ်)။",
+    questions: [
+      { id: "n3-g-mama-q1", sentence: "昨日はテレビをつけた（　）寝てしまった。", options: ["まま", "ほど", "とおり", "ところ"], answer: 0, full: "昨日はテレビをつけたまま寝てしまった。", translationEn: "Last night I fell asleep with the TV on.", translationMy: "မနေ့ညက တီဗီ ဖွင့်ထားလျက်နဲ့ အိပ်ပျော်သွားတယ်။" },
+      { id: "n3-g-mama-q2", sentence: "靴を（　）まま、部屋に入らないでください。", options: ["はく", "はいた", "はかない", "はいて"], answer: 1, full: "靴をはいたまま、部屋に入らないでください。", translationEn: "Please don't come into the room with your shoes on.", translationMy: "ဖိနပ် စီးထားလျက်နဲ့ အခန်းထဲ မဝင်ပါနဲ့။" },
+      { id: "n3-g-mama-q3", sentence: "このりんごは皮の（　）食べられます。", options: ["とおり", "ほど", "ため", "まま"], answer: 3, full: "このりんごは皮のまま食べられます。", translationEn: "You can eat this apple with the skin on.", translationMy: "ဒီပန်းသီးကို အခွံမနွှာဘဲ စားလို့ရတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-mama-s1", my: "ပြတင်းပေါက်ကို ဖွင့်ထားလျက်နဲ့ အပြင်ထွက်သွားမိတယ်။", en: "I went out and left the window open.", answer: "窓を開けたまま出かけてしまった。", highlight: "開けたまま", alternatives: ["窓を開けたまま、出かけてしまいました。"], hints: [{ ja: "窓", reading: "まど" }] },
+      { id: "n3-g-mama-s2", my: "ဒီမြို့လေးက ဆယ်နှစ်ကြာတာတောင် အရင်အတိုင်းပဲ။", en: "Even after ten years, this town is just as it was.", answer: "この町は十年たっても昔のままだ。", highlight: "昔のまま", alternatives: ["十年たっても、この町は昔のままだ。"], hints: [{ ja: "昔", reading: "むかし" }] },
+      { id: "n3-g-mama-s3", my: "ငှားထားတဲ့ စာအုပ်ကို ပြန်မပေးရသေးဘဲ ဒီအတိုင်း ကျန်နေတယ်။", en: "I still haven't returned the book I borrowed.", answer: "借りた本を返さないままになっている。", highlight: "返さないまま", alternatives: ["借りた本を、まだ返さないままだ。"], hints: [{ ja: "返す", reading: "かえす" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D4 ---
+  {
+    id: "n3-g-kke", level: "N3", week: 3, day: 4,
+    pattern: "〜っけ", formation: "Plain form (だ / た) + っけ",
+    meaningEn: "was it ~? (checking something you've forgotten)", meaningMy: "~တုန်း / ~ခဲ့သလား (မေ့နေလို့ ပြန်မေး)",
+    explanationEn: "Casual speech. Used to check something you once knew but can't recall, asking someone else or yourself (会議は何時だっけ？).",
+    explanationMy: "ပြောဆိုစကားမှာ သုံးပါတယ်။ သိခဲ့ဖူးပေမဲ့ မေ့နေတဲ့ အရာကို တခြားသူကို ဖြစ်ဖြစ်၊ ကိုယ့်ကိုယ်ကို ဖြစ်ဖြစ် ပြန်မေးတဲ့အခါ သုံးပါတယ် (会議は何時だっけ？ = အစည်းအဝေးက ဘယ်နှနာရီတုန်း)။",
+    questions: [
+      { id: "n3-g-kke-q1", sentence: "あれ、明日の会議は何時から（　）？", options: ["だっけ", "っぽい", "らしい", "ことか"], answer: 0, full: "あれ、明日の会議は何時からだっけ？", translationEn: "Huh, what time does tomorrow's meeting start again?", translationMy: "ဟင်၊ မနက်ဖြန် အစည်းအဝေးက ဘယ်နှနာရီ စတာတုန်း။" },
+      { id: "n3-g-kke-q2", sentence: "あの人、どこかで（　）っけ？", options: ["会う", "会った", "会おう", "会って"], answer: 1, full: "あの人、どこかで会ったっけ？", translationEn: "Have I met that person somewhere before?", translationMy: "အဲဒီလူကို တစ်နေရာရာမှာ တွေ့ဖူးသလားမသိဘူး။" },
+      { id: "n3-g-kke-q3", sentence: "君の誕生日って、来週（　）っけ？", options: ["な", "の", "だ", "で"], answer: 2, full: "君の誕生日って、来週だっけ？", translationEn: "Your birthday's next week, isn't it?", translationMy: "မင်းမွေးနေ့က နောက်အပတ် မဟုတ်လား။" },
+    ],
+    sakubun: [
+      { id: "n3-g-kke-s1", my: "အဲဒီ ရုပ်ရှင်နာမည်က ဘာတုန်း။", en: "What was the title of that movie again?", answer: "あの映画のタイトル、何だっけ？", highlight: "何だっけ", alternatives: ["あの映画、何という名前だっけ？"], hints: [{ ja: "映画", reading: "えいが" }] },
+      { id: "n3-g-kke-s2", my: "ဒီအကြောင်း မင်းကို ပြောပြပြီးပြီလား။", en: "Did I already tell you about this?", answer: "この話、もう君に話したっけ？", highlight: "話したっけ", alternatives: ["この話って、前に話したっけ？"], hints: [] },
+      { id: "n3-g-kke-s3", my: "ဒီနေ့ အဲဒီဆိုင် ပိတ်ရက်လား။", en: "Is that shop closed today? (I can't remember.)", answer: "今日って、あの店は休みだっけ？", highlight: "休みだっけ", alternatives: ["今日はあの店、休みだっけ？"], hints: [{ ja: "休み", reading: "やすみ" }] },
+    ],
+  },
+  {
+    id: "n3-g-zu-ni", level: "N3", week: 3, day: 4,
+    pattern: "〜ずに", formation: "V-ない stem + ずに（する → せずに）",
+    meaningEn: "without doing ~", meaningMy: "မ~ဘဲ",
+    explanationEn: "A slightly written-style version of 〜ないで: doing something without doing ~. する becomes せずに.",
+    explanationMy: "〜ないで နဲ့ အဓိပ္ပာယ်တူပြီး နည်းနည်း စာဆန်ပါတယ်။ ~ ကို မလုပ်ဘဲ တခြားတစ်ခု လုပ်တာကို ပြပါတယ်။ する ကတော့ せずに ဖြစ်ပါတယ်။",
+    questions: [
+      { id: "n3-g-zu-ni-q1", sentence: "今朝は朝ご飯を食べ（　）、家を出た。", options: ["ずに", "ないに", "なくて", "ぬに"], answer: 0, full: "今朝は朝ご飯を食べずに、家を出た。", translationEn: "This morning I left home without eating breakfast.", translationMy: "ဒီမနက် မနက်စာ မစားဘဲ အိမ်က ထွက်လာခဲ့တယ်။" },
+      { id: "n3-g-zu-ni-q2", sentence: "辞書を（　）ずに、この本が読めるようになりたい。", options: ["使う", "使わ", "使い", "使え"], answer: 1, full: "辞書を使わずに、この本が読めるようになりたい。", translationEn: "I want to be able to read this book without a dictionary.", translationMy: "အဘိဓာန် မသုံးဘဲ ဒီစာအုပ်ကို ဖတ်နိုင်ချင်တယ်။" },
+      { id: "n3-g-zu-ni-q3", sentence: "連絡も（　）ずに、彼は会社を休んだ。", options: ["しない", "し", "さ", "せ"], answer: 3, full: "連絡もせずに、彼は会社を休んだ。", translationEn: "He took the day off work without even letting anyone know.", translationMy: "သူက အကြောင်းတောင် မကြားဘဲ အလုပ်ပျက်ခဲ့တယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-zu-ni-s1", my: "ထီး မယူဘဲ အပြင်ထွက်လို့ မိုးမိသွားတယ်။", en: "I went out without an umbrella and got caught in the rain.", answer: "傘を持たずに出かけて、雨にぬれてしまった。", highlight: "持たずに", alternatives: ["傘を持たずに出かけたので、雨にぬれた。"], hints: [{ ja: "傘", reading: "かさ" }, { ja: "ぬれる", reading: "ぬれる" }] },
+      { id: "n3-g-zu-ni-s2", my: "အဖြေကို မကြည့်ဘဲ ပုစ္ဆာကို ဖြေကြည့်ပါ။", en: "Try solving the problem without looking at the answer.", answer: "答えを見ずに、問題を解いてみてください。", highlight: "見ずに", alternatives: ["答えを見ずに問題を解いてください。"], hints: [{ ja: "解く", reading: "とく" }] },
+      { id: "n3-g-zu-ni-s3", my: "တစ်ညလုံး မအိပ်ဘဲ စာကျက်ခဲ့တယ်။", en: "I studied all night without sleeping.", answer: "一晩中寝ずに勉強した。", highlight: "寝ずに", alternatives: ["一晩中、寝ないで勉強した。"], hints: [{ ja: "一晩中", reading: "ひとばんじゅう" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D5 ---
+  {
+    id: "n3-g-kara-koso", level: "N3", week: 3, day: 5,
+    pattern: "〜からこそ", formation: "Plain form + からこそ",
+    meaningEn: "precisely because ~", meaningMy: "~လို့ပဲ (အဲဒါကြောင့်ပဲ)",
+    explanationEn: "Stresses that this—and nothing else—is the real reason, often a positive or unexpected one (好きだからこそ厳しく言う).",
+    explanationMy: "တကယ့် အကြောင်းရင်းက ဒါပဲ ဆိုပြီး အလေးပေး ပြောတဲ့အခါ သုံးပါတယ်။ အများအားဖြင့် ကောင်းတဲ့ (သို့) မထင်မှတ်ထားတဲ့ အကြောင်းရင်း ဖြစ်ပါတယ် (好きだからこそ厳しく言う = ချစ်လို့ပဲ တင်းတင်းကျပ်ကျပ် ပြောတာ)။",
+    questions: [
+      { id: "n3-g-kara-koso-q1", sentence: "あなたのことを心配している（　）、厳しく言うんです。", options: ["からこそ", "おかげで", "せいで", "ばかりに"], answer: 0, full: "あなたのことを心配しているからこそ、厳しく言うんです。", translationEn: "It's precisely because I worry about you that I'm being strict.", translationMy: "မင်းအတွက် စိတ်ပူလို့ပဲ တင်းတင်းကျပ်ကျပ် ပြောနေတာ။" },
+      { id: "n3-g-kara-koso-q2", sentence: "毎日練習した（　）、優勝できたのだと思う。", options: ["ついでに", "からこそ", "たびに", "うちに"], answer: 1, full: "毎日練習したからこそ、優勝できたのだと思う。", translationEn: "I think we won precisely because we practised every day.", translationMy: "နေ့တိုင်း လေ့ကျင့်ခဲ့လို့ပဲ ဗိုလ်စွဲနိုင်ခဲ့တာလို့ ထင်တယ်။" },
+      { id: "n3-g-kara-koso-q3", sentence: "苦しい時を一緒に乗り越えた（　）、今の私たちがある。", options: ["だけ", "ほど", "さえ", "からこそ"], answer: 3, full: "苦しい時を一緒に乗り越えたからこそ、今の私たちがある。", translationEn: "We are who we are today precisely because we got through the hard times together.", translationMy: "ခက်ခဲတဲ့ အချိန်တွေကို အတူတူ ကျော်ဖြတ်ခဲ့လို့ပဲ ဒီနေ့ ငါတို့ ဒီလို ဖြစ်နေတာ။" },
+    ],
+    sakubun: [
+      { id: "n3-g-kara-koso-s1", my: "ခက်လို့ပဲ စိတ်ဝင်စားဖို့ ကောင်းတာ။", en: "It's interesting precisely because it's difficult.", answer: "難しいからこそ、おもしろいんだ。", highlight: "難しいからこそ", alternatives: ["難しいからこそ面白い。"], hints: [] },
+      { id: "n3-g-kara-koso-s2", my: "မင်းကို ယုံလို့ပဲ ဒီအလုပ်ကို အပ်တာ။", en: "I'm giving you this job precisely because I trust you.", answer: "君を信頼しているからこそ、この仕事を任せるんだ。", highlight: "信頼しているからこそ", alternatives: ["あなたを信じているからこそ、この仕事を頼むのです。"], hints: [{ ja: "信頼", reading: "しんらい" }, { ja: "任せる", reading: "まかせる" }] },
+      { id: "n3-g-kara-koso-s3", my: "အလုပ်များတဲ့ အချိန်မှာပဲ အနားယူဖို့ ပိုအရေးကြီးတယ်။", en: "It's precisely when you're busy that rest matters most.", answer: "忙しい時だからこそ、休むことが大切だ。", highlight: "だからこそ", alternatives: ["忙しいからこそ、休みが大切だ。"], hints: [{ ja: "大切", reading: "たいせつ" }] },
+    ],
+  },
+  {
+    id: "n3-g-ni-kurabete", level: "N3", week: 3, day: 5,
+    pattern: "〜に比べて", formation: "N + に比べて / に比べると",
+    meaningEn: "compared with ~", meaningMy: "~နဲ့ ယှဉ်ရင်",
+    explanationEn: "Compares two things or two points in time (去年に比べて). に比べると is just as common.",
+    explanationMy: "အရာ နှစ်ခု (သို့) အချိန် နှစ်ခုကို နှိုင်းယှဉ်တဲ့အခါ သုံးပါတယ် (去年に比べて = မနှစ်ကနဲ့ ယှဉ်ရင်)။ に比べると လည်း အသုံးများပါတယ်။",
+    questions: [
+      { id: "n3-g-ni-kurabete-q1", sentence: "今年の夏は、去年（　）ずっと暑い。", options: ["に比べて", "について", "によって", "に対して"], answer: 0, full: "今年の夏は、去年に比べてずっと暑い。", translationEn: "This summer is much hotter than last year.", translationMy: "ဒီနှစ် နွေက မနှစ်ကနဲ့ ယှဉ်ရင် အများကြီး ပိုပူတယ်။" },
+      { id: "n3-g-ni-kurabete-q2", sentence: "東京（　）、この町は物価が安い。", options: ["にとって", "に比べると", "のたびに", "のおかげで"], answer: 1, full: "東京に比べると、この町は物価が安い。", translationEn: "Compared with Tokyo, prices in this town are low.", translationMy: "တိုကျိုနဲ့ ယှဉ်ရင် ဒီမြို့က ကုန်ဈေးနှုန်း သက်သာတယ်။" },
+      { id: "n3-g-ni-kurabete-q3", sentence: "兄に（　）、私は背が低い。", options: ["比べる", "比べた", "比べ", "比べて"], answer: 3, full: "兄に比べて、私は背が低い。", translationEn: "Compared with my older brother, I'm short.", translationMy: "အစ်ကိုနဲ့ ယှဉ်ရင် ကျွန်တော်က အရပ်ပုတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-ni-kurabete-s1", my: "အရင်နဲ့ ယှဉ်ရင် ဂျပန်စကား ပြောတာ ပိုကျွမ်းလာပြီ။", en: "Compared with before, I've got better at speaking Japanese.", answer: "前に比べて、日本語を話すのが上手になった。", highlight: "前に比べて", alternatives: ["以前に比べると、日本語が上手に話せるようになった。"], hints: [{ ja: "上手", reading: "じょうず" }] },
+      { id: "n3-g-ni-kurabete-s2", my: "ရန်ကုန်နဲ့ ယှဉ်ရင် တိုကျိုရဲ့ ဆောင်းက အရမ်းအေးတယ်။", en: "Compared with Yangon, winter in Tokyo is very cold.", answer: "ヤンゴンに比べて、東京の冬はとても寒い。", highlight: "ヤンゴンに比べて", alternatives: ["ヤンゴンに比べると、東京の冬はずっと寒い。"], hints: [{ ja: "冬", reading: "ふゆ" }] },
+      { id: "n3-g-ni-kurabete-s3", my: "မနှစ်ကနဲ့ ယှဉ်ရင် ခရီးသွားတွေ နှစ်ဆ များလာတယ်။", en: "Compared with last year, the number of tourists has doubled.", answer: "去年に比べて、観光客が二倍に増えた。", highlight: "去年に比べて", alternatives: ["去年と比べると、観光客が倍になった。"], hints: [{ ja: "観光客", reading: "かんこうきゃく" }, { ja: "二倍", reading: "にばい" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D6 ---
+  {
+    id: "n3-g-furi-o-suru", level: "N3", week: 3, day: 6,
+    pattern: "〜ふりをする", formation: "Plain form / な-adj な / N の + ふりをする",
+    meaningEn: "pretend to ~", meaningMy: "~ချင်ယောင် ဆောင်သည်",
+    explanationEn: "Acting as if something were true when it isn't (寝ているふり, 知らないふり).",
+    explanationMy: "တကယ် မဟုတ်ဘဲ ဟုတ်သလိုလို ဟန်ဆောင်တာကို ပြပါတယ် (寝ているふり = အိပ်ချင်ယောင်ဆောင်တာ၊ 知らないふり = မသိချင်ယောင်ဆောင်တာ)။",
+    questions: [
+      { id: "n3-g-furi-o-suru-q1", sentence: "母に呼ばれたが、寝ている（　）をした。", options: ["ふり", "まま", "ほど", "わけ"], answer: 0, full: "母に呼ばれたが、寝ているふりをした。", translationEn: "My mother called me, but I pretended to be asleep.", translationMy: "အမေက ခေါ်ပေမဲ့ အိပ်နေချင်ယောင် ဆောင်နေလိုက်တယ်။" },
+      { id: "n3-g-furi-o-suru-q2", sentence: "本当は知っているのに、彼は（　）ふりをしている。", options: ["知る", "知らない", "知って", "知らなく"], answer: 1, full: "本当は知っているのに、彼は知らないふりをしている。", translationEn: "He actually knows, but he's pretending not to.", translationMy: "တကယ်တော့ သိရဲ့သားနဲ့ သူက မသိချင်ယောင် ဆောင်နေတယ်။" },
+      { id: "n3-g-furi-o-suru-q3", sentence: "子どもが元気な（　）をしていても、親にはわかる。", options: ["わけ", "まま", "とおり", "ふり"], answer: 3, full: "子どもが元気なふりをしていても、親にはわかる。", translationEn: "Even if a child pretends to be fine, parents can tell.", translationMy: "ကလေးက နေကောင်းချင်ယောင် ဆောင်နေပေမဲ့ မိဘတွေက သိတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-furi-o-suru-s1", my: "သူက ငါ့ကို မမြင်ချင်ယောင် ဆောင်ပြီး ဖြတ်လျှောက်သွားတယ်။", en: "He walked past, pretending not to see me.", answer: "彼は私を見ないふりをして、通り過ぎた。", highlight: "見ないふりをして", alternatives: ["彼は私に気づかないふりをして通り過ぎた。"], hints: [{ ja: "通り過ぎる", reading: "とおりすぎる" }] },
+      { id: "n3-g-furi-o-suru-s2", my: "နားလည်ချင်ယောင် ဆောင်ရင် နောက်မှ ဒုက္ခရောက်လိမ့်မယ်။", en: "If you pretend to understand, you'll be in trouble later.", answer: "わかったふりをすると、あとで困るよ。", highlight: "わかったふりをする", alternatives: ["わかるふりをしたら、後で困りますよ。"], hints: [{ ja: "困る", reading: "こまる" }] },
+      { id: "n3-g-furi-o-suru-s3", my: "ညီမလေးက ဝမ်းနည်းချင်ယောင် ဆောင်ပြီး မုန့်ပူဆာတယ်။", en: "My little sister pretended to be sad and begged for sweets.", answer: "妹は悲しいふりをして、お菓子をねだった。", highlight: "悲しいふりをして", alternatives: ["妹は泣いているふりをして、お菓子をほしがった。"], hints: [{ ja: "お菓子", reading: "おかし" }, { ja: "ねだる", reading: "ねだる" }] },
+    ],
+  },
+  {
+    id: "n3-g-gachi", level: "N3", week: 3, day: 6,
+    pattern: "〜がち", formation: "V-ます stem / N + がち",
+    meaningEn: "tend to ~; prone to ~", meaningMy: "~တတ်သည် (မကောင်းတဲ့ဘက်)",
+    explanationEn: "Something tends to happen, usually something undesirable (忘れがち, 病気がち).",
+    explanationMy: "မလိုလားတဲ့ အရာ ဖြစ်တတ်တာ၊ လုပ်မိတတ်တာကို ပြပါတယ် (忘れがち = မေ့တတ်တယ်၊ 病気がち = ဖျားနာတတ်တယ်)။",
+    questions: [
+      { id: "n3-g-gachi-q1", sentence: "冬は運動不足になり（　）だ。", options: ["っぽい", "らしい", "がち", "ふり"], answer: 2, full: "冬は運動不足になりがちだ。", translationEn: "In winter we tend not to get enough exercise.", translationMy: "ဆောင်းရာသီမှာ လေ့ကျင့်ခန်း မလုံလောက်ဖြစ်တတ်တယ်။" },
+      { id: "n3-g-gachi-q2", sentence: "祖母は最近、病気（　）で、あまり外に出ない。", options: ["ふり", "がち", "まま", "ほど"], answer: 1, full: "祖母は最近、病気がちで、あまり外に出ない。", translationEn: "My grandmother has been sickly lately and rarely goes out.", translationMy: "အဖွားက အခုတလော ဖျားနာတတ်လို့ အပြင် သိပ်မထွက်ဘူး။" },
+      { id: "n3-g-gachi-q3", sentence: "忙しいと、つい食事を（　）がちになる。", options: ["抜く", "抜いて", "抜か", "抜き"], answer: 3, full: "忙しいと、つい食事を抜きがちになる。", translationEn: "When I'm busy, I tend to skip meals.", translationMy: "အလုပ်များရင် ထမင်း မစားဘဲ နေမိတတ်တယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-gachi-s1", my: "ငါက လူတွေရဲ့ နာမည်ကို မေ့တတ်တယ်။", en: "I tend to forget people's names.", answer: "私は人の名前を忘れがちだ。", highlight: "忘れがち", alternatives: ["私は人の名前をつい忘れがちです。"], hints: [{ ja: "忘れる", reading: "わすれる" }] },
+      { id: "n3-g-gachi-s2", my: "မိုးရာသီမှာ ရထားတွေ နောက်ကျတတ်တယ်။", en: "Trains tend to run late in the rainy season.", answer: "梅雨の時期は、電車が遅れがちだ。", highlight: "遅れがち", alternatives: ["雨の季節は電車が遅れがちです。"], hints: [{ ja: "梅雨", reading: "つゆ" }, { ja: "遅れる", reading: "おくれる" }] },
+      { id: "n3-g-gachi-s3", my: "တစ်ယောက်တည်း နေရင် အပြင်မထွက်ဘဲ အိမ်ထဲမှာပဲ အောင်းနေတတ်တယ်။", en: "When you live alone, you tend to stay shut up indoors.", answer: "一人暮らしだと、家にこもりがちになる。", highlight: "こもりがち", alternatives: ["一人で住んでいると、家に閉じこもりがちだ。"], hints: [{ ja: "一人暮らし", reading: "ひとりぐらし" }, { ja: "こもる", reading: "こもる" }] },
     ],
   },
 ];
