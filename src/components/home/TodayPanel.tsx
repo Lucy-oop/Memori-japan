@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { saveCheckpoint } from "@/app/(app)/me/actions";
 import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import type { LevelContent } from "@/content/types";
@@ -15,12 +15,14 @@ import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localDay } from "@/lib/mistakes";
 import { fadeUp, popGroup, softSpring, stagger } from "@/lib/motion";
 import { currentLesson } from "@/lib/plan";
-import { GYM_TRACKS, nextLesson, trackCheckpoint, type GymTrack, type JlptLevel, type Lesson, type LevelPlan } from "@/lib/profile";
+import { GYM_TRACKS, PLAN_DAYS, nextLesson, trackCheckpoint, type GymTrack, type JlptLevel, type Lesson, type LevelPlan } from "@/lib/profile";
 import { loadActiveDays } from "@/lib/progress/activityStore";
 import { archivedIds, getArchiveStore } from "@/lib/progress/archiveStore";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
 import { loadMyWords } from "@/lib/progress/myWordsStore";
 import { getProgressStore } from "@/lib/progress/store";
+import { bestByWeek, getWeekTestStore } from "@/lib/progress/weekTestStore";
+import { PAPER_SIZE } from "@/lib/weekTest";
 import { flashcardSignals } from "@/components/study/useSrsSession";
 import { CheckpointSheet } from "./CheckpointSheet";
 import { Greeting } from "./Greeting";
@@ -152,6 +154,19 @@ export function TodayPanel({
 
   const shared = trackCheckpoint({ ...plan, tracks: undefined }, "goi");
   const next = nextLesson(shared);
+  // Day 7: the hero card becomes that week's test (実戦問題).
+  const testDay = shared.day === PLAN_DAYS;
+  const [testBest, setTestBest] = useState<{ right: number; total: number } | null>(null);
+  useEffect(() => {
+    if (!testDay) return;
+    let cancelled = false;
+    void getWeekTestStore(mode)
+      .list(level)
+      .then((r) => !cancelled && setTestBest(bestByWeek(r).get(shared.week) ?? null));
+    return () => {
+      cancelled = true;
+    };
+  }, [testDay, mode, level, shared.week]);
   const finished = totals.total > 0 && totals.done >= totals.total;
   const nudgeKey = now ? `${localDay(now)}|${level}|${cpLabel(shared)}` : "";
 
@@ -260,12 +275,28 @@ export function TodayPanel({
       </motion.section>
 
       <motion.div variants={fadeUp}>
-        <ContinueCard
-          onClick={() => setScopeFor("all")}
-          finished={finished}
-          title={t(finished ? "home.allDone" : totals.done > 0 ? "home.continue" : "home.start")}
-          subtitle={finished ? t("home.reviewAgain") : t("home.continueSub", { n: totals.minutes })}
-        />
+        {testDay ? (
+          <>
+            <ContinueCard
+              onClick={() => router.push(`/study/test?week=${shared.week}`)}
+              finished={false}
+              title={t("test.homeTitle", { n: shared.week })}
+              subtitle={testBest ? t("test.homeBest", { r: testBest.right, t: testBest.total }) : t("test.homeSub", { n: PAPER_SIZE, m: 5 })}
+            />
+            <button type="button" onClick={() => setScopeFor("all")}
+              className="mx-auto mt-1 flex min-h-11 items-center gap-1 px-3 text-sm font-semibold text-terracotta hover:underline">
+              {t("test.practiseFirst")}
+              <ChevronRight size={16} aria-hidden />
+            </button>
+          </>
+        ) : (
+          <ContinueCard
+            onClick={() => setScopeFor("all")}
+            finished={finished}
+            title={t(finished ? "home.allDone" : totals.done > 0 ? "home.continue" : "home.start")}
+            subtitle={finished ? t("home.reviewAgain") : t("home.continueSub", { n: totals.minutes })}
+          />
+        )}
       </motion.div>
 
       <motion.section variants={fadeUp} className="flex flex-col gap-3" aria-label={t("home.tracks")}>

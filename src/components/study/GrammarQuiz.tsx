@@ -196,16 +196,19 @@ function Sentence({ sentence, fill }: { sentence: string; fill: string | null })
   );
 }
 
-function Choice({
+export function Choice({
   label,
+  lang = "ja",
   n,
   state,
   disabled,
   onClick,
 }: {
   label: string;
+  lang?: string;
   n: number;
-  state: "idle" | "right" | "wrong" | "dim";
+  /** picked = chosen in exam mode (no right/wrong shown yet). */
+  state: "idle" | "right" | "wrong" | "dim" | "picked";
   disabled: boolean;
   onClick: () => void;
 }) {
@@ -214,6 +217,7 @@ function Choice({
     right: "bg-correct-soft text-correct ring-2 ring-correct/60 dark:bg-correct/20 dark:text-[#A3C8AD]",
     wrong: "bg-wrong-soft text-wrong ring-2 ring-wrong/50 dark:bg-wrong/15 dark:text-[#EE9A8C]",
     dim: "border border-[#EBE2D6] bg-surface/70 text-ink-muted opacity-60 dark:border-hairline",
+    picked: "bg-peach/45 text-ink ring-2 ring-terracotta dark:bg-terracotta/15",
   }[state];
   // Right: a soft pop. Your wrong pick: a gentle shake.
   const feedback =
@@ -221,12 +225,15 @@ function Choice({
       ? { scale: [1, 0.96, 1.03, 1], x: 0, transition: { duration: 0.4 } }
       : state === "wrong"
         ? { x: [0, -7, 7, -4, 4, 0], scale: 1, transition: { duration: 0.35 } }
-        : { scale: 1, x: 0 };
+        : state === "picked"
+          ? { scale: [1, 0.97, 1], x: 0, transition: { duration: 0.25 } }
+          : { scale: 1, x: 0 };
   const medallion = {
     idle: "bg-sand text-ink-muted",
     right: "bg-correct text-white",
     wrong: "bg-wrong text-white",
     dim: "bg-sand text-ink-muted",
+    picked: "bg-terracotta text-white",
   }[state];
   return (
     <motion.button
@@ -241,7 +248,7 @@ function Choice({
       <span className={`tabular grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${medallion}`}>
         {state === "right" ? <DrawnCheck /> : state === "wrong" ? <X size={16} strokeWidth={3} aria-hidden /> : n}
       </span>
-      <span lang="ja" className="text-jp flex-1 text-lg">
+      <span lang={lang} className={`flex-1 text-lg ${lang === "ja" ? "text-jp" : ""}`}>
         {label}
       </span>
     </motion.button>

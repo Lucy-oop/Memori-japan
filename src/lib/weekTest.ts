@@ -14,6 +14,8 @@ export const TEST_SECTIONS = ["kanjiRead", "kanjiWrite", "goiMeaning", "goiConte
 export type TestSection = (typeof TEST_SECTIONS)[number];
 
 export const SECTION_SIZES: Record<TestSection, number> = { kanjiRead: 4, kanjiWrite: 2, goiMeaning: 3, goiContext: 3, grammar: 6 };
+/** Questions on a full paper (18). */
+export const PAPER_SIZE = Object.values(SECTION_SIZES).reduce((a, b) => a + b, 0);
 export const SECTION_TRACK: Record<TestSection, GymTrack> = {
   kanjiRead: "kanji",
   kanjiWrite: "kanji",

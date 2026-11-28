@@ -6,13 +6,14 @@ import { X } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { softSpring } from "@/lib/motion";
 
-export type StudyTrack = "kanji" | "goi" | "grammar" | "sakubun";
+export type StudyTrack = "kanji" | "goi" | "grammar" | "sakubun" | "test";
 
-const TRACKS: Record<StudyTrack, { glyph: string; color: string; label: "track.kanji" | "track.goi" | "track.grammar" | "track.sakubun" }> = {
+const TRACKS: Record<StudyTrack, { glyph: string; color: string; label: "track.kanji" | "track.goi" | "track.grammar" | "track.sakubun" | "track.test" }> = {
   kanji: { glyph: "漢", color: "text-kanji", label: "track.kanji" },
   goi: { glyph: "語", color: "text-goi", label: "track.goi" },
   grammar: { glyph: "文", color: "text-grammar dark:text-[#9DB0C6]", label: "track.grammar" },
   sakubun: { glyph: "作", color: "text-grammar dark:text-[#9DB0C6]", label: "track.sakubun" },
+  test: { glyph: "試", color: "text-terracotta", label: "track.test" },
 };
 
 /** Full-height study screen: close button, track name + level, count, progress bar. */

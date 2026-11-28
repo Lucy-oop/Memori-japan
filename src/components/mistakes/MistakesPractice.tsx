@@ -34,8 +34,14 @@ const SESSIONS: Record<PracticeKind, (p: SessionProps) => React.ReactNode> = {
 export function MistakesPractice({
   track,
   includeToday,
+  only,
   ...base
-}: Omit<SessionProps, "fixedIds" | "onDone" | "badge" | "closeHref"> & { track: "all" | MistakeTrack; includeToday: boolean }) {
+}: Omit<SessionProps, "fixedIds" | "onDone" | "badge" | "closeHref"> & {
+  track: "all" | MistakeTrack;
+  includeToday: boolean;
+  /** Just these item ids (e.g. a Day 7 test's misses). */
+  only?: string[];
+}) {
   const { t } = useLocale();
   const [groups, setGroups] = useState<{ kind: PracticeKind; ids: string[] }[] | null>(null);
   const [step, setStep] = useState(0);
@@ -54,13 +60,14 @@ export function MistakesPractice({
       ]);
       if (cancelled) return;
       const entries = buildMistakes({ contents, kanji, goi, grammar, now: new Date(), archived: new Set(archivedList.map((a) => archiveKey(a.track, a.cardId))) }).filter(
-        (e) => (track === "all" || e.track === track) && (includeToday || e.ready),
+        (e) => (track === "all" || e.track === track) && (includeToday || e.ready) && (!only || only.includes(e.id)),
       );
       setGroups(practiceGroups(entries));
     })();
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `only` comes from the URL; the page remounts on change.
   }, [base.mode, track, includeToday]);
 
   const onDone = useCallback((r: Tally) => {
