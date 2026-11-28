@@ -1,4 +1,4 @@
-// N3 grammar, weeks 1–3 (days 1–6; day 7 is review). Original sentences.
+// N3 grammar, weeks 1–4 (days 1–6; day 7 is review). Original sentences.
 // Burmese text is a draft until reviewed by a native speaker.
 
 import type { GrammarPattern } from "../types";
@@ -632,6 +632,216 @@ export const N3_GRAMMAR: GrammarPattern[] = [
       { id: "n3-g-gachi-s1", my: "ငါက လူတွေရဲ့ နာမည်ကို မေ့တတ်တယ်။", en: "I tend to forget people's names.", answer: "私は人の名前を忘れがちだ。", highlight: "忘れがち", alternatives: ["私は人の名前をつい忘れがちです。"], hints: [{ ja: "忘れる", reading: "わすれる" }] },
       { id: "n3-g-gachi-s2", my: "မိုးရာသီမှာ ရထားတွေ နောက်ကျတတ်တယ်။", en: "Trains tend to run late in the rainy season.", answer: "梅雨の時期は、電車が遅れがちだ。", highlight: "遅れがち", alternatives: ["雨の季節は電車が遅れがちです。"], hints: [{ ja: "梅雨", reading: "つゆ" }, { ja: "遅れる", reading: "おくれる" }] },
       { id: "n3-g-gachi-s3", my: "တစ်ယောက်တည်း နေရင် အပြင်မထွက်ဘဲ အိမ်ထဲမှာပဲ အောင်းနေတတ်တယ်။", en: "When you live alone, you tend to stay shut up indoors.", answer: "一人暮らしだと、家にこもりがちになる。", highlight: "こもりがち", alternatives: ["一人で住んでいると、家に閉じこもりがちだ。"], hints: [{ ja: "一人暮らし", reading: "ひとりぐらし" }, { ja: "こもる", reading: "こもる" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D1 ---
+  {
+    id: "n3-g-you-ni-naru", level: "N3", week: 4, day: 1,
+    pattern: "〜ようになる", formation: "V-る (potential) + ようになる",
+    meaningEn: "come to ~; become able to ~", meaningMy: "~လာသည် / ~နိုင်လာသည်",
+    explanationEn: "Describes a change in ability or habit over time. With the potential form it means you can now do something (泳げるようになった); with a plain verb, a new habit (早く起きるようになった).",
+    explanationMy: "အချိန်ကြာလာတာနဲ့ စွမ်းရည် (သို့) အလေ့အထ ပြောင်းလဲလာတာကို ပြပါတယ်။ ဖြစ်နိုင်ခြေပုံစံနဲ့ဆိုရင် အခု လုပ်နိုင်လာပြီ (泳げるようになった = ရေကူးတတ်လာပြီ)၊ ရိုးရိုးကြိယာနဲ့ဆိုရင် အလေ့အထသစ် (早く起きるようになった = စောစော ထလာတယ်) ဖြစ်ပါတယ်။",
+    questions: [
+      { id: "n3-g-you-ni-naru-q1", sentence: "練習して、やっと自転車に（　）ようになった。", options: ["乗る", "乗れる", "乗れ", "乗った"], answer: 1, full: "練習して、やっと自転車に乗れるようになった。", translationEn: "After practising, I can finally ride a bike.", translationMy: "လေ့ကျင့်ပြီးတော့ နောက်ဆုံးမှာ စက်ဘီး စီးတတ်လာတယ်။" },
+      { id: "n3-g-you-ni-naru-q2", sentence: "日本に来てから、毎朝ご飯を作る（　）。", options: ["ようになった", "ことになった", "ようにした", "わけだ"], answer: 0, full: "日本に来てから、毎朝ご飯を作るようになった。", translationEn: "Since coming to Japan, I've started cooking every morning.", translationMy: "ဂျပန်ရောက်ပြီးကတည်းက မနက်တိုင်း ထမင်းချက်လာတယ်။" },
+      { id: "n3-g-you-ni-naru-q3", sentence: "眼鏡をかけたら、黒板の字がよく見える（　）。", options: ["ことにした", "ことはない", "はずがない", "ようになった"], answer: 3, full: "眼鏡をかけたら、黒板の字がよく見えるようになった。", translationEn: "Once I started wearing glasses, I could see the board clearly.", translationMy: "မျက်မှန် တပ်လိုက်တော့ ကျောက်သင်ပုန်းပေါ်က စာကို ကောင်းကောင်း မြင်လာတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-you-ni-naru-s1", my: "ဂျပန်သတင်းကို နားလည်လာပြီ။", en: "I can understand the Japanese news now.", answer: "日本語のニュースがわかるようになった。", highlight: "わかるようになった", alternatives: ["日本のニュースが理解できるようになった。"], hints: [] },
+      { id: "n3-g-you-ni-naru-s2", my: "ကလေးက တစ်ယောက်တည်း အဝတ် ဝတ်တတ်လာပြီ။", en: "My child can now get dressed by herself.", answer: "子どもが一人で服を着られるようになった。", highlight: "着られるようになった", alternatives: ["子どもは一人で服が着られるようになった。"], hints: [{ ja: "着る", reading: "きる" }] },
+      { id: "n3-g-you-ni-naru-s3", my: "အလုပ်ပြောင်းပြီးကတည်းက စောစော အိပ်ရာထလာတယ်။", en: "Since changing jobs, I've started getting up early.", answer: "仕事を変えてから、早く起きるようになった。", highlight: "起きるようになった", alternatives: ["転職してから、朝早く起きるようになった。"], hints: [{ ja: "起きる", reading: "おきる" }] },
+    ],
+  },
+  {
+    id: "n3-g-koto-ni-shite-iru", level: "N3", week: 4, day: 1,
+    pattern: "〜ことにしている／〜ないことにしている", formation: "V-る + ことにしている / V-ない + ことにしている",
+    meaningEn: "make it a rule to ~ / not to ~", meaningMy: "~ရန် စည်းကမ်းထားသည် / မ~ရန် စည်းကမ်းထားသည်",
+    explanationEn: "A personal rule or habit you decided on yourself and keep. V-る: a rule to do something (毎朝走ることにしている). V-ない: a rule not to (夜は食べないことにしている).",
+    explanationMy: "ကိုယ်တိုင် ဆုံးဖြတ်ပြီး လိုက်နာနေတဲ့ ကိုယ်ပိုင်စည်းကမ်း၊ အလေ့အထကို ပြပါတယ်။ V-る ဆိုရင် လုပ်ဖို့ (毎朝走ることにしている = မနက်တိုင်း ပြေးဖို့ စည်းကမ်းထားတယ်)၊ V-ない ဆိုရင် မလုပ်ဖို့ (夜は食べないことにしている = ညဘက် မစားဖို့ စည်းကမ်းထားတယ်) ဖြစ်ပါတယ်။",
+    questions: [
+      { id: "n3-g-koto-ni-shite-iru-q1", sentence: "健康のために、毎日一時間歩く（　）。", options: ["ことにしている", "ようになる", "はずだ", "ばかりだ"], answer: 0, full: "健康のために、毎日一時間歩くことにしている。", translationEn: "For my health, I make a point of walking for an hour every day.", translationMy: "ကျန်းမာရေးအတွက် နေ့တိုင်း တစ်နာရီ လမ်းလျှောက်ဖို့ စည်းကမ်းထားတယ်။" },
+      { id: "n3-g-koto-ni-shite-iru-q2", sentence: "寝る前は、スマホを（　）ことにしている。", options: ["見る", "見ない", "見た", "見て"], answer: 1, full: "寝る前は、スマホを見ないことにしている。", translationEn: "I make a rule of not looking at my phone before bed.", translationMy: "အိပ်ရာမဝင်ခင် ဖုန်း မကြည့်ဖို့ စည်းကမ်းထားတယ်။" },
+      { id: "n3-g-koto-ni-shite-iru-q3", sentence: "給料をもらったら、半分は貯金する（　）している。", options: ["ところに", "ばかり", "ことに", "わけに"], answer: 2, full: "給料をもらったら、半分は貯金することにしている。", translationEn: "When I get paid, I always put half into savings.", translationMy: "လစာ ရရင် တစ်ဝက်ကို စုထားဖို့ စည်းကမ်းထားတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-koto-ni-shite-iru-s1", my: "ညနေ ခြောက်နာရီနောက်ပိုင်း ကော်ဖီ မသောက်ဖို့ စည်းကမ်းထားတယ်။", en: "I make it a rule not to drink coffee after 6 p.m.", answer: "夕方六時以降は、コーヒーを飲まないことにしている。", highlight: "飲まないことにしている", alternatives: ["夕方六時を過ぎたら、コーヒーは飲まないことにしている。"], hints: [{ ja: "以降", reading: "いこう" }] },
+      { id: "n3-g-koto-ni-shite-iru-s2", my: "တနင်္ဂနွေနေ့တိုင်း မိဘတွေဆီ ဖုန်းဆက်ဖို့ စည်းကမ်းထားတယ်။", en: "I make a point of calling my parents every Sunday.", answer: "毎週日曜日に、両親に電話することにしている。", highlight: "電話することにしている", alternatives: ["日曜日には必ず両親に電話をすることにしている。"], hints: [{ ja: "両親", reading: "りょうしん" }] },
+      { id: "n3-g-koto-ni-shite-iru-s3", my: "အစည်းအဝေးကို ငါးမိနစ် စောရောက်ဖို့ စည်းကမ်းထားတယ်။", en: "I make a rule of arriving at meetings five minutes early.", answer: "会議には五分前に着くことにしている。", highlight: "着くことにしている", alternatives: ["会議には必ず五分前に行くことにしている。"], hints: [{ ja: "会議", reading: "かいぎ" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D2 ---
+  {
+    id: "n3-g-beki-da", level: "N3", week: 4, day: 2,
+    pattern: "〜べきだ／〜べきではない", formation: "V-る + べきだ / べきではない（する → すべき）",
+    meaningEn: "should ~ / should not ~", meaningMy: "~သင့်သည် / မ~သင့်ပါ",
+    explanationEn: "A strong opinion about what is right. べきだ: you should (約束は守るべきだ). べきではない: you shouldn't (嘘をつくべきではない). する often becomes すべき.",
+    explanationMy: "မှန်ကန်တာ ဘာလဲဆိုတဲ့ ပြင်းပြင်းထန်ထန် အမြင်ကို ပြပါတယ်။ べきだ ဆိုရင် လုပ်သင့်တယ် (約束は守るべきだ = ကတိကို တည်သင့်တယ်)၊ べきではない ဆိုရင် မလုပ်သင့်ဘူး (嘘をつくべきではない = လိမ်မပြောသင့်ဘူး)။ する က すべき ဖြစ်လေ့ရှိပါတယ်။",
+    questions: [
+      { id: "n3-g-beki-da-q1", sentence: "約束は、守る（　）だ。", options: ["べき", "はず", "わけ", "ため"], answer: 0, full: "約束は、守るべきだ。", translationEn: "You should keep your promises.", translationMy: "ကတိကို တည်သင့်တယ်။" },
+      { id: "n3-g-beki-da-q2", sentence: "人の悪口は、言う（　）ではない。", options: ["ほど", "べき", "はず", "ため"], answer: 1, full: "人の悪口は、言うべきではない。", translationEn: "You shouldn't speak ill of others.", translationMy: "သူများကို အတင်း မပြောသင့်ဘူး။" },
+      { id: "n3-g-beki-da-q3", sentence: "わからないことは、先生に質問（　）だ。", options: ["しべき", "さべき", "せべき", "すべき"], answer: 3, full: "わからないことは、先生に質問すべきだ。", translationEn: "If there's something you don't understand, you should ask the teacher.", translationMy: "နားမလည်တာရှိရင် ဆရာ့ကို မေးသင့်တယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-beki-da-s1", my: "အရေးကြီးတဲ့ ကိစ္စကို စောစော ပြောသင့်တယ်။", en: "You should say important things early.", answer: "大事なことは、早めに言うべきだ。", highlight: "言うべきだ", alternatives: ["大切なことは早く伝えるべきだ。"], hints: [{ ja: "早めに", reading: "はやめに" }] },
+      { id: "n3-g-beki-da-s2", my: "ကလေးတွေရှေ့မှာ ဆေးလိပ် မသောက်သင့်ဘူး။", en: "You shouldn't smoke in front of children.", answer: "子どもの前で、たばこを吸うべきではない。", highlight: "吸うべきではない", alternatives: ["子どもの前では、たばこを吸うべきじゃない。"], hints: [{ ja: "吸う", reading: "すう" }] },
+      { id: "n3-g-beki-da-s3", my: "အမှားလုပ်မိရင် ချက်ချင်း တောင်းပန်သင့်တယ်။", en: "If you make a mistake, you should apologize right away.", answer: "間違えたら、すぐに謝るべきだ。", highlight: "謝るべきだ", alternatives: ["ミスをしたら、すぐ謝るべきだ。"], hints: [{ ja: "謝る", reading: "あやまる" }] },
+    ],
+  },
+  {
+    id: "n3-g-nai-koto-wa-nai", level: "N3", week: 4, day: 2,
+    pattern: "〜ないことはない", formation: "V-ない / い-adj-くない + ことはない",
+    meaningEn: "it's not that ~ not (it's possible, but…)", meaningMy: "မ~သည်တော့ မဟုတ်ပါ",
+    explanationEn: "A double negative that means 'it is possible, but…'—a cautious, half-hearted yes (食べられないことはないが…). Don't confuse it with 〜ことはない (no need to).",
+    explanationMy: "အငြင်းနှစ်ထပ်ဖြစ်လို့ 'ဖြစ်တော့ ဖြစ်နိုင်ပါတယ်၊ ဒါပေမဲ့…' ဆိုတဲ့ သိပ်မပြတ်သားတဲ့ ဝန်ခံချက်ပါ (食べられないことはないが… = မစားနိုင်တာတော့ မဟုတ်ပေမဲ့…)။ 〜ことはない (လုပ်စရာ မလိုဘူး) နဲ့ မရောပါနဲ့။",
+    questions: [
+      { id: "n3-g-nai-koto-wa-nai-q1", sentence: "納豆は食べられない（　）が、あまり好きではない。", options: ["ことはない", "わけだ", "はずだ", "ようになる"], answer: 0, full: "納豆は食べられないことはないが、あまり好きではない。", translationEn: "It's not that I can't eat natto, but I don't really like it.", translationMy: "နတ်တိုကို မစားနိုင်တာတော့ မဟုတ်ပေမဲ့ သိပ်မကြိုက်ဘူး။" },
+      { id: "n3-g-nai-koto-wa-nai-q2", sentence: "急げば、間に合わない（　）。", options: ["ことにする", "ことはない", "ばかりだ", "ところだ"], answer: 1, full: "急げば、間に合わないことはない。", translationEn: "If we hurry, it's not impossible to make it in time.", translationMy: "အမြန်သွားရင် မမီမှာတော့ မဟုတ်ဘူး။" },
+      { id: "n3-g-nai-koto-wa-nai-q3", sentence: "この料理、（　）ことはないけど、ちょっと辛すぎる。", options: ["おいしい", "おいしくて", "おいしかった", "おいしくない"], answer: 3, full: "この料理、おいしくないことはないけど、ちょっと辛すぎる。", translationEn: "It's not that this dish isn't tasty, but it's a bit too spicy.", translationMy: "ဒီဟင်း မကောင်းတာတော့ မဟုတ်ပေမဲ့ နည်းနည်း စပ်လွန်းတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-nai-koto-wa-nai-s1", my: "ဂျပန်စာ မဖတ်နိုင်တာတော့ မဟုတ်ဘူး၊ ဒါပေမဲ့ အချိန်ကြာတယ်။", en: "It's not that I can't read Japanese, but it takes me a while.", answer: "日本語が読めないことはないが、時間がかかる。", highlight: "読めないことはない", alternatives: ["日本語は読めないことはないけど、時間がかかる。"], hints: [{ ja: "時間", reading: "じかん" }] },
+      { id: "n3-g-nai-koto-wa-nai-s2", my: "ပြေးရင် ရထား မမီမှာတော့ မဟုတ်ဘူး။", en: "If you run, it's not that you can't catch the train.", answer: "走れば、電車に間に合わないことはない。", highlight: "間に合わないことはない", alternatives: ["走れば電車に間に合わないこともない。"], hints: [{ ja: "間に合う", reading: "まにあう" }] },
+      { id: "n3-g-nai-koto-wa-nai-s3", my: "ဒီဖိနပ် မလိုက်ဖက်တာတော့ မဟုတ်ဘူး၊ နည်းနည်း ကျပ်တယ်။", en: "It's not that these shoes don't suit you; they're just a bit tight.", answer: "この靴は似合わないことはないけど、少しきつい。", highlight: "似合わないことはない", alternatives: ["この靴、似合わないことはないが、ちょっときつい。"], hints: [{ ja: "似合う", reading: "にあう" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D3 ---
+  {
+    id: "n3-g-to-shite", level: "N3", week: 4, day: 3,
+    pattern: "〜として", formation: "N + として",
+    meaningEn: "as ~ (in the role of)", meaningMy: "~အနေဖြင့်",
+    explanationEn: "Gives the role, position or purpose something has (通訳として, 学校として使われる).",
+    explanationMy: "တစ်ခုခုရဲ့ အခန်းကဏ္ဍ၊ ရာထူး၊ ရည်ရွယ်ချက်ကို ပြပါတယ် (通訳として = စကားပြန်အနေနဲ့)။",
+    questions: [
+      { id: "n3-g-to-shite-q1", sentence: "彼は通訳（　）、会議に参加した。", options: ["として", "にとって", "について", "によって"], answer: 0, full: "彼は通訳として、会議に参加した。", translationEn: "He took part in the meeting as an interpreter.", translationMy: "သူက စကားပြန်အနေနဲ့ အစည်းအဝေးမှာ ပါဝင်ခဲ့တယ်။" },
+      { id: "n3-g-to-shite-q2", sentence: "この建物は、昔は学校（　）使われていた。", options: ["にとって", "として", "に対して", "について"], answer: 1, full: "この建物は、昔は学校として使われていた。", translationEn: "This building used to be used as a school.", translationMy: "ဒီအဆောက်အအုံကို အရင်က ကျောင်းအနေနဲ့ သုံးခဲ့တယ်။" },
+      { id: "n3-g-to-shite-q3", sentence: "留学生（　）、自分の国の文化を紹介したい。", options: ["に比べて", "によって", "のたびに", "として"], answer: 3, full: "留学生として、自分の国の文化を紹介したい。", translationEn: "As an international student, I want to introduce my own country's culture.", translationMy: "နိုင်ငံခြားကျောင်းသား တစ်ယောက်အနေနဲ့ ကိုယ့်နိုင်ငံရဲ့ ယဉ်ကျေးမှုကို မိတ်ဆက်ပေးချင်တယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-to-shite-s1", my: "အစ်ကိုက ဆရာဝန်အနေနဲ့ ဆေးရုံမှာ အလုပ်လုပ်တယ်။", en: "My older brother works at a hospital as a doctor.", answer: "兄は医者として病院で働いている。", highlight: "医者として", alternatives: ["兄は医師として病院に勤めている。"], hints: [{ ja: "医者", reading: "いしゃ" }] },
+      { id: "n3-g-to-shite-s2", my: "ဒါကို လက်ဆောင်အနေနဲ့ ထုပ်ပေးပါ။", en: "Please wrap this as a gift.", answer: "これをプレゼントとして包んでください。", highlight: "プレゼントとして", alternatives: ["これを贈り物として包んでください。"], hints: [{ ja: "包む", reading: "つつむ" }] },
+      { id: "n3-g-to-shite-s3", my: "မိဘတစ်ယောက်အနေနဲ့ ကလေးရဲ့ ကျန်းမာရေးကို စိတ်ပူတယ်။", en: "As a parent, I worry about my child's health.", answer: "親として、子どもの健康が心配だ。", highlight: "親として", alternatives: ["親として、子どもの健康を心配している。"], hints: [{ ja: "健康", reading: "けんこう" }] },
+    ],
+  },
+  {
+    id: "n3-g-to-tomo-ni", level: "N3", week: 4, day: 3,
+    pattern: "〜とともに", formation: "N / V-る + とともに",
+    meaningEn: "together with ~; as ~ (changes along with)", meaningMy: "~နှင့်အတူ / ~နှင့်အမျှ",
+    explanationEn: "Two uses: together with someone or something (家族とともに), and one change happening along with another (時代とともに変わる). A little formal.",
+    explanationMy: "အသုံး နှစ်မျိုး ရှိပါတယ်။ တစ်ယောက်ယောက် (သို့) တစ်ခုခုနဲ့ အတူ (家族とともに = မိသားစုနဲ့အတူ)၊ တစ်ခု ပြောင်းလာတာနဲ့အမျှ နောက်တစ်ခုလည်း ပြောင်းတာ (時代とともに = ခေတ်နဲ့အတူ) ဖြစ်ပါတယ်။ နည်းနည်း တရားဝင်ဆန်ပါတယ်။",
+    questions: [
+      { id: "n3-g-to-tomo-ni-q1", sentence: "家族（　）、新しい年を迎えた。", options: ["とともに", "として", "に対して", "について"], answer: 0, full: "家族とともに、新しい年を迎えた。", translationEn: "I welcomed the new year with my family.", translationMy: "မိသားစုနဲ့အတူ နှစ်သစ်ကို ကြိုဆိုခဲ့တယ်။" },
+      { id: "n3-g-to-tomo-ni-q2", sentence: "時代（　）、人々の生活も変わってきた。", options: ["にとって", "とともに", "のおかげで", "について"], answer: 1, full: "時代とともに、人々の生活も変わってきた。", translationEn: "People's lives have changed along with the times.", translationMy: "ခေတ်နဲ့အတူ လူတွေရဲ့ နေထိုင်ပုံလည်း ပြောင်းလာတယ်။" },
+      { id: "n3-g-to-tomo-ni-q3", sentence: "年を取る（　）、体力が落ちてきた。", options: ["として", "ために", "ついでに", "とともに"], answer: 3, full: "年を取るとともに、体力が落ちてきた。", translationEn: "As I've got older, my stamina has dropped.", translationMy: "အသက်ကြီးလာတာနဲ့အမျှ ခွန်အား ကျလာတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-to-tomo-ni-s1", my: "သူငယ်ချင်းတွေနဲ့အတူ ဒီကုမ္ပဏီကို တည်ထောင်ခဲ့တယ်။", en: "I started this company together with friends.", answer: "友人とともに、この会社を作った。", highlight: "友人とともに", alternatives: ["友達とともにこの会社を始めた。"], hints: [{ ja: "友人", reading: "ゆうじん" }] },
+      { id: "n3-g-to-tomo-ni-s2", my: "စက်မှုလုပ်ငန်း ဖွံ့ဖြိုးလာတာနဲ့အတူ ပတ်ဝန်းကျင် ပြဿနာတွေ များလာတယ်။", en: "Along with industrial development, environmental problems have grown.", answer: "産業の発展とともに、環境問題が増えた。", highlight: "発展とともに", alternatives: ["産業が発展するとともに、環境の問題も増えた。"], hints: [{ ja: "産業", reading: "さんぎょう" }, { ja: "発展", reading: "はってん" }] },
+      { id: "n3-g-to-tomo-ni-s3", my: "ဆောင်းရာသီ နီးလာတာနဲ့အမျှ ညတွေ ရှည်လာတယ်။", en: "As winter approaches, the nights get longer.", answer: "冬が近づくとともに、夜が長くなる。", highlight: "近づくとともに", alternatives: ["冬が近づくとともに、夜が長くなってきた。"], hints: [{ ja: "近づく", reading: "ちかづく" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D4 ---
+  {
+    id: "n3-g-ippou-da", level: "N3", week: 4, day: 4,
+    pattern: "〜一方だ", formation: "V-る + 一方だ",
+    meaningEn: "keep ~ing (more and more)", meaningMy: "~သထက် ~လာသည်",
+    explanationEn: "A change keeps going in one direction and doesn't stop—usually a bad one (増える一方だ, 悪くなる一方だ).",
+    explanationMy: "ပြောင်းလဲမှုတစ်ခုက တစ်ဖက်တည်းကို ဆက်တိုက် ဖြစ်နေတာကို ပြပါတယ်။ များသောအားဖြင့် မကောင်းတဲ့ဘက် ဖြစ်ပါတယ် (増える一方だ = များသထက် များလာတယ်)။",
+    questions: [
+      { id: "n3-g-ippou-da-q1", sentence: "ごみの量は、増える（　）だ。", options: ["一方", "まま", "ふり", "とおり"], answer: 0, full: "ごみの量は、増える一方だ。", translationEn: "The amount of garbage just keeps increasing.", translationMy: "အမှိုက်ပမာဏက များသထက် များလာနေတယ်။" },
+      { id: "n3-g-ippou-da-q2", sentence: "彼の病気は、悪く（　）一方だ。", options: ["なった", "なる", "なって", "なり"], answer: 1, full: "彼の病気は、悪くなる一方だ。", translationEn: "His illness just keeps getting worse.", translationMy: "သူ့ရောဂါက ဆိုးသထက် ဆိုးလာနေတယ်။" },
+      { id: "n3-g-ippou-da-q3", sentence: "若者が都会へ出ていくので、この町の人口は減る（　）。", options: ["ことにする", "ようにする", "ふりをする", "一方だ"], answer: 3, full: "若者が都会へ出ていくので、この町の人口は減る一方だ。", translationEn: "Young people keep leaving for the cities, so this town's population keeps shrinking.", translationMy: "လူငယ်တွေ မြို့ကြီးတွေကို ထွက်သွားကြလို့ ဒီမြို့ရဲ့ လူဦးရေ လျော့သထက် လျော့လာနေတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-ippou-da-s1", my: "အခုတလော ကုန်ဈေးနှုန်းတွေ တက်သထက် တက်လာနေတယ်။", en: "Lately, prices just keep going up.", answer: "最近、物価は上がる一方だ。", highlight: "上がる一方だ", alternatives: ["このごろ、物価が上がる一方だ。"], hints: [{ ja: "物価", reading: "ぶっか" }] },
+      { id: "n3-g-ippou-da-s2", my: "အလုပ်တွေ များသထက် များလာနေတယ်။", en: "My work just keeps piling up.", answer: "仕事は増える一方だ。", highlight: "増える一方だ", alternatives: ["仕事が増える一方で、困っている。"], hints: [] },
+      { id: "n3-g-ippou-da-s3", my: "မိုးမရွာလို့ မြစ်ရေက ကျသထက် ကျလာနေတယ်။", en: "With no rain, the river keeps getting lower.", answer: "雨が降らないので、川の水は減る一方だ。", highlight: "減る一方だ", alternatives: ["雨が降らなくて、川の水が減る一方だ。"], hints: [{ ja: "減る", reading: "へる" }] },
+    ],
+  },
+  {
+    id: "n3-g-ni-tsurete", level: "N3", week: 4, day: 4,
+    pattern: "〜につれて", formation: "V-る / N + につれて",
+    meaningEn: "as ~ (one change brings another)", meaningMy: "~လာသည်နှင့်အမျှ",
+    explanationEn: "As one thing changes gradually, another changes with it (山を登るにつれて寒くなる).",
+    explanationMy: "တစ်ခုခု တဖြည်းဖြည်း ပြောင်းလာတာနဲ့အမျှ နောက်တစ်ခုလည်း လိုက်ပြောင်းတာကို ပြပါတယ် (山を登るにつれて = တောင်တက်လာတာနဲ့အမျှ)။",
+    questions: [
+      { id: "n3-g-ni-tsurete-q1", sentence: "山を登るに（　）、気温が下がってきた。", options: ["つれて", "ついて", "とって", "よって"], answer: 0, full: "山を登るにつれて、気温が下がってきた。", translationEn: "As we climbed the mountain, the temperature dropped.", translationMy: "တောင်တက်လာတာနဲ့အမျှ အပူချိန် ကျလာတယ်။" },
+      { id: "n3-g-ni-tsurete-q2", sentence: "日本の生活に慣れる（　）、友達も増えた。", options: ["たびに", "につれて", "ついでに", "最中に"], answer: 1, full: "日本の生活に慣れるにつれて、友達も増えた。", translationEn: "As I got used to life in Japan, I made more friends.", translationMy: "ဂျပန်ဘဝနဲ့ ယဉ်ပါးလာတာနဲ့အမျှ သူငယ်ချင်းတွေလည်း များလာတယ်။" },
+      { id: "n3-g-ni-tsurete-q3", sentence: "時間がたつ（　）、悲しみも少しずつ消えていった。", options: ["ばかりに", "からこそ", "ように", "につれて"], answer: 3, full: "時間がたつにつれて、悲しみも少しずつ消えていった。", translationEn: "As time passed, the sadness slowly faded.", translationMy: "အချိန်ကြာလာတာနဲ့အမျှ ဝမ်းနည်းမှုလည်း တဖြည်းဖြည်း ပျောက်သွားတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-ni-tsurete-s1", my: "အသက်ကြီးလာတာနဲ့အမျှ အိပ်ချိန် တိုလာတယ်။", en: "As you get older, you sleep less.", answer: "年を取るにつれて、睡眠時間が短くなる。", highlight: "年を取るにつれて", alternatives: ["年をとるにつれて、寝る時間が短くなった。"], hints: [{ ja: "睡眠", reading: "すいみん" }] },
+      { id: "n3-g-ni-tsurete-s2", my: "ပွဲတော် နီးလာတာနဲ့အမျှ မြို့က စည်ကားလာတယ်။", en: "As the festival approaches, the town gets livelier.", answer: "祭りが近づくにつれて、町がにぎやかになる。", highlight: "近づくにつれて", alternatives: ["お祭りが近づくにつれて、町がにぎやかになってきた。"], hints: [{ ja: "祭り", reading: "まつり" }] },
+      { id: "n3-g-ni-tsurete-s3", my: "ဂျပန်စာ တိုးတက်လာတာနဲ့အမျှ အလုပ်က ပိုပျော်စရာ ကောင်းလာတယ်။", en: "As my Japanese improved, work became more fun.", answer: "日本語が上達するにつれて、仕事が楽しくなった。", highlight: "上達するにつれて", alternatives: ["日本語が上手になるにつれて、仕事がもっと楽しくなった。"], hints: [{ ja: "上達", reading: "じょうたつ" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D5 ---
+  {
+    id: "n3-g-ta-bakari", level: "N3", week: 4, day: 5,
+    pattern: "〜たばかり", formation: "V-た + ばかり",
+    meaningEn: "have just ~", meaningMy: "~ခဲ့သည်မှာ မကြာသေး",
+    explanationEn: "Something happened only a short time ago—in the speaker's feeling, so it can be days or weeks (先月入社したばかり). 〜たところ (Week 1) is the exact moment right after.",
+    explanationMy: "ဖြစ်ခဲ့တာ မကြာသေးဘူးလို့ ပြောသူက ခံစားရတာကို ပြပါတယ်။ ရက်တွေ၊ အပတ်တွေ ကြာနေပြီးတောင် သုံးနိုင်ပါတယ် (先月入社したばかり = ပြီးခဲ့တဲ့လကမှ အလုပ်ဝင်တာ)။ 〜たところ (Week 1) ကတော့ ပြီးပြီးချင်း အချိန်ကို ပြပါတယ်။",
+    questions: [
+      { id: "n3-g-ta-bakari-q1", sentence: "さっき昼ご飯を食べた（　）なのに、もうおなかがすいた。", options: ["ばかり", "まま", "ほど", "うち"], answer: 0, full: "さっき昼ご飯を食べたばかりなのに、もうおなかがすいた。", translationEn: "I only just had lunch, but I'm already hungry.", translationMy: "ခုနကမှ နေ့လယ်စာ စားထားတာ၊ ဗိုက်ဆာနေပြီ။" },
+      { id: "n3-g-ta-bakari-q2", sentence: "この携帯は先週（　）ばかりなのに、もう壊れた。", options: ["買う", "買った", "買って", "買おう"], answer: 1, full: "この携帯は先週買ったばかりなのに、もう壊れた。", translationEn: "I only bought this phone last week, and it's already broken.", translationMy: "ဒီဖုန်းကို ပြီးခဲ့တဲ့ အပတ်ကမှ ဝယ်ထားတာ၊ ပျက်သွားပြီ။" },
+      { id: "n3-g-ta-bakari-q3", sentence: "日本に来た（　）のころは、何もわからなかった。", options: ["まま", "とおり", "ほど", "ばかり"], answer: 3, full: "日本に来たばかりのころは、何もわからなかった。", translationEn: "When I had just arrived in Japan, I didn't understand anything.", translationMy: "ဂျပန်ကို ရောက်ခါစက ဘာမှ နားမလည်ခဲ့ဘူး။" },
+    ],
+    sakubun: [
+      { id: "n3-g-ta-bakari-s1", my: "အလုပ်ဝင်တာ မကြာသေးလို့ မသိတာတွေ များတယ်။", en: "I've only just joined the company, so there's a lot I don't know.", answer: "入社したばかりなので、わからないことが多い。", highlight: "入社したばかり", alternatives: ["会社に入ったばかりで、知らないことが多い。"], hints: [{ ja: "入社", reading: "にゅうしゃ" }] },
+      { id: "n3-g-ta-bakari-s2", my: "ခုနကမှ ရေချိုးထားတာ၊ ချွေးထွက်နေပြီ။", en: "I only just took a shower, and I'm already sweating.", answer: "シャワーを浴びたばかりなのに、もう汗をかいている。", highlight: "浴びたばかり", alternatives: ["さっきシャワーを浴びたばかりなのに、また汗をかいた。"], hints: [{ ja: "浴びる", reading: "あびる" }, { ja: "汗", reading: "あせ" }] },
+      { id: "n3-g-ta-bakari-s3", my: "ဒီဟိုတယ်က ဖွင့်တာ မကြာသေးဘူး။", en: "This hotel has only just opened.", answer: "このホテルはオープンしたばかりだ。", highlight: "オープンしたばかり", alternatives: ["このホテルは開業したばかりです。"], hints: [] },
+    ],
+  },
+  {
+    id: "n3-g-ppanashi", level: "N3", week: 4, day: 5,
+    pattern: "〜っぱなし", formation: "V-ます stem + っぱなし",
+    meaningEn: "leave ~ (as it is) / keep ~ing", meaningMy: "~ထားလျက် (ပစ်ထား၍)",
+    explanationEn: "Something is left in a state that should have been finished, often with criticism (開けっぱなし), or a state continues for a long time (立ちっぱなし).",
+    explanationMy: "ပြီးအောင် လုပ်သင့်တာကို ဒီအတိုင်း ပစ်ထားတာ (開けっぱなし = ဖွင့်ပြီး ပစ်ထားတာ)၊ ဒါမှမဟုတ် အခြေအနေ တစ်ခု ကြာကြာ ဆက်ဖြစ်နေတာ (立ちっぱなし = မတ်တတ် ရပ်နေရတာ) ကို ပြပါတယ်။ အပြစ်တင်တဲ့ သဘော ပါလေ့ရှိပါတယ်။",
+    questions: [
+      { id: "n3-g-ppanashi-q1", sentence: "水を出し（　）にしないでください。", options: ["っぱなし", "がち", "ばかり", "っぽい"], answer: 0, full: "水を出しっぱなしにしないでください。", translationEn: "Please don't leave the water running.", translationMy: "ရေကို ဖွင့်ပြီး ပစ်မထားပါနဲ့။" },
+      { id: "n3-g-ppanashi-q2", sentence: "今日は一日中、立ち（　）で、足が痛い。", options: ["がち", "っぱなし", "っぽい", "ふり"], answer: 1, full: "今日は一日中、立ちっぱなしで、足が痛い。", translationEn: "I was on my feet all day today, so my legs hurt.", translationMy: "ဒီနေ့ တစ်နေ့လုံး မတ်တတ်ရပ်နေရလို့ ခြေထောက် နာတယ်။" },
+      { id: "n3-g-ppanashi-q3", sentence: "弟は、いつも服を（　）っぱなしにする。", options: ["脱ぐ", "脱いだ", "脱いで", "脱ぎ"], answer: 3, full: "弟は、いつも服を脱ぎっぱなしにする。", translationEn: "My little brother always leaves his clothes lying wherever he takes them off.", translationMy: "ညီလေးက အဝတ်ကို ချွတ်ပြီး အမြဲ ပစ်ထားတတ်တယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-ppanashi-s1", my: "မနေ့ညက မီးကို ဖွင့်ထားလျက်နဲ့ အိပ်ပျော်သွားတယ်။", en: "Last night I fell asleep and left the light on.", answer: "昨日の夜、電気をつけっぱなしで寝てしまった。", highlight: "つけっぱなし", alternatives: ["電気をつけっぱなしにして寝てしまった。"], hints: [{ ja: "電気", reading: "でんき" }] },
+      { id: "n3-g-ppanashi-s2", my: "ကားတံခါးကို ဖွင့်ပြီး ပစ်မထားနဲ့။", en: "Don't leave the car door open.", answer: "車のドアを開けっぱなしにしないで。", highlight: "開けっぱなし", alternatives: ["車のドアを開けっぱなしにしないでください。"], hints: [] },
+      { id: "n3-g-ppanashi-s3", my: "ဒီနေ့ တစ်နေ့လုံး ထိုင်ပြီး အလုပ်လုပ်နေရလို့ ခါးနာတယ်။", en: "I sat working all day, so my back hurts.", answer: "今日は一日中座りっぱなしで、腰が痛い。", highlight: "座りっぱなし", alternatives: ["一日中座りっぱなしで仕事をしたので、腰が痛い。"], hints: [{ ja: "腰", reading: "こし" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D6 ---
+  {
+    id: "n3-g-ni-shite-wa", level: "N3", week: 4, day: 6,
+    pattern: "〜にしては", formation: "N / Plain form + にしては",
+    meaningEn: "for ~ (considering ~, it's unexpected)", meaningMy: "~အဖို့ မမျှော်လင့်လောက်အောင်",
+    explanationEn: "Compared with what you'd expect from ~, the result is surprising—better or worse (初めてにしては上手だ).",
+    explanationMy: "~ ဆိုရင် မျှော်လင့်ထားတာနဲ့ မတူဘဲ အံ့ဩစရာ ရလဒ် (ကောင်းတာ သို့ ဆိုးတာ) ဖြစ်နေတာကို ပြပါတယ် (初めてにしては上手だ = ပထမဆုံးအကြိမ်ဆိုရင် တော်တယ်)။",
+    questions: [
+      { id: "n3-g-ni-shite-wa-q1", sentence: "初めて作った（　）、とてもおいしいね。", options: ["にしては", "として", "とともに", "に比べて"], answer: 0, full: "初めて作ったにしては、とてもおいしいね。", translationEn: "For your first time making it, it's really good.", translationMy: "ပထမဆုံး ချက်တာဆိုရင် အရမ်း စားကောင်းတယ်နော်။" },
+      { id: "n3-g-ni-shite-wa-q2", sentence: "彼は日本に十年住んでいる（　）、日本語が下手だ。", options: ["として", "にしては", "とともに", "につれて"], answer: 1, full: "彼は日本に十年住んでいるにしては、日本語が下手だ。", translationEn: "For someone who's lived in Japan for ten years, his Japanese is poor.", translationMy: "ဂျပန်မှာ ဆယ်နှစ် နေခဲ့တဲ့သူ ဆိုရင် သူ့ဂျပန်စကားက ညံ့တယ်။" },
+      { id: "n3-g-ni-shite-wa-q3", sentence: "十二月（　）、今日は暖かい。", options: ["として", "について", "に対して", "にしては"], answer: 3, full: "十二月にしては、今日は暖かい。", translationEn: "It's warm today for December.", translationMy: "ဒီဇင်ဘာလ ဆိုရင် ဒီနေ့ နွေးတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-ni-shite-wa-s1", my: "ဒီဆိုင်က ဈေးပေါတာ ဆိုရင် အရသာ ကောင်းတယ်။", en: "For such a cheap place, the food tastes good.", answer: "この店は安いにしては、味がいい。", highlight: "安いにしては", alternatives: ["この店は値段が安いにしては、おいしい。"], hints: [{ ja: "味", reading: "あじ" }] },
+      { id: "n3-g-ni-shite-wa-s2", my: "ကလေးတစ်ယောက် ဆိုရင် သူက အရမ်း ရင့်ကျက်တယ်။", en: "For a child, he's very mature.", answer: "子どもにしては、彼はとてもしっかりしている。", highlight: "子どもにしては", alternatives: ["子どもにしては、とても大人っぽい。"], hints: [] },
+      { id: "n3-g-ni-shite-wa-s3", my: "ပထမဆုံးအကြိမ် ဆိုရင် ကောင်းကောင်း လုပ်နိုင်ခဲ့တယ်။", en: "For a first attempt, you did well.", answer: "初めてにしては、よくできた。", highlight: "初めてにしては", alternatives: ["初めてにしては上手にできましたね。"], hints: [{ ja: "初めて", reading: "はじめて" }] },
+    ],
+  },
+  {
+    id: "n3-g-hodo-degree", level: "N3", week: 4, day: 6,
+    pattern: "〜ほど（程度）", formation: "V-る / V-ない / い-adj / N + ほど",
+    meaningEn: "so ~ that; to the extent of ~", meaningMy: "~လောက်အောင်",
+    explanationEn: "Shows how strong a state is by comparing it to an extreme (泣きたいほど悲しい). Different from 〜ば〜ほど (Week 3).",
+    explanationMy: "အခြေအနေ တစ်ခု ဘယ်လောက် ပြင်းထန်လဲဆိုတာကို ဥပမာ တစ်ခုနဲ့ ယှဉ်ပြီး ပြပါတယ် (泣きたいほど悲しい = ငိုချင်လောက်အောင် ဝမ်းနည်းတယ်)။ 〜ば〜ほど (Week 3) နဲ့ မတူပါဘူး။",
+    questions: [
+      { id: "n3-g-hodo-degree-q1", sentence: "泣きたい（　）悲しかった。", options: ["ほど", "ばかり", "がち", "まま"], answer: 0, full: "泣きたいほど悲しかった。", translationEn: "I was so sad I wanted to cry.", translationMy: "ငိုချင်လောက်အောင် ဝမ်းနည်းခဲ့တယ်။" },
+      { id: "n3-g-hodo-degree-q2", sentence: "今日は、死ぬ（　）疲れた。", options: ["まま", "ほど", "うちに", "とおり"], answer: 1, full: "今日は、死ぬほど疲れた。", translationEn: "I'm dead tired today.", translationMy: "ဒီနေ့ သေလုမတတ် ပင်ပန်းတယ်။" },
+      { id: "n3-g-hodo-degree-q3", sentence: "信じられない（　）、彼は日本語が上手になった。", options: ["ばかり", "さえ", "ついでに", "ほど"], answer: 3, full: "信じられないほど、彼は日本語が上手になった。", translationEn: "His Japanese has improved unbelievably.", translationMy: "မယုံနိုင်လောက်အောင် သူ့ဂျပန်စကား တိုးတက်လာတယ်။" },
+    ],
+    sakubun: [
+      { id: "n3-g-hodo-degree-s1", my: "မလှုပ်နိုင်လောက်အောင် ဗိုက်ပြည့်နေတယ်။", en: "I'm so full I can't move.", answer: "動けないほど、おなかがいっぱいだ。", highlight: "動けないほど", alternatives: ["もう動けないほど、おなかがいっぱいだ。"], hints: [{ ja: "動く", reading: "うごく" }] },
+      { id: "n3-g-hodo-degree-s2", my: "ကြောက်စရာ ကောင်းလောက်အောင် လေပြင်းတိုက်ခဲ့တယ်။", en: "The wind was frighteningly strong.", answer: "怖いほど、風が強かった。", highlight: "怖いほど", alternatives: ["怖くなるほど強い風が吹いた。"], hints: [{ ja: "怖い", reading: "こわい" }] },
+      { id: "n3-g-hodo-degree-s3", my: "ဒီရှုခင်းက ဓာတ်ပုံ ရိုက်ချင်လောက်အောင် လှတယ်။", en: "This view is so beautiful it makes you want to take a photo.", answer: "この景色は、写真を撮りたくなるほどきれいだ。", highlight: "撮りたくなるほど", alternatives: ["写真を撮りたいほど、この景色はきれいだ。"], hints: [{ ja: "撮る", reading: "とる" }] },
     ],
   },
 ];

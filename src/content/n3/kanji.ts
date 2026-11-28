@@ -1,6 +1,6 @@
 import type { KanjiCard, KanjiPart } from "../types";
 
-// N3 Kanji compounds, weeks 1–3. Original selection organised by daily theme.
+// N3 Kanji compounds, weeks 1–4. Original selection organised by daily theme.
 // Burmese is a draft pending native-speaker review.
 
 const P = (char: string, meaningEn: string, meaningMy: string, on: string[], kun: string[] = []): KanjiPart => ({
@@ -637,5 +637,221 @@ export const N3_KANJI: KanjiCard[] = [
     compound: "性格", reading: "せいかく",
     meaningEn: "personality", meaningMy: "စရိုက်",
     parts: [P("性", "nature", "သဘာဝ", ["セイ", "ショウ"]), P("格", "status, rule", "အဆင့်အတန်း", ["カク"])],
+  },
+  // Week 4 · Day 1 — job hunting
+  {
+    id: "n3-k-mensetsu", level: "N3", week: 4, day: 1,
+    compound: "面接", reading: "めんせつ",
+    meaningEn: "job interview", meaningMy: "အလုပ်အင်တာဗျူး၊ လူတွေ့စစ်ဆေးခြင်း",
+    parts: [
+      P("面", "face, surface", "မျက်နှာ၊ မျက်နှာပြင်", ["メン"], ["おもて", "つら"]),
+      P("接", "touch, connect", "ထိသည်၊ ဆက်သွယ်သည်", ["セツ"], ["つ・ぐ"]),
+    ],
+  },
+  {
+    id: "n3-k-rirekisho", level: "N3", week: 4, day: 1,
+    compound: "履歴書", reading: "りれきしょ",
+    meaningEn: "résumé, CV", meaningMy: "ကိုယ်ရေးရာဇဝင်",
+    parts: [
+      P("履", "put on (shoes), carry out", "(ဖိနပ်) စီးသည်", ["リ"], ["は・く"]),
+      P("歴", "history, career", "သမိုင်း၊ ဖြတ်သန်းမှု", ["レキ"]),
+      P("書", "write", "ရေးသည်", ["ショ"], ["か・く"]),
+    ],
+  },
+  {
+    id: "n3-k-oubo", level: "N3", week: 4, day: 1,
+    compound: "応募", reading: "おうぼ",
+    meaningEn: "application (for a job)", meaningMy: "လျှောက်ထားခြင်း",
+    parts: [
+      P("応", "respond", "တုံ့ပြန်သည်", ["オウ"], ["こた・える"]),
+      P("募", "recruit, gather", "ခေါ်ယူသည်၊ စုဆောင်းသည်", ["ボ"], ["つの・る"]),
+    ],
+  },
+  {
+    id: "n3-k-saiyou", level: "N3", week: 4, day: 1,
+    compound: "採用", reading: "さいよう",
+    meaningEn: "hiring", meaningMy: "အလုပ်ခန့်ခြင်း",
+    parts: [
+      P("採", "pick, adopt", "ရွေးယူသည်", ["サイ"], ["と・る"]),
+      P("用", "use, business", "သုံးသည်", ["ヨウ"], ["もち・いる"]),
+    ],
+  },
+  // Week 4 · Day 2 — neighbours & community
+  {
+    id: "n3-k-kinjo", level: "N3", week: 4, day: 2,
+    compound: "近所", reading: "きんじょ",
+    meaningEn: "neighbourhood", meaningMy: "အိမ်နီးချင်း ပတ်ဝန်းကျင်",
+    parts: [P("近", "near", "နီးသော", ["キン"], ["ちか・い"]), P("所", "place", "နေရာ", ["ショ"], ["ところ"])],
+  },
+  {
+    id: "n3-k-jichikai", level: "N3", week: 4, day: 2,
+    compound: "自治会", reading: "じちかい",
+    meaningEn: "residents' association", meaningMy: "ရပ်ကွက်အသင်း",
+    parts: [
+      P("自", "self", "ကိုယ်တိုင်", ["ジ", "シ"], ["みずか・ら"]),
+      P("治", "govern, cure", "အုပ်ချုပ်သည်၊ ပျောက်ကင်းသည်", ["ジ", "チ"], ["おさ・める", "なお・る"]),
+      K.会,
+    ],
+  },
+  {
+    id: "n3-k-kairanban", level: "N3", week: 4, day: 2,
+    compound: "回覧板", reading: "かいらんばん",
+    meaningEn: "neighbourhood notice board (passed around)", meaningMy: "ရပ်ကွက် အကြောင်းကြားစာ ဖိုင်",
+    parts: [
+      P("回", "turn, times", "လှည့်သည်၊ အကြိမ်", ["カイ"], ["まわ・る"]),
+      P("覧", "look at", "ကြည့်သည်", ["ラン"]),
+      P("板", "board", "ပျဉ်ပြား", ["バン", "ハン"], ["いた"]),
+    ],
+  },
+  {
+    id: "n3-k-souon", level: "N3", week: 4, day: 2,
+    compound: "騒音", reading: "そうおん",
+    meaningEn: "noise", meaningMy: "ဆူညံသံ",
+    parts: [P("騒", "make noise", "ဆူညံသည်", ["ソウ"], ["さわ・ぐ"]), P("音", "sound", "အသံ", ["オン"], ["おと"])],
+  },
+  // Week 4 · Day 3 — news & society
+  {
+    id: "n3-k-jiken", level: "N3", week: 4, day: 3,
+    compound: "事件", reading: "じけん",
+    meaningEn: "incident, case", meaningMy: "ဖြစ်ရပ်၊ အမှု",
+    parts: [
+      P("事", "matter, thing", "ကိစ္စ", ["ジ"], ["こと"]),
+      P("件", "case, matter", "ကိစ္စရပ်", ["ケン"]),
+    ],
+  },
+  {
+    id: "n3-k-jiko", level: "N3", week: 4, day: 3,
+    compound: "事故", reading: "じこ",
+    meaningEn: "accident", meaningMy: "မတော်တဆမှု",
+    parts: [
+      P("事", "matter, thing", "ကိစ္စ", ["ジ"], ["こと"]),
+      P("故", "reason, accident", "အကြောင်း၊ မတော်တဆ", ["コ"], ["ゆえ"]),
+    ],
+  },
+  {
+    id: "n3-k-seiji", level: "N3", week: 4, day: 3,
+    compound: "政治", reading: "せいじ",
+    meaningEn: "politics", meaningMy: "နိုင်ငံရေး",
+    parts: [
+      P("政", "politics, government", "အုပ်ချုပ်ရေး", ["セイ"], ["まつりごと"]),
+      P("治", "govern, cure", "အုပ်ချုပ်သည်၊ ပျောက်ကင်းသည်", ["ジ", "チ"], ["おさ・める", "なお・る"]),
+    ],
+  },
+  {
+    id: "n3-k-keizai", level: "N3", week: 4, day: 3,
+    compound: "経済", reading: "けいざい",
+    meaningEn: "economy", meaningMy: "စီးပွားရေး",
+    parts: [
+      P("経", "pass through, manage", "ဖြတ်သန်းသည်၊ စီမံသည်", ["ケイ"], ["へ・る"]),
+      P("済", "finish, settle", "ပြီးဆုံးသည်", ["サイ"], ["す・む"]),
+    ],
+  },
+  // Week 4 · Day 4 — nature & environment
+  {
+    id: "n3-k-shizen", level: "N3", week: 4, day: 4,
+    compound: "自然", reading: "しぜん",
+    meaningEn: "nature", meaningMy: "သဘာဝ",
+    parts: [
+      P("自", "self", "ကိုယ်တိုင်", ["ジ", "シ"], ["みずか・ら"]),
+      P("然", "so, nature", "ထိုသို့၊ သဘာဝ", ["ゼン", "ネン"]),
+    ],
+  },
+  {
+    id: "n3-k-kankyou", level: "N3", week: 4, day: 4,
+    compound: "環境", reading: "かんきょう",
+    meaningEn: "environment", meaningMy: "ပတ်ဝန်းကျင်",
+    parts: [
+      P("環", "ring, surround", "ကွင်း၊ ဝိုင်းရံသည်", ["カン"]),
+      P("境", "boundary", "နယ်နိမိတ်", ["キョウ"], ["さかい"]),
+    ],
+  },
+  {
+    id: "n3-k-shinrin", level: "N3", week: 4, day: 4,
+    compound: "森林", reading: "しんりん",
+    meaningEn: "forest", meaningMy: "သစ်တော",
+    parts: [P("森", "forest", "သစ်တော", ["シン"], ["もり"]), P("林", "woods", "တောအုပ်", ["リン"], ["はやし"])],
+  },
+  {
+    id: "n3-k-shigen", level: "N3", week: 4, day: 4,
+    compound: "資源", reading: "しげん",
+    meaningEn: "resources", meaningMy: "သယံဇာတ",
+    parts: [
+      P("資", "resources, capital", "အရင်းအမြစ်", ["シ"]),
+      P("源", "source", "မူလ၊ ရင်းမြစ်", ["ゲン"], ["みなもと"]),
+    ],
+  },
+  // Week 4 · Day 5 — body & fitness
+  {
+    id: "n3-k-taijuu", level: "N3", week: 4, day: 5,
+    compound: "体重", reading: "たいじゅう",
+    meaningEn: "body weight", meaningMy: "ကိုယ်အလေးချိန်",
+    parts: [
+      P("体", "body", "ခန္ဓာကိုယ်", ["タイ"], ["からだ"]),
+      P("重", "heavy", "လေးသော", ["ジュウ"], ["おも・い", "かさ・ねる"]),
+    ],
+  },
+  {
+    id: "n3-k-kenkou", level: "N3", week: 4, day: 5,
+    compound: "健康", reading: "けんこう",
+    meaningEn: "health", meaningMy: "ကျန်းမာရေး",
+    parts: [
+      P("健", "healthy", "ကျန်းမာသော", ["ケン"], ["すこ・やか"]),
+      P("康", "peace, health", "ကျန်းမာခြင်း", ["コウ"]),
+    ],
+  },
+  {
+    id: "n3-k-kinniku", level: "N3", week: 4, day: 5,
+    compound: "筋肉", reading: "きんにく",
+    meaningEn: "muscle", meaningMy: "ကြွက်သား",
+    parts: [
+      P("筋", "muscle, line", "ကြွက်သား၊ အကြော", ["キン"], ["すじ"]),
+      P("肉", "meat, flesh", "အသား", ["ニク"]),
+    ],
+  },
+  {
+    id: "n3-k-kossetsu", level: "N3", week: 4, day: 5,
+    compound: "骨折", reading: "こっせつ",
+    meaningEn: "broken bone", meaningMy: "အရိုးကျိုးခြင်း",
+    parts: [
+      P("骨", "bone", "အရိုး", ["コツ"], ["ほね"]),
+      P("折", "fold, break", "ခေါက်သည်၊ ချိုးသည်", ["セツ"], ["お・る", "お・れる"]),
+    ],
+  },
+  // Week 4 · Day 6 — clothes & fashion
+  {
+    id: "n3-k-youfuku", level: "N3", week: 4, day: 6,
+    compound: "洋服", reading: "ようふく",
+    meaningEn: "(Western) clothes", meaningMy: "အဝတ်အစား",
+    parts: [
+      P("洋", "ocean, Western", "သမုဒ္ဒရာ၊ အနောက်တိုင်း", ["ヨウ"]),
+      P("服", "clothes", "အဝတ်အစား", ["フク"]),
+    ],
+  },
+  {
+    id: "n3-k-kimono", level: "N3", week: 4, day: 6,
+    compound: "着物", reading: "きもの",
+    meaningEn: "kimono", meaningMy: "ဂျပန် ရိုးရာဝတ်စုံ",
+    parts: [
+      P("着", "wear, arrive", "ဝတ်သည်၊ ရောက်သည်", ["チャク"], ["き・る", "つ・く"]),
+      P("物", "thing", "ပစ္စည်း", ["ブツ", "モツ"], ["もの"]),
+    ],
+  },
+  {
+    id: "n3-k-shichaku", level: "N3", week: 4, day: 6,
+    compound: "試着", reading: "しちゃく",
+    meaningEn: "trying on (clothes)", meaningMy: "အဝတ် စမ်းဝတ်ခြင်း",
+    parts: [
+      P("試", "try, test", "စမ်းသပ်သည်", ["シ"], ["こころ・みる", "ため・す"]),
+      P("着", "wear, arrive", "ဝတ်သည်၊ ရောက်သည်", ["チャク"], ["き・る", "つ・く"]),
+    ],
+  },
+  {
+    id: "n3-k-ryuukou", level: "N3", week: 4, day: 6,
+    compound: "流行", reading: "りゅうこう",
+    meaningEn: "fashion, trend", meaningMy: "ခေတ်စားခြင်း",
+    parts: [
+      P("流", "flow", "စီးဆင်းသည်", ["リュウ"], ["なが・れる"]),
+      P("行", "go, carry out", "သွားသည်၊ ဆောင်ရွက်သည်", ["コウ", "ギョウ"], ["い・く", "おこな・う"]),
+    ],
   },
 ];
