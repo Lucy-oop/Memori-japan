@@ -18,7 +18,7 @@ describe("built-in content", async () => {
   const allIds = levels.flatMap((l) => [
     ...l.kanji.map((k) => k.id),
     ...l.goi.map((g) => g.id),
-    ...l.grammar.flatMap((g) => [g.id, ...g.questions.map((q) => q.id), ...g.sakubun.map((s) => s.id)]),
+    ...l.grammar.flatMap((g) => [g.id, ...g.questions.map((q) => q.id), ...(g.test ? [g.test.id] : []), ...g.sakubun.map((s) => s.id)]),
   ]);
 
   it("has unique ids across every level", () => {
@@ -112,6 +112,23 @@ describe("built-in content", async () => {
           expect(q.full, `${q.id} full`).toBe(q.sentence.replace("（　）", q.options[q.answer]));
           expect(MYANMAR.test(q.translationMy) && q.translationEn.trim() !== "", q.id).toBe(true);
         }
+      }
+    });
+
+    it("has one new Day 7 test question per pattern", () => {
+      for (const g of l.grammar) {
+        const q = g.test;
+        expect(q, `${g.id} test question`).toBeDefined();
+        if (!q) continue;
+        expect(q.id).toBe(`${g.id}-t1`);
+        expect(q.options).toHaveLength(4);
+        expect(new Set(q.options).size, `${q.id} distinct options`).toBe(4);
+        expect([0, 1, 2, 3]).toContain(q.answer);
+        expect(q.sentence.split("（　）").length, `${q.id} one blank`).toBe(2);
+        expect(q.full, `${q.id} full`).toBe(q.sentence.replace("（　）", q.options[q.answer]));
+        expect(MYANMAR.test(q.translationMy) && q.translationEn.trim() !== "", q.id).toBe(true);
+        // Not a copy of a daily quiz sentence.
+        expect(g.questions.map((d) => d.sentence), q.id).not.toContain(q.sentence);
       }
     });
 

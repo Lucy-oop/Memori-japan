@@ -3,6 +3,7 @@
 
 import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import type { GoiCard, GrammarPattern, GrammarQuestion, KanjiCard, LevelContent, SakubunItem } from "@/content/types";
+import { allQuestions } from "@/content/types";
 import { normalize, type GrammarItemState } from "@/lib/grammar/progress";
 import { canStepToday, LEECH_MISSES, type MistakeState } from "@/lib/mistakes";
 import type { ProgressSnapshot } from "@/lib/progress/types";
@@ -58,7 +59,7 @@ export function buildMistakes({
       if (m?.inMistakes && !archived?.has(`goi:${card.id}`)) out.push({ ...base(card.id, "goi", m, true), kind: "goi", card });
     }
     for (const pattern of c.grammar) {
-      for (const q of pattern.questions) {
+      for (const q of allQuestions(pattern)) {
         const g = grammar[q.id];
         if (g?.inMistakes) out.push({ ...base(q.id, "grammar", normalize(g), false), kind: "mc", pattern, q });
       }

@@ -119,7 +119,17 @@ export type GrammarPattern = LessonRef & {
   questions: GrammarQuestion[];
   /** Exactly three. */
   sakubun: SakubunItem[];
+  /**
+   * One exam-style question kept for the Day 7 test only (never in daily
+   * quizzes), id "<pattern id>-t1". Lives in <level>/tests.ts.
+   */
+  test?: GrammarQuestion;
 };
+
+/** Every MC question of a pattern, the Day 7 test question included (for id lookups). */
+export function allQuestions(p: GrammarPattern): GrammarQuestion[] {
+  return p.test ? [...p.questions, p.test] : p.questions;
+}
 
 // ---------------------------------------------------------------- Level ---
 

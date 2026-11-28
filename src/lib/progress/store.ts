@@ -23,6 +23,11 @@ export type ReviewRecord = {
   reviewedAt: string;
   durationMs: number;
   clientId: string;
+  /**
+   * Day 7 test: only the card's Mistakes state changed. Saves card_states but
+   * writes no review log (FSRS and "reviewed today" stay untouched).
+   */
+  checkOnly?: boolean;
 };
 
 export interface ProgressStore {
@@ -80,7 +85,7 @@ const demoStore: ProgressStore = {
     const all = readJson<DemoData>(DEMO_KEY, {});
     const data = all[r.track] ?? { states: {}, log: [] };
     data.states[r.cardId] = r.card;
-    data.log = [...data.log, { cardId: r.cardId, reviewedAt: r.reviewedAt, stateBefore: r.stateBefore }].slice(-MAX_LOG);
+    if (!r.checkOnly) data.log = [...data.log, { cardId: r.cardId, reviewedAt: r.reviewedAt, stateBefore: r.stateBefore }].slice(-MAX_LOG);
     all[r.track] = data;
     writeJson(DEMO_KEY, all);
   },
@@ -159,6 +164,7 @@ async function send(r: ReviewRecord) {
   const sb = getSupabaseBrowserClient();
   const state = await sb.from("card_states").upsert(toRow(r.track, r.card), { onConflict: "user_id,track,card_id" });
   if (state.error) throw state.error;
+  if (r.checkOnly) return;
   const log = await sb.from("review_logs").upsert(
     {
       track: r.track,
@@ -203,7 +209,7 @@ function applyPending(track: Track, snap: ProgressSnapshot): ProgressSnapshot {
   if (pending.length === 0) return snap;
   const states = { ...snap.states };
   for (const r of pending) states[r.cardId] = r.card;
-  const extra = summarizeLog(pending.map((r) => ({ cardId: r.cardId, reviewedAt: r.reviewedAt, stateBefore: r.stateBefore })));
+  const extra = summarizeLog(pending.filter((r) => !r.checkOnly).map((r) => ({ cardId: r.cardId, reviewedAt: r.reviewedAt, stateBefore: r.stateBefore })));
   return {
     states,
     introducedToday: [...new Set([...snap.introducedToday, ...extra.introducedToday])],

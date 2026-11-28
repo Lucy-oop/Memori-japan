@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import type { GrammarPattern, GrammarQuestion, SakubunItem } from "@/content/types";
+import { allQuestions } from "@/content/types";
 import { applyResult, type GrammarItemState, type GrammarKind, type GrammarResult } from "@/lib/grammar/progress";
 import { GRAMMAR_SIZES, lessonItems, pickScope, type GymItem, type Scope } from "@/lib/gym";
 import { localDay } from "@/lib/mistakes";
@@ -53,7 +54,7 @@ export function useGrammarLesson({
       if (fixedIds) {
         const wanted = new Set(fixedIds);
         setItems({
-          quiz: patterns.flatMap((p) => p.questions.filter((q) => wanted.has(q.id)).map((q) => ({ pattern: p, q }))),
+          quiz: patterns.flatMap((p) => allQuestions(p).filter((q) => wanted.has(q.id)).map((q) => ({ pattern: p, q }))),
           sakubun: patterns.flatMap((p) => p.sakubun.filter((x) => wanted.has(x.id)).map((x) => ({ pattern: p, s: x }))),
         });
       } else {

@@ -71,7 +71,7 @@ function hashSeed(s: string): number {
 }
 
 /** Small deterministic PRNG (mulberry32): same seed, same session. */
-function rng(seed: string) {
+export function rng(seed: string) {
   let a = hashSeed(seed);
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -81,7 +81,7 @@ function rng(seed: string) {
   };
 }
 
-function shuffle<T>(list: T[], rand: () => number): T[] {
+export function shuffle<T>(list: T[], rand: () => number): T[] {
   const out = [...list];
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));

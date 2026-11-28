@@ -107,3 +107,12 @@ export async function reviewCard(stored: StoredCard | null, cardId: string, grad
     dueBefore: card.dueAt.toISOString(),
   };
 }
+
+/**
+ * A never-reviewed card (FSRS state New, due now). The Day 7 test uses it to
+ * put a card the learner hasn't studied yet into Mistakes.
+ */
+export async function blankCard(cardId: string, now: Date): Promise<StoredCard> {
+  const s = await getScheduler();
+  return toStored(s.newCard({ now, cardId }) as unknown as FsrsCard);
+}
