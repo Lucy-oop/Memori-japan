@@ -59,7 +59,7 @@ export function RatingBar({
             className={`flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-[20px] border px-1 disabled:opacity-60 ${className}`}
           >
             <span className="text-sm font-bold">{t(label)}</span>
-            <span className="tabular text-xs opacity-80">{parts ? t(parts.key, { n: parts.n }) : "…"}</span>
+            <span className="tabular text-[13px] font-semibold tracking-wide opacity-85">{parts ? t(parts.key, { n: parts.n }) : "…"}</span>
           </motion.button>
         );
       })}

@@ -60,3 +60,19 @@ export function NoVoiceNote() {
   const { noVoice } = useSpeechState();
   return noVoice ? <p className="text-center text-xs text-ink-muted">{t("study.noVoice")}</p> : null;
 }
+
+/**
+ * Text centred on its own, with the speaker button just to its right:
+ * a [1fr auto 1fr] grid, so the text's centre is the row's centre.
+ */
+export function CenteredAudioRow({ text, children, size }: { text: string; children: React.ReactNode; size?: number }) {
+  return (
+    <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center">
+      <span aria-hidden />
+      {children}
+      <div className="justify-self-start pl-1">
+        <SpeakButton text={text} size={size} />
+      </div>
+    </div>
+  );
+}

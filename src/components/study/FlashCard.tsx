@@ -62,7 +62,11 @@ export function FlashCard({
 
   return (
     <>
-      <div className="relative min-h-0 flex-1" style={{ perspective: 1200 }}>
+      <div className="flex min-h-0 flex-1 flex-col justify-center">
+      <div className="relative h-[clamp(360px,calc(100dvh-290px),540px)] w-full" style={{ perspective: 1200 }}>
+        {/* The deck: two paper cards peeking beneath the current one. */}
+        <div aria-hidden className="absolute inset-0 translate-y-[18px] scale-[0.92] rounded-[32px] bg-surface/55 shadow-card dark:border dark:border-hairline dark:bg-surface/40 dark:shadow-none" />
+        <div aria-hidden className="absolute inset-0 translate-y-[9px] scale-[0.96] rounded-[32px] bg-surface/80 shadow-card dark:border dark:border-hairline dark:bg-surface/70 dark:shadow-none" />
         <AnimatePresence mode="wait" custom={exitDir.current} initial={false}>
           <SwipeCard key={cardKey} revealed={revealed} onRate={rate}>
             <motion.div
@@ -85,7 +89,7 @@ export function FlashCard({
                 className="absolute inset-0 flex cursor-pointer flex-col overflow-hidden rounded-[32px] bg-surface shadow-card backface-hidden select-none dark:border dark:border-hairline dark:shadow-none"
               >
                 <CardIllustration src={illustration} className="h-36" position="50% 80%" />
-                <div className="relative flex flex-1 flex-col justify-center px-7 pb-36">{front}</div>
+                <div className="relative flex flex-1 flex-col justify-center px-6 pb-28">{front}</div>
               </div>
               {/* Back */}
               <div
@@ -93,16 +97,21 @@ export function FlashCard({
                 style={{ transform: "rotateY(180deg)" }}
                 className="absolute inset-0 flex flex-col overflow-hidden rounded-[32px] bg-surface shadow-card backface-hidden dark:border dark:border-hairline dark:shadow-none"
               >
-                <div className="relative min-h-0 flex-1 overflow-y-auto px-7 pt-7 pb-8">{revealed && back}</div>
+                {/* The same art, faintly, so flipping feels like turning the same card over. */}
+                <CardIllustration src={illustration} className="h-28" position="50% 80%" faint />
+                <div className="relative min-h-0 flex-1 overflow-y-auto p-6 pb-20">{revealed && back}</div>
               </div>
             </motion.div>
           </SwipeCard>
         </AnimatePresence>
       </div>
+      </div>
 
-      <StepDots n={step.n} total={step.total} />
+      <div className="my-4">
+        <StepDots n={step.n} total={step.total} />
+      </div>
 
-      <div className="pt-2 pb-[max(env(safe-area-inset-bottom),1rem)]">
+      <div className="pb-[max(env(safe-area-inset-bottom),1rem)]">
         {revealed ? (
           <>
             <RatingBar dueByGrade={dueByGrade} now={now} disabled={busy} onRate={rate} />

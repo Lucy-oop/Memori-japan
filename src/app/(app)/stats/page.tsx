@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ART, FramedIllustration } from "@/components/brand/Illustration";
+import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
 import { getT } from "@/lib/i18n/server";
 
 export const metadata: Metadata = { title: "Stats" };
@@ -8,8 +9,8 @@ export const metadata: Metadata = { title: "Stats" };
 export default async function StatsPage() {
   const t = await getT();
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-5 px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-32">
-      <h1 className="text-2xl font-bold text-ink">{t("nav.stats")}</h1>
+    <main className={PAGE_MAIN}>
+      <PageHeader title={t("nav.stats")} />
       <section className="overflow-hidden rounded-[28px] bg-surface p-3 shadow-card dark:border dark:border-hairline dark:shadow-none">
         <FramedIllustration src={ART.statsEmpty} className="aspect-[16/9]" priority />
         <div className="px-4 pt-5 pb-4 text-center">

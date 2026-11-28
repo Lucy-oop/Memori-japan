@@ -79,17 +79,19 @@ export function GrammarQuiz(props: SessionProps) {
 
   return (
     <StudyShell track="grammar" level={badge ?? props.level} closeHref={closeHref} count={{ n: index + 1, total: items.length }} progress={(index + (answered ? 1 : 0)) / items.length}>
-      <div className="-mx-1.5 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1.5 pt-0.5 pb-4">
+      <div className="-mx-1.5 flex min-h-0 flex-1 flex-col overflow-y-auto px-1.5 pt-0.5 pb-6">
+        {/* Unanswered: question + choices sit poised in the middle; answered: top-aligned with the note below. */}
+        <div className={`flex flex-col gap-3 ${answered ? "" : "my-auto"}`}>
         <motion.section
           key={q.id}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="rounded-[28px] bg-surface p-5 shadow-card dark:border dark:border-hairline dark:shadow-none"
+          className="rounded-[28px] border border-[#EBE2D6] bg-surface px-4 py-5 shadow-card dark:border-hairline dark:shadow-none"
         >
           <p className="text-xs font-semibold text-ink-muted">{t("grammar.choose")}</p>
-          <p lang="ja" className="text-jp mt-2 text-xl text-ink">
-            <Sentence sentence={q.sentence} fill={answered ? q.options[q.answer] : null} right={right} />
+          <p lang="ja" className="text-jp mt-2 text-[1.2rem] leading-[1.9] text-pretty text-ink [line-break:strict]">
+            <Sentence sentence={q.sentence} fill={answered ? q.options[q.answer] : null} />
           </p>
         </motion.section>
 
@@ -124,7 +126,7 @@ export function GrammarQuiz(props: SessionProps) {
                 </p>
 
                 <div className="mt-3 flex items-start gap-1">
-                  <p lang="ja" className="text-jp flex-1 text-ink">
+                  <p lang="ja" className="text-jp flex-1 text-ink" style={RULED_STYLE}>
                     <Highlighted text={q.full} part={q.options[q.answer]} className="font-semibold text-grammar dark:text-[#9DB0C6]" />
                   </p>
                   <SpeakButton size={18} text={q.full} />
@@ -138,38 +140,41 @@ export function GrammarQuiz(props: SessionProps) {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </div>
 
-      <div className="pt-2 pb-[max(env(safe-area-inset-bottom),1rem)]">
+      {/* Solid washi bar with a soft fade, so the note never looks cut off under it. */}
+      <div className="relative bg-washi pt-2 pb-[max(env(safe-area-inset-bottom),1rem)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-6 before:h-6 before:bg-linear-to-t before:from-washi before:to-transparent">
         {answered ? (
           <PrimaryButton onClick={next}>
             {t(index + 1 < items.length ? "grammar.next" : "grammar.finish")}
             <ArrowRight size={20} aria-hidden />
           </PrimaryButton>
         ) : (
-          <p className="py-4 text-center text-xs text-ink-muted">{t("grammar.keysHint")}</p>
+          <p className="hidden py-4 text-center text-xs text-ink-muted md:block">{t("grammar.keysHint")}</p>
         )}
       </div>
     </StudyShell>
   );
 }
 
-/** The question sentence; the blank shows as a box, filled with the answer once answered. */
-function Sentence({ sentence, fill, right }: { sentence: string; fill: string | null; right: boolean }) {
+/**
+ * The question sentence; the blank shows as a box. Once answered it always
+ * holds the correct answer, in sage — never the right answer in red.
+ */
+function Sentence({ sentence, fill }: { sentence: string; fill: string | null }) {
   const [before, after = ""] = sentence.split(BLANK);
   return (
     <>
       {before}
       <span
-        className={`mx-0.5 inline-block min-w-16 rounded-md border-b-2 px-1.5 text-center ${
+        className={`mx-0.5 inline-flex min-w-16 items-center justify-center rounded-md border-b-2 px-1.5 align-baseline leading-[1.5] ${
           fill === null
             ? "border-terracotta bg-sand"
-            : right
-              ? "border-correct bg-correct-soft font-semibold text-correct dark:bg-correct/20 dark:text-[#A3C8AD]"
-              : "border-wrong bg-wrong-soft font-semibold text-wrong dark:bg-wrong/15 dark:text-[#EE9A8C]"
+            : "border-correct bg-correct-soft font-semibold text-correct dark:bg-correct/20 dark:text-[#A3C8AD]"
         }`}
       >
-        {fill ?? "　"}
+        {fill ?? "\u3000"}
       </span>
       {after}
     </>
@@ -190,10 +195,10 @@ function Choice({
   onClick: () => void;
 }) {
   const styles = {
-    idle: "bg-surface text-ink shadow-card hover:bg-washi dark:border dark:border-hairline dark:shadow-none",
+    idle: "border border-[#EBE2D6] bg-surface text-ink shadow-card hover:bg-washi dark:border-hairline dark:shadow-none",
     right: "bg-correct-soft text-correct ring-2 ring-correct/60 dark:bg-correct/20 dark:text-[#A3C8AD]",
     wrong: "bg-wrong-soft text-wrong ring-2 ring-wrong/50 dark:bg-wrong/15 dark:text-[#EE9A8C]",
-    dim: "bg-surface/70 text-ink-muted opacity-60 dark:border dark:border-hairline",
+    dim: "border border-[#EBE2D6] bg-surface/70 text-ink-muted opacity-60 dark:border-hairline",
   }[state];
   // Right: a soft pop. Your wrong pick: a gentle shake.
   const feedback =
@@ -234,18 +239,18 @@ export function NoteCard({ tone, children }: { tone: "right" | "wrong" | "plain"
   return (
     <div className="relative pt-3">
       <span aria-hidden className={`absolute top-0.5 left-8 z-10 h-5 w-20 -rotate-3 rounded-[3px] ${tape}`} />
-      <div
-        className="relative rounded-[24px] bg-[#FFFCF6] p-5 shadow-card dark:border dark:border-hairline dark:bg-surface dark:shadow-none"
-        style={{
-          backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 29px, color-mix(in srgb, var(--border-hairline) 35%, transparent) 29px 30px)",
-          backgroundPosition: "0 20px",
-        }}
-      >
+      <div className="relative rounded-[24px] bg-[#FFFCF6] p-5 pb-6 shadow-card dark:border dark:border-hairline dark:bg-surface dark:shadow-none">
         {children}
       </div>
     </div>
   );
 }
+
+/** Faint notebook rules — only behind Japanese lines, never behind Burmese. */
+export const RULED_STYLE: React.CSSProperties = {
+  backgroundImage:
+    "repeating-linear-gradient(to bottom, transparent 0 calc(1.65em - 1px), color-mix(in srgb, var(--border-hairline) 60%, transparent) calc(1.65em - 1px) 1.65em)",
+};
 
 /** Pattern, how it attaches, meaning and the explanation in the UI language. */
 export function PatternNote({ pattern, locale }: { pattern: GrammarPattern; locale: string }) {

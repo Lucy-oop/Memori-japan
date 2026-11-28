@@ -37,7 +37,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t("nav.label")}
-      className="nav-pill fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),0.75rem)] z-40 mx-auto w-[min(calc(100%-1.5rem),26rem)] rounded-full bg-surface/85 p-1.5 shadow-[0_10px_30px_-10px_rgba(47,43,39,0.25)] ring-1 ring-hairline/70 backdrop-blur-md dark:shadow-none dark:ring-hairline"
+      className="nav-pill fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),0.75rem)] z-40 mx-auto w-[min(calc(100%-1.5rem),26rem)] rounded-full border border-hairline bg-white/90 p-1.5 shadow-[0_8px_28px_rgba(47,43,39,0.08)] backdrop-blur-md dark:bg-[#24211E]/90 dark:shadow-[0_8px_28px_rgba(0,0,0,0.35)]"
     >
       <ul className="grid grid-cols-5">
         {TABS.map(({ href, label, icon: Icon }) => {
@@ -48,7 +48,7 @@ export function BottomNav() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 whileTap={snappyTap}
-                className={`relative flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-semibold transition-colors ${
+                className={`relative flex min-h-13 flex-col items-center justify-center gap-1 rounded-full text-[11px] leading-none font-semibold transition-colors ${
                   active ? "text-terracotta" : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -63,14 +63,6 @@ export function BottomNav() {
                 )}
                 <Icon size={21} strokeWidth={active ? 2.4 : 1.9} aria-hidden className="relative" />
                 <span className="relative max-w-full truncate px-0.5 leading-tight">{t(label)}</span>
-                {active && (
-                  <motion.span
-                    layoutId="nav-dot"
-                    transition={softSpring}
-                    className="absolute bottom-1 size-1 rounded-full bg-terracotta"
-                    aria-hidden
-                  />
-                )}
               </MotionLink>
             </li>
           );

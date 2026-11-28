@@ -81,13 +81,13 @@ export function WeekStrip({ days }: { days: DayCell[] }) {
             className={`grid size-8 place-items-center rounded-full ${
               d.done
                 ? d.isToday
-                  ? "bg-terracotta text-white ring-2 ring-terracotta/30 ring-offset-2 ring-offset-surface"
+                  ? "bg-terracotta text-white ring-4 ring-terracotta/20"
                   : "bg-ink text-surface"
                 : d.isToday
                   ? "border-2 border-terracotta"
                   : d.future
-                    ? "bg-sand"
-                    : "border border-hairline"
+                    ? "bg-[#EFE8DC] dark:bg-sand"
+                    : "border-[1.5px] border-dashed border-[#D8CEC0] dark:border-hairline"
             }`}
           >
             {d.done && <Check size={14} strokeWidth={3} aria-hidden />}
@@ -110,20 +110,21 @@ export function DomeTile({
   tone: "sage" | "peach" | "navy";
   href?: string;
 }) {
+  // All three use white text: sage #5D7C66 ≈ 4.6:1, terracotta #B9583A ≈ 4.6:1, navy higher.
   const fill = {
     sage: "bg-kanji text-white",
-    peach: "bg-[#E38C6B] text-[#2F2B27]",
+    peach: "bg-[#B9583A] text-white",
     navy: "bg-navy text-white dark:ring-1 dark:ring-white/10",
   }[tone];
   const body = (
     <>
-      <span className="font-serif-jp text-[2rem] leading-none font-semibold">
+      <span className="font-serif-jp text-[1.75rem] leading-none font-semibold">
         <CountUp value={value} />
       </span>
-      <span className="mt-1.5 line-clamp-2 px-2 text-center text-xs leading-snug font-semibold opacity-90">{label}</span>
+      <span className="mt-1.5 line-clamp-2 px-2 text-center text-xs leading-snug font-semibold">{label}</span>
     </>
   );
-  const cls = `flex min-h-32 flex-col items-center justify-end [border-radius:50%_50%_24px_24px/64px_64px_24px_24px] pt-8 pb-4 ${fill}`;
+  const cls = `flex min-h-[6.5rem] flex-col items-center justify-end rounded-t-[44px] rounded-b-[20px] pt-6 pb-4 ${fill}`;
   return href ? (
     <MotionLink href={href} whileTap={snappyTap} className={cls}>
       {body}

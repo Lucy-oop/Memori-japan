@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Camera, ChevronDown, ImageUp, LoaderCircle, Settings, Sparkles, Trash2, WifiOff, X } from "lucide-react";
+import { Camera, ChevronDown, ClipboardPaste, ImageUp, LoaderCircle, Sparkles, Trash2, WifiOff, X } from "lucide-react";
 import { ART, FramedIllustration } from "@/components/brand/Illustration";
+import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
 import type { LevelContent } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
@@ -20,6 +20,7 @@ type Mode = "text" | "image";
 type Recent = { id: string; at: string; sample: boolean; result: TranslateResult };
 
 const RECENT_KEY = "memori-lens-recent-v1";
+const QUICK_TRY = "駐車場に車を止めてはいけません。";
 const ERRORS: Record<string, MessageKey> = {
   quota: "lens.err.quota",
   refused: "lens.err.refused",
@@ -97,6 +98,15 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
       setImage({ data, previewUrl });
     } catch {
       setError("image");
+    }
+  };
+
+  const pasteText = async () => {
+    try {
+      const clip = await navigator.clipboard.readText();
+      if (clip) setText(clip.slice(0, MAX_TEXT));
+    } catch {
+      // Clipboard blocked: the learner can long-press paste instead.
     }
   };
 
@@ -212,30 +222,21 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
       variants={stagger}
       initial="hidden"
       animate="show"
-      className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-32"
+      className={PAGE_MAIN}
     >
-      <motion.header variants={fadeUp} className="flex items-start justify-between">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-ink">
-            <Sparkles size={22} className="text-terracotta" aria-hidden />
-            {t("lens.title")}
-          </h1>
-          <p className="tabular text-sm text-ink-muted">
-            {quota === null
-              ? " "
+      <motion.div variants={fadeUp}>
+        <PageHeader
+          title={t("lens.title")}
+          icon={<Sparkles size={22} className="text-terracotta" aria-hidden />}
+          subtitle={
+            quota === null
+              ? "\u00a0"
               : quota.sample
                 ? t("lens.sampleMode")
-                : t("lens.left", { n: quota.remaining, total: quota.limit, time: resetTime })}
-          </p>
-        </div>
-        <Link
-          href="/me"
-          aria-label={t("home.settings")}
-          className="-mr-2 flex size-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sand hover:text-ink"
-        >
-          <Settings size={22} aria-hidden />
-        </Link>
-      </motion.header>
+                : t("lens.left", { n: quota.remaining, total: quota.limit, time: resetTime })
+          }
+        />
+      </motion.div>
 
       <motion.div variants={fadeUp} role="radiogroup" aria-label={t("lens.inputMode")} className="inline-flex self-start rounded-full bg-sand p-1">
         {(["text", "image"] as const).map((m) => (
@@ -258,17 +259,35 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
 
       <motion.div variants={fadeUp}>
         {mode === "text" ? (
-          <div className="rounded-[24px] bg-surface p-4 shadow-card focus-within:ring-2 focus-within:ring-peach dark:border dark:border-hairline dark:shadow-none">
+          <div className="relative rounded-[24px] bg-surface p-4 shadow-card focus-within:ring-2 focus-within:ring-peach dark:border dark:border-hairline dark:shadow-none">
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value.slice(0, MAX_TEXT))}
               rows={4}
               placeholder={t("lens.placeholder")}
               aria-label={t("lens.placeholder")}
-              className="text-jp w-full resize-none bg-transparent text-ink outline-none placeholder:text-ink-muted/70"
+              className="text-jp w-full resize-none bg-transparent pr-8 text-ink outline-none placeholder:text-ink-muted/70"
             />
+            {text && (
+              <button
+                type="button"
+                onClick={() => setText("")}
+                aria-label={t("lens.clear")}
+                className="absolute top-3 right-3 grid size-8 place-items-center rounded-full bg-sand text-ink-muted hover:text-ink"
+              >
+                <X size={16} aria-hidden />
+              </button>
+            )}
+            {zawgyi && <p className="mb-2 text-xs text-ink-muted">{t("lens.zawgyi")}</p>}
             <div className="flex items-center justify-between text-xs text-ink-muted">
-              <span>{zawgyi ? t("lens.zawgyi") : " "}</span>
+              <button
+                type="button"
+                onClick={() => void pasteText()}
+                className="flex min-h-8 items-center gap-1.5 rounded-full bg-sand px-3 font-semibold text-ink-muted transition-colors hover:text-ink"
+              >
+                <ClipboardPaste size={14} aria-hidden />
+                {t("lens.paste")}
+              </button>
               <span className="tabular">{text.length}/{MAX_TEXT}</span>
             </div>
           </div>
@@ -323,7 +342,7 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
           whileTap={canSubmit ? snappyTap : undefined}
           onClick={() => void submit()}
           disabled={!canSubmit}
-          className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark disabled:opacity-50 dark:shadow-none"
+          className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark disabled:bg-[#E7DDD0] disabled:text-[#9A8E80] disabled:shadow-none dark:shadow-none dark:disabled:bg-sand dark:disabled:text-ink-muted"
         >
           {loading ? <LoaderCircle size={20} className="animate-spin" aria-hidden /> : <Sparkles size={20} aria-hidden />}
           {t(loading ? "lens.reading" : "lens.translate")}
@@ -342,9 +361,38 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
       </motion.div>
 
       {!current && (
-        <motion.figure variants={fadeUp} className="flex flex-col gap-2">
+        <motion.figure
+          variants={fadeUp}
+          className="flex flex-col gap-3 rounded-[28px] bg-surface p-3 shadow-card dark:border dark:border-hairline dark:shadow-none"
+        >
           <FramedIllustration src={ART.lensEmpty} className="aspect-[16/9]" priority />
           <figcaption className="px-2 text-center text-sm text-ink-muted">{t("lens.emptyHint")}</figcaption>
+          <div className="flex flex-wrap justify-center gap-2 px-1 pb-2">
+            <p className="w-full text-center text-xs font-semibold text-ink-muted">{t("lens.quickTry")}</p>
+            <motion.button
+              type="button"
+              whileTap={snappyTap}
+              onClick={() => {
+                setMode("text");
+                setText(QUICK_TRY);
+              }}
+              className="min-h-10 rounded-full bg-goi-soft px-4 text-sm text-ink dark:bg-goi/15"
+            >
+              <span lang="ja" className="text-jp">{QUICK_TRY}</span>
+            </motion.button>
+            <motion.button
+              type="button"
+              whileTap={snappyTap}
+              onClick={() => {
+                setMode("image");
+                void loadSamplePhoto();
+              }}
+              className="flex min-h-10 items-center gap-1.5 rounded-full bg-sand px-4 text-sm font-semibold text-ink"
+            >
+              <ImageUp size={15} aria-hidden />
+              {t("lens.samplePhoto")}
+            </motion.button>
+          </div>
         </motion.figure>
       )}
 

@@ -6,7 +6,7 @@ import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { ArchiveButton, UndoToast } from "./Archive";
 import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { SessionSummary } from "./SessionSummary";
-import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
+import { CenteredAudioRow, NoVoiceNote, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useSrsSession } from "./useSrsSession";
 
@@ -47,12 +47,11 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, scope
               <h2 lang="ja" className="font-serif-jp text-[3rem] leading-tight font-semibold tracking-wide text-ink">
                 {current.compound}
               </h2>
-              <div className="flex items-center gap-1 pl-11">
+              <CenteredAudioRow text={current.reading}>
                 <p lang="ja" className="text-jp text-2xl text-ink">
                   {current.reading}
                 </p>
-                <SpeakButton text={current.reading} />
-              </div>
+              </CenteredAudioRow>
               <NoVoiceNote />
               <p lang="my" className="text-my mt-1 text-lg font-semibold text-ink">
                 {current.meaningMy}

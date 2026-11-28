@@ -30,7 +30,7 @@ export function Greeting({ name }: { name: string }) {
           <p lang="ja" className="font-serif-jp text-lg font-semibold text-terracotta">
             {JA[part]}
           </p>
-          <p className="text-[15px] text-ink-muted">{t(`greet.${part}`, { name })}</p>
+          <p className="text-[15px] text-ink-muted">{name ? t(`greet.${part}`, { name }) : t(`greet.${part}.plain`)}</p>
         </>
       )}
     </div>

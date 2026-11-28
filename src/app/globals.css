@@ -165,6 +165,7 @@
   }
 }
 
+/* Counters and intervals: fixed-width lining figures ("11d" never reads as "lld"). */
 .tabular {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
 }

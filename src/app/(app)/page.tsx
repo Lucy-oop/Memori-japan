@@ -30,8 +30,8 @@ export default async function HomePage() {
     signals: { kanji: unseen, goi: unseen, grammar: unseen },
   });
 
-  const name =
-    profile.displayName ?? (session.mode === "supabase" ? session.email?.split("@")[0] : null) ?? "";
+  // Only a name the learner chose; never an email handle like "tomon5609".
+  const name = profile.displayName?.trim() ?? "";
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-5 px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-32">

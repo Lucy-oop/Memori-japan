@@ -2,6 +2,7 @@
 // plain list. The full Study screen (all tracks, weeks/days) is designed later.
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
 import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import { getT } from "@/lib/i18n/server";
 import { JLPT_LEVELS } from "@/lib/profile";
@@ -15,8 +16,8 @@ export default async function StudyPage() {
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col gap-5 px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-32">
-      <h1 className="text-2xl font-bold text-ink">{t("nav.study")}</h1>
+    <main className={PAGE_MAIN}>
+      <PageHeader title={t("nav.study")} />
 
       <section className="flex flex-col gap-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-muted">

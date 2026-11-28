@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Copy, Info, Plus } from "lucide-react";
-import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "@/components/study/SpeakButton";
+import { CenteredAudioRow, NoVoiceNote, SpeakButton, useStopSpeechOn } from "@/components/study/SpeakButton";
 import { PatternNote } from "@/components/study/GrammarQuiz";
 import type { GrammarPattern } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -175,9 +175,10 @@ export function ResultCard({
           <div className="flex flex-col gap-4 pt-2">
             <div className="flex flex-col items-center text-center">
               <span className="rounded-full bg-goi-soft px-3 py-1 text-xs font-bold text-goi dark:bg-goi/15">{t(`pos.${word.pos}`)}</span>
-              <div className="mt-2 flex items-center gap-1 pl-11">
-                <p lang="ja" className="text-jp text-[2rem] leading-tight font-semibold text-ink">{word.reading}</p>
-                <SpeakButton text={word.reading} />
+              <div className="mt-2 w-full">
+                <CenteredAudioRow text={word.reading}>
+                  <p lang="ja" className="text-jp text-[2rem] leading-tight font-semibold text-ink">{word.reading}</p>
+                </CenteredAudioRow>
               </div>
               {word.word !== word.reading && <p lang="ja" className="font-serif-jp text-xl font-semibold text-ink-muted">{word.word}</p>}
               <p lang="my" className="text-my mt-2 text-lg font-semibold text-ink">{word.meaningMy}</p>

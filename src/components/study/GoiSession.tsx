@@ -10,7 +10,7 @@ import { ArchiveButton, UndoToast } from "./Archive";
 import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { Highlighted } from "./Highlighted";
 import { SessionSummary } from "./SessionSummary";
-import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
+import { CenteredAudioRow, NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useSrsSession } from "./useSrsSession";
 
@@ -137,15 +137,11 @@ export function GoiSession({
 
             {/* The recalled answer is the spoken word: kana big, kanji form underneath. */}
             <div className="flex flex-col items-center">
-              <div className="flex items-center gap-1 pl-11">
-                <p
-                  lang="ja"
-                  className="text-jp text-[2.5rem] leading-tight font-semibold text-ink"
-                >
+              <CenteredAudioRow text={current.kana}>
+                <p lang="ja" className="text-jp text-[2.5rem] leading-tight font-semibold text-ink">
                   {current.kana}
                 </p>
-                <SpeakButton text={current.kana} />
-              </div>
+              </CenteredAudioRow>
               {current.kanji && (
                 <p
                   lang="ja"

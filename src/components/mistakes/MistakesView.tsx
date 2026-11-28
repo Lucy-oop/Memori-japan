@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, MoonStar, RotateCcw, Settings } from "lucide-react";
+import { ChevronDown, MoonStar, RotateCcw, X } from "lucide-react";
 import { ART, FramedIllustration } from "@/components/brand/Illustration";
 import { SakuraFall } from "@/components/illustrations/SakuraFall";
+import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
 import { Highlighted } from "@/components/study/Highlighted";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { CLEAR_STREAK } from "@/lib/mistakes";
@@ -67,22 +68,11 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
     `/mistakes/practice?track=${filter}${includeToday ? "&today=1" : ""}`;
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-32">
-      <header className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-ink">{t("nav.mistakes")}</h1>
-          {entries && entries.length > 0 && (
-            <p className="tabular text-sm text-ink-muted">{t("mistakes.toClear", { n: entries.length })}</p>
-          )}
-        </div>
-        <Link
-          href="/me"
-          aria-label={t("home.settings")}
-          className="-mr-2 flex size-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sand hover:text-ink"
-        >
-          <Settings size={22} aria-hidden />
-        </Link>
-      </header>
+    <main className={PAGE_MAIN}>
+      <PageHeader
+        title={t("nav.mistakes")}
+        subtitle={entries && entries.length > 0 ? t("mistakes.toClear", { n: entries.length }) : undefined}
+      />
 
       {entries === null ? (
         <p className="py-16 text-center text-ink-muted">{t("study.loading")}</p>
@@ -106,7 +96,9 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
                       setOpen(null);
                     }}
                     className={`relative flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
-                      active ? f.text : "bg-surface text-ink-muted shadow-card hover:text-ink dark:border dark:border-hairline dark:shadow-none"
+                      active
+                        ? f.text
+                        : `bg-surface text-ink-muted shadow-card hover:text-ink dark:border dark:border-hairline dark:shadow-none ${counts[f.key] === 0 ? "opacity-55" : ""}`
                     }`}
                   >
                     {active && (
@@ -151,14 +143,14 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
                   )}
                 </div>
               ) : (
-                <div className="rounded-panel bg-sand px-4 py-3 text-center">
-                  <p className="flex items-center justify-center gap-2 text-sm text-ink">
-                    <MoonStar size={16} aria-hidden className="text-ink-muted" />
-                    {t("mistakes.allToday")}
-                  </p>
-                  <Link href={practiceHref(true)} className="mt-1 inline-block text-sm font-semibold text-terracotta underline underline-offset-2">
-                    {t("mistakes.practiceAnyway")}
-                  </Link>
+                <div className="flex gap-3 rounded-panel bg-sand px-4 py-3">
+                  <MoonStar size={18} aria-hidden className="mt-0.5 shrink-0 text-ink-muted" />
+                  <div className="min-w-0 text-left">
+                    <p className="text-sm text-ink">{t("mistakes.allToday")}</p>
+                    <Link href={practiceHref(true)} className="mt-1 inline-block text-sm font-semibold text-terracotta underline underline-offset-2">
+                      {t("mistakes.practiceAnyway")}
+                    </Link>
+                  </div>
                 </div>
               )}
 
@@ -208,7 +200,10 @@ function MistakeRow({ entry: e, open, onToggle }: { entry: MistakeEntry; open: b
         <RowMain entry={e} />
 
         <span className="mt-0.5 flex items-center gap-2 text-xs text-ink-muted">
-          <span className="tabular text-wrong dark:text-[#EE9A8C]">✗ {t(e.misses === 1 ? "mistakes.miss" : "mistakes.misses", { n: e.misses })}</span>
+          <span className="tabular inline-flex items-center gap-1.5 text-wrong dark:text-[#EE9A8C]">
+            <X size={13} strokeWidth={3} aria-hidden />
+            {t(e.misses === 1 ? "mistakes.miss" : "mistakes.misses", { n: e.misses })}
+          </span>
           {e.leech && (
             <span className="rounded-full border border-hard/40 bg-hard-soft px-2 py-0.5 font-bold text-hard dark:bg-hard/15 dark:text-[#E3B57E]">
               {t("mistakes.leech")}
