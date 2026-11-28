@@ -1,32 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { loadLevel } from "@/content";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { saveCheckpoint } from "@/app/(app)/me/actions";
+import { AVAILABLE_LEVELS, loadLevel } from "@/content";
+import type { LevelContent } from "@/content/types";
 import { NatureScene } from "@/components/illustrations/NatureScene";
 import { currentStreak, weekStrip } from "@/lib/activity";
 import { countMistakes } from "@/lib/grammar/progress";
+import { gymPools, lessonStatus, type Signals, type TrackStatus } from "@/lib/gym";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localDay } from "@/lib/mistakes";
 import { fadeUp, softSpring, stagger } from "@/lib/motion";
-import { computeToday, type TodayView } from "@/lib/plan";
-import type { JlptLevel, LevelPlan } from "@/lib/profile";
+import { currentLesson } from "@/lib/plan";
+import { GYM_TRACKS, nextLesson, trackCheckpoint, type GymTrack, type JlptLevel, type Lesson, type LevelPlan } from "@/lib/profile";
 import { loadActiveDays } from "@/lib/progress/activityStore";
+import { archivedIds, getArchiveStore } from "@/lib/progress/archiveStore";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
+import { loadMyWords } from "@/lib/progress/myWordsStore";
 import { getProgressStore } from "@/lib/progress/store";
+import { flashcardSignals } from "@/components/study/useSrsSession";
+import { CheckpointSheet } from "./CheckpointSheet";
 import { Greeting } from "./Greeting";
+import { ScopeSheet } from "./ScopeSheet";
 import { ContinueCard, DomeTile, GoalRing, TrackPill, WeekStrip } from "./widgets";
 
+export type HomeStatus = Record<GymTrack, TrackStatus>;
+
+const SECONDS = { goi: 15, kanji: 15, grammar: 40 } as const;
+const NUDGE_KEY = "memori-nudge-dismissed-v1";
+
+const cpLabel = (l: Lesson) => `W${l.week}D${l.day}`;
+
 /**
- * Home below the header: illustrated hero with the Today card rising over its
- * edge, stat domes, the continue card and the three track pills. First render
- * uses the server's numbers (no progress yet); then this browser's progress
- * store fills in the real ones.
+ * Home below the header: illustrated hero with the Today card (checkpoint pill,
+ * lesson ring, week strip), stat domes, the Continue card and the track pills.
+ * First render uses the server's numbers (no progress); then this browser's
+ * stores fill in the real ones.
  */
 export function TodayPanel({
   mode,
   level,
-  plan,
-  dailyNewLimit,
+  plan: serverPlan,
   initial,
   name,
 }: {
@@ -34,46 +51,144 @@ export function TodayPanel({
   level: JlptLevel;
   plan: LevelPlan;
   dailyNewLimit: number;
-  initial: TodayView;
+  initial: HomeStatus;
   name: string;
 }) {
   const { t } = useLocale();
-  const [view, setView] = useState(initial);
+  const router = useRouter();
+  const [plan, setPlan] = useState(serverPlan);
+  const [status, setStatus] = useState<HomeStatus>(initial);
+  const [mistakes, setMistakes] = useState(0);
+  const [content, setContent] = useState<LevelContent | null>(null);
   const [days, setDays] = useState<Set<string>>(new Set());
   // The device clock decides "today"; null on the server render.
   const [now, setNow] = useState<Date | null>(null);
+  const [cpOpen, setCpOpen] = useState(false);
+  const [scopeFor, setScopeFor] = useState<"all" | GymTrack | null>(null);
+  const [nudgeHidden, setNudgeHidden] = useState(true);
+
+  useEffect(() => setPlan(serverPlan), [serverPlan]);
 
   useEffect(() => {
     let cancelled = false;
     const store = getProgressStore(mode);
     (async () => {
-      const [content, kanji, goi, grammar, active] = await Promise.all([
+      const [levelContent, kanji, goi, grammar, active, archived, mine] = await Promise.all([
         loadLevel(level),
         store.load("kanji"),
         store.load("goi"),
         getGrammarStore(mode).load(),
         loadActiveDays(mode),
+        getArchiveStore(mode).list(),
+        loadMyWords(mode, level),
       ]);
+      const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? levelContent : loadLevel(l))));
       if (cancelled) return;
-      const flashcardMistakes = [...Object.values(kanji.states), ...Object.values(goi.states)].filter(
-        (c) => c.mistake?.inMistakes,
-      ).length;
-      const mistakes = countMistakes(grammar) + flashcardMistakes;
       const at = new Date();
-      setView(computeToday({ content, plan, dailyNewLimit, kanji, goi, now: at, mistakes }));
+
+      // Learners from before checkpoints: save where their progress has got to,
+      // so nothing jumps backwards.
+      let effective = plan;
+      if (!plan.checkpoint) {
+        const lesson = currentLesson(levelContent, plan, kanji, goi);
+        effective = { ...plan, checkpoint: lesson };
+        setPlan(effective);
+        void saveCheckpoint(level, lesson, null);
+      }
+
+      const gone = { kanji: archivedIds(archived, "kanji"), goi: archivedIds(archived, "goi") };
+      const pools = gymPools([...all, mine.personal]);
+      pools.kanji = pools.kanji.filter((i) => !gone.kanji.has(i.id));
+      pools.goi = pools.goi.filter((i) => !gone.goi.has(i.id));
+      const grammarSignals = (id: string): Signals => {
+        const st = grammar[id];
+        return st ? { seen: true, due: false, weak: st.inMistakes, lastSeen: st.lastAt } : { seen: false, due: false, weak: false, lastSeen: null };
+      };
+      setStatus(
+        lessonStatus({
+          level,
+          checkpoints: {
+            kanji: trackCheckpoint(effective, "kanji"),
+            goi: trackCheckpoint(effective, "goi"),
+            grammar: trackCheckpoint(effective, "grammar"),
+          },
+          pools,
+          signals: {
+            kanji: (id) => flashcardSignals(kanji.states[id], at),
+            goi: (id) => flashcardSignals(goi.states[id], at),
+            grammar: grammarSignals,
+          },
+        }),
+      );
+      const flashcardMistakes =
+        Object.values(kanji.states).filter((c) => c.mistake?.inMistakes && !gone.kanji.has(c.cardId)).length +
+        Object.values(goi.states).filter((c) => c.mistake?.inMistakes && !gone.goi.has(c.cardId)).length;
+      setMistakes(countMistakes(grammar) + flashcardMistakes);
+      setContent(levelContent);
       setDays(active);
       setNow(at);
     })();
     return () => {
       cancelled = true;
     };
-  }, [mode, level, plan, dailyNewLimit]);
+    // `plan` is read once per load; saving a checkpoint refreshes the page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, level, serverPlan]);
 
-  const { summary, lesson } = view;
-  const finished = summary.total > 0 && summary.done >= summary.total;
-  const left = Math.max(0, summary.total - summary.done);
+  const totals = useMemo(() => {
+    let total = 0;
+    let done = 0;
+    let due = 0;
+    let seconds = 0;
+    for (const tr of GYM_TRACKS) {
+      const s = status[tr];
+      total += s.total;
+      done += s.done;
+      due += s.due;
+      seconds += (s.total - s.done + s.due) * SECONDS[tr];
+    }
+    return { total, done, due, left: total - done + due, minutes: Math.max(1, Math.round(seconds / 60)) };
+  }, [status]);
+
+  const shared = trackCheckpoint({ ...plan, tracks: undefined }, "goi");
+  const next = nextLesson(shared);
+  const finished = totals.total > 0 && totals.done >= totals.total;
+  const nudgeKey = now ? `${localDay(now)}|${level}|${cpLabel(shared)}` : "";
+
+  useEffect(() => {
+    if (!nudgeKey) return;
+    try {
+      setNudgeHidden(localStorage.getItem(NUDGE_KEY) === nudgeKey);
+    } catch {
+      setNudgeHidden(false);
+    }
+  }, [nudgeKey]);
+
+  const dismissNudge = () => {
+    setNudgeHidden(true);
+    try {
+      localStorage.setItem(NUDGE_KEY, nudgeKey);
+    } catch {
+      // Not remembered; fine.
+    }
+  };
+
+  /** "Move on": shared checkpoint and any per-track overrides each step forward a day. */
+  const moveOn = async () => {
+    if (!next) return;
+    const tracks = plan.tracks
+      ? Object.fromEntries(GYM_TRACKS.map((tr) => [tr, nextLesson(trackCheckpoint(plan, tr)) ?? trackCheckpoint(plan, tr)]))
+      : null;
+    const res = await saveCheckpoint(level, next, tracks);
+    if (res.ok) {
+      setPlan({ ...plan, checkpoint: next, ...(tracks ? { tracks } : {}) });
+      router.refresh();
+    }
+  };
+
   const strip = now ? weekStrip(days, now) : null;
   const streak = now ? currentStreak(days, now) : 0;
+  const custom = Boolean(plan.tracks);
 
   return (
     <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-5">
@@ -93,60 +208,96 @@ export function TodayPanel({
           <div className="flex items-center justify-between gap-4">
             <div className="min-w-0">
               <p className="text-sm font-semibold text-ink-muted">{t("home.todayLesson")}</p>
-              <p className="mt-1 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCpOpen(true)}
+                aria-label={t("cp.open", { level, lesson: cpLabel(shared) })}
+                className="mt-1 flex min-h-10 items-center gap-1.5 rounded-full bg-sand py-1 pr-2.5 pl-1.5 transition-colors hover:bg-hairline"
+              >
                 <span className="rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold text-white">{level}</span>
-                <span className="tabular text-xl font-bold text-ink">{t("plan.weekDay", { w: lesson.week, d: lesson.day })}</span>
-              </p>
-              <p className="mt-1 text-sm text-ink-muted">
-                {finished ? t("home.allDone") : t("home.minutes", { n: summary.minutes })}
-              </p>
+                <span className="tabular text-lg font-bold text-ink">
+                  {cpLabel(shared)}
+                  {custom && <span className="text-terracotta"> +</span>}
+                </span>
+                <ChevronDown size={18} className="text-ink-muted" aria-hidden />
+              </button>
+              <p className="mt-1 text-sm text-ink-muted">{finished ? t("home.allDone") : t("home.minutes", { n: totals.minutes })}</p>
             </div>
-            <GoalRing
-              done={summary.done}
-              total={summary.total}
-              label={t("home.progress", { done: summary.done, total: summary.total })}
-            />
+            <GoalRing done={totals.done} total={totals.total} label={t("home.progress", { done: totals.done, total: totals.total })} />
           </div>
           <div className="mt-4 min-h-[3.25rem] border-t border-sand pt-4">{strip && <WeekStrip days={strip} />}</div>
         </motion.div>
       </motion.section>
 
+      <AnimatePresence>
+        {finished && next && !nudgeHidden && (
+          <motion.section
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={softSpring}
+            className="overflow-hidden"
+          >
+            <div className="rounded-[24px] bg-correct-soft p-4 dark:border dark:border-correct/40 dark:bg-surface">
+              <p className="font-semibold text-ink">{t("cp.nudge", { done: cpLabel(shared), next: cpLabel(next) })}</p>
+              <div className="mt-3 flex gap-2">
+                <button type="button" onClick={() => void moveOn()} className="min-h-11 flex-1 rounded-full bg-correct px-4 text-sm font-semibold text-white">
+                  {t("cp.moveOn")}
+                </button>
+                <button type="button" onClick={dismissNudge} className="min-h-11 rounded-full bg-surface px-4 text-sm font-semibold text-ink-muted dark:bg-sand">
+                  {t("cp.notYet")}
+                </button>
+              </div>
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
+
       <motion.section variants={fadeUp} className="grid grid-cols-3 gap-3">
-        <DomeTile tone="sage" value={left} label={t("home.leftToday")} />
-        <DomeTile tone="peach" value={summary.mistakes} label={t("nav.mistakes")} href="/mistakes" />
+        <DomeTile tone="sage" value={totals.left} label={t("home.leftToday")} />
+        <DomeTile tone="peach" value={mistakes} label={t("nav.mistakes")} href="/mistakes" />
         <DomeTile tone="navy" value={streak} label={t("home.streak")} />
       </motion.section>
 
       <motion.div variants={fadeUp}>
-        {/* Kanji until the mixed Kanji → Goi → Grammar session exists. */}
         <ContinueCard
-          href="/study/kanji"
+          onClick={() => setScopeFor("all")}
           finished={finished}
-          title={t(finished ? "home.allDone" : summary.done > 0 ? "home.continue" : "home.start")}
-          subtitle={finished ? t("home.reviewAgain") : t("home.continueSub", { n: summary.minutes })}
+          title={t(finished ? "home.allDone" : totals.done > 0 ? "home.continue" : "home.start")}
+          subtitle={finished ? t("home.reviewAgain") : t("home.continueSub", { n: totals.minutes })}
         />
       </motion.div>
 
       <motion.section variants={fadeUp} className="flex flex-col gap-3" aria-label={t("home.tracks")}>
-        <TrackPill
-          track="goi"
-          href="/study/goi"
-          title={t("track.goi")}
-          detail={`${t("home.due", { n: summary.goi.due })} · ${t("home.new", { n: summary.goi.new })}`}
-        />
-        <TrackPill
-          track="kanji"
-          href="/study/kanji"
-          title={t("track.kanji")}
-          detail={`${t("home.due", { n: summary.kanji.due })} · ${t("home.new", { n: summary.kanji.new })}`}
-        />
+        {(["goi", "kanji"] as const).map((tr) => (
+          <TrackPill
+            key={tr}
+            track={tr}
+            onClick={() => setScopeFor(tr)}
+            title={t(`track.${tr}`)}
+            detail={`${t("home.due", { n: status[tr].due })} · ${t("home.lessonLeft", { n: status[tr].total - status[tr].done, lesson: cpLabel(status[tr].checkpoint) })}`}
+          />
+        ))}
         <TrackPill
           track="grammar"
-          href="/study/grammar"
+          onClick={() => setScopeFor("grammar")}
           title={t("track.grammar")}
-          detail={t("home.questions", { n: summary.grammarQuestions })}
+          detail={t("home.questionsAt", { n: status.grammar.total, lesson: cpLabel(status.grammar.checkpoint) })}
         />
       </motion.section>
+
+      <CheckpointSheet
+        open={cpOpen}
+        onClose={() => setCpOpen(false)}
+        level={level}
+        plan={plan}
+        content={content}
+        onSaved={(_lvl, checkpoint, tracks) => {
+          setPlan({ ...plan, checkpoint, tracks: tracks ?? undefined });
+          router.refresh();
+        }}
+      />
+      <ScopeSheet open={scopeFor !== null} onClose={() => setScopeFor(null)} track={scopeFor ?? "all"} />
     </motion.div>
   );
 }

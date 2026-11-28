@@ -4,10 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import type { GrammarPattern, GrammarQuestion, SakubunItem } from "@/content/types";
 import { applyResult, type GrammarItemState, type GrammarKind, type GrammarResult } from "@/lib/grammar/progress";
-import { computeToday, type Lesson } from "@/lib/plan";
-import type { JlptLevel, LevelPlan } from "@/lib/profile";
+import { GRAMMAR_SIZES, lessonItems, pickScope, type GymItem, type Scope } from "@/lib/gym";
+import { localDay } from "@/lib/mistakes";
+import { trackCheckpoint, type JlptLevel, type Lesson, type LevelPlan } from "@/lib/profile";
 import { getGrammarStore, type GrammarStates } from "@/lib/progress/grammarStore";
-import { getProgressStore, newClientId } from "@/lib/progress/store";
+import { newClientId } from "@/lib/progress/store";
 
 export type GrammarTally = { right: number; close: number; wrong: number };
 export type QuizItem = { pattern: GrammarPattern; q: GrammarQuestion };
@@ -22,14 +23,15 @@ export function useGrammarLesson({
   mode,
   level,
   plan,
-  dailyNewLimit,
   fixedIds,
+  scope = "today",
 }: {
   mode: "demo" | "supabase";
   level: JlptLevel;
   plan: LevelPlan;
   dailyNewLimit: number;
   fixedIds?: string[];
+  scope?: Scope;
 }) {
   const store = useMemo(() => getGrammarStore(mode), [mode]);
   const [items, setItems] = useState<{ quiz: QuizItem[]; sakubun: SakubunEntry[] } | null>(null);
@@ -40,31 +42,50 @@ export function useGrammarLesson({
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const progress = getProgressStore(mode);
-      const [content, kanji, goi, grammar] = await Promise.all([
-        loadLevel(level),
-        progress.load("kanji"),
-        progress.load("goi"),
-        store.load(),
-      ]);
+      const [content, grammar] = await Promise.all([loadLevel(level), store.load()]);
       if (cancelled) return;
-      const { lesson } = computeToday({ content, plan, dailyNewLimit, kanji, goi, now: new Date() });
+      const cp = trackCheckpoint(plan, "grammar");
       states.current = grammar;
-      setLesson(lesson);
+      setLesson(cp);
+      const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? content : loadLevel(l))));
+      if (cancelled) return;
+      const patterns = all.flatMap((c) => c.grammar);
       if (fixedIds) {
-        const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? content : loadLevel(l))));
-        if (cancelled) return;
-        const patterns = all.flatMap((c) => c.grammar);
         const wanted = new Set(fixedIds);
         setItems({
           quiz: patterns.flatMap((p) => p.questions.filter((q) => wanted.has(q.id)).map((q) => ({ pattern: p, q }))),
           sakubun: patterns.flatMap((p) => p.sakubun.filter((x) => wanted.has(x.id)).map((x) => ({ pattern: p, s: x }))),
         });
       } else {
-        const patterns = content.grammar.filter((g) => g.week === lesson.week && g.day === lesson.day);
+        // Quiz questions as gym items (each takes its pattern's lesson).
+        const byId = new Map<string, QuizItem>();
+        const questions: GymItem[] = patterns.flatMap((p) =>
+          p.questions.map((q) => {
+            byId.set(q.id, { pattern: p, q });
+            return { id: q.id, level: p.level, week: p.week, day: p.day };
+          }),
+        );
+        const now = new Date();
+        const ids = pickScope({
+          scope,
+          items: questions,
+          signals: (id) => {
+            const st = grammar[id];
+            return st
+              ? { seen: true, due: false, weak: st.inMistakes || st.lastResult === "wrong", lastSeen: st.lastAt }
+              : { seen: false, due: false, weak: false, lastSeen: null };
+          },
+          level,
+          checkpoint: cp,
+          newAllowance: GRAMMAR_SIZES.mix,
+          sizes: GRAMMAR_SIZES,
+          seed: `${localDay(now)}|grammar`,
+        });
+        // 作文 always practises the checkpoint lesson's patterns.
+        const lessonPatterns = lessonItems(patterns, level, cp);
         setItems({
-          quiz: patterns.flatMap((p) => p.questions.map((q) => ({ pattern: p, q }))),
-          sakubun: patterns.flatMap((p) => p.sakubun.map((x) => ({ pattern: p, s: x }))),
+          quiz: ids.map((id) => byId.get(id)!).filter(Boolean),
+          sakubun: lessonPatterns.flatMap((p) => p.sakubun.map((x) => ({ pattern: p, s: x }))),
         });
       }
     })();
@@ -73,7 +94,7 @@ export function useGrammarLesson({
     };
     // fixedIds is read once per mount (the page keys the session).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, level, plan, dailyNewLimit, store]);
+  }, [mode, level, plan, scope, store]);
 
   const record = useCallback(
     async ({ itemId, kind, result, choice, durationMs }: { itemId: string; kind: GrammarKind; result: GrammarResult; choice: number | null; durationMs: number }) => {

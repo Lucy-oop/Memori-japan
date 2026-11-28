@@ -29,12 +29,15 @@ export function buildMistakes({
   goi,
   grammar,
   now,
+  archived,
 }: {
   contents: LevelContent[];
   kanji: ProgressSnapshot;
   goi: ProgressSnapshot;
   grammar: Record<string, GrammarItemState>;
   now: Date;
+  /** "kanji:<id>" / "goi:<id>" keys of archived cards: never listed. */
+  archived?: Set<string>;
 }): MistakeEntry[] {
   const out: MistakeEntry[] = [];
   const base = (id: string, track: MistakeTrack, m: MistakeState, flashcard: boolean): Base => ({
@@ -48,11 +51,11 @@ export function buildMistakes({
   for (const c of contents) {
     for (const card of c.kanji) {
       const m = kanji.states[card.id]?.mistake;
-      if (m?.inMistakes) out.push({ ...base(card.id, "kanji", m, true), kind: "kanji", card });
+      if (m?.inMistakes && !archived?.has(`kanji:${card.id}`)) out.push({ ...base(card.id, "kanji", m, true), kind: "kanji", card });
     }
     for (const card of c.goi) {
       const m = goi.states[card.id]?.mistake;
-      if (m?.inMistakes) out.push({ ...base(card.id, "goi", m, true), kind: "goi", card });
+      if (m?.inMistakes && !archived?.has(`goi:${card.id}`)) out.push({ ...base(card.id, "goi", m, true), kind: "goi", card });
     }
     for (const pattern of c.grammar) {
       for (const q of pattern.questions) {

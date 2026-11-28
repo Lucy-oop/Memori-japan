@@ -19,7 +19,7 @@ const TABS: { href: string; label: MessageKey; icon: LucideIcon }[] = [
 ];
 
 /** Full-screen study sessions hide the nav so the rating buttons own the bottom edge. */
-const FOCUS_ROUTES = ["/study/kanji", "/study/goi", "/study/grammar", "/mistakes/practice"];
+const FOCUS_ROUTES = ["/study/kanji", "/study/goi", "/study/grammar", "/study/session", "/mistakes/practice"];
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);

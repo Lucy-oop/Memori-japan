@@ -36,12 +36,16 @@ export async function completeOnboarding(raw: unknown): Promise<{ error: "error.
     });
     if (error) return { error: "error.generic" };
     // The level's own plan row. Ignored if the level_plans migration hasn't run yet.
-    await supabase.from("level_plans").upsert({
-      user_id: session.userId,
-      level: input.targetLevel,
-      start_week: input.startWeek,
-      start_day: input.startDay,
+    // The level's own plan row; its checkpoint starts where the learner is.
+    // Retried without checkpoint columns if that migration hasn't run yet.
+    const row = { user_id: session.userId, level: input.targetLevel, start_week: input.startWeek, start_day: input.startDay };
+    const withCheckpoint = await supabase.from("level_plans").upsert({
+      ...row,
+      checkpoint_week: input.startWeek,
+      checkpoint_day: input.startDay,
+      checkpoint_set_at: new Date().toISOString(),
     });
+    if (withCheckpoint.error) await supabase.from("level_plans").upsert(row);
   }
 
   redirect("/");

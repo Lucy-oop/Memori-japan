@@ -135,22 +135,23 @@ export function DomeTile({
 
 /** Dusk-navy feature card with pine silhouettes and a glowing play button. */
 export function ContinueCard({
-  href,
+  onClick,
   title,
   subtitle,
   finished,
 }: {
-  href: string;
+  onClick: () => void;
   title: string;
   subtitle: string;
   finished: boolean;
 }) {
   const still = useReducedMotion();
   return (
-    <MotionLink
-      href={href}
+    <motion.button
+      type="button"
+      onClick={onClick}
       whileTap={{ scale: 0.98 }}
-      className="relative flex min-h-32 items-center gap-4 overflow-hidden rounded-[28px] bg-navy p-5 text-white shadow-card dark:shadow-none dark:ring-1 dark:ring-white/10"
+      className="relative flex min-h-32 w-full items-center gap-4 overflow-hidden rounded-[28px] bg-navy p-5 text-left text-white shadow-card dark:shadow-none dark:ring-1 dark:ring-white/10"
     >
       <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
         <circle cx="300" cy="78" r="46" fill="#E38C6B" opacity="0.12" />
@@ -178,7 +179,7 @@ export function ContinueCard({
           {finished ? <Check size={26} strokeWidth={2.6} aria-hidden /> : <Play size={24} fill="currentColor" className="ml-1" aria-hidden />}
         </span>
       </span>
-    </MotionLink>
+    </motion.button>
   );
 }
 
@@ -191,21 +192,22 @@ const TRACK_STYLE = {
 /** Wide soft-tinted pill: ink medallion on the left, solid round action on the right. */
 export function TrackPill({
   track,
-  href,
+  onClick,
   title,
   detail,
 }: {
   track: keyof typeof TRACK_STYLE;
-  href: string;
+  onClick: () => void;
   title: string;
   detail: string;
 }) {
   const s = TRACK_STYLE[track];
   return (
-    <MotionLink
-      href={href}
+    <motion.button
+      type="button"
+      onClick={onClick}
       whileTap={snappyTap}
-      className={`flex items-center gap-3.5 rounded-[24px] p-4 ${s.wash} dark:border dark:border-hairline dark:bg-surface`}
+      className={`flex w-full items-center gap-3.5 rounded-[24px] p-4 text-left ${s.wash} dark:border dark:border-hairline dark:bg-surface`}
     >
       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface shadow-card dark:bg-sand dark:shadow-none">
         <span lang="ja" className={`font-serif-jp text-2xl leading-none font-semibold ${s.ink}`}>
@@ -219,6 +221,6 @@ export function TrackPill({
       <span className={`grid size-11 shrink-0 place-items-center rounded-full text-white ${s.button}`} aria-hidden>
         <ArrowRight size={20} strokeWidth={2.4} />
       </span>
-    </MotionLink>
+    </motion.button>
   );
 }

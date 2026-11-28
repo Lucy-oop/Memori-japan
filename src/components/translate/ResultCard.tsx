@@ -10,7 +10,7 @@ import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { fadeUp, snappyTap, stagger } from "@/lib/motion";
 import type { BuiltinMatch } from "@/lib/translate/match";
 import type { GrammarItem, TranslateResult, VocabItem } from "@/lib/translate/types";
-import { Sheet } from "./Sheet";
+import { Sheet } from "@/components/shell/Sheet";
 
 export type VocabView = VocabItem & { key: string; match: BuiltinMatch | null; saved: boolean };
 export type GrammarView = GrammarItem & { match: GrammarPattern | null };

@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Grammar" };
 export default async function GrammarPage({
   searchParams,
 }: {
-  searchParams: Promise<{ level?: string; mode?: string }>;
+  searchParams: Promise<{ level?: string; mode?: string; scope?: string }>;
 }) {
   const params = await searchParams;
   const ctx = await getStudyContext(Promise.resolve(params));
@@ -20,6 +20,6 @@ export default async function GrammarPage({
   return params.mode === "write" ? (
     <SakubunSession key={`w-${ctx.level}`} {...ctx} />
   ) : (
-    <GrammarQuiz key={`q-${ctx.level}`} {...ctx} />
+    <GrammarQuiz key={`q-${ctx.level}-${ctx.scope}`} {...ctx} />
   );
 }

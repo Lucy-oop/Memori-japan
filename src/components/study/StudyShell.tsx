@@ -84,8 +84,10 @@ export type SessionProps = {
   level: import("@/lib/profile").JlptLevel;
   plan: import("@/lib/profile").LevelPlan;
   dailyNewLimit: number;
-  /** Study exactly these items (any level) instead of today's lesson. */
+  /** Study exactly these items (any level) instead of a gym scope. */
   fixedIds?: string[];
+  /** Practice-gym scope (default: today's lesson). */
+  scope?: import("@/lib/gym").Scope;
   /** Header chip text (defaults to the level). */
   badge?: string;
   closeHref?: string;

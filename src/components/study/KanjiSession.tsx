@@ -3,15 +3,16 @@
 import { useEffect } from "react";
 import type { KanjiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { ArchiveButton, UndoToast } from "./Archive";
 import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { SessionSummary } from "./SessionSummary";
 import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useSrsSession } from "./useSrsSession";
 
-export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, closeHref, onDone }: SessionProps) {
+export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, scope, badge, closeHref, onDone }: SessionProps) {
   const { t } = useLocale();
-  const s = useSrsSession<KanjiCard>({ track: "kanji", mode, level, plan, dailyNewLimit, fixedIds });
+  const s = useSrsSession<KanjiCard>({ track: "kanji", mode, level, plan, dailyNewLimit, fixedIds, scope });
   const done = s.phase === "done" || (s.phase === "study" && !s.current);
   useEffect(() => {
     if (done && onDone) onDone({ right: s.stats.reviews - s.stats.again, close: 0, wrong: s.stats.again });
@@ -97,9 +98,11 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge
                 ))}
               </Timeline>
             </section>
+            <ArchiveButton onArchive={() => void s.archiveCurrent()} />
           </div>
         }
       />
+      <UndoToast show={s.lastArchived !== null} onUndo={() => void s.undoArchive()} onDismiss={s.clearLastArchived} />
     </StudyShell>
   );
 }

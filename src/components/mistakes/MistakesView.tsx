@@ -11,6 +11,7 @@ import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { CLEAR_STREAK } from "@/lib/mistakes";
 import { fadeUp, snappyTap, softSpring, stagger } from "@/lib/motion";
 import { buildMistakes, loadAllContentWithMine, type MistakeEntry, type MistakeTrack } from "@/lib/mistakesList";
+import { archiveKey, getArchiveStore } from "@/lib/progress/archiveStore";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
 import { getProgressStore } from "@/lib/progress/store";
 
@@ -36,13 +37,14 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
     let cancelled = false;
     (async () => {
       const progress = getProgressStore(mode);
-      const [contents, kanji, goi, grammar] = await Promise.all([
+      const [contents, kanji, goi, grammar, archivedList] = await Promise.all([
         loadAllContentWithMine(mode),
         progress.load("kanji"),
         progress.load("goi"),
         getGrammarStore(mode).load(),
+        getArchiveStore(mode).list(),
       ]);
-      if (!cancelled) setEntries(buildMistakes({ contents, kanji, goi, grammar, now: new Date() }));
+      if (!cancelled) setEntries(buildMistakes({ contents, kanji, goi, grammar, now: new Date(), archived: new Set(archivedList.map((a) => archiveKey(a.track, a.cardId))) }));
     })();
     return () => {
       cancelled = true;

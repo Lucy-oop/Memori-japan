@@ -2,13 +2,56 @@ import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { DEMO_COOKIE, DEMO_DISPLAY_NAME, DEMO_PROFILE_COOKIE } from "./seed-data";
-import { EMPTY_PROFILE, decodeDemoProfile, isLevel, makeProfile, type LevelPlans, type Profile } from "./profile";
+import { EMPTY_PROFILE, decodeDemoProfile, isLevel, makeProfile, type LevelPlan, type LevelPlans, type Profile } from "./profile";
 import { isSupabaseConfigured } from "./supabase/config";
 import { createSupabaseServerClient } from "./supabase/server";
 
 export type Session =
   | { mode: "demo"; profile: Profile }
   | { mode: "supabase"; userId: string; email: string | null; profile: Profile };
+
+type PlanRow = {
+  level: string;
+  start_week: number;
+  start_day: number;
+  checkpoint_week?: number | null;
+  checkpoint_day?: number | null;
+  goi_week?: number | null;
+  goi_day?: number | null;
+  kanji_week?: number | null;
+  kanji_day?: number | null;
+  grammar_week?: number | null;
+  grammar_day?: number | null;
+};
+
+const PLAN_COLUMNS =
+  "level, start_week, start_day, checkpoint_week, checkpoint_day, goi_week, goi_day, kanji_week, kanji_day, grammar_week, grammar_day";
+
+/** Plan rows with checkpoints; falls back to the old columns before that migration has run. */
+async function loadPlanRows(supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>, userId: string) {
+  const full = await supabase.from("level_plans").select(PLAN_COLUMNS).eq("user_id", userId);
+  if (!full.error) return { data: full.data as PlanRow[] };
+  const basic = await supabase.from("level_plans").select("level, start_week, start_day").eq("user_id", userId);
+  return { data: (basic.data ?? []) as PlanRow[] };
+}
+
+function lesson(week: number | null | undefined, day: number | null | undefined) {
+  return week && day ? { week, day } : undefined;
+}
+
+function planFromRow(r: PlanRow): LevelPlan {
+  const plan: LevelPlan = { startWeek: r.start_week, startDay: r.start_day };
+  const checkpoint = lesson(r.checkpoint_week, r.checkpoint_day);
+  if (checkpoint) plan.checkpoint = checkpoint;
+  const tracks = {
+    goi: lesson(r.goi_week, r.goi_day),
+    kanji: lesson(r.kanji_week, r.kanji_day),
+    grammar: lesson(r.grammar_week, r.grammar_day),
+  };
+  const set = Object.fromEntries(Object.entries(tracks).filter(([, v]) => v));
+  if (Object.keys(set).length > 0) plan.tracks = set;
+  return plan;
+}
 
 /** The current learner, or null when signed out. Cached per request. */
 export const getSession = cache(async (): Promise<Session | null> => {
@@ -33,7 +76,7 @@ export const getSession = cache(async (): Promise<Session | null> => {
       .select("display_name, target_level, start_week, start_day, daily_new_limit, onboarded_at")
       .eq("id", data.user.id)
       .maybeSingle(),
-    supabase.from("level_plans").select("level, start_week, start_day").eq("user_id", data.user.id),
+    loadPlanRows(supabase, data.user.id),
   ]);
 
   let profile: Profile = EMPTY_PROFILE;
@@ -41,7 +84,7 @@ export const getSession = cache(async (): Promise<Session | null> => {
     const targetLevel = isLevel(row.target_level) ? row.target_level : null;
     const plans: LevelPlans = {};
     for (const r of planRows ?? []) {
-      if (isLevel(r.level)) plans[r.level] = { startWeek: r.start_week, startDay: r.start_day };
+      if (isLevel(r.level)) plans[r.level] = planFromRow(r);
     }
     // Before the level_plans migration has run, fall back to the profile's own start point.
     if (targetLevel && !plans[targetLevel]) plans[targetLevel] = { startWeek: row.start_week, startDay: row.start_day };

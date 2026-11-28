@@ -2,10 +2,12 @@
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { signOut } from "@/app/actions";
+import { ArchivedList } from "@/components/settings/ArchivedList";
 import { LevelSwitcher } from "@/components/settings/LevelSwitcher";
 import { LocaleSwitch, ThemeSwitch } from "@/components/settings/PreferenceSwitches";
 import { AVAILABLE_LEVELS } from "@/content";
 import { getT } from "@/lib/i18n/server";
+import { trackCheckpoint } from "@/lib/profile";
 import { getSession } from "@/lib/session";
 
 export default async function MePage() {
@@ -20,7 +22,13 @@ export default async function MePage() {
       <section className="rounded-card border border-hairline bg-surface p-5 shadow-card dark:shadow-none">
         <p className="text-sm font-semibold text-ink-muted">{t("me.plan")}</p>
         <p className="mt-2 font-serif-jp text-3xl font-semibold">{profile.targetLevel}</p>
-        <p className="tabular text-ink">{t("plan.weekDay", { w: profile.startWeek, d: profile.startDay })}</p>
+        <p className="tabular text-ink">
+          {(() => {
+            const plan = profile.targetLevel ? profile.plans[profile.targetLevel] : undefined;
+            const cp = plan ? trackCheckpoint(plan, "goi") : { week: profile.startWeek, day: profile.startDay };
+            return t("plan.weekDay", { w: cp.week, d: cp.day });
+          })()}
+        </p>
         <p className="tabular text-ink">{t("home.dailyLimit", { n: profile.dailyNewLimit })}</p>
         {session.mode === "supabase" && session.email && (
           <p className="mt-2 text-sm text-ink-muted">{session.email}</p>
@@ -39,6 +47,8 @@ export default async function MePage() {
         <p className="mt-2 text-sm font-semibold text-ink-muted">{t("settings.theme")}</p>
         <ThemeSwitch />
       </section>
+
+      <ArchivedList mode={session.mode} />
 
       <form action={signOut}>
         <button

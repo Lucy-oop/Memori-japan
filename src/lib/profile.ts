@@ -19,7 +19,23 @@ export type OnboardingInput = {
   dailyNewLimit: DailyLimit;
 };
 
-export type LevelPlan = { startWeek: number; startDay: number };
+export type Lesson = { week: number; day: number };
+export const GYM_TRACKS = ["goi", "kanji", "grammar"] as const;
+export type GymTrack = (typeof GYM_TRACKS)[number];
+
+/**
+ * One level's plan. `startWeek/startDay` is where the learner began;
+ * `checkpoint` is the lesson they've reached in class (practice is unlocked up
+ * to it). `tracks` optionally overrides the checkpoint per track, within the
+ * same level. A plan saved before checkpoints existed has none: the app
+ * derives one from progress and saves it.
+ */
+export type LevelPlan = {
+  startWeek: number;
+  startDay: number;
+  checkpoint?: Lesson;
+  tracks?: Partial<Record<GymTrack, Lesson>>;
+};
 export type LevelPlans = Partial<Record<JlptLevel, LevelPlan>>;
 
 export type Profile = {
@@ -53,11 +69,50 @@ function isIntInRange(value: unknown, min: number, max: number): value is number
   return typeof value === "number" && Number.isInteger(value) && value >= min && value <= max;
 }
 
+export function parseLesson(raw: unknown): Lesson | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const r = raw as Record<string, unknown>;
+  if (!isIntInRange(r.week, 1, PLAN_WEEKS) || !isIntInRange(r.day, 1, PLAN_DAYS)) return null;
+  return { week: r.week, day: r.day };
+}
+
+/** Per-track overrides; null when there are none. */
+export function parseTrackLessons(raw: unknown): Partial<Record<GymTrack, Lesson>> | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const out: Partial<Record<GymTrack, Lesson>> = {};
+  for (const t of GYM_TRACKS) {
+    const l = parseLesson((raw as Record<string, unknown>)[t]);
+    if (l) out[t] = l;
+  }
+  return Object.keys(out).length > 0 ? out : null;
+}
+
 export function parsePlan(raw: unknown): LevelPlan | null {
   if (typeof raw !== "object" || raw === null) return null;
   const r = raw as Record<string, unknown>;
   if (!isIntInRange(r.startWeek, 1, PLAN_WEEKS) || !isIntInRange(r.startDay, 1, PLAN_DAYS)) return null;
-  return { startWeek: r.startWeek, startDay: r.startDay };
+  const plan: LevelPlan = { startWeek: r.startWeek, startDay: r.startDay };
+  const checkpoint = parseLesson(r.checkpoint);
+  if (checkpoint) plan.checkpoint = checkpoint;
+  const tracks = parseTrackLessons(r.tracks);
+  if (tracks) plan.tracks = tracks;
+  return plan;
+}
+
+/** The checkpoint a track practises up to: its override, else the shared one, else the start point. */
+export function trackCheckpoint(plan: LevelPlan, track: GymTrack): Lesson {
+  return plan.tracks?.[track] ?? plan.checkpoint ?? { week: plan.startWeek, day: plan.startDay };
+}
+
+/** Position of a lesson in the 6×7 plan, 1…42. */
+export function lessonIndex(l: Lesson): number {
+  return (l.week - 1) * PLAN_DAYS + l.day;
+}
+
+/** The lesson after `l` (W1D7 → W2D1), or null after W6D7. */
+export function nextLesson(l: Lesson): Lesson | null {
+  if (l.day < PLAN_DAYS) return { week: l.week, day: l.day + 1 };
+  return l.week < PLAN_WEEKS ? { week: l.week + 1, day: 1 } : null;
 }
 
 /** Validates untrusted onboarding input (from a server action). */
@@ -92,7 +147,13 @@ export function demoStateFromOnboarding(input: OnboardingInput): DemoState {
   return {
     targetLevel: input.targetLevel,
     dailyNewLimit: input.dailyNewLimit,
-    plans: { [input.targetLevel]: { startWeek: input.startWeek, startDay: input.startDay } },
+    plans: {
+      [input.targetLevel]: {
+        startWeek: input.startWeek,
+        startDay: input.startDay,
+        checkpoint: { week: input.startWeek, day: input.startDay },
+      },
+    },
   };
 }
 

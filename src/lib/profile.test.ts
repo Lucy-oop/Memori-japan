@@ -47,7 +47,7 @@ describe("demo profile cookie", () => {
     const state = demoStateFromOnboarding(parseOnboarding(valid)!);
     const p = decodeDemoProfile(encodeDemoState(state), "Demo");
     expect(p).toMatchObject({ targetLevel: "N3", startWeek: 2, startDay: 5, dailyNewLimit: 20, onboarded: true });
-    expect(p.plans).toEqual({ N3: { startWeek: 2, startDay: 5 } });
+    expect(p.plans).toEqual({ N3: { startWeek: 2, startDay: 5, checkpoint: { week: 2, day: 5 } } });
   });
 
   it("keeps plans for several levels", () => {
@@ -56,7 +56,7 @@ describe("demo profile cookie", () => {
   });
 
   it("reads cookies written before per-level plans", () => {
-    expect(decodeDemoProfile(JSON.stringify(valid), "Demo").plans).toEqual({ N3: { startWeek: 2, startDay: 5 } });
+    expect(decodeDemoProfile(JSON.stringify(valid), "Demo").plans).toEqual({ N3: { startWeek: 2, startDay: 5, checkpoint: { week: 2, day: 5 } } });
   });
 
   it("falls back to an un-onboarded profile on missing or tampered cookies", () => {

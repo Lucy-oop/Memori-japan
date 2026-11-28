@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Settings } from "lucide-react";
-import { loadLevel } from "@/content";
+import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import { Wordmark } from "@/components/brand/SakuraMark";
 import { TodayPanel } from "@/components/home/TodayPanel";
+import { gymPools, lessonStatus } from "@/lib/gym";
 import { getT } from "@/lib/i18n/server";
-import { computeToday } from "@/lib/plan";
-import { EMPTY_SNAPSHOT } from "@/lib/progress/types";
+import { trackCheckpoint } from "@/lib/profile";
 import { getSession } from "@/lib/session";
 
 export default async function HomePage() {
@@ -15,15 +15,19 @@ export default async function HomePage() {
   const level = profile.targetLevel ?? "N3";
   const plan = profile.plans[level] ?? { startWeek: profile.startWeek, startDay: profile.startDay };
 
-  // Server first paint: the plan with no progress. TodayPanel then loads the
-  // learner's progress in the browser (demo storage or Supabase).
-  const initial = computeToday({
-    content: await loadLevel(level),
-    plan,
-    dailyNewLimit: profile.dailyNewLimit,
-    kanji: EMPTY_SNAPSHOT,
-    goi: EMPTY_SNAPSHOT,
-    now: new Date(),
+  // Server first paint: the checkpoint lesson with no progress. TodayPanel then
+  // loads the learner's progress in the browser (demo storage or Supabase).
+  const pools = gymPools(await Promise.all(AVAILABLE_LEVELS.map((l) => loadLevel(l))));
+  const unseen = () => ({ seen: false, due: false, weak: false, lastSeen: null });
+  const initial = lessonStatus({
+    level,
+    checkpoints: {
+      kanji: trackCheckpoint(plan, "kanji"),
+      goi: trackCheckpoint(plan, "goi"),
+      grammar: trackCheckpoint(plan, "grammar"),
+    },
+    pools,
+    signals: { kanji: unseen, goi: unseen, grammar: unseen },
   });
 
   const name =

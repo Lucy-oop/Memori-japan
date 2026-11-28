@@ -1,27 +1,40 @@
 "use client";
 
-// One FSRS flashcard session (Kanji or Goi): loads the deck and today's
-// progress, builds the queue, reveals, rates, saves, and re-queues learning
-// cards. The session components only render the card faces.
+// One FSRS flashcard session (Kanji or Goi): loads the unlocked pool and the
+// learner's progress, picks the session for the chosen scope (practice gym),
+// reveals, rates, saves, re-queues learning cards, and archives ("Already
+// know"). The session components only render the card faces.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import type { LevelContent } from "@/content/types";
-import { applyMistake, gradeResult } from "@/lib/mistakes";
+import { FLASHCARD_SIZES, lessonItems, pickScope, type GymItem, type Scope, type Signals } from "@/lib/gym";
+import { applyMistake, gradeResult, LEECH_MISSES, localDay } from "@/lib/mistakes";
+import { trackCheckpoint, type JlptLevel, type LevelPlan } from "@/lib/profile";
+import { archivedIds, getArchiveStore } from "@/lib/progress/archiveStore";
 import { loadMyWords } from "@/lib/progress/myWordsStore";
-import { computeToday, type TodayView } from "@/lib/plan";
-import type { JlptLevel, LevelPlan } from "@/lib/profile";
 import { getProgressStore, newClientId, type Track } from "@/lib/progress/store";
-import { buildQueue, shouldRequeue, type QueueItem } from "@/lib/srs/queue";
+import { shouldRequeue, type QueueItem } from "@/lib/srs/queue";
 import { previewDue, reviewCard, type Grade, type StoredCard } from "@/lib/srs/scheduler";
 import type { SessionStats } from "./SessionSummary";
 
 export type SessionPhase = "loading" | "study" | "done";
 
-const DECK: Record<Track, { cards: (c: LevelContent) => { id: string }[]; ids: (v: TodayView) => string[] }> = {
-  kanji: { cards: (c) => c.kanji, ids: (v) => v.kanjiIds },
-  goi: { cards: (c) => c.goi, ids: (v) => v.goiIds },
+const DECK: Record<Track, (c: LevelContent) => GymItem[]> = {
+  kanji: (c) => c.kanji,
+  goi: (c) => c.goi,
 };
+
+/** What the gym needs to know about a card from its FSRS state. */
+export function flashcardSignals(state: StoredCard | undefined, now: Date): Signals {
+  if (!state) return { seen: false, due: false, weak: false, lastSeen: null };
+  return {
+    seen: true,
+    due: state.scheduleStatus !== "suspended" && new Date(state.dueAt) <= now,
+    weak: Boolean(state.mistake?.inMistakes) || (state.mistake?.misses ?? 0) >= LEECH_MISSES,
+    lastSeen: state.lastReviewAt,
+  };
+}
 
 export function useSrsSession<C extends { id: string }>({
   track,
@@ -30,6 +43,7 @@ export function useSrsSession<C extends { id: string }>({
   plan,
   dailyNewLimit,
   fixedIds,
+  scope = "today",
 }: {
   track: Track;
   mode: "demo" | "supabase";
@@ -38,8 +52,12 @@ export function useSrsSession<C extends { id: string }>({
   dailyNewLimit: number;
   /** Mistakes practice: study exactly these cards (any level), no new cards. */
   fixedIds?: string[];
+  /** Practice-gym scope (ignored with fixedIds). */
+  scope?: Scope;
 }) {
   const store = useMemo(() => getProgressStore(mode), [mode]);
+  const archive = useMemo(() => getArchiveStore(mode), [mode]);
+  const [lastArchived, setLastArchived] = useState<QueueItem | null>(null);
 
   const [phase, setPhase] = useState<SessionPhase>("loading");
   const [cards, setCards] = useState<Record<string, C>>({});
@@ -56,37 +74,52 @@ export function useSrsSession<C extends { id: string }>({
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [content, kanji, goi, mine] = await Promise.all([
+      const [content, kanji, goi, mine, archived] = await Promise.all([
         loadLevel(level),
         store.load("kanji"),
         store.load("goi"),
         loadMyWords(mode, level),
+        archive.list(),
       ]);
       const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? content : loadLevel(l))));
       if (cancelled) return;
       const start = new Date();
       const snap = track === "kanji" ? kanji : goi;
+      const gone = archivedIds(archived, track);
       // Every card this session might show: all built-in levels + personal words.
-      const deck: { id: string }[] = [...all, mine.personal].flatMap((c) => DECK[track].cards(c));
+      const deck: GymItem[] = [...all, mine.personal].flatMap((c) => DECK[track](c));
       const known = new Set(deck.map((c) => c.id));
       let q: QueueItem[];
       if (fixedIds) {
-        q = fixedIds.filter((id) => known.has(id)).map((cardId) => ({ cardId, isNew: false }));
+        q = fixedIds.filter((id) => known.has(id) && !gone.has(id)).map((cardId) => ({ cardId, isNew: false }));
       } else {
-        const view = computeToday({ content, plan, dailyNewLimit, kanji, goi, now: start });
-        // Words saved from the Study Lens are pinned: their reviews come due like
-        // any card, and unseen ones are added on top of today's new-card limit.
-        const pinned = mine.pinned[track].filter((id) => known.has(id));
-        q = buildQueue({
-          orderedIds: [...DECK[track].ids(view), ...pinned],
-          states: snap.states,
-          now: start,
-          newAllowance: view.summary[track].new,
+        const cp = trackCheckpoint(plan, track);
+        const items = deck.filter((c) => !gone.has(c.id));
+        // Daily new-card limit, split between Kanji and Goi.
+        const newAllowance = Math.max(0, Math.ceil(dailyNewLimit / 2) - snap.introducedToday.length);
+        const ids = pickScope({
+          scope,
+          items,
+          signals: (id) => flashcardSignals(snap.states[id], start),
+          level,
+          checkpoint: cp,
+          newAllowance,
+          sizes: FLASHCARD_SIZES,
+          seed: `${localDay(start)}|${track}`,
         });
-        const queued = new Set(q.map((i) => i.cardId));
-        for (const id of pinned) if (!snap.states[id] && !queued.has(id)) q.push({ cardId: id, isNew: true });
+        q = ids.map((cardId) => ({ cardId, isNew: !snap.states[cardId] }));
+        // Words saved from the Study Lens: unseen ones join today's lesson.
+        if (scope === "today") {
+          const queued = new Set(ids);
+          const inLesson = new Set(lessonItems(items, level, cp).map((i) => i.id));
+          for (const id of mine.pinned[track]) {
+            if (known.has(id) && !gone.has(id) && !snap.states[id] && !queued.has(id) && !inLesson.has(id)) {
+              q.push({ cardId: id, isNew: true });
+            }
+          }
+        }
       }
-      setCards(Object.fromEntries(deck.map((c) => [c.id, c as C])));
+      setCards(Object.fromEntries(deck.map((c) => [c.id, c as unknown as C])));
       setStates(snap.states);
       setQueue(q);
       setNow(start);
@@ -100,7 +133,7 @@ export function useSrsSession<C extends { id: string }>({
     };
     // fixedIds is read once per mount (the page keys the session).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [track, mode, level, plan, dailyNewLimit, store]);
+  }, [track, mode, level, plan, dailyNewLimit, scope, store, archive]);
 
   const current: C | undefined = queue[0] ? cards[queue[0].cardId] : undefined;
   const doneCount = stats.reviews;
@@ -160,6 +193,30 @@ export function useSrsSession<C extends { id: string }>({
     [busy, current, queue, revealed, states, store, track],
   );
 
+  /** "Already know": take the card out of rotation (no rating saved) and move on. */
+  const archiveCurrent = useCallback(async () => {
+    if (!current || busy) return;
+    const head = queue[0];
+    await archive.archive(track, current.id);
+    const next = queue.filter((i) => i.cardId !== current.id);
+    setQueue(next);
+    setLastArchived(head);
+    setRevealed(false);
+    setDueByGrade({});
+    shownAt.current = Date.now();
+    if (next.length === 0) setPhase("done");
+  }, [archive, busy, current, queue, track]);
+
+  /** Undo the last archive: restore it and show it again now. */
+  const undoArchive = useCallback(async () => {
+    if (!lastArchived) return;
+    await archive.restore(track, lastArchived.cardId);
+    setQueue((q) => [lastArchived, ...q]);
+    setLastArchived(null);
+    setRevealed(false);
+    setPhase("study");
+  }, [archive, lastArchived, track]);
+
   // Keyboard: Space/Enter reveal, 1–4 rate.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -175,5 +232,21 @@ export function useSrsSession<C extends { id: string }>({
     return () => window.removeEventListener("keydown", onKey);
   }, [revealed, reveal, rate]);
 
-  return { phase, current, revealed, reveal, rate, dueByGrade, now, busy, stats, doneCount, total };
+  return {
+    phase,
+    current,
+    revealed,
+    reveal,
+    rate,
+    dueByGrade,
+    now,
+    busy,
+    stats,
+    doneCount,
+    total,
+    archiveCurrent,
+    undoArchive,
+    lastArchived,
+    clearLastArchived: () => setLastArchived(null),
+  };
 }

@@ -6,6 +6,7 @@ import { Lightbulb } from "lucide-react";
 import type { GoiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { snappyTap } from "@/lib/motion";
+import { ArchiveButton, UndoToast } from "./Archive";
 import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { Highlighted } from "./Highlighted";
 import { SessionSummary } from "./SessionSummary";
@@ -20,6 +21,7 @@ export function GoiSession({
   plan,
   dailyNewLimit,
   fixedIds,
+  scope,
   badge,
   closeHref,
   onDone,
@@ -32,6 +34,7 @@ export function GoiSession({
     plan,
     dailyNewLimit,
     fixedIds,
+    scope,
   });
   const done = s.phase === "done" || (s.phase === "study" && !s.current);
   useEffect(() => {
@@ -176,9 +179,11 @@ export function GoiSession({
                 </TimelineItem>
               </Timeline>
             )}
+            <ArchiveButton onArchive={() => void s.archiveCurrent()} />
           </div>
         }
       />
+      <UndoToast show={s.lastArchived !== null} onUndo={() => void s.undoArchive()} onDismiss={s.clearLastArchived} />
     </StudyShell>
   );
 }
