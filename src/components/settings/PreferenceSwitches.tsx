@@ -6,7 +6,7 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n/dictionary";
-import { softSpring } from "@/lib/motion";
+import { pillSpring } from "@/lib/motion";
 
 function Segmented<T extends string>({
   label,
@@ -40,7 +40,7 @@ function Segmented<T extends string>({
             {active && (
               <motion.span
                 layoutId={`seg-${pill}`}
-                transition={softSpring}
+                transition={pillSpring}
                 className="absolute inset-0 rounded-full bg-surface shadow-card"
                 aria-hidden
               />

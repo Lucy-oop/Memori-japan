@@ -10,7 +10,7 @@ import { ArrowRight, Check, Play } from "lucide-react";
 import { pinePath } from "@/components/illustrations/MountainHero";
 import type { DayCell } from "@/lib/activity";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { quickSpring, snappyTap, softSpring } from "@/lib/motion";
+import { pop, quickSpring, snappyTap, softSpring } from "@/lib/motion";
 
 const MotionLink = motion.create(Link);
 
@@ -126,11 +126,13 @@ export function DomeTile({
   );
   const cls = `flex min-h-[6.5rem] flex-col items-center justify-end rounded-t-[44px] rounded-b-[20px] pt-6 pb-4 ${fill}`;
   return href ? (
-    <MotionLink href={href} whileTap={snappyTap} className={cls}>
+    <MotionLink href={href} variants={pop} whileTap={snappyTap} className={cls}>
       {body}
     </MotionLink>
   ) : (
-    <div className={cls}>{body}</div>
+    <motion.div variants={pop} className={cls}>
+      {body}
+    </motion.div>
   );
 }
 

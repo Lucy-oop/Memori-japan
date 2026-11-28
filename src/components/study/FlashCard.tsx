@@ -3,23 +3,29 @@
 import { useRef } from "react";
 import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo, type Variants } from "framer-motion";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { snappyTap, softSpring } from "@/lib/motion";
+import { snappyTap, softSpring, pillSpring } from "@/lib/motion";
 import type { Grade } from "@/lib/srs/scheduler";
 import { CardIllustration } from "./CardIllustration";
 import { RatingBar } from "./RatingBar";
 
-const SWIPE_PX = 100;
+/** Drag past this (or flick faster than SWIPE_VELOCITY) to rate. */
+const SWIPE_PX = 110;
+const SWIPE_VELOCITY = 600;
 
+/** 3D flip with a slight lift mid-turn. */
 const flip: Variants = {
-  front: { rotateY: 0, scale: [1, 1.02, 1], transition: { ...softSpring, scale: { duration: 0.45 } } },
-  back: { rotateY: 180, scale: [1, 1.02, 1], transition: { ...softSpring, scale: { duration: 0.45 } } },
+  front: { rotateY: 0, scale: [1, 1.03, 1], transition: { ...softSpring, scale: { duration: 0.5, times: [0, 0.5, 1] } } },
+  back: { rotateY: 180, scale: [1, 1.03, 1], transition: { ...softSpring, scale: { duration: 0.5, times: [0, 0.5, 1] } } },
 };
 
-/** Slides in from the right; leaves left for Again, right for the others. */
+/**
+ * The next card rises out of the deck (from the peeking card's size and
+ * offset); a rated card flies off — left for Again, right for the others.
+ */
 const slide: Variants = {
-  enter: { x: 48, opacity: 0 },
-  show: { x: 0, opacity: 1, transition: softSpring },
-  exit: (dir: number) => ({ x: dir * 80, opacity: 0, transition: { duration: 0.18, ease: "easeIn" } }),
+  enter: { scale: 0.96, y: 9, opacity: 0.6 },
+  show: { scale: 1, y: 0, opacity: 1, transition: softSpring },
+  exit: (dir: number) => ({ x: dir * 460, rotate: dir * 14, opacity: 0, transition: { duration: 0.32, ease: [0.4, 0, 1, 1] } }),
 };
 
 /**
@@ -67,7 +73,8 @@ export function FlashCard({
         {/* The deck: two paper cards peeking beneath the current one. */}
         <div aria-hidden className="absolute inset-0 translate-y-[18px] scale-[0.92] rounded-[32px] bg-surface/55 shadow-card dark:border dark:border-hairline dark:bg-surface/40 dark:shadow-none" />
         <div aria-hidden className="absolute inset-0 translate-y-[9px] scale-[0.96] rounded-[32px] bg-surface/80 shadow-card dark:border dark:border-hairline dark:bg-surface/70 dark:shadow-none" />
-        <AnimatePresence mode="wait" custom={exitDir.current} initial={false}>
+        <FlipShadow revealed={revealed} />
+        <AnimatePresence custom={exitDir.current}>
           <SwipeCard key={cardKey} revealed={revealed} onRate={rate}>
             <motion.div
               variants={flip}
@@ -128,12 +135,14 @@ export function FlashCard({
 function SwipeCard({ revealed, onRate, children }: { revealed: boolean; onRate: (g: Grade) => void; children: React.ReactNode }) {
   const { t } = useLocale();
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-240, 240], [-5, 5]);
-  const againHint = useTransform(x, [-SWIPE_PX, -24], [1, 0]);
-  const goodHint = useTransform(x, [24, SWIPE_PX], [0, 1]);
+  const rotate = useTransform(x, [-160, 0, 160], [-10, 0, 10]);
+  const againHint = useTransform(x, [-SWIPE_PX, -20], [1, 0]);
+  const goodHint = useTransform(x, [20, SWIPE_PX], [0, 1]);
+  const againScale = useTransform(x, [-SWIPE_PX, -20], [1, 0.8]);
+  const goodScale = useTransform(x, [20, SWIPE_PX], [0.8, 1]);
   const onDragEnd = (_: unknown, info: PanInfo) => {
-    if (info.offset.x <= -SWIPE_PX) onRate(1);
-    else if (info.offset.x >= SWIPE_PX) onRate(3);
+    if (info.offset.x <= -SWIPE_PX || info.velocity.x <= -SWIPE_VELOCITY) onRate(1);
+    else if (info.offset.x >= SWIPE_PX || info.velocity.x >= SWIPE_VELOCITY) onRate(3);
   };
   return (
     <motion.div
@@ -143,7 +152,7 @@ function SwipeCard({ revealed, onRate, children }: { revealed: boolean; onRate: 
       exit="exit"
       drag={revealed ? "x" : false}
       dragSnapToOrigin
-      dragElastic={0.6}
+      dragElastic={0.7}
       onDragEnd={onDragEnd}
       style={{ x, rotate }}
       className="absolute inset-0 touch-pan-y"
@@ -151,15 +160,36 @@ function SwipeCard({ revealed, onRate, children }: { revealed: boolean; onRate: 
       {children}
       {revealed && (
         <>
-          <motion.span style={{ opacity: againHint }} className="absolute top-4 left-4 z-10 rounded-full bg-wrong px-3 py-1 text-sm font-bold text-white">
+          {/* Stamps that emerge on the corners as the card is dragged. */}
+          <motion.span
+            style={{ opacity: againHint, scale: againScale }}
+            className="absolute top-6 right-5 z-10 rotate-12 rounded-full border-2 border-wrong bg-wrong-soft px-4 py-1.5 text-base font-extrabold tracking-wide text-wrong uppercase shadow-card dark:bg-[#3A2522]"
+          >
             {t("rate.again")}
           </motion.span>
-          <motion.span style={{ opacity: goodHint }} className="absolute top-4 right-4 z-10 rounded-full bg-correct px-3 py-1 text-sm font-bold text-white">
+          <motion.span
+            style={{ opacity: goodHint, scale: goodScale }}
+            className="absolute top-6 left-5 z-10 -rotate-12 rounded-full border-2 border-correct bg-correct-soft px-4 py-1.5 text-base font-extrabold tracking-wide text-correct uppercase shadow-card dark:bg-[#22302A]"
+          >
             {t("rate.good")}
           </motion.span>
         </>
       )}
     </motion.div>
+  );
+}
+
+/** A soft floor shadow that spreads while the card lifts and turns over. */
+function FlipShadow({ revealed }: { revealed: boolean }) {
+  return (
+    <motion.div
+      key={String(revealed)}
+      aria-hidden
+      className="absolute inset-x-10 -bottom-3 h-8 rounded-full bg-ink/10 blur-xl dark:bg-black/40"
+      initial={{ opacity: 0.35, scaleX: 1 }}
+      animate={{ opacity: [0.35, 0.7, 0.35], scaleX: [1, 1.15, 1] }}
+      transition={{ duration: 0.5, times: [0, 0.5, 1] }}
+    />
   );
 }
 
@@ -174,7 +204,7 @@ export function StepDots({ n, total }: { n: number; total: number }) {
     <div className="flex h-5 items-center justify-center gap-1.5" aria-hidden>
       {dots.map((d) =>
         d === n ? (
-          <motion.span key="active" layoutId="step-active" transition={softSpring} className="h-1.5 w-4 rounded-full bg-terracotta" />
+          <motion.span key="active" layoutId="step-active" transition={pillSpring} className="h-1.5 w-4 rounded-full bg-terracotta" />
         ) : (
           <span key={d} className={`size-1.5 rounded-full ${d < n ? "bg-ink-muted/50" : "bg-hairline"}`} />
         ),

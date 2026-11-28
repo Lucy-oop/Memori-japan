@@ -9,7 +9,7 @@ import { Sheet } from "@/components/shell/Sheet";
 import { AVAILABLE_LEVELS } from "@/content";
 import type { LevelContent } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { snappyTap, softSpring } from "@/lib/motion";
+import { pillSpring, snappyTap } from "@/lib/motion";
 import {
   GYM_TRACKS,
   JLPT_LEVELS,
@@ -117,7 +117,7 @@ export function CheckpointSheet({
                     active ? "text-white" : "bg-sand text-ink"
                   }`}
                 >
-                  {active && <motion.span layoutId="cp-level" transition={softSpring} className="absolute inset-0 rounded-[16px] bg-terracotta" aria-hidden />}
+                  {active && <motion.span layoutId="cp-level" transition={pillSpring} className="absolute inset-0 rounded-[16px] bg-terracotta" aria-hidden />}
                   <span className="relative font-serif-jp text-base">{l}</span>
                   {!ready && <span className="relative text-[10px] font-semibold">{t("me.comingSoon")}</span>}
                 </button>
@@ -152,7 +152,7 @@ export function CheckpointSheet({
                 <button key={d} type="button" role="radio" aria-checked={active}
                   onClick={() => setCp((c) => ({ ...c, day: d }))}
                   className={`relative flex min-h-11 flex-col items-center justify-center rounded-[14px] text-sm font-bold ${active ? "text-white" : "bg-sand text-ink"}`}>
-                  {active && <motion.span layoutId="cp-day" transition={softSpring} className="absolute inset-0 rounded-[14px] bg-terracotta" aria-hidden />}
+                  {active && <motion.span layoutId="cp-day" transition={pillSpring} className="absolute inset-0 rounded-[14px] bg-terracotta" aria-hidden />}
                   <span className="tabular relative">{d}</span>
                   {d === PLAN_DAYS && <span className="relative text-[9px] leading-none font-semibold">{t("cp.review")}</span>}
                 </button>

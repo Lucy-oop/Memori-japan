@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { BookOpen, ChartColumn, House, Languages, RotateCcw, type LucideIcon } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
-import { snappyTap, softSpring } from "@/lib/motion";
+import { pillSpring, snappyTap } from "@/lib/motion";
 
 const MotionLink = motion.create(Link);
 
@@ -56,7 +56,7 @@ export function BottomNav() {
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    transition={softSpring}
+                    transition={pillSpring}
                     className="absolute inset-0 rounded-full bg-peach/45 dark:bg-terracotta/15"
                     aria-hidden
                   />

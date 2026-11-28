@@ -10,7 +10,7 @@ import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
 import { Highlighted } from "@/components/study/Highlighted";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { CLEAR_STREAK } from "@/lib/mistakes";
-import { fadeUp, snappyTap, softSpring, stagger } from "@/lib/motion";
+import { fadeUp, snappyTap, softSpring, stagger, pillSpring } from "@/lib/motion";
 import { buildMistakes, loadAllContentWithMine, type MistakeEntry, type MistakeTrack } from "@/lib/mistakesList";
 import { archiveKey, getArchiveStore } from "@/lib/progress/archiveStore";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
@@ -102,7 +102,7 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
                     }`}
                   >
                     {active && (
-                      <motion.span layoutId="mistakes-filter" transition={softSpring} className={`absolute inset-0 rounded-full ${f.fill}`} aria-hidden />
+                      <motion.span layoutId="mistakes-filter" transition={pillSpring} className={`absolute inset-0 rounded-full ${f.fill}`} aria-hidden />
                     )}
                     {f.glyph && (
                       <span lang="ja" className="relative font-serif-jp text-base">

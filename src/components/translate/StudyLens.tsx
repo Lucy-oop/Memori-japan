@@ -9,7 +9,7 @@ import type { LevelContent } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
 import { loadAllContent } from "@/lib/mistakesList";
-import { fadeUp, snappyTap, softSpring, stagger } from "@/lib/motion";
+import { fadeUp, snappyTap, softSpring, stagger, pillSpring } from "@/lib/motion";
 import { getMyWordsStore, newPersonalId, type MyWord } from "@/lib/progress/myWordsStore";
 import { compressImage } from "@/lib/translate/compress";
 import { matchGrammar, matchVocab } from "@/lib/translate/match";
@@ -251,7 +251,7 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
             }}
             className={`relative flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold ${mode === m ? "text-ink" : "text-ink-muted"}`}
           >
-            {mode === m && <motion.span layoutId="lens-mode" transition={softSpring} className="absolute inset-0 rounded-full bg-surface shadow-card" aria-hidden />}
+            {mode === m && <motion.span layoutId="lens-mode" transition={pillSpring} className="absolute inset-0 rounded-full bg-surface shadow-card" aria-hidden />}
             <span className="relative">{t(m === "text" ? "lens.text" : "lens.image")}</span>
           </button>
         ))}

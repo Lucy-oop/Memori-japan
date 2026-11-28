@@ -113,9 +113,9 @@ export function GrammarQuiz(props: SessionProps) {
           {answered && (
             <motion.div
               ref={panelRef}
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
+              initial={{ height: 0, opacity: 0, y: 14 }}
+              animate={{ height: "auto", opacity: 1, y: 0 }}
+              exit={{ height: 0, opacity: 0, y: 14 }}
               transition={softSpring}
               className="overflow-hidden"
             >
@@ -168,13 +168,25 @@ function Sentence({ sentence, fill }: { sentence: string; fill: string | null })
     <>
       {before}
       <span
-        className={`mx-0.5 inline-flex min-w-16 items-center justify-center rounded-md border-b-2 px-1.5 align-baseline leading-[1.5] ${
+        className={`mx-0.5 inline-flex min-w-16 items-center justify-center rounded-md border-b-2 px-1.5 align-baseline leading-[1.5] transition-colors ${
           fill === null
             ? "border-terracotta bg-sand"
             : "border-correct bg-correct-soft font-semibold text-correct dark:bg-correct/20 dark:text-[#A3C8AD]"
         }`}
       >
-        {fill ?? "\u3000"}
+        {fill === null ? (
+          "\u3000"
+        ) : (
+          // The correct answer springs into the blank.
+          <motion.span
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 420, damping: 22 }}
+            className="inline-block"
+          >
+            {fill}
+          </motion.span>
+        )}
       </span>
       {after}
     </>
@@ -203,9 +215,9 @@ function Choice({
   // Right: a soft pop. Your wrong pick: a gentle shake.
   const feedback =
     state === "right"
-      ? { scale: [1, 0.98, 1.01, 1], x: 0, transition: { duration: 0.42 } }
+      ? { scale: [1, 0.96, 1.03, 1], x: 0, transition: { duration: 0.4 } }
       : state === "wrong"
-        ? { x: [0, -6, 6, -4, 4, 0], scale: 1, transition: { duration: 0.42 } }
+        ? { x: [0, -7, 7, -4, 4, 0], scale: 1, transition: { duration: 0.35 } }
         : { scale: 1, x: 0 };
   const medallion = {
     idle: "bg-sand text-ink-muted",
@@ -224,7 +236,7 @@ function Choice({
       className={`flex min-h-14 w-full items-center gap-3 rounded-[22px] px-3.5 py-2 text-left transition-colors ${styles}`}
     >
       <span className={`tabular grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${medallion}`}>
-        {state === "right" ? <Check size={16} strokeWidth={3} aria-hidden /> : state === "wrong" ? <X size={16} strokeWidth={3} aria-hidden /> : n}
+        {state === "right" ? <DrawnCheck /> : state === "wrong" ? <X size={16} strokeWidth={3} aria-hidden /> : n}
       </span>
       <span lang="ja" className="text-jp flex-1 text-lg">
         {label}
@@ -233,12 +245,28 @@ function Choice({
   );
 }
 
+/** A checkmark that draws itself (pathLength 0 → 1). */
+function DrawnCheck() {
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.35, ease: "easeOut", delay: 0.05 }} />
+    </svg>
+  );
+}
+
 /** Warm stationery note card: faint ruled paper and a strip of washi tape. */
 export function NoteCard({ tone, children }: { tone: "right" | "wrong" | "plain"; children: React.ReactNode }) {
   const tape = { right: "bg-correct/25", wrong: "bg-peach/80 dark:bg-terracotta/30", plain: "bg-peach/80 dark:bg-terracotta/30" }[tone];
   return (
     <div className="relative pt-3">
-      <span aria-hidden className={`absolute top-0.5 left-8 z-10 h-5 w-20 -rotate-3 rounded-[3px] ${tape}`} />
+      {/* Washi tape settles onto the top edge. */}
+      <motion.span
+        aria-hidden
+        initial={{ y: -8, rotate: -9, opacity: 0 }}
+        animate={{ y: 0, rotate: -3, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.15 }}
+        className={`absolute top-0.5 left-8 z-10 h-5 w-20 rounded-[3px] ${tape}`}
+      />
       <div className="relative rounded-[24px] bg-[#FFFCF6] p-5 pb-6 shadow-card dark:border dark:border-hairline dark:bg-surface dark:shadow-none">
         {children}
       </div>

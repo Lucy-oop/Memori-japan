@@ -7,7 +7,7 @@ import { BookOpenCheck, CalendarRange, Layers, Zap, type LucideIcon } from "luci
 import { Sheet } from "@/components/shell/Sheet";
 import { SCOPES, isScope, type Scope } from "@/lib/gym";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { snappyTap, softSpring } from "@/lib/motion";
+import { pillSpring, snappyTap } from "@/lib/motion";
 import type { GymTrack } from "@/lib/profile";
 
 const LAST_SCOPE_KEY = "memori-scope-v1";
@@ -56,7 +56,7 @@ export function ScopeSheet({ open, onClose, track }: { open: boolean; onClose: (
               <button key={s} type="button" role="radio" aria-checked={active} onClick={() => setScope(s)}
                 className="relative flex min-h-16 items-center gap-3 rounded-[20px] px-4 py-3 text-left">
                 {active ? (
-                  <motion.span layoutId="scope-active" transition={softSpring} className="absolute inset-0 rounded-[20px] bg-peach/45 ring-2 ring-terracotta dark:bg-terracotta/15" aria-hidden />
+                  <motion.span layoutId="scope-active" transition={pillSpring} className="absolute inset-0 rounded-[20px] bg-peach/45 ring-2 ring-terracotta dark:bg-terracotta/15" aria-hidden />
                 ) : (
                   <span className="absolute inset-0 rounded-[20px] bg-sand/70" aria-hidden />
                 )}

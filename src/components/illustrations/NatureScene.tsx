@@ -87,10 +87,14 @@ export function NatureScene({ className }: { className?: string }) {
       </motion.g>
 
       {/* Translucent ridges, far → near */}
-      <path
-        d="M0 150 Q40 116 76 124 T150 92 Q192 72 226 110 T304 124 Q352 98 400 128 V240 H0 Z"
+      {/* Far ridge drifts a few px for a gentle parallax against the hills. */}
+      <motion.path
+        d="M-12 150 Q40 116 76 124 T150 92 Q192 72 226 110 T304 124 Q352 98 412 128 V240 H-12 Z"
         fill="var(--scene-far)"
         opacity={0.8}
+        initial={{ x: -5 }}
+        animate={{ x: 5 }}
+        transition={loop(drift(12))}
       />
       <path d="M0 176 Q64 136 128 160 T248 150 Q318 126 400 162 V240 H0 Z" fill="var(--scene-mid)" opacity={0.7} />
       <path d="M0 200 Q100 170 204 192 T400 188 V240 H0 Z" fill="var(--scene-near)" />

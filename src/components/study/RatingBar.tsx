@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { snappyTap } from "@/lib/motion";
 import type { MessageKey } from "@/lib/i18n/dictionary";
 import { durationParts } from "@/lib/plan";
 import type { Grade } from "@/lib/srs/scheduler";
@@ -51,7 +50,7 @@ export function RatingBar({
         return (
           <motion.button
             key={grade}
-            whileTap={disabled ? undefined : snappyTap}
+            whileTap={disabled ? undefined : { scale: 0.94, boxShadow: "0 0 0 6px rgba(216, 107, 73, 0.12)" }}
             type="button"
             disabled={disabled}
             onClick={() => onRate(grade)}

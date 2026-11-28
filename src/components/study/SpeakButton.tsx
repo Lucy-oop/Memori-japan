@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { motion } from "framer-motion";
-import { Square, Volume2 } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Volume2 } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { snappyTap } from "@/lib/motion";
 import { getServerSpeechState, getSpeechState, stopSpeech, subscribeSpeech, toggleSpeech } from "@/lib/speech";
@@ -22,7 +22,27 @@ export function useStopSpeechOn(key: unknown) {
   }, [key]);
 }
 
-/** Tap to play `text`; tap again to stop. Shows a soft active state while playing. */
+/** Three equalizer bars bouncing while Japanese audio plays (still while reduced motion is on). */
+function SoundBars({ size }: { size: number }) {
+  const still = useReducedMotion();
+  const h = Math.round(size * 0.8);
+  return (
+    <span aria-hidden className="relative flex items-end gap-[3px]" style={{ height: h }}>
+      {[0, 1, 2].map((i) => (
+        <motion.span
+          key={i}
+          className="w-[3px] origin-bottom rounded-full bg-current"
+          style={{ height: h }}
+          initial={{ scaleY: 0.35 }}
+          animate={still ? { scaleY: 0.7 } : { scaleY: [0.35, 1, 0.5, 0.9, 0.35] }}
+          transition={still ? { duration: 0 } : { duration: 0.9, repeat: Infinity, ease: "easeInOut", delay: i * 0.15 }}
+        />
+      ))}
+    </span>
+  );
+}
+
+/** Tap to play `text`; tap again to stop. Equalizer bars while it plays. */
 export function SpeakButton({ text, size = 22 }: { text: string; size?: number }) {
   const { t } = useLocale();
   const { playing } = useSpeechState();
@@ -50,7 +70,7 @@ export function SpeakButton({ text, size = 22 }: { text: string; size?: number }
           aria-hidden
         />
       )}
-      {active ? <Square size={size - 6} fill="currentColor" aria-hidden /> : <Volume2 size={size} aria-hidden />}
+      {active ? <SoundBars size={size} /> : <Volume2 size={size} aria-hidden />}
     </motion.button>
   );
 }

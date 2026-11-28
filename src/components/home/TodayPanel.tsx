@@ -13,7 +13,7 @@ import { countMistakes } from "@/lib/grammar/progress";
 import { gymPools, lessonStatus, type Signals, type TrackStatus } from "@/lib/gym";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localDay } from "@/lib/mistakes";
-import { fadeUp, softSpring, stagger } from "@/lib/motion";
+import { fadeUp, popGroup, softSpring, stagger } from "@/lib/motion";
 import { currentLesson } from "@/lib/plan";
 import { GYM_TRACKS, nextLesson, trackCheckpoint, type GymTrack, type JlptLevel, type Lesson, type LevelPlan } from "@/lib/profile";
 import { loadActiveDays } from "@/lib/progress/activityStore";
@@ -253,7 +253,7 @@ export function TodayPanel({
         )}
       </AnimatePresence>
 
-      <motion.section variants={fadeUp} className="grid grid-cols-3 gap-3">
+      <motion.section variants={popGroup} className="grid grid-cols-3 gap-3">
         <DomeTile tone="sage" value={totals.left} label={t("home.leftToday")} />
         <DomeTile tone="peach" value={mistakes} label={t("nav.mistakes")} href="/mistakes" />
         <DomeTile tone="navy" value={streak} label={t("home.streak")} />
