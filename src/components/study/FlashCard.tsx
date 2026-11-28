@@ -36,7 +36,7 @@ export function FlashCard({
   now,
   busy,
   step,
-  illustration = "/bg.png",
+  illustration = "/illustrations/card-kanji.webp",
   front,
   back,
 }: {

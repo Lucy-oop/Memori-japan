@@ -1,5 +1,6 @@
 "use client";
 
+import { LevelArt } from "@/components/brand/Illustration";
 import { useState, useTransition } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, ChevronLeft, LoaderCircle } from "lucide-react";
@@ -102,6 +103,7 @@ export function OnboardingFlow() {
                 <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label={t("onb.level.title")}>
                   {JLPT_LEVELS.map((l) => (
                     <ChoiceCard key={l} selected={level === l} onSelect={() => setLevel(l)}>
+                      <LevelArt level={l} className="-mx-2 -mt-2 mb-3 aspect-[5/2] rounded-[16px]" />
                       <span className="font-serif-jp text-3xl font-semibold text-ink">{l}</span>
                       <span className="mt-1 block text-sm text-ink-muted">{t(`level.${l}`)}</span>
                     </ChoiceCard>
@@ -221,7 +223,7 @@ function ChoiceCard({
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
-      className={`relative rounded-panel border bg-surface p-4 text-left transition-colors ${
+      className={`relative overflow-hidden rounded-panel border bg-surface p-4 text-left transition-colors ${
         selected
           ? "border-terracotta ring-1 ring-terracotta"
           : "border-hairline shadow-card hover:border-peach dark:shadow-none"
@@ -231,7 +233,7 @@ function ChoiceCard({
       <span
         aria-hidden
         className={`absolute top-3 right-3 grid size-6 place-items-center rounded-full transition-all ${
-          selected ? "scale-100 bg-terracotta text-white" : "scale-75 opacity-0"
+          selected ? "scale-100 bg-terracotta text-white shadow-card" : "scale-75 opacity-0"
         }`}
       >
         <Check size={14} strokeWidth={3} />

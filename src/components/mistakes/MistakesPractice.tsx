@@ -88,7 +88,7 @@ export function MistakesPractice({
         className="relative overflow-hidden rounded-[28px] bg-surface shadow-card dark:border dark:border-hairline dark:shadow-none"
       >
         <div className="relative h-48">
-          <CardIllustration src="/bg1.png" className="h-48" position="50% 45%" fade="to bottom" />
+          <CardIllustration src="/illustrations/card-summary.webp" className="h-48" position="50% 45%" fade="to bottom" />
         </div>
         <div className="relative px-6 pb-6 text-center">
           <h1 className="text-2xl font-bold text-ink">{t(total === 0 ? "mistakes.nothingReady" : "mistakes.doneTitle")}</h1>

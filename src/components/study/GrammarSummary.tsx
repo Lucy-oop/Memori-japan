@@ -24,7 +24,7 @@ export function GrammarSummary({ kind, tally, total }: { kind: "mc" | "sakubun";
         className="relative overflow-hidden rounded-[28px] bg-surface shadow-card dark:border dark:border-hairline dark:shadow-none"
       >
         <div className="relative h-52">
-          <CardIllustration src="/bg3.png" className="h-52" position="50% 45%" fade="to bottom" />
+          <CardIllustration src="/illustrations/card-grammar.webp" className="h-52" position="50% 45%" fade="to bottom" />
         </div>
         <div className="relative px-6 pb-6 text-center">
           <h1 className="text-2xl font-bold text-ink">{t(empty ? "empty.title" : "summary.title")}</h1>

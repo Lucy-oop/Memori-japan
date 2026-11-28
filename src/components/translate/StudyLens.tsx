@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Camera, ChevronDown, ImageUp, LoaderCircle, Settings, Sparkles, Trash2, WifiOff, X } from "lucide-react";
+import { ART, FramedIllustration } from "@/components/brand/Illustration";
 import type { LevelContent } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
@@ -94,6 +95,16 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
     try {
       const { data, previewUrl } = await compressImage(file);
       setImage({ data, previewUrl });
+    } catch {
+      setError("image");
+    }
+  };
+
+  /** Demo mode: load the café-sign photo so the Image tab can be tried end to end. */
+  const loadSamplePhoto = async () => {
+    try {
+      const blob = await (await fetch(ART.demoSign)).blob();
+      await pickImage(new File([blob], "demo-sign.webp", { type: blob.type || "image/webp" }));
     } catch {
       setError("image");
     }
@@ -290,6 +301,15 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
                 </motion.button>
               </div>
             )}
+            {!image && quota?.sample && (
+              <button
+                type="button"
+                onClick={() => void loadSamplePhoto()}
+                className="mt-3 w-full text-center text-sm font-semibold text-terracotta underline underline-offset-4"
+              >
+                {t("lens.samplePhoto")}
+              </button>
+            )}
             <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void pickImage(e.target.files?.[0])} />
             <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => void pickImage(e.target.files?.[0])} />
             <p className="mt-3 text-center text-xs text-ink-muted">{t("lens.imageHint")}</p>
@@ -320,6 +340,13 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
           </p>
         )}
       </motion.div>
+
+      {!current && (
+        <motion.figure variants={fadeUp} className="flex flex-col gap-2">
+          <FramedIllustration src={ART.lensEmpty} className="aspect-[16/9]" priority />
+          <figcaption className="px-2 text-center text-sm text-ink-muted">{t("lens.emptyHint")}</figcaption>
+        </motion.figure>
+      )}
 
       <AnimatePresence mode="wait">
         {current && (

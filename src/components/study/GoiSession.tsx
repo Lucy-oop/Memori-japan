@@ -84,7 +84,7 @@ export function GoiSession({
         now={s.now}
         busy={s.busy}
         step={{ n: s.doneCount + 1, total: s.total }}
-        illustration="/bg2.png"
+        illustration="/illustrations/card-goi.webp"
         front={
           /* What the learner recalls *from*. */
           <div className="flex flex-col items-center gap-3 text-center">

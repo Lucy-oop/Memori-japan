@@ -4,9 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, MoonStar, RotateCcw, Settings } from "lucide-react";
-import { SakuraMark } from "@/components/brand/SakuraMark";
+import { ART, FramedIllustration } from "@/components/brand/Illustration";
 import { SakuraFall } from "@/components/illustrations/SakuraFall";
-import { CardIllustration } from "@/components/study/CardIllustration";
 import { Highlighted } from "@/components/study/Highlighted";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { CLEAR_STREAK } from "@/lib/mistakes";
@@ -337,18 +336,17 @@ function AllClear() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={softSpring}
-      className="relative mt-4 overflow-hidden rounded-[28px] bg-surface pb-44 shadow-card dark:border dark:border-hairline dark:shadow-none"
+      className="relative mt-4 overflow-hidden rounded-[28px] bg-surface p-3 shadow-card dark:border dark:border-hairline dark:shadow-none"
     >
       <SakuraFall />
-      <div className="flex flex-col items-center gap-2 px-6 pt-10 text-center">
-        <SakuraMark size={48} title="" />
-        <h2 className="mt-2 text-2xl font-bold text-ink">{t("mistakes.emptyTitle")}</h2>
+      <FramedIllustration src={ART.allClear} className="aspect-[16/9]" priority />
+      <div className="flex flex-col items-center gap-2 px-4 pt-5 pb-4 text-center">
+        <h2 className="text-2xl font-bold text-ink">{t("mistakes.emptyTitle")}</h2>
         <p className="max-w-[18rem] text-ink-muted">{t("mistakes.emptyBody")}</p>
-        <Link href="/" className="mt-4 flex min-h-12 items-center rounded-full bg-sand px-6 font-semibold text-ink transition-colors hover:bg-hairline">
+        <Link href="/" className="mt-3 flex min-h-12 items-center rounded-full bg-sand px-6 font-semibold text-ink transition-colors hover:bg-hairline">
           {t("summary.home")}
         </Link>
       </div>
-      <CardIllustration src="/bg1.png" className="h-44" position="50% 70%" />
     </motion.section>
   );
 }
