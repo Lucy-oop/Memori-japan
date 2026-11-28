@@ -1,6 +1,6 @@
 import type { KanjiCard, KanjiPart } from "../types";
 
-// N3 Kanji compounds, weeks 1–4. Original selection organised by daily theme.
+// N3 Kanji compounds, weeks 1–5. Original selection organised by daily theme.
 // Burmese is a draft pending native-speaker review.
 
 const P = (char: string, meaningEn: string, meaningMy: string, on: string[], kun: string[] = []): KanjiPart => ({
@@ -852,6 +852,219 @@ export const N3_KANJI: KanjiCard[] = [
     parts: [
       P("流", "flow", "စီးဆင်းသည်", ["リュウ"], ["なが・れる"]),
       P("行", "go, carry out", "သွားသည်၊ ဆောင်ရွက်သည်", ["コウ", "ギョウ"], ["い・く", "おこな・う"]),
+    ],
+  },
+  // Week 5 · Day 1 — family & life events
+  {
+    id: "n3-k-tanjou", level: "N3", week: 5, day: 1,
+    compound: "誕生", reading: "たんじょう",
+    meaningEn: "birth", meaningMy: "မွေးဖွားခြင်း",
+    parts: [
+      P("誕", "birth", "မွေးဖွားသည်", ["タン"]),
+      P("生", "life, birth, raw", "အသက်၊ မွေးသည်", ["セイ", "ショウ"], ["い・きる", "う・まれる", "なま"]),
+    ],
+  },
+  {
+    id: "n3-k-soushiki", level: "N3", week: 5, day: 1,
+    compound: "葬式", reading: "そうしき",
+    meaningEn: "funeral", meaningMy: "ဈာပန",
+    parts: [
+      P("葬", "bury", "သင်္ဂြိုဟ်သည်", ["ソウ"], ["ほうむ・る"]),
+      P("式", "ceremony, formula", "အခမ်းအနား", ["シキ"]),
+    ],
+  },
+  {
+    id: "n3-k-fuufu", level: "N3", week: 5, day: 1,
+    compound: "夫婦", reading: "ふうふ",
+    meaningEn: "married couple", meaningMy: "လင်မယား",
+    parts: [
+      P("夫", "husband", "ခင်ပွန်း", ["フ", "フウ"], ["おっと"]),
+      P("婦", "woman, wife", "အမျိုးသမီး၊ ဇနီး", ["フ"]),
+    ],
+  },
+  {
+    id: "n3-k-shinseki", level: "N3", week: 5, day: 1,
+    compound: "親戚", reading: "しんせき",
+    meaningEn: "relatives", meaningMy: "ဆွေမျိုး",
+    parts: [
+      P("親", "parent, intimate", "မိဘ၊ ရင်းနှီးသော", ["シン"], ["おや", "した・しい"]),
+      P("戚", "relatives", "ဆွေမျိုး", ["セキ"]),
+    ],
+  },
+  // Week 5 · Day 2 — cars & driving
+  {
+    id: "n3-k-unten", level: "N3", week: 5, day: 2,
+    compound: "運転", reading: "うんてん",
+    meaningEn: "driving", meaningMy: "ကားမောင်းခြင်း",
+    parts: [
+      P("運", "carry, luck", "သယ်သည်၊ ကံ", ["ウン"], ["はこ・ぶ"]),
+      P("転", "roll, turn", "လှိမ့်သည်၊ လှည့်သည်", ["テン"], ["ころ・ぶ"]),
+    ],
+  },
+  {
+    id: "n3-k-menkyo", level: "N3", week: 5, day: 2,
+    compound: "免許", reading: "めんきょ",
+    meaningEn: "licence", meaningMy: "လိုင်စင်",
+    parts: [
+      P("免", "excuse, permit", "ကင်းလွတ်ခွင့်", ["メン"], ["まぬか・れる"]),
+      P("許", "permit", "ခွင့်ပြုသည်", ["キョ"], ["ゆる・す"]),
+    ],
+  },
+  {
+    id: "n3-k-juutai", level: "N3", week: 5, day: 2,
+    compound: "渋滞", reading: "じゅうたい",
+    meaningEn: "traffic jam", meaningMy: "ယာဉ်ကြောပိတ်ဆို့ခြင်း",
+    parts: [
+      P("渋", "astringent, sluggish", "ဖန်သော၊ ပိတ်ဆို့သော", ["ジュウ"], ["しぶ・い"]),
+      P("滞", "stagnate", "တန့်နေသည်", ["タイ"], ["とどこお・る"]),
+    ],
+  },
+  {
+    id: "n3-k-shingou", level: "N3", week: 5, day: 2,
+    compound: "信号", reading: "しんごう",
+    meaningEn: "traffic light", meaningMy: "မီးပွိုင့်",
+    parts: [
+      P("信", "believe, signal", "ယုံကြည်သည်", ["シン"]),
+      P("号", "number, sign", "နံပါတ်၊ အမှတ်အသား", ["ゴウ"]),
+    ],
+  },
+  // Week 5 · Day 3 — culture & traditions
+  {
+    id: "n3-k-dentou", level: "N3", week: 5, day: 3,
+    compound: "伝統", reading: "でんとう",
+    meaningEn: "tradition", meaningMy: "ရိုးရာ",
+    parts: [
+      P("伝", "convey", "လက်ဆင့်ကမ်းသည်", ["デン"], ["つた・える"]),
+      P("統", "unite, lineage", "ပေါင်းစည်းသည်", ["トウ"], ["す・べる"]),
+    ],
+  },
+  {
+    id: "n3-k-jinja", level: "N3", week: 5, day: 3,
+    compound: "神社", reading: "じんじゃ",
+    meaningEn: "(Shinto) shrine", meaningMy: "ရှင်တို နတ်ကွန်း",
+    parts: [
+      P("神", "god", "နတ်ဘုရား", ["シン", "ジン"], ["かみ"]),
+      P("社", "shrine, company", "နတ်ကွန်း၊ ကုမ္ပဏီ", ["シャ"], ["やしろ"]),
+    ],
+  },
+  {
+    id: "n3-k-jiin", level: "N3", week: 5, day: 3,
+    compound: "寺院", reading: "じいん",
+    meaningEn: "(Buddhist) temple", meaningMy: "ဘုရားကျောင်း",
+    parts: [
+      P("寺", "temple", "ဘုရားကျောင်း", ["ジ"], ["てら"]),
+      P("院", "institution, hospital", "ဆေးရုံ၊ အဆောက်အအုံ", ["イン"]),
+    ],
+  },
+  {
+    id: "n3-k-gyouji", level: "N3", week: 5, day: 3,
+    compound: "行事", reading: "ぎょうじ",
+    meaningEn: "event, ceremony", meaningMy: "အခမ်းအနား၊ ပွဲ",
+    parts: [
+      P("行", "go, carry out", "သွားသည်၊ ဆောင်ရွက်သည်", ["コウ", "ギョウ"], ["い・く", "おこな・う"]),
+      P("事", "matter, thing", "ကိစ္စ", ["ジ"], ["こと"]),
+    ],
+  },
+  // Week 5 · Day 4 — crime & police
+  {
+    id: "n3-k-keisatsu", level: "N3", week: 5, day: 4,
+    compound: "警察", reading: "けいさつ",
+    meaningEn: "police", meaningMy: "ရဲ",
+    parts: [
+      P("警", "warn, guard", "သတိပေးသည်", ["ケイ"]),
+      P("察", "observe", "စစ်ဆေးကြည့်ရှုသည်", ["サツ"]),
+    ],
+  },
+  {
+    id: "n3-k-hannin", level: "N3", week: 5, day: 4,
+    compound: "犯人", reading: "はんにん",
+    meaningEn: "culprit, criminal", meaningMy: "တရားခံ",
+    parts: [
+      P("犯", "crime, commit", "ပြစ်မှုကျူးလွန်သည်", ["ハン"], ["おか・す"]),
+      P("人", "person", "လူ", ["ジン", "ニン"], ["ひと"]),
+    ],
+  },
+  {
+    id: "n3-k-dorobou", level: "N3", week: 5, day: 4,
+    compound: "泥棒", reading: "どろぼう",
+    meaningEn: "thief", meaningMy: "သူခိုး",
+    parts: [P("泥", "mud", "ရွှံ့", ["デイ"], ["どろ"]), P("棒", "stick", "တုတ်", ["ボウ"])],
+  },
+  {
+    id: "n3-k-tounan", level: "N3", week: 5, day: 4,
+    compound: "盗難", reading: "とうなん",
+    meaningEn: "theft", meaningMy: "ခိုးယူခံရခြင်း",
+    parts: [
+      P("盗", "steal", "ခိုးသည်", ["トウ"], ["ぬす・む"]),
+      P("難", "difficult, disaster", "ခက်ခဲသော၊ ဘေးဒုက္ခ", ["ナン"], ["むずか・しい"]),
+    ],
+  },
+  // Week 5 · Day 5 — business manners
+  {
+    id: "n3-k-keigo", level: "N3", week: 5, day: 5,
+    compound: "敬語", reading: "けいご",
+    meaningEn: "polite language (keigo)", meaningMy: "ယဉ်ကျေးသော စကား",
+    parts: [
+      P("敬", "respect", "လေးစားသည်", ["ケイ"], ["うやま・う"]),
+      P("語", "word, language", "စကား", ["ゴ"], ["かた・る"]),
+    ],
+  },
+  {
+    id: "n3-k-meishi", level: "N3", week: 5, day: 5,
+    compound: "名刺", reading: "めいし",
+    meaningEn: "business card", meaningMy: "လိပ်စာကတ်",
+    parts: [
+      P("名", "name", "နာမည်", ["メイ", "ミョウ"], ["な"]),
+      P("刺", "stab, card", "ထိုးသည်", ["シ"], ["さ・す"]),
+    ],
+  },
+  {
+    id: "n3-k-torihiki", level: "N3", week: 5, day: 5,
+    compound: "取引", reading: "とりひき",
+    meaningEn: "business deal, trade", meaningMy: "ကုန်သွယ်ရောင်းဝယ်ခြင်း",
+    parts: [P("取", "take", "ယူသည်", ["シュ"], ["と・る"]), P("引", "pull", "ဆွဲသည်", ["イン"], ["ひ・く"])],
+  },
+  {
+    id: "n3-k-houkoku", level: "N3", week: 5, day: 5,
+    compound: "報告", reading: "ほうこく",
+    meaningEn: "report", meaningMy: "အစီရင်ခံခြင်း",
+    parts: [
+      P("報", "report", "သတင်းပို့သည်", ["ホウ"], ["むく・いる"]),
+      P("告", "announce", "ကြေညာသည်", ["コク"], ["つ・げる"]),
+    ],
+  },
+  // Week 5 · Day 6 — numbers & measurement
+  {
+    id: "n3-k-keisan", level: "N3", week: 5, day: 6,
+    compound: "計算", reading: "けいさん",
+    meaningEn: "calculation", meaningMy: "တွက်ချက်ခြင်း",
+    parts: [
+      P("計", "measure, calculate", "တွက်ချက်သည်", ["ケイ"], ["はか・る"]),
+      P("算", "calculate", "တွက်ချက်သည်", ["サン"]),
+    ],
+  },
+  {
+    id: "n3-k-menseki", level: "N3", week: 5, day: 6,
+    compound: "面積", reading: "めんせき",
+    meaningEn: "area (size)", meaningMy: "ဧရိယာ",
+    parts: [
+      P("面", "face, surface", "မျက်နှာ၊ မျက်နှာပြင်", ["メン"], ["おもて", "つら"]),
+      P("積", "pile up, area", "စုပုံသည်", ["セキ"], ["つ・む"]),
+    ],
+  },
+  {
+    id: "n3-k-kyori", level: "N3", week: 5, day: 6,
+    compound: "距離", reading: "きょり",
+    meaningEn: "distance", meaningMy: "အကွာအဝေး",
+    parts: [P("距", "distance", "အကွာအဝေး", ["キョ"]), P("離", "separate", "ခွဲခွာသည်", ["リ"], ["はな・れる"])],
+  },
+  {
+    id: "n3-k-jikken", level: "N3", week: 5, day: 6,
+    compound: "実験", reading: "じっけん",
+    meaningEn: "experiment", meaningMy: "စမ်းသပ်ချက်",
+    parts: [
+      P("実", "truth, fruit", "အမှန်၊ အသီး", ["ジツ"], ["み", "みの・る"]),
+      P("験", "test, effect", "စစ်ဆေးသည်", ["ケン", "ゲン"]),
     ],
   },
 ];
