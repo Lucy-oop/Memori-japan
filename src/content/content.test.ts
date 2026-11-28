@@ -65,6 +65,18 @@ describe("built-in content", async () => {
       }
     });
 
+    it("gives each kanji character the same data everywhere it appears", () => {
+      const seen = new Map<string, string>();
+      for (const k of l.kanji) {
+        for (const p of k.parts) {
+          const data = JSON.stringify(p);
+          const first = seen.get(p.char);
+          if (first) expect(data, `${k.id} ${p.char}`).toBe(first);
+          else seen.set(p.char, data);
+        }
+      }
+    });
+
     it("has no duplicate compounds", () => {
       const seen = l.kanji.map((k) => k.compound);
       expect(seen.filter((c, i) => seen.indexOf(c) !== i)).toEqual([]);
@@ -112,6 +124,11 @@ describe("built-in content", async () => {
           for (const h of s.hints) expect(KANA.test(h.reading), `${s.id} hint ${h.ja}`).toBe(true);
         }
       }
+    });
+
+    it("has no duplicate patterns", () => {
+      const seen = l.grammar.map((g) => g.pattern);
+      expect(seen.filter((p, i) => seen.indexOf(p) !== i)).toEqual([]);
     });
 
     it("explains every pattern in both languages", () => {

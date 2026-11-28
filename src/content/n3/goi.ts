@@ -1619,7 +1619,7 @@ export const N3_GOI: GoiCard[] = [
       ja: "コンビニでお金を引き出した。",
       reading: "コンビニでおかねをひきだした。",
       en: "I withdrew money at a convenience store.",
-      my: "၂၄ နာရီဆိုင်မှာ ပိုက်ဆံ ထုတ်ခဲ့တယ်။",
+      my: "၂၄ နာရီစတိုးဆိုင်မှာ ပိုက်ဆံ ထုတ်ခဲ့တယ်။",
     },
   },
   {
@@ -1647,7 +1647,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-tesuuryou", level: "N3", week: 3, day: 1,
     kana: "てすうりょう", kanji: "手数料", pos: "noun",
-    meaningMy: "ဝန်ဆောင်ခ", meaningEn: "handling fee; commission",
+    meaningMy: "(ဘဏ်စသည်) ဝန်ဆောင်ခ", meaningEn: "handling fee; commission",
     example: {
       ja: "夜に引き出すと、手数料がかかる。",
       reading: "よるにひきだすと、てすうりょうがかかる。",
@@ -1713,7 +1713,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-todoku", level: "N3", week: 3, day: 1,
     kana: "とどく", kanji: "届く", pos: "verb",
-    meaningMy: "ရောက်လာသည်", meaningEn: "to arrive; to reach",
+    meaningMy: "(ပါဆယ်၊ စာ) ရောက်လာသည်", meaningEn: "to arrive; to reach",
     example: {
       ja: "注文した本が、まだ届かない。",
       reading: "ちゅうもんしたほんが、まだとどかない。",
@@ -1824,7 +1824,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-saboru", level: "N3", week: 3, day: 2,
     kana: "さぼる", kanji: null, pos: "verb",
-    meaningMy: "(အတန်း၊ အလုပ်) လစ်သည်", meaningEn: "to skip (class or work)",
+    meaningMy: "လစ်သည် (အတန်း/အလုပ်)", meaningEn: "to skip (class or work)",
     example: {
       ja: "授業をさぼって、映画を見に行った。",
       reading: "じゅぎょうをさぼって、えいがをみにいった。",
@@ -1902,7 +1902,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-chekkuin", level: "N3", week: 3, day: 3,
     kana: "チェックイン", kanji: null, pos: "suru-verb",
-    meaningMy: "(ဟိုတယ်) ဝင်ရောက်စာရင်းပေးခြင်း", meaningEn: "check-in",
+    meaningMy: "(ဟိုတယ်) စာရင်းသွင်းဝင်ရောက်ခြင်း (Check-in)", meaningEn: "check-in",
     example: {
       ja: "チェックインは午後三時からです。",
       reading: "チェックインはごごさんじからです。",
@@ -2035,7 +2035,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-rusuban-denwa", level: "N3", week: 3, day: 4,
     kana: "るすばんでんわ", kanji: "留守番電話", pos: "noun",
-    meaningMy: "ဖုန်း အသံချန်စနစ်", meaningEn: "voicemail",
+    meaningMy: "ဖုန်းအသံချန်စနစ် (voicemail)", meaningEn: "voicemail",
     example: {
       ja: "留守番電話にメッセージを残した。",
       reading: "るすばんでんわにメッセージをのこした。",
@@ -2090,7 +2090,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-sakujo", level: "N3", week: 3, day: 4,
     kana: "さくじょ", kanji: "削除", pos: "suru-verb",
-    meaningMy: "ဖျက်ပစ်ခြင်း", meaningEn: "deleting",
+    meaningMy: "(ဖိုင်၊ ဒေတာ) ဖျက်ပစ်ခြင်း", meaningEn: "deleting",
     example: {
       ja: "大事な写真を間違えて削除してしまった。",
       reading: "だいじなしゃしんをまちがえてさくじょしてしまった。",
@@ -2112,7 +2112,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-koshou", level: "N3", week: 3, day: 4,
     kana: "こしょう", kanji: "故障", pos: "suru-verb",
-    meaningMy: "ပျက်ခြင်း၊ ချို့ယွင်းခြင်း", meaningEn: "breakdown; malfunction",
+    meaningMy: "(စက်) ပျက်ခြင်း၊ ချို့ယွင်းခြင်း", meaningEn: "breakdown; malfunction",
     example: {
       ja: "パソコンが故障して、修理に出した。",
       reading: "パソコンがこしょうして、しゅうりにだした。",
@@ -2123,7 +2123,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-pasuwaado", level: "N3", week: 3, day: 4,
     kana: "パスワード", kanji: null, pos: "noun",
-    meaningMy: "စကားဝှက်", meaningEn: "password",
+    meaningMy: "စကားဝှက် (password)", meaningEn: "password",
     example: {
       ja: "パスワードを忘れて、ログインできない。",
       reading: "パスワードをわすれて、ログインできない。",
@@ -2135,7 +2135,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-sanka", level: "N3", week: 3, day: 5,
     kana: "さんか", kanji: "参加", pos: "suru-verb",
-    meaningMy: "ပါဝင်ခြင်း", meaningEn: "taking part",
+    meaningMy: "(ပွဲ၊ လှုပ်ရှားမှု) ပါဝင်ခြင်း", meaningEn: "taking part",
     example: {
       ja: "週末のボランティア活動に参加した。",
       reading: "しゅうまつのボランティアかつどうにさんかした。",
@@ -2190,7 +2190,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-kiroku", level: "N3", week: 3, day: 5,
     kana: "きろく", kanji: "記録", pos: "suru-verb",
-    meaningMy: "မှတ်တမ်း", meaningEn: "record",
+    meaningMy: "(အားကစား) မှတ်တမ်း၊ မှတ်တမ်းတင်ခြင်း", meaningEn: "record",
     example: {
       ja: "彼は百メートル走で新しい記録を出した。",
       reading: "かれはひゃくメートルそうであたらしいきろくをだした。",
@@ -2212,7 +2212,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-chuushi", level: "N3", week: 3, day: 5,
     kana: "ちゅうし", kanji: "中止", pos: "suru-verb",
-    meaningMy: "ဖျက်သိမ်းခြင်း", meaningEn: "cancellation",
+    meaningMy: "(ပွဲ၊ အစီအစဉ်) ဖျက်သိမ်းခြင်း", meaningEn: "cancellation",
     example: {
       ja: "雨で花火大会が中止になった。",
       reading: "あめではなびたいかいがちゅうしになった。",
@@ -2245,7 +2245,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-kankyaku", level: "N3", week: 3, day: 5,
     kana: "かんきゃく", kanji: "観客", pos: "noun",
-    meaningMy: "ပရိသတ်", meaningEn: "audience; spectators",
+    meaningMy: "(ပွဲကြည့်) ပရိသတ်", meaningEn: "audience; spectators",
     example: {
       ja: "スタジアムは観客でいっぱいだった。",
       reading: "スタジアムはかんきゃくでいっぱいだった。",
@@ -2268,7 +2268,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-shiriai", level: "N3", week: 3, day: 6,
     kana: "しりあい", kanji: "知り合い", pos: "noun",
-    meaningMy: "အသိ", meaningEn: "acquaintance",
+    meaningMy: "အသိ (လူ)", meaningEn: "acquaintance",
     example: {
       ja: "知り合いの紹介で、今の会社に入った。",
       reading: "しりあいのしょうかいで、いまのかいしゃにはいった。",
@@ -2301,7 +2301,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-nakanaori", level: "N3", week: 3, day: 6,
     kana: "なかなおり", kanji: "仲直り", pos: "suru-verb",
-    meaningMy: "ပြန်တည့်ခြင်း", meaningEn: "making up (after a fight)",
+    meaningMy: "(ရန်ဖြစ်ပြီးနောက်) ပြန်တည့်ခြင်း", meaningEn: "making up (after a fight)",
     example: {
       ja: "謝って、友達と仲直りした。",
       reading: "あやまって、ともだちとなかなおりした。",
@@ -2334,7 +2334,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-tereru", level: "N3", week: 3, day: 6,
     kana: "てれる", kanji: "照れる", pos: "verb",
-    meaningMy: "ရှက်သည်", meaningEn: "to feel shy or embarrassed",
+    meaningMy: "(ချီးကျူးခံရ၍) ရှက်သည်", meaningEn: "to feel shy or embarrassed",
     example: {
       ja: "ほめられて、彼は少し照れていた。",
       reading: "ほめられて、かれはすこしてれていた。",
@@ -2345,7 +2345,7 @@ export const N3_GOI: GoiCard[] = [
   {
     id: "n3-v-urayamashii", level: "N3", week: 3, day: 6,
     kana: "うらやましい", kanji: "羨ましい", pos: "i-adjective",
-    meaningMy: "အားကျစရာကောင်းသော", meaningEn: "envious",
+    meaningMy: "အားကျသည် / အားကျစရာကောင်းသော", meaningEn: "envious",
     example: {
       ja: "毎年海外旅行に行ける友達が羨ましい。",
       reading: "まいとしかいがいりょこうにいけるともだちがうらやましい。",

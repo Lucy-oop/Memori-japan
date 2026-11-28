@@ -428,7 +428,7 @@ export const N3_GRAMMAR: GrammarPattern[] = [
   {
     id: "n3-g-koto-wa-nai", level: "N3", week: 3, day: 1,
     pattern: "〜ことはない", formation: "V-る + ことはない",
-    meaningEn: "there's no need to ~", meaningMy: "~စရာ မလိုပါဘူး",
+    meaningEn: "there's no need to ~", meaningMy: "~ရန် မလိုအပ်ပါ",
     explanationEn: "Says an action is unnecessary, often to reassure someone (心配することはない).",
     explanationMy: "တစ်ခုခု လုပ်ဖို့ မလိုဘူးလို့ ပြောတဲ့အခါ သုံးပါတယ်။ အများအားဖြင့် တစ်ဖက်လူ စိတ်သက်သာအောင် နှစ်သိမ့်ရာမှာ သုံးပါတယ် (心配することはない = စိတ်ပူစရာ မလိုဘူး)။",
     questions: [
@@ -444,10 +444,10 @@ export const N3_GRAMMAR: GrammarPattern[] = [
   },
   {
     id: "n3-g-wake-ni-wa-ikanai", level: "N3", week: 3, day: 1,
-    pattern: "〜わけにはいかない", formation: "V-る / V-ない + わけにはいかない",
-    meaningEn: "can't (afford to) ~; must ~ (with V-ない)", meaningMy: "~လို့ မဖြစ်ဘူး / မ~လို့ မဖြစ်ဘူး",
-    explanationEn: "You can't do something—not because it's physically impossible, but because of duty, common sense or the situation. V-ないわけにはいかない means you have to.",
-    explanationMy: "လုပ်လို့ မရတာက အစွမ်းမရှိလို့ မဟုတ်ဘဲ တာဝန်၊ လူမှုသဘော၊ အခြေအနေအရ မသင့်လို့ ဖြစ်ပါတယ်။ V-ないわけにはいかない ဆိုရင် မလုပ်လို့ မဖြစ်ဘူး (လုပ်ရမယ်) လို့ ဆိုလိုပါတယ်။",
+    pattern: "〜わけにはいかない／〜ないわけにはいかない", formation: "V-る + わけにはいかない / V-ない + わけにはいかない",
+    meaningEn: "can't (afford to) ~ / have to ~", meaningMy: "~၍ မဖြစ်ပါ / မ~၍ မဖြစ်ပါ",
+    explanationEn: "Two forms, both about what duty, common sense or the situation allows. V-る + わけにはいかない: you can't do it (休むわけにはいかない — I can't take the day off). V-ない + わけにはいかない: you can't NOT do it, so you have to (行かないわけにはいかない — I have to go).",
+    explanationMy: "ပုံစံ နှစ်မျိုး ရှိပါတယ်။ နှစ်ခုလုံးက တာဝန်၊ လူမှုသဘော၊ အခြေအနေအရ ဖြစ်ပါတယ်။ V-る + わけにはいかない ဆိုရင် လုပ်လို့ မဖြစ်ဘူး (休むわけにはいかない = ပျက်ကွက်လို့ မဖြစ်ဘူး)။ V-ない + わけにはいかない ဆိုရင် မလုပ်လို့ မဖြစ်ဘူး၊ ဒါကြောင့် လုပ်ရမယ် (行かないわけにはいかない = မသွားလို့ မဖြစ်ဘူး၊ သွားရမယ်)။",
     questions: [
       { id: "n3-g-wake-ni-wa-ikanai-q1", sentence: "明日は大事な試験があるので、休む（　）。", options: ["ことはない", "わけにはいかない", "はずだ", "ばかりいる"], answer: 1, full: "明日は大事な試験があるので、休むわけにはいかない。", translationEn: "I have an important exam tomorrow, so I can't take the day off.", translationMy: "မနက်ဖြန် အရေးကြီးတဲ့ စာမေးပွဲ ရှိလို့ ပျက်ကွက်လို့ မဖြစ်ဘူး။" },
       { id: "n3-g-wake-ni-wa-ikanai-q2", sentence: "先輩に誘われたら、（　）わけにはいかない。", options: ["行く", "行った", "行かない", "行って"], answer: 2, full: "先輩に誘われたら、行かないわけにはいかない。", translationEn: "If a senior colleague invites me, I can't not go.", translationMy: "စီနီယာက ခေါ်ရင် မသွားလို့ မဖြစ်ဘူး။" },
@@ -463,7 +463,7 @@ export const N3_GRAMMAR: GrammarPattern[] = [
   {
     id: "n3-g-you-to-suru", level: "N3", week: 3, day: 2,
     pattern: "〜ようとする", formation: "V-(よ)う + とする",
-    meaningEn: "try to ~; be about to ~", meaningMy: "~ဖို့ ကြိုးစားသည် / ~တော့မလို့ လုပ်တုန်း",
+    meaningEn: "try to ~; be about to ~", meaningMy: "~ရန် ကြိုးစားသည် / ~တော့မည့်ဆဲဆဲ ဖြစ်သည်",
     explanationEn: "Volitional form + とする: trying to do something (often without success), or being just about to do it when something happens (出かけようとしたとき).",
     explanationMy: "တစ်ခုခု လုပ်ဖို့ ကြိုးစားတာ (အများအားဖြင့် မအောင်မြင်ခဲ့)၊ ဒါမှမဟုတ် လုပ်တော့မယ့် အချိန်မှာ တခြားတစ်ခု ဖြစ်လာတာကို ပြပါတယ် (出かけようとしたとき = အပြင်ထွက်မလို့ လုပ်တုန်း)။",
     questions: [
@@ -515,7 +515,7 @@ export const N3_GRAMMAR: GrammarPattern[] = [
   {
     id: "n3-g-mama", level: "N3", week: 3, day: 3,
     pattern: "〜まま", formation: "V-た / V-ない + まま / N の + まま / い-adj / な-adj な + まま",
-    meaningEn: "as it is; still ~ (unchanged)", meaningMy: "~ထားလျက်၊ ~အတိုင်း (မပြောင်းဘဲ)",
+    meaningEn: "as it is; still ~ (unchanged)", meaningMy: "~ထားလျက်၊ ~အတိုင်း (မပြောင်းလဲဘဲ)",
     explanationEn: "A state stays unchanged while something else happens—often when it would normally change (電気をつけたまま寝た).",
     explanationMy: "အခြေအနေ တစ်ခု မပြောင်းလဲဘဲ ဆက်ရှိနေစဉ် တခြားတစ်ခု ဖြစ်တာကို ပြပါတယ်။ ပုံမှန်ဆို ပြောင်းသင့်တာ မပြောင်းခဲ့တဲ့အခါ အသုံးများပါတယ် (電気をつけたまま寝た = မီးဖွင့်ထားလျက် အိပ်ပျော်သွားတယ်)။",
     questions: [
@@ -568,7 +568,7 @@ export const N3_GRAMMAR: GrammarPattern[] = [
   {
     id: "n3-g-kara-koso", level: "N3", week: 3, day: 5,
     pattern: "〜からこそ", formation: "Plain form + からこそ",
-    meaningEn: "precisely because ~", meaningMy: "~လို့ပဲ (အဲဒါကြောင့်ပဲ)",
+    meaningEn: "precisely because ~", meaningMy: "~သောကြောင့်ပင်",
     explanationEn: "Stresses that this—and nothing else—is the real reason, often a positive or unexpected one (好きだからこそ厳しく言う).",
     explanationMy: "တကယ့် အကြောင်းရင်းက ဒါပဲ ဆိုပြီး အလေးပေး ပြောတဲ့အခါ သုံးပါတယ်။ အများအားဖြင့် ကောင်းတဲ့ (သို့) မထင်မှတ်ထားတဲ့ အကြောင်းရင်း ဖြစ်ပါတယ် (好きだからこそ厳しく言う = ချစ်လို့ပဲ တင်းတင်းကျပ်ကျပ် ပြောတာ)။",
     questions: [
@@ -585,7 +585,7 @@ export const N3_GRAMMAR: GrammarPattern[] = [
   {
     id: "n3-g-ni-kurabete", level: "N3", week: 3, day: 5,
     pattern: "〜に比べて", formation: "N + に比べて / に比べると",
-    meaningEn: "compared with ~", meaningMy: "~နဲ့ ယှဉ်ရင်",
+    meaningEn: "compared with ~", meaningMy: "~နှင့် နှိုင်းယှဉ်လျှင်",
     explanationEn: "Compares two things or two points in time (去年に比べて). に比べると is just as common.",
     explanationMy: "အရာ နှစ်ခု (သို့) အချိန် နှစ်ခုကို နှိုင်းယှဉ်တဲ့အခါ သုံးပါတယ် (去年に比べて = မနှစ်ကနဲ့ ယှဉ်ရင်)။ に比べると လည်း အသုံးများပါတယ်။",
     questions: [
@@ -603,7 +603,7 @@ export const N3_GRAMMAR: GrammarPattern[] = [
   {
     id: "n3-g-furi-o-suru", level: "N3", week: 3, day: 6,
     pattern: "〜ふりをする", formation: "Plain form / な-adj な / N の + ふりをする",
-    meaningEn: "pretend to ~", meaningMy: "~ချင်ယောင် ဆောင်သည်",
+    meaningEn: "pretend to ~", meaningMy: "~ချင်ယောင်ဆောင်သည်",
     explanationEn: "Acting as if something were true when it isn't (寝ているふり, 知らないふり).",
     explanationMy: "တကယ် မဟုတ်ဘဲ ဟုတ်သလိုလို ဟန်ဆောင်တာကို ပြပါတယ် (寝ているふり = အိပ်ချင်ယောင်ဆောင်တာ၊ 知らないふり = မသိချင်ယောင်ဆောင်တာ)။",
     questions: [
