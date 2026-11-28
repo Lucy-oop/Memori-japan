@@ -79,9 +79,9 @@ export function GrammarQuiz(props: SessionProps) {
 
   return (
     <StudyShell track="grammar" level={badge ?? props.level} closeHref={closeHref} count={{ n: index + 1, total: items.length }} progress={(index + (answered ? 1 : 0)) / items.length}>
-      <div className="-mx-1.5 flex min-h-0 flex-1 flex-col overflow-y-auto px-1.5 pt-0.5 pb-6">
-        {/* Unanswered: question + choices sit poised in the middle; answered: top-aligned with the note below. */}
-        <div className={`flex flex-col gap-3 ${answered ? "" : "my-auto"}`}>
+      <div className="scrollbar-none -mx-1.5 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-1.5 pt-0.5 pb-6">
+        {/* The question sits just under the header, answered or not. */}
+        <div className="mt-2 flex flex-col gap-3">
         <motion.section
           key={q.id}
           initial={{ opacity: 0, y: 12 }}
@@ -151,7 +151,10 @@ export function GrammarQuiz(props: SessionProps) {
             <ArrowRight size={20} aria-hidden />
           </PrimaryButton>
         ) : (
-          <p className="hidden py-4 text-center text-xs text-ink-muted md:block">{t("grammar.keysHint")}</p>
+          <p className="py-4 text-center text-xs text-ink-muted">
+            {t("grammar.keysHint")}
+            <span className="hidden md:inline">{t("grammar.keysSuffix")}</span>
+          </p>
         )}
       </div>
     </StudyShell>
@@ -168,10 +171,10 @@ function Sentence({ sentence, fill }: { sentence: string; fill: string | null })
     <>
       {before}
       <span
-        className={`mx-0.5 inline-flex min-w-16 items-center justify-center rounded-md border-b-2 px-1.5 align-baseline leading-[1.5] transition-colors ${
+        className={`mx-0.5 inline-flex min-w-16 items-center justify-center rounded-lg border px-2.5 py-0.5 align-baseline leading-[1.5] transition-colors ${
           fill === null
-            ? "border-terracotta bg-sand"
-            : "border-correct bg-correct-soft font-semibold text-correct dark:bg-correct/20 dark:text-[#A3C8AD]"
+            ? "border-dashed border-terracotta/60 bg-sand"
+            : "border-correct/30 bg-correct-soft font-semibold text-[#2F5A3D] dark:border-correct/40 dark:bg-correct/20 dark:text-[#A3C8AD]"
         }`}
       >
         {fill === null ? (

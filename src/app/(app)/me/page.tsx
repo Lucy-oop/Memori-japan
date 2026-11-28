@@ -4,7 +4,7 @@ import { LogOut } from "lucide-react";
 import { signOut } from "@/app/actions";
 import { ArchivedList } from "@/components/settings/ArchivedList";
 import { LevelSwitcher } from "@/components/settings/LevelSwitcher";
-import { LocaleSwitch, ThemeSwitch } from "@/components/settings/PreferenceSwitches";
+import { LocaleSwitch, MotionSwitch, ThemeSwitch } from "@/components/settings/PreferenceSwitches";
 import { AVAILABLE_LEVELS } from "@/content";
 import { getT } from "@/lib/i18n/server";
 import { trackCheckpoint } from "@/lib/profile";
@@ -46,6 +46,9 @@ export default async function MePage() {
         <LocaleSwitch />
         <p className="mt-2 text-sm font-semibold text-ink-muted">{t("settings.theme")}</p>
         <ThemeSwitch />
+        <p className="mt-2 text-sm font-semibold text-ink-muted">{t("settings.motion")}</p>
+        <MotionSwitch />
+        <p className="-mt-1 text-xs text-ink-muted">{t("settings.motionHint")}</p>
       </section>
 
       <ArchivedList mode={session.mode} />

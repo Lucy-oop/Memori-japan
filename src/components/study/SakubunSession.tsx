@@ -146,7 +146,7 @@ export function SakubunSession(props: SessionProps) {
       count={{ n: index + 1, total: items.length }}
       progress={index / items.length}
     >
-      <div className="-mx-1.5 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1.5 pt-0.5 pb-4">
+      <div className="scrollbar-none -mx-1.5 flex min-h-0 flex-1 flex-col gap-3 overflow-x-hidden overflow-y-auto px-1.5 pt-0.5 pb-4">
         <motion.section
           key={s.id}
           initial={{ opacity: 0, y: 12 }}

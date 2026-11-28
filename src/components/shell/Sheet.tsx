@@ -6,8 +6,26 @@ import { X } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { sheetSpring } from "@/lib/motion";
 
-/** Bottom sheet on phones, centered card on wider screens. Esc / backdrop closes. */
-export function Sheet({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: React.ReactNode }) {
+/**
+ * Bottom sheet on phones, centered card on wider screens. Esc / backdrop closes.
+ * With `title` / `footer`, the header (handle, title, ✕) and footer stay pinned
+ * and only the body scrolls.
+ */
+export function Sheet({
+  open,
+  onClose,
+  label,
+  title,
+  footer,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  label: string;
+  title?: React.ReactNode;
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   const { t } = useLocale();
   useEffect(() => {
     if (!open) return;
@@ -34,18 +52,28 @@ export function Sheet({ open, onClose, label, children }: { open: boolean; onClo
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={sheetSpring}
-            className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-surface p-5 pb-[max(env(safe-area-inset-bottom),1.25rem)] shadow-card md:rounded-[28px] dark:border dark:border-hairline"
+            className="relative flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] bg-surface shadow-card md:rounded-[28px] dark:border dark:border-hairline"
           >
-            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-hairline md:hidden" aria-hidden />
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={t("study.close")}
-              className="absolute top-3 right-3 grid size-10 place-items-center rounded-full text-ink-muted hover:bg-sand"
-            >
-              <X size={20} aria-hidden />
-            </button>
-            {children}
+            <header className="shrink-0 px-5 pt-3">
+              <div className="mx-auto h-1 w-10 rounded-full bg-hairline md:hidden" aria-hidden />
+              <div className="flex min-h-12 items-center gap-3 pt-1">
+                <div className="min-w-0 flex-1">{title}</div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={t("study.close")}
+                  className="-mr-2 grid size-10 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-sand"
+                >
+                  <X size={20} aria-hidden />
+                </button>
+              </div>
+            </header>
+            <div className={`scrollbar-none min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-5 ${footer ? "pb-3" : "pb-[max(env(safe-area-inset-bottom),1.25rem)]"}`}>
+              {children}
+            </div>
+            {footer && (
+              <footer className="shrink-0 border-t border-sand px-5 pt-3 pb-[max(env(safe-area-inset-bottom),1.25rem)]">{footer}</footer>
+            )}
           </motion.div>
         </div>
       )}

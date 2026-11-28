@@ -169,3 +169,11 @@
 .tabular {
   font-variant-numeric: tabular-nums lining-nums;
 }
+
+/* Scroll areas inside the phone column: no OS scrollbar track cutting down the edge. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

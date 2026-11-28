@@ -122,6 +122,7 @@ export function GoiSession({
             </motion.button>
           </div>
         }
+        backFooter={<ArchiveButton onArchive={() => void s.archiveCurrent()} />}
         back={
           <div className="flex flex-col gap-5">
             {/* The prompt, small, so the back stands alone. */}
@@ -157,14 +158,16 @@ export function GoiSession({
               <Timeline>
                 <TimelineItem label={t("goi.example")}>
                   <div className="flex items-start gap-1">
-                    <p lang="ja" className="text-jp flex-1 text-lg text-ink">
+                    <p lang="ja" className="text-jp flex-1 pt-0.5 text-lg text-ink">
                       <Highlighted
                         text={current.example.ja}
                         part={written}
                         className="font-semibold text-goi"
                       />
                     </p>
-                    <SpeakButton size={18} text={current.example.ja} />
+                    <div className="-mt-1.5 -mr-2 shrink-0">
+                      <SpeakButton size={18} text={current.example.ja} />
+                    </div>
                   </div>
                   <p lang="my" className="text-my text-sm text-ink">
                     {current.example.my}
@@ -175,7 +178,6 @@ export function GoiSession({
                 </TimelineItem>
               </Timeline>
             )}
-            <ArchiveButton onArchive={() => void s.archiveCurrent()} />
           </div>
         }
       />

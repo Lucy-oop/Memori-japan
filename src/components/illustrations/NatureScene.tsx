@@ -6,7 +6,8 @@
 // the learner asks for reduced motion.
 
 import { useId } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useStill } from "@/lib/motionPref";
 import { drift } from "@/lib/motion";
 import { pinePath } from "./MountainHero";
 
@@ -36,7 +37,7 @@ const PETALS: { x: number; y: number; r: number; dur: number; delay: number; dx:
 
 export function NatureScene({ className }: { className?: string }) {
   const id = useId().replace(/:/g, "");
-  const still = useReducedMotion() ?? false;
+  const still = useStill();
   const loop = (t: ReturnType<typeof drift>) => (still ? { duration: 0 } : t);
 
   return (

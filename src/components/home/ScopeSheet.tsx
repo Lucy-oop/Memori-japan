@@ -42,12 +42,24 @@ export function ScopeSheet({ open, onClose, track }: { open: boolean; onClose: (
   };
 
   return (
-    <Sheet open={open} onClose={onClose} label={t("scope.title")}>
-      <div className="flex flex-col gap-3 pt-1">
-        <div>
+    <Sheet
+      open={open}
+      onClose={onClose}
+      label={t("scope.title")}
+      title={
+        <>
           <h2 className="text-lg font-bold text-ink">{t("scope.title")}</h2>
           <p className="text-sm text-ink-muted">{t(track === "all" ? "scope.allTracks" : `track.${track}`)}</p>
-        </div>
+        </>
+      }
+      footer={
+        <motion.button type="button" whileTap={snappyTap} onClick={start}
+          className="flex min-h-14 w-full items-center justify-center rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark dark:shadow-none">
+          {t("scope.start")}
+        </motion.button>
+      }
+    >
+      <div className="flex flex-col gap-3 pt-1">
         <div className="flex flex-col gap-2" role="radiogroup" aria-label={t("scope.title")}>
           {SCOPES.map((s) => {
             const Icon = ICON[s];
@@ -71,10 +83,6 @@ export function ScopeSheet({ open, onClose, track }: { open: boolean; onClose: (
             );
           })}
         </div>
-        <motion.button type="button" whileTap={snappyTap} onClick={start}
-          className="mt-1 flex min-h-14 w-full items-center justify-center rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark dark:shadow-none">
-          {t("scope.start")}
-        </motion.button>
       </div>
     </Sheet>
   );

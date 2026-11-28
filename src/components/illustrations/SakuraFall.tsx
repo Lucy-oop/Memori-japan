@@ -3,7 +3,8 @@
 // A calm, one-off shower of sakura petals (~2.5 s) for session-complete
 // screens and "All clear". Decorative only; skipped for reduced motion.
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useStill } from "@/lib/motionPref";
 
 const COUNT = 11;
 const COLORS = ["#F7C6A5", "#F2A88A", "#E38C6B", "#F9D5C1", "#D86B49"];
@@ -24,7 +25,7 @@ function Petal({ color }: { color: string }) {
 }
 
 export function SakuraFall() {
-  const still = useReducedMotion();
+  const still = useStill();
   if (still) return null;
   return (
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden>

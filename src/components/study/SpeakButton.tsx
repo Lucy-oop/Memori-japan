@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useStill } from "@/lib/motionPref";
 import { Volume2 } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { snappyTap } from "@/lib/motion";
@@ -24,7 +25,7 @@ export function useStopSpeechOn(key: unknown) {
 
 /** Three equalizer bars bouncing while Japanese audio plays (still while reduced motion is on). */
 function SoundBars({ size }: { size: number }) {
-  const still = useReducedMotion();
+  const still = useStill();
   const h = Math.round(size * 0.8);
   return (
     <span aria-hidden className="relative flex items-end gap-[3px]" style={{ height: h }}>
@@ -87,10 +88,11 @@ export function NoVoiceNote() {
  */
 export function CenteredAudioRow({ text, children, size }: { text: string; children: React.ReactNode; size?: number }) {
   return (
-    <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center">
+    // Equal fixed side columns: the word is optically centred whatever its width.
+    <div className="grid w-full grid-cols-[2.75rem_auto_2.75rem] items-center justify-center">
       <span aria-hidden />
-      {children}
-      <div className="justify-self-start pl-1">
+      <div className="min-w-0 text-center">{children}</div>
+      <div className="justify-self-start">
         <SpeakButton text={text} size={size} />
       </div>
     </div>

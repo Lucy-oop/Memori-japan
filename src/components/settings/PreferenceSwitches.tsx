@@ -2,11 +2,12 @@
 
 import { useEffect, useId, useState } from "react";
 import { motion } from "framer-motion";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sparkles, Sun, Waves } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n/dictionary";
 import { pillSpring } from "@/lib/motion";
+import { useMotionPref, type MotionPref } from "@/lib/motionPref";
 
 function Segmented<T extends string>({
   label,
@@ -83,6 +84,23 @@ export function ThemeSwitch() {
       options={[
         { value: "light", label: <><Sun size={16} aria-hidden />{t("theme.light")}</> },
         { value: "dark", label: <><Moon size={16} aria-hidden />{t("theme.dark")}</> },
+        { value: "system", label: <><Monitor size={16} aria-hidden />{t("theme.system")}</> },
+      ]}
+    />
+  );
+}
+
+export function MotionSwitch() {
+  const { pref, setPref } = useMotionPref();
+  const { t } = useLocale();
+  return (
+    <Segmented<MotionPref>
+      label={t("settings.motion")}
+      value={pref}
+      onChange={setPref}
+      options={[
+        { value: "on", label: <><Sparkles size={16} aria-hidden />{t("motion.on")}</> },
+        { value: "reduced", label: <><Waves size={16} aria-hidden />{t("motion.reduced")}</> },
         { value: "system", label: <><Monitor size={16} aria-hidden />{t("theme.system")}</> },
       ]}
     />

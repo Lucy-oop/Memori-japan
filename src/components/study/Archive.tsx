@@ -10,7 +10,7 @@ import { snappyTap, softSpring } from "@/lib/motion";
 export function ArchiveButton({ onArchive }: { onArchive: () => void }) {
   const { t } = useLocale();
   return (
-    <div className="flex justify-center pt-2">
+    <div className="flex justify-center">
       <motion.button
         type="button"
         whileTap={snappyTap}
@@ -18,7 +18,7 @@ export function ArchiveButton({ onArchive }: { onArchive: () => void }) {
           e.stopPropagation();
           onArchive();
         }}
-        className="flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink-muted transition-colors hover:bg-sand hover:text-ink"
+        className="flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-surface/90 px-4 text-sm font-semibold text-ink-muted shadow-[0_2px_10px_rgba(47,43,39,0.08)] backdrop-blur-sm transition-colors hover:bg-sand hover:text-ink dark:shadow-none"
       >
         <ArchiveIcon size={16} aria-hidden />
         {t("archive.know")}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { saveCheckpoint } from "@/app/(app)/me/actions";
 import { LevelArt } from "@/components/brand/Illustration";
@@ -9,7 +9,7 @@ import { Sheet } from "@/components/shell/Sheet";
 import { AVAILABLE_LEVELS } from "@/content";
 import type { LevelContent } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { pillSpring, snappyTap } from "@/lib/motion";
+import { pillSpring, snappyTap, softSpring } from "@/lib/motion";
 import {
   GYM_TRACKS,
   JLPT_LEVELS,
@@ -94,9 +94,22 @@ export function CheckpointSheet({
   };
 
   return (
-    <Sheet open={open} onClose={onClose} label={t("cp.title")}>
+    <Sheet
+      open={open}
+      onClose={onClose}
+      label={t("cp.title")}
+      title={<h2 className="text-lg font-bold text-ink">{t("cp.title")}</h2>}
+      footer={
+        <>
+          {error && <p role="alert" className="mb-2 text-center text-sm text-wrong">{t("cp.error")}</p>}
+          <motion.button type="button" whileTap={snappyTap} disabled={saving} onClick={() => void save()}
+            className="flex min-h-14 w-full items-center justify-center rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark disabled:opacity-60 dark:shadow-none">
+            {t("cp.save")}
+          </motion.button>
+        </>
+      }
+    >
       <div className="flex flex-col gap-4 pt-1">
-        <h2 className="text-lg font-bold text-ink">{t("cp.title")}</h2>
         <LevelArt level={lvl} className="aspect-[5/2]" sizes="(max-width: 480px) 100vw, 448px" />
 
         <div>
@@ -175,13 +188,25 @@ export function CheckpointSheet({
               if (!custom) setTracks({ goi: cp, kanji: cp, grammar: cp });
               setCustom(!custom);
             }}
-            className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${custom ? "bg-terracotta" : "bg-hairline"}`}>
-            <span className={`absolute top-0.5 size-6 rounded-full bg-white shadow transition-transform ${custom ? "translate-x-5.5" : "translate-x-0.5"}`} />
+            className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${custom ? "bg-terracotta" : "bg-hairline"}`}>
+            <motion.span
+              aria-hidden
+              className="absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow"
+              animate={{ x: custom ? 20 : 0 }}
+              transition={pillSpring}
+            />
           </button>
         </label>
 
+        <AnimatePresence initial={false}>
         {custom && (
-          <ul className="flex flex-col gap-2">
+          <motion.ul
+            key="tracks"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={softSpring}
+            className="-mt-2 flex flex-col gap-2 overflow-hidden pt-2">
             {GYM_TRACKS.map((tr) => (
               <li key={tr} className="flex items-center gap-3 rounded-[16px] bg-sand/70 px-3 py-2">
                 <span lang="ja" className={`font-serif-jp text-xl ${GLYPH[tr].color}`}>{GLYPH[tr].glyph}</span>
@@ -198,14 +223,10 @@ export function CheckpointSheet({
                 </select>
               </li>
             ))}
-          </ul>
+          </motion.ul>
         )}
+        </AnimatePresence>
 
-        {error && <p role="alert" className="text-center text-sm text-wrong">{t("cp.error")}</p>}
-        <motion.button type="button" whileTap={snappyTap} disabled={saving} onClick={() => void save()}
-          className="flex min-h-14 w-full items-center justify-center rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark disabled:opacity-60 dark:shadow-none">
-          {t("cp.save")}
-        </motion.button>
       </div>
     </Sheet>
   );

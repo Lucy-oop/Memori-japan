@@ -13,9 +13,10 @@ const SWIPE_PX = 110;
 const SWIPE_VELOCITY = 600;
 
 /** 3D flip with a slight lift mid-turn. */
+const FLIP_SPRING = { type: "spring", stiffness: 260, damping: 24 } as const;
 const flip: Variants = {
-  front: { rotateY: 0, scale: [1, 1.03, 1], transition: { ...softSpring, scale: { duration: 0.5, times: [0, 0.5, 1] } } },
-  back: { rotateY: 180, scale: [1, 1.03, 1], transition: { ...softSpring, scale: { duration: 0.5, times: [0, 0.5, 1] } } },
+  front: { rotateY: 0, scale: [1, 1.03, 1], transition: { ...FLIP_SPRING, scale: { duration: 0.5, times: [0, 0.5, 1] } } },
+  back: { rotateY: 180, scale: [1, 1.03, 1], transition: { ...FLIP_SPRING, scale: { duration: 0.5, times: [0, 0.5, 1] } } },
 };
 
 /**
@@ -23,7 +24,7 @@ const flip: Variants = {
  * offset); a rated card flies off — left for Again, right for the others.
  */
 const slide: Variants = {
-  enter: { scale: 0.96, y: 9, opacity: 0.6 },
+  enter: { scale: 0.96, y: 15, opacity: 0.85 },
   show: { scale: 1, y: 0, opacity: 1, transition: softSpring },
   exit: (dir: number) => ({ x: dir * 460, rotate: dir * 14, opacity: 0, transition: { duration: 0.32, ease: [0.4, 0, 1, 1] } }),
 };
@@ -45,6 +46,7 @@ export function FlashCard({
   illustration = "/illustrations/card-kanji.webp",
   front,
   back,
+  backFooter,
 }: {
   cardKey: string;
   revealed: boolean;
@@ -58,6 +60,8 @@ export function FlashCard({
   illustration?: string;
   front: React.ReactNode;
   back: React.ReactNode;
+  /** Pinned to the bottom of the back face (e.g. "Already know"). */
+  backFooter?: React.ReactNode;
 }) {
   const { t } = useLocale();
   const exitDir = useRef(1);
@@ -68,11 +72,27 @@ export function FlashCard({
 
   return (
     <>
-      <div className="flex min-h-0 flex-1 flex-col justify-center">
-      <div className="relative h-[clamp(360px,calc(100dvh-290px),540px)] w-full" style={{ perspective: 1200 }}>
-        {/* The deck: two paper cards peeking beneath the current one. */}
-        <div aria-hidden className="absolute inset-0 translate-y-[18px] scale-[0.92] rounded-[32px] bg-surface/55 shadow-card dark:border dark:border-hairline dark:bg-surface/40 dark:shadow-none" />
-        <div aria-hidden className="absolute inset-0 translate-y-[9px] scale-[0.96] rounded-[32px] bg-surface/80 shadow-card dark:border dark:border-hairline dark:bg-surface/70 dark:shadow-none" />
+      {/* The card fills the space between the header and the controls (capped), so there's no dead gap. */}
+      <div className="relative mt-1 mb-5 min-h-[340px] w-full flex-1 md:max-h-[580px]" style={{ perspective: 1200 }}>
+        {/* The deck: two paper cards peeking 6px and 12px beneath the current one; they step up as a card leaves. */}
+        <motion.div
+          key={`l2-${cardKey}`}
+          aria-hidden
+          initial={{ y: 18, scale: 0.88, opacity: 0 }}
+          animate={{ y: 12, scale: 0.92, opacity: 1 }}
+          transition={softSpring}
+          style={{ transformOrigin: "50% 100%" }}
+          className="absolute inset-0 rounded-[32px] border border-[#DCCBB6] bg-[#EFE5D8] shadow-[0_8px_20px_rgba(47,43,39,0.10)] dark:border-[#4A423A] dark:bg-[#2A2622] dark:shadow-none"
+        />
+        <motion.div
+          key={`l1-${cardKey}`}
+          aria-hidden
+          initial={{ y: 12, scale: 0.92 }}
+          animate={{ y: 6, scale: 0.96 }}
+          transition={softSpring}
+          style={{ transformOrigin: "50% 100%" }}
+          className="absolute inset-0 rounded-[32px] border border-[#E3D5C3] bg-[#F7F0E7] shadow-[0_6px_16px_rgba(47,43,39,0.09)] dark:border-[#544B42] dark:bg-[#332E29] dark:shadow-none"
+        />
         <FlipShadow revealed={revealed} />
         <AnimatePresence custom={exitDir.current}>
           <SwipeCard key={cardKey} revealed={revealed} onRate={rate}>
@@ -106,19 +126,22 @@ export function FlashCard({
               >
                 {/* The same art, faintly, so flipping feels like turning the same card over. */}
                 <CardIllustration src={illustration} className="h-28" position="50% 80%" faint />
-                <div className="relative min-h-0 flex-1 overflow-y-auto p-6 pb-20">{revealed && back}</div>
+                <div className="scrollbar-none relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-6 pb-20">{revealed && back}</div>
+                {revealed && backFooter && (
+                  <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
+                    <div className="pointer-events-auto">{backFooter}</div>
+                  </div>
+                )}
               </div>
             </motion.div>
           </SwipeCard>
         </AnimatePresence>
       </div>
-      </div>
 
-      <div className="my-4">
-        <StepDots n={step.n} total={step.total} />
-      </div>
+      <StepDots n={step.n} total={step.total} />
 
-      <div className="pb-[max(env(safe-area-inset-bottom),1rem)]">
+      {/* Same height front and back, so the card never jumps when it flips. */}
+      <div className="mt-3 flex min-h-[6.75rem] flex-col justify-center pb-[max(env(safe-area-inset-bottom),1.25rem)]">
         {revealed ? (
           <>
             <RatingBar dueByGrade={dueByGrade} now={now} disabled={busy} onRate={rate} />
@@ -243,9 +266,12 @@ export function Timeline({ children }: { children: React.ReactNode }) {
 export function TimelineItem({ label, children }: { label?: string; children: React.ReactNode }) {
   return (
     <li className="relative pl-5">
-      <span className="absolute top-[0.45rem] -left-[4.5px] size-2 rounded-full bg-terracotta ring-4 ring-surface" aria-hidden />
       {label && <p className="mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">{label}</p>}
-      {children}
+      <div className="relative">
+        {/* The dot sits on the first content line, not on the small label. */}
+        <span className="absolute top-[0.6rem] -left-[24.5px] size-2 rounded-full bg-terracotta ring-4 ring-surface" aria-hidden />
+        {children}
+      </div>
     </li>
   );
 }

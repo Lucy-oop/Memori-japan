@@ -5,7 +5,8 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { useStill } from "@/lib/motionPref";
 import { ArrowRight, Check, Play } from "lucide-react";
 import { pinePath } from "@/components/illustrations/MountainHero";
 import type { DayCell } from "@/lib/activity";
@@ -16,8 +17,9 @@ const MotionLink = motion.create(Link);
 
 /** Number that counts up to `value` (instant with reduced motion). */
 export function CountUp({ value }: { value: number }) {
-  const still = useReducedMotion();
-  const mv = useMotionValue(still ? value : 0);
+  const still = useStill();
+  // Always start at 0 so the server and first client render match; reduced motion jumps straight to the value.
+  const mv = useMotionValue(0);
   const shown = useTransform(mv, (v) => Math.round(v));
   useEffect(() => {
     if (still) {
@@ -148,7 +150,7 @@ export function ContinueCard({
   subtitle: string;
   finished: boolean;
 }) {
-  const still = useReducedMotion();
+  const still = useStill();
   return (
     <motion.button
       type="button"

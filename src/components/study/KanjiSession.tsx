@@ -41,6 +41,7 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, scope
             {current.compound}
           </h2>
         }
+        backFooter={<ArchiveButton onArchive={() => void s.archiveCurrent()} />}
         back={
           <div className="flex flex-col gap-5">
             <div className="flex flex-col items-center text-center">
@@ -97,7 +98,6 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, scope
                 ))}
               </Timeline>
             </section>
-            <ArchiveButton onArchive={() => void s.archiveCurrent()} />
           </div>
         }
       />

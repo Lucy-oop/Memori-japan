@@ -1,7 +1,8 @@
 // Memori's motion system: soft, paper-like physics. Never linear.
-// Reduced motion is honoured app-wide by <MotionConfig reducedMotion="user">
-// (Providers), which turns transform/layout animations into instant changes;
-// components with purely decorative loops also check useReducedMotion().
+// Reduced motion: Settings → Animations (System / On / Reduced) drives the
+// app-wide <MotionConfig> (lib/motionPref). "System" follows the OS Reduce
+// Motion switch, which turns transform/layout animations into instant changes;
+// decorative loops check useStill() (lib/motionPref), which honours the setting.
 
 import type { Transition, Variants } from "framer-motion";
 
