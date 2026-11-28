@@ -1,27 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Lightbulb } from "lucide-react";
 import type { GoiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { getAutoplay } from "@/lib/speech";
 import { snappyTap } from "@/lib/motion";
 import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { Highlighted } from "./Highlighted";
 import { SessionSummary } from "./SessionSummary";
-import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
+import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useSrsSession } from "./useSrsSession";
 
 /** Goi: Burmese meaning on the front → recall the Japanese word → reveal → rate (FSRS). */
 export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, closeHref, onDone }: SessionProps) {
   const { t } = useLocale();
-  const { speak, noVoice } = useSpeech();
-  const onReveal = useCallback((c: GoiCard) => {
-    if (getAutoplay()) void speak(c.kana);
-  }, [speak]);
-  const s = useSrsSession<GoiCard>({ track: "goi", mode, level, plan, dailyNewLimit, onReveal, fixedIds });
+  const s = useSrsSession<GoiCard>({ track: "goi", mode, level, plan, dailyNewLimit, fixedIds });
   const done = s.phase === "done" || (s.phase === "study" && !s.current);
   useEffect(() => {
     if (done && onDone) onDone({ right: s.stats.reviews - s.stats.again, close: 0, wrong: s.stats.again });
@@ -33,6 +28,8 @@ export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, 
   const [hint, setHint] = useState(false);
   const cardKey = current ? `${current.id}-${s.doneCount}` : "";
   useEffect(() => setHint(false), [cardKey]);
+  // Never carry audio over to the next card or off the screen.
+  useStopSpeechOn(cardKey);
 
   if (s.phase === "loading" || (done && onDone)) return <StudyLoading track="goi" level={badge ?? level} closeHref={closeHref} />;
   if (s.phase === "done" || !current) return <SessionSummary stats={s.stats} emptyBody={t("empty.goi")} />;
@@ -105,14 +102,14 @@ export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, 
                 <p lang="ja" className="text-jp text-[2.5rem] leading-tight font-semibold text-ink">
                   {current.kana}
                 </p>
-                <SpeakButton onClick={() => void speak(current.kana)} />
+                <SpeakButton text={current.kana} />
               </div>
               {current.kanji && (
                 <p lang="ja" className="font-serif-jp text-2xl font-semibold text-ink-muted">
                   {current.kanji}
                 </p>
               )}
-              <NoVoiceNote show={noVoice} />
+              <NoVoiceNote />
             </div>
 
             <Timeline>
@@ -121,7 +118,7 @@ export function GoiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, 
                   <p lang="ja" className="text-jp flex-1 text-lg text-ink">
                     <Highlighted text={current.example.ja} part={written} className="font-semibold text-goi" />
                   </p>
-                  <SpeakButton size={18} onClick={() => void speak(current.example.ja)} />
+                  <SpeakButton size={18} text={current.example.ja} />
                 </div>
                 <p lang="my" className="text-my text-sm text-ink">{current.example.my}</p>
                 <p lang="en" className="text-sm text-ink-muted">{current.example.en}</p>

@@ -6,11 +6,10 @@ import { ArrowRight, Check, X } from "lucide-react";
 import type { GrammarPattern } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { snappyTap, softSpring } from "@/lib/motion";
-import { getAutoplay } from "@/lib/speech";
 import { PrimaryButton } from "./FlashCard";
 import { GrammarSummary } from "./GrammarSummary";
 import { Highlighted } from "./Highlighted";
-import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
+import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useGrammarLesson } from "./useGrammarLesson";
 
@@ -25,7 +24,6 @@ export function GrammarQuiz(props: SessionProps) {
   const { badge, closeHref, onDone } = props;
   const { t, locale } = useLocale();
   const { items: lesson, record, tally } = useGrammarLesson(props);
-  const { speak, noVoice } = useSpeech();
   const items = useMemo(() => lesson?.quiz ?? [], [lesson]);
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -33,6 +31,8 @@ export function GrammarQuiz(props: SessionProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   const item = items[index];
+  // Never carry audio over to the next question or off the screen.
+  useStopSpeechOn(item?.q.id);
   const answered = chosen !== null;
 
   const choose = useCallback(
@@ -41,11 +41,10 @@ export function GrammarQuiz(props: SessionProps) {
       setChosen(i);
       const right = i === item.q.answer;
       void record({ itemId: item.q.id, kind: "mc", result: right ? "right" : "wrong", choice: i, durationMs: Date.now() - shownAt.current });
-      if (getAutoplay()) void speak(item.q.full);
       // Bring the explanation into view on short screens.
       setTimeout(() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 260);
     },
-    [item, answered, record, speak],
+    [item, answered, record],
   );
 
   const next = useCallback(() => {
@@ -128,9 +127,9 @@ export function GrammarQuiz(props: SessionProps) {
                   <p lang="ja" className="text-jp flex-1 text-ink">
                     <Highlighted text={q.full} part={q.options[q.answer]} className="font-semibold text-grammar dark:text-[#9DB0C6]" />
                   </p>
-                  <SpeakButton size={18} onClick={() => void speak(q.full)} />
+                  <SpeakButton size={18} text={q.full} />
                 </div>
-                <NoVoiceNote show={noVoice} />
+                <NoVoiceNote />
                 <p lang="my" className="text-my text-sm text-ink">{q.translationMy}</p>
                 <p lang="en" className="text-sm text-ink-muted">{q.translationEn}</p>
 

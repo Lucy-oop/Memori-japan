@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { signOut } from "@/app/actions";
-import { AutoplayToggle } from "@/components/settings/AutoplayToggle";
 import { LevelSwitcher } from "@/components/settings/LevelSwitcher";
 import { LocaleSwitch, ThemeSwitch } from "@/components/settings/PreferenceSwitches";
 import { AVAILABLE_LEVELS } from "@/content";
@@ -35,8 +34,7 @@ export default async function MePage() {
       </section>
 
       <section className="flex flex-col items-start gap-3 rounded-card border border-hairline bg-surface p-5 shadow-card dark:shadow-none">
-        <AutoplayToggle />
-        <p className="mt-2 text-sm font-semibold text-ink-muted">{t("settings.language")}</p>
+        <p className="text-sm font-semibold text-ink-muted">{t("settings.language")}</p>
         <LocaleSwitch />
         <p className="mt-2 text-sm font-semibold text-ink-muted">{t("settings.theme")}</p>
         <ThemeSwitch />

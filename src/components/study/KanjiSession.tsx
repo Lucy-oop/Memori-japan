@@ -1,28 +1,25 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import type { KanjiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { getAutoplay } from "@/lib/speech";
 import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { SessionSummary } from "./SessionSummary";
-import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
+import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useSrsSession } from "./useSrsSession";
 
 export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge, closeHref, onDone }: SessionProps) {
   const { t } = useLocale();
-  const { speak, noVoice } = useSpeech();
-  const onReveal = useCallback((c: KanjiCard) => {
-    if (getAutoplay()) void speak(c.reading);
-  }, [speak]);
-  const s = useSrsSession<KanjiCard>({ track: "kanji", mode, level, plan, dailyNewLimit, onReveal, fixedIds });
+  const s = useSrsSession<KanjiCard>({ track: "kanji", mode, level, plan, dailyNewLimit, fixedIds });
   const done = s.phase === "done" || (s.phase === "study" && !s.current);
   useEffect(() => {
     if (done && onDone) onDone({ right: s.stats.reviews - s.stats.again, close: 0, wrong: s.stats.again });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done]);
   const current = s.current;
+  // Never carry audio over to the next card or off the screen.
+  useStopSpeechOn(current ? `${current.id}-${s.doneCount}` : null);
 
   if (s.phase === "loading" || (done && onDone)) return <StudyLoading track="kanji" level={badge ?? level} closeHref={closeHref} />;
   if (s.phase === "done" || !current) return <SessionSummary stats={s.stats} emptyBody={t("empty.kanji")} />;
@@ -53,9 +50,9 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, badge
                 <p lang="ja" className="text-jp text-2xl text-ink">
                   {current.reading}
                 </p>
-                <SpeakButton onClick={() => void speak(current.reading)} />
+                <SpeakButton text={current.reading} />
               </div>
-              <NoVoiceNote show={noVoice} />
+              <NoVoiceNote />
               <p lang="my" className="text-my mt-1 text-lg font-semibold text-ink">
                 {current.meaningMy}
               </p>

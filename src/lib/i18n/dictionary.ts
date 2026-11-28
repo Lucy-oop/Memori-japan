@@ -117,7 +117,6 @@ const en = {
   "me.levelStart": "Where do you start in {level}?",
   "me.levelSwitch": "Switch to {level}",
   "me.comingSoon": "Coming soon",
-  "me.autoplay": "Play audio automatically",
   "soon.title": "Coming next",
   "soon.body": "We'll design this screen together next.",
 
@@ -125,6 +124,7 @@ const en = {
   "study.loading": "Loading…",
   "study.showAnswer": "Show answer",
   "study.listen": "Play audio",
+  "study.stopAudio": "Stop audio",
   "study.noVoice": "Japanese audio isn't available on this device.",
   "study.swipeHint": "Swipe left for Again, right for Good",
   "study.decks": "Kanji decks",
@@ -319,7 +319,6 @@ const my: Record<MessageKey, string> = {
   "me.levelStart": "{level} တွင် ဘယ်ကစမလဲ။",
   "me.levelSwitch": "{level} သို့ ပြောင်းရန်",
   "me.comingSoon": "မကြာမီ",
-  "me.autoplay": "အသံကို အလိုအလျောက် ဖွင့်ရန်",
   "soon.title": "မကြာမီ လာမည်",
   "soon.body": "ဤစာမျက်နှာကို နောက်တစ်ဆင့်တွင် အတူတကွ ဒီဇိုင်းဆွဲပါမည်။",
 
@@ -327,6 +326,7 @@ const my: Record<MessageKey, string> = {
   "study.loading": "ဖွင့်နေသည်…",
   "study.showAnswer": "အဖြေကြည့်ရန်",
   "study.listen": "အသံဖွင့်ရန်",
+  "study.stopAudio": "အသံ ရပ်ရန်",
   "study.noVoice": "ဤစက်တွင် ဂျပန်အသံ မရနိုင်ပါ။",
   "study.swipeHint": "ဘယ်ဘက်ဆွဲ = ထပ်ကြည့်၊ ညာဘက်ဆွဲ = ရ",
   "study.decks": "ခန်းဂျိ အစုများ",

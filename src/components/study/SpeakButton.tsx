@@ -1,37 +1,62 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { Volume2 } from "lucide-react";
+import { useEffect, useSyncExternalStore } from "react";
+import { motion } from "framer-motion";
+import { Square, Volume2 } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { speakJapanese } from "@/lib/speech";
+import { snappyTap } from "@/lib/motion";
+import { getServerSpeechState, getSpeechState, stopSpeech, subscribeSpeech, toggleSpeech } from "@/lib/speech";
 
-/** speak(text) plays Japanese TTS; `noVoice` turns true when the device has no Japanese voice. */
-export function useSpeech() {
-  const [noVoice, setNoVoice] = useState(false);
-  const speak = useCallback(async (text: string) => {
-    setNoVoice(!(await speakJapanese(text)));
-  }, []);
-  return { speak, noVoice };
+function useSpeechState() {
+  return useSyncExternalStore(subscribeSpeech, getSpeechState, getServerSpeechState);
 }
 
-export function SpeakButton({ onClick, size = 22 }: { onClick: () => void; size?: number }) {
+/**
+ * Stops audio whenever `key` changes (next card / question) and when the
+ * screen unmounts, so playback never carries over.
+ */
+export function useStopSpeechOn(key: unknown) {
+  useEffect(() => {
+    stopSpeech();
+    return stopSpeech;
+  }, [key]);
+}
+
+/** Tap to play `text`; tap again to stop. Shows a soft active state while playing. */
+export function SpeakButton({ text, size = 22 }: { text: string; size?: number }) {
   const { t } = useLocale();
+  const { playing } = useSpeechState();
+  const active = playing === text;
   return (
-    <button
+    <motion.button
       type="button"
+      whileTap={snappyTap}
       onClick={(e) => {
         e.stopPropagation();
-        onClick();
+        void toggleSpeech(text);
       }}
-      aria-label={t("study.listen")}
-      className="grid size-11 shrink-0 place-items-center rounded-full text-terracotta transition-colors hover:bg-sand"
+      aria-label={t(active ? "study.stopAudio" : "study.listen")}
+      aria-pressed={active}
+      className={`relative grid size-11 shrink-0 place-items-center rounded-full transition-colors ${
+        active ? "bg-terracotta/15 text-terracotta" : "text-terracotta hover:bg-sand"
+      }`}
     >
-      <Volume2 size={size} aria-hidden />
-    </button>
+      {active && (
+        <motion.span
+          className="absolute inset-1 rounded-full ring-2 ring-terracotta/40"
+          initial={{ scale: 0.85, opacity: 0.9 }}
+          animate={{ scale: 1.1, opacity: 0 }}
+          transition={{ duration: 1.1, repeat: Infinity, ease: "easeOut" }}
+          aria-hidden
+        />
+      )}
+      {active ? <Square size={size - 6} fill="currentColor" aria-hidden /> : <Volume2 size={size} aria-hidden />}
+    </motion.button>
   );
 }
 
-export function NoVoiceNote({ show }: { show: boolean }) {
+export function NoVoiceNote() {
   const { t } = useLocale();
-  return show ? <p className="text-center text-xs text-ink-muted">{t("study.noVoice")}</p> : null;
+  const { noVoice } = useSpeechState();
+  return noVoice ? <p className="text-center text-xs text-ink-muted">{t("study.noVoice")}</p> : null;
 }

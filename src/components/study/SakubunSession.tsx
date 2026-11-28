@@ -7,12 +7,11 @@ import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
 import type { GrammarResult } from "@/lib/grammar/progress";
 import { snappyTap, softSpring } from "@/lib/motion";
-import { getAutoplay } from "@/lib/speech";
 import { PrimaryButton } from "./FlashCard";
 import { NoteCard, PatternNote } from "./GrammarQuiz";
 import { GrammarSummary } from "./GrammarSummary";
 import { Highlighted } from "./Highlighted";
-import { NoVoiceNote, SpeakButton, useSpeech } from "./SpeakButton";
+import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useGrammarLesson } from "./useGrammarLesson";
 
@@ -51,7 +50,6 @@ export function SakubunSession(props: SessionProps) {
   const { badge, closeHref, onDone } = props;
   const { t, locale } = useLocale();
   const { items: lesson, record, tally } = useGrammarLesson(props);
-  const { speak, noVoice } = useSpeech();
   const items = useMemo(() => lesson?.sakubun ?? [], [lesson]);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -80,12 +78,13 @@ export function SakubunSession(props: SessionProps) {
   };
 
   const item = items[index];
+  // Never carry audio over to the next sentence or off the screen.
+  useStopSpeechOn(item?.s.id);
 
   const reveal = useCallback(() => {
     if (!item || revealed) return;
     setRevealed(true);
-    if (getAutoplay()) void speak(item.s.answer);
-  }, [item, revealed, speak]);
+  }, [item, revealed]);
 
   const grade = useCallback(
     async (result: GrammarResult) => {
@@ -247,9 +246,9 @@ export function SakubunSession(props: SessionProps) {
                       className="font-semibold text-grammar underline decoration-grammar/40 decoration-2 underline-offset-4 dark:text-[#9DB0C6]"
                     />
                   </p>
-                  <SpeakButton onClick={() => void speak(s.answer)} />
+                  <SpeakButton text={s.answer} />
                 </div>
-                <NoVoiceNote show={noVoice} />
+                <NoVoiceNote />
 
                 {s.alternatives.length > 0 && (
                   <div className="mt-3">

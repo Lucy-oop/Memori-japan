@@ -1,8 +1,9 @@
 "use client";
 
 // Japanese text-to-speech through the browser's Web Speech API.
-
-const AUTOPLAY_KEY = "memori-autoplay";
+// Audio only ever plays when the learner taps a speaker button (no auto-play).
+// One shared state says what is playing, so only that button looks active and
+// a new tap or a screen change cancels the old audio: nothing ever overlaps.
 
 let cachedVoice: SpeechSynthesisVoice | null | undefined;
 
@@ -33,31 +34,56 @@ export function getJapaneseVoice(): Promise<SpeechSynthesisVoice | null> {
   });
 }
 
-/** Speaks Japanese text. Returns false when no Japanese voice is available. */
-export async function speakJapanese(text: string): Promise<boolean> {
+type SpeechState = { playing: string | null; noVoice: boolean };
+
+let state: SpeechState = { playing: null, noVoice: false };
+const listeners = new Set<() => void>();
+
+function set(next: Partial<SpeechState>) {
+  state = { ...state, ...next };
+  listeners.forEach((l) => l());
+}
+
+export function subscribeSpeech(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export const getSpeechState = () => state;
+const SERVER_STATE: SpeechState = { playing: null, noVoice: false };
+export const getServerSpeechState = () => SERVER_STATE;
+
+/** Stops any audio now (card advanced, question changed, screen left). */
+export function stopSpeech() {
+  if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (state.playing !== null) set({ playing: null });
+}
+
+/**
+ * Plays `text`, cancelling whatever was playing. Tapping the button that is
+ * already playing stops it instead. Returns false when no Japanese voice exists.
+ */
+export async function toggleSpeech(text: string): Promise<boolean> {
+  if (state.playing === text) {
+    stopSpeech();
+    return true;
+  }
   const voice = await getJapaneseVoice();
-  if (!voice) return false;
+  if (!voice) {
+    set({ noVoice: true, playing: null });
+    return false;
+  }
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.voice = voice;
   u.lang = "ja-JP";
   u.rate = 0.9;
+  const done = () => {
+    if (state.playing === text) set({ playing: null });
+  };
+  u.onend = done;
+  u.onerror = done;
+  set({ playing: text, noVoice: false });
   window.speechSynthesis.speak(u);
   return true;
-}
-
-export function getAutoplay(): boolean {
-  try {
-    return localStorage.getItem(AUTOPLAY_KEY) !== "off";
-  } catch {
-    return true;
-  }
-}
-
-export function setAutoplay(on: boolean) {
-  try {
-    localStorage.setItem(AUTOPLAY_KEY, on ? "on" : "off");
-  } catch {
-    // Not saved; stays on for this visit.
-  }
 }

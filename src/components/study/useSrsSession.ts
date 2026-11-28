@@ -28,7 +28,6 @@ export function useSrsSession<C extends { id: string }>({
   level,
   plan,
   dailyNewLimit,
-  onReveal,
   fixedIds,
 }: {
   track: Track;
@@ -36,8 +35,6 @@ export function useSrsSession<C extends { id: string }>({
   level: JlptLevel;
   plan: LevelPlan;
   dailyNewLimit: number;
-  /** Runs when the answer is shown (e.g. autoplay audio). */
-  onReveal?: (card: C) => void;
   /** Mistakes practice: study exactly these cards (any level), no new cards. */
   fixedIds?: string[];
 }) {
@@ -105,9 +102,8 @@ export function useSrsSession<C extends { id: string }>({
     setRevealed(true);
     const at = new Date();
     setNow(at);
-    onReveal?.(current);
     setDueByGrade(await previewDue(states[current.id] ?? null, current.id, at));
-  }, [current, revealed, onReveal, states]);
+  }, [current, revealed, states]);
 
   const rate = useCallback(
     async (grade: Grade) => {
