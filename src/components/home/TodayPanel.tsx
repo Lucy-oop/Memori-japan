@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -238,7 +239,9 @@ export function TodayPanel({
               </button>
               <p className="mt-1 text-sm text-ink-muted">{finished ? t("home.allDone") : t("home.minutes", { n: totals.minutes })}</p>
             </div>
-            <GoalRing done={totals.done} total={totals.total} label={t("home.progress", { done: totals.done, total: totals.total })} />
+            <Link href="/progress" aria-label={t("home.openProgress")} className="rounded-full transition-transform active:scale-95">
+              <GoalRing done={totals.done} total={totals.total} label={t("home.progress", { done: totals.done, total: totals.total })} />
+            </Link>
           </div>
           <div className="mt-4 min-h-[3.25rem] border-t border-sand pt-4">{strip && <WeekStrip days={strip} />}</div>
         </motion.div>
@@ -271,7 +274,7 @@ export function TodayPanel({
       <motion.section variants={popGroup} className="grid grid-cols-3 gap-3">
         <DomeTile tone="sage" value={totals.left} label={t("home.leftToday")} />
         <DomeTile tone="peach" value={mistakes} label={t("nav.mistakes")} href="/mistakes" />
-        <DomeTile tone="navy" value={streak} label={t("home.streak")} />
+        <DomeTile tone="navy" value={streak} label={t("home.streak")} href="/progress" />
       </motion.section>
 
       <motion.div variants={fadeUp}>

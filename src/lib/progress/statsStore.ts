@@ -1,6 +1,6 @@
 "use client";
 
-// Activity for /stats, one row per (local day, track).
+// Activity for /progress, one row per (local day, track).
 // - supabase: the activity_by_day() function (counts in the database, under
 //   RLS). If that migration hasn't run yet, the same rows are counted here
 //   from review_logs / grammar_attempts / week_tests.

@@ -1,4 +1,4 @@
-// /stats maths. Pure (no storage, no React) so it's unit-tested.
+// /progress maths. Pure (no storage, no React) so it's unit-tested.
 // Days are local YYYY-MM-DD strings (see localDay).
 
 import type { LevelContent } from "@/content/types";

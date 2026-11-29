@@ -48,7 +48,7 @@ type Data = {
   tests: WeekTestResult[];
 };
 
-/** /stats: JLPT countdown + pace, streak heatmap, this week, level readiness. */
+/** /progress: JLPT countdown + pace, streak heatmap, this week, level readiness. */
 export function StatsView({ mode, level, plan, savedExam }: { mode: "demo" | "supabase"; level: JlptLevel; plan: LevelPlan | null; savedExam: string | null }) {
   const [data, setData] = useState<Data | null>(null);
   const [now, setNow] = useState<Date | null>(null);
@@ -74,7 +74,7 @@ export function StatsView({ mode, level, plan, savedExam }: { mode: "demo" | "su
 function EmptyStats() {
   const { t } = useLocale();
   return (
-    <motion.section variants={fadeUp} initial="hidden" animate="show" className="overflow-hidden rounded-[28px] bg-surface p-3 shadow-card dark:border dark:border-hairline dark:shadow-none">
+    <motion.section variants={fadeUp} initial="hidden" animate="show" className="w-full overflow-hidden rounded-[28px] bg-surface p-3 shadow-card md:mx-auto md:max-w-md dark:border dark:border-hairline dark:shadow-none">
       <FramedIllustration src={ART.statsEmpty} className="aspect-[16/9]" priority />
       <div className="px-4 pt-5 pb-4 text-center">
         <h2 className="text-xl font-bold text-ink">{t("stats.emptyTitle")}</h2>

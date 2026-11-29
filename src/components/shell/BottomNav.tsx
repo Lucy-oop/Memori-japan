@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChartColumn, House, Languages, RotateCcw, type LucideIcon } from "lucide-react";
+import { BookOpen, House, Languages, RotateCcw, type LucideIcon } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
 import { pillSpring, snappyTap } from "@/lib/motion";
@@ -15,11 +15,10 @@ const TABS: { href: string; label: MessageKey; icon: LucideIcon }[] = [
   { href: "/study", label: "nav.study", icon: BookOpen },
   { href: "/translate", label: "nav.translate", icon: Languages },
   { href: "/mistakes", label: "nav.mistakes", icon: RotateCcw },
-  { href: "/stats", label: "nav.stats", icon: ChartColumn },
 ];
 
 /** Full-screen study sessions hide the nav so the rating buttons own the bottom edge. */
-const FOCUS_ROUTES = ["/study/kanji", "/study/goi", "/study/grammar", "/study/session", "/study/test", "/mistakes/practice"];
+const FOCUS_ROUTES = ["/study/kanji", "/study/goi", "/study/grammar", "/study/session", "/study/test", "/mistakes/practice", "/progress"];
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -39,7 +38,7 @@ export function BottomNav() {
       aria-label={t("nav.label")}
       className="nav-pill fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),0.75rem)] z-40 mx-auto w-[min(calc(100%-1.5rem),26rem)] rounded-full border border-hairline bg-white/90 p-1.5 shadow-[0_8px_28px_rgba(47,43,39,0.08)] backdrop-blur-md dark:bg-[#24211E]/90 dark:shadow-[0_8px_28px_rgba(0,0,0,0.35)]"
     >
-      <ul className="grid grid-cols-5">
+      <ul className="grid grid-cols-4">
         {TABS.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (
