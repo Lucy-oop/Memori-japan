@@ -1,23 +1,20 @@
 import type { Metadata } from "next";
-import { ART, FramedIllustration } from "@/components/brand/Illustration";
 import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
+import { StatsView } from "@/components/stats/StatsView";
 import { getT } from "@/lib/i18n/server";
+import { getExamSession, getSession } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Stats" };
 
-// Placeholder until Phase C (streak heatmap, level readiness, JLPT pace).
+/** Streak heatmap, this week, level readiness and the JLPT countdown with a pace check. */
 export default async function StatsPage() {
-  const t = await getT();
+  const [t, session, savedExam] = await Promise.all([getT(), getSession(), getExamSession()]);
+  if (!session) return null;
+  const level = session.profile.targetLevel ?? "N3";
   return (
-    <main className={PAGE_MAIN}>
+    <main className={`${PAGE_MAIN} md:max-w-3xl`}>
       <PageHeader title={t("nav.stats")} />
-      <section className="overflow-hidden rounded-[28px] bg-surface p-3 shadow-card dark:border dark:border-hairline dark:shadow-none">
-        <FramedIllustration src={ART.statsEmpty} className="aspect-[16/9]" priority />
-        <div className="px-4 pt-5 pb-4 text-center">
-          <h2 className="text-xl font-bold text-ink">{t("stats.emptyTitle")}</h2>
-          <p className="mx-auto mt-2 max-w-[20rem] text-ink-muted">{t("stats.emptyBody")}</p>
-        </div>
-      </section>
+      <StatsView mode={session.mode} level={level} plan={session.profile.plans[level] ?? null} savedExam={savedExam} />
     </main>
   );
 }

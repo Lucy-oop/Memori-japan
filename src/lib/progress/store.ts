@@ -35,7 +35,7 @@ export interface ProgressStore {
   save(record: ReviewRecord): Promise<void>;
 }
 
-type LogEntry = { cardId: string; reviewedAt: string; stateBefore: number };
+type LogEntry = { cardId: string; reviewedAt: string; stateBefore: number; rating?: number; durationMs?: number };
 
 function startOfToday(): Date {
   const d = new Date();
@@ -85,7 +85,8 @@ const demoStore: ProgressStore = {
     const all = readJson<DemoData>(DEMO_KEY, {});
     const data = all[r.track] ?? { states: {}, log: [] };
     data.states[r.cardId] = r.card;
-    if (!r.checkOnly) data.log = [...data.log, { cardId: r.cardId, reviewedAt: r.reviewedAt, stateBefore: r.stateBefore }].slice(-MAX_LOG);
+    if (!r.checkOnly)
+      data.log = [...data.log, { cardId: r.cardId, reviewedAt: r.reviewedAt, stateBefore: r.stateBefore, rating: r.rating, durationMs: Math.round(r.durationMs) }].slice(-MAX_LOG);
     all[r.track] = data;
     writeJson(DEMO_KEY, all);
   },

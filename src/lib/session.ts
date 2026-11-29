@@ -99,3 +99,19 @@ export const getSession = cache(async (): Promise<Session | null> => {
 
   return { mode: "supabase", userId: data.user.id, email: data.user.email ?? null, profile };
 });
+
+/** Demo mode keeps the exam choice in its own cookie. */
+export const DEMO_EXAM_COOKIE = "memori-demo-exam";
+
+/**
+ * The learner's saved JLPT sitting ('YYYY-07' / 'YYYY-12' / 'none'), or null
+ * for "pick one for me". Null too before the stats migration has run.
+ */
+export const getExamSession = cache(async (): Promise<string | null> => {
+  const session = await getSession();
+  if (!session) return null;
+  if (session.mode === "demo") return (await cookies()).get(DEMO_EXAM_COOKIE)?.value ?? null;
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.from("profiles").select("exam_session").eq("id", session.userId).maybeSingle();
+  return error ? null : ((data?.exam_session as string | null | undefined) ?? null);
+});

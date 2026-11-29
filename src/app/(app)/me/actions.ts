@@ -13,7 +13,7 @@ import {
   type LevelPlan,
 } from "@/lib/profile";
 import { DEMO_PROFILE_COOKIE } from "@/lib/seed-data";
-import { getSession } from "@/lib/session";
+import { DEMO_EXAM_COOKIE, getSession } from "@/lib/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 /**
@@ -116,4 +116,20 @@ export async function saveCheckpoint(level: unknown, checkpoint: unknown, tracks
 
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+/** Stats: which JLPT sitting to count down to ('YYYY-07' / 'YYYY-12'), 'none', or null = automatic. */
+export async function saveExamSession(value: unknown): Promise<{ ok: boolean }> {
+  const session = await getSession();
+  const valid = value === null || value === "none" || (typeof value === "string" && /^\d{4}-(07|12)$/.test(value));
+  if (!session || !valid) return { ok: false };
+  if (session.mode === "demo") {
+    const store = await cookies();
+    if (value === null) store.delete(DEMO_EXAM_COOKIE);
+    else store.set(DEMO_EXAM_COOKIE, value as string, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+    return { ok: true };
+  }
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.from("profiles").update({ exam_session: value }).eq("id", session.userId);
+  return { ok: !error };
 }
