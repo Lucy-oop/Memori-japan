@@ -5,7 +5,7 @@ import { Settings } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 
 /** Main-tab page padding: the same top baseline on every tab. */
-export const PAGE_MAIN = "mx-auto flex w-full max-w-md flex-col gap-4 px-4 pt-[max(env(safe-area-inset-top),1.5rem)] pb-32";
+export const PAGE_MAIN = "mx-auto flex w-full max-w-md flex-col gap-4 px-4 pt-[max(env(safe-area-inset-top),1.5rem)] pb-[calc(9rem+env(safe-area-inset-bottom))]";
 
 /** Tab title (+ optional subtitle / icon) with the ⚙ Settings button, identical on every main tab. */
 export function PageHeader({ title, subtitle, icon }: { title: string; subtitle?: React.ReactNode; icon?: React.ReactNode }) {

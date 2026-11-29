@@ -25,6 +25,8 @@ const ERRORS: Record<string, MessageKey> = {
   quota: "lens.err.quota",
   refused: "lens.err.refused",
   failed: "lens.err.failed",
+  truncated: "lens.err.truncated",
+  unavailable: "lens.err.unavailable",
   setup: "lens.err.setup",
   invalid: "lens.err.invalid",
   cancelled: "lens.err.failed",
@@ -53,6 +55,8 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
   const [quota, setQuota] = useState<QuotaInfo | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Development only: the server's diagnosis of a failure. */
+  const [hint, setHint] = useState<string | null>(null);
   const [current, setCurrent] = useState<Recent | null>(null);
   const [recent, setRecent] = useState<Recent[]>([]);
   const [contents, setContents] = useState<LevelContent[]>([]);
@@ -130,12 +134,14 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
           ? { mode: "text", text: text.trim(), zawgyi }
           : { mode: "image", image: { data: image!.data, mediaType: "image/jpeg" } };
       const res = await fetch("/api/translate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-      const json = (await res.json()) as { result?: TranslateResult; quota?: QuotaInfo; error?: string };
+      const json = (await res.json()) as { result?: TranslateResult; quota?: QuotaInfo; error?: string; hint?: string };
       if (json.quota) setQuota(json.quota);
       if (!res.ok || !json.result) {
         setError(json.error ?? "failed");
+        setHint(json.hint ?? null);
         return;
       }
+      setHint(null);
       const entry: Recent = { id: crypto.randomUUID(), at: new Date().toISOString(), sample: Boolean(json.quota?.sample), result: json.result };
       setCurrent(entry);
       const next = [entry, ...readRecent()].slice(0, 10);
@@ -358,9 +364,11 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
             {t(error === "save" ? "lens.err.save" : (ERRORS[error] ?? "lens.err.failed"))}
           </p>
         )}
+        {error && hint && <p className="mt-1 text-center font-mono text-xs text-ink-muted">dev: {hint}</p>}
       </motion.div>
 
-      {!current && (
+      {/* The empty-state art steps aside once a photo is picked, so the preview stays the focus. */}
+      {!current && !(mode === "image" && image) && (
         <motion.figure
           variants={fadeUp}
           className="flex flex-col gap-3 rounded-[28px] bg-surface p-3 shadow-card dark:border dark:border-hairline dark:shadow-none"

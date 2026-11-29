@@ -114,6 +114,8 @@ export async function POST(request: Request) {
     await finish(false); // refund
     const code = error instanceof TranslateError ? error.code : "failed";
     const quota: QuotaInfo = { live: true, sample: false, limit, remaining: row.remaining + 1, resetsAt };
-    return json({ error: code, quota }, code === "refused" ? 422 : 502);
+    // The diagnosis only leaves the server in development.
+    const hint = process.env.NODE_ENV === "development" && error instanceof TranslateError ? error.hint : undefined;
+    return json({ error: code, quota, ...(hint ? { hint } : {}) }, code === "refused" ? 422 : code === "unavailable" ? 503 : 502);
   }
 }
