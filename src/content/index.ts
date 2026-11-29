@@ -8,13 +8,20 @@ import type { LessonRef, LevelContent } from "./types";
 export async function loadLevel(level: JlptLevel): Promise<LevelContent> {
   switch (level) {
     case "N3": {
-      const [{ N3_KANJI }, { N3_GOI }, { N3_GRAMMAR }, { N3_TESTS }] = await Promise.all([
+      const [{ N3_KANJI }, { N3_GOI }, { N3_GRAMMAR }, { N3_TESTS }, { N3_CONFUSABLES }] = await Promise.all([
         import("./n3/kanji"),
         import("./n3/goi"),
         import("./n3/grammar"),
         import("./n3/tests"),
+        import("./n3/confusables"),
       ]);
-      return { level, kanji: N3_KANJI, goi: N3_GOI, grammar: N3_GRAMMAR.map((p) => ({ ...p, test: N3_TESTS[p.id] })) };
+      return {
+        level,
+        kanji: N3_KANJI,
+        goi: N3_GOI,
+        grammar: N3_GRAMMAR.map((p) => ({ ...p, test: N3_TESTS[p.id] })),
+        confusables: N3_CONFUSABLES,
+      };
     }
     // N4, N5 and N2 content arrives in later batches.
     default:

@@ -6,6 +6,7 @@ import { Lightbulb } from "lucide-react";
 import type { GoiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { snappyTap } from "@/lib/motion";
+import { ConfusableNotes } from "@/components/confusables/ConfusableNotes";
 import { ArchiveButton, UndoToast } from "./Archive";
 import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { Highlighted } from "./Highlighted";
@@ -178,6 +179,7 @@ export function GoiSession({
                 </TimelineItem>
               </Timeline>
             )}
+            <ConfusableNotes itemId={current.id} />
           </div>
         }
       />

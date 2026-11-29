@@ -9,6 +9,7 @@ import { snappyTap, softSpring } from "@/lib/motion";
 import { PrimaryButton } from "./FlashCard";
 import { GrammarSummary } from "./GrammarSummary";
 import { Highlighted } from "./Highlighted";
+import { ConfusableNotes } from "@/components/confusables/ConfusableNotes";
 import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useGrammarLesson } from "./useGrammarLesson";
@@ -136,6 +137,7 @@ export function GrammarQuiz(props: SessionProps) {
                 <p lang="en" className="text-sm text-ink-muted">{q.translationEn}</p>
 
                 <PatternNote pattern={pattern} locale={locale} />
+                <ConfusableNotes itemId={pattern.id} className="mt-3" />
               </NoteCard>
             </motion.div>
           )}

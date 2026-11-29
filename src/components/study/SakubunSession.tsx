@@ -11,6 +11,7 @@ import { PrimaryButton } from "./FlashCard";
 import { NoteCard, PatternNote } from "./GrammarQuiz";
 import { GrammarSummary } from "./GrammarSummary";
 import { Highlighted } from "./Highlighted";
+import { ConfusableNotes } from "@/components/confusables/ConfusableNotes";
 import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useGrammarLesson } from "./useGrammarLesson";
@@ -270,6 +271,7 @@ export function SakubunSession(props: SessionProps) {
                 )}
 
                 <PatternNote pattern={pattern} locale={locale} />
+                <ConfusableNotes itemId={pattern.id} className="mt-3" />
               </NoteCard>
             </motion.div>
           )}

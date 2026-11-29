@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import type { KanjiCard } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { ConfusableNotes } from "@/components/confusables/ConfusableNotes";
 import { ArchiveButton, UndoToast } from "./Archive";
 import { FlashCard, Timeline, TimelineItem } from "./FlashCard";
 import { SessionSummary } from "./SessionSummary";
@@ -98,6 +99,7 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, scope
                 ))}
               </Timeline>
             </section>
+            <ConfusableNotes itemId={current.id} />
           </div>
         }
       />

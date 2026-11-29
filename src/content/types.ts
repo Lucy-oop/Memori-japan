@@ -131,6 +131,23 @@ export function allQuestions(p: GrammarPattern): GrammarQuestion[] {
   return p.test ? [...p.questions, p.test] : p.questions;
 }
 
+// ------------------------------------------------------- Confusables ---
+
+/** An item in a "Don't confuse with…" note: a deck item, or plain text for one not in the decks. */
+export type ConfusableRef =
+  | { kind: "grammar" | "goi" | "kanji"; id: string }
+  | { text: string; reading?: string; meaningMy: string; meaningEn: string };
+
+/** One note about items learners mix up. Shown on every deck item it names. */
+export type Confusable = {
+  /** Stable id, e.g. "n3-c-okage-sei". */
+  id: string;
+  items: ConfusableRef[];
+  /** Spoken Burmese, 1–3 short sentences. */
+  noteMy: string;
+  noteEn: string;
+};
+
 // ---------------------------------------------------------------- Level ---
 
 export type LevelContent = {
@@ -138,4 +155,6 @@ export type LevelContent = {
   kanji: KanjiCard[];
   goi: GoiCard[];
   grammar: GrammarPattern[];
+  /** "Don't confuse with…" notes (selective, high-signal). */
+  confusables?: Confusable[];
 };
