@@ -4,7 +4,7 @@ import { N3_GRAMMAR } from "@/content/n3/grammar";
 import { N3_KANJI } from "@/content/n3/kanji";
 import { N3_TESTS } from "@/content/n3/tests";
 import type { LevelContent } from "@/content/types";
-import { BLANK, buildPaper, nearMissReadings, nextWeekStart, scoreTake, SECTION_SIZES, shuffleTake } from "./weekTest";
+import { BLANK, buildPaper, nearMissReadings, paperForTake, nextWeekStart, scoreTake, SECTION_SIZES, shuffleTake } from "./weekTest";
 
 const GRAMMAR = N3_GRAMMAR.map((p) => ({ ...p, test: N3_TESTS[p.id] }));
 const N3: LevelContent = { level: "N3", kanji: N3_KANJI, goi: N3_GOI, grammar: GRAMMAR };
@@ -27,6 +27,17 @@ describe("nearMissReadings", () => {
 
 describe("buildPaper (N3)", () => {
   for (let week = 1; week <= 6; week++) {
+    it(`week ${week}: papers A and B share nothing and together use all 12 grammar test questions`, () => {
+      const a = buildPaper(N3, week, "A").questions;
+      const b = buildPaper(N3, week, "B").questions;
+      expect(b).toHaveLength(18);
+      const aIds = new Set(a.map((q) => q.itemId));
+      expect(b.filter((q) => aIds.has(q.itemId))).toEqual([]);
+      const grammar = [...a, ...b].filter((q) => q.section === "grammar").map((q) => q.itemId).sort();
+      const all = GRAMMAR.filter((p) => p.week === week).map((p) => p.test!.id).sort();
+      expect(grammar).toEqual(all);
+    });
+
     it(`week ${week}: 18 questions from Days 1–6, four distinct options, one answer`, () => {
       const paper = buildPaper(N3, week);
       expect(paper.questions).toHaveLength(18);
@@ -66,7 +77,10 @@ describe("buildPaper (N3)", () => {
   });
 });
 
-describe("scoreTake / nextWeekStart", () => {
+describe("scoreTake / nextWeekStart / paperForTake", () => {
+  it("alternates papers A, B, A…", () => {
+    expect([0, 1, 2, 3].map(paperForTake)).toEqual(["A", "B", "A", "B"]);
+  });
   it("scores per track and lists misses", () => {
     const qs = shuffleTake(buildPaper(N3, 1), "x");
     const answers = qs.map((q, i) => (i === 0 ? (q.answer + 1) % 4 : q.answer));

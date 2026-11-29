@@ -9,7 +9,7 @@ import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { JlptLevel, LevelPlan } from "@/lib/profile";
 import { getWeekTestStore, recordAnswers } from "@/lib/progress/weekTestStore";
 import { newClientId } from "@/lib/progress/store";
-import { BLANK, buildPaper, scoreTake, shuffleTake, type TestQuestion } from "@/lib/weekTest";
+import { BLANK, buildPaper, paperForTake, scoreTake, shuffleTake, type PaperId, type TestQuestion } from "@/lib/weekTest";
 import { WeekTestResults } from "./WeekTestResults";
 
 /** How long a picked answer stays highlighted before the next question. */
@@ -23,6 +23,7 @@ export function WeekTest({ mode, level, plan, week }: { mode: "demo" | "supabase
   const { t } = useLocale();
   const takeId = useRef(newClientId());
   const [questions, setQuestions] = useState<TestQuestion[] | null>(null);
+  const [paper, setPaper] = useState<PaperId>("A");
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -30,14 +31,17 @@ export function WeekTest({ mode, level, plan, week }: { mode: "demo" | "supabase
 
   useEffect(() => {
     let cancelled = false;
-    void loadLevel(level).then((content) => {
+    // Retakes alternate Paper A / Paper B.
+    void Promise.all([loadLevel(level), getWeekTestStore(mode).list(level)]).then(([content, past]) => {
       if (cancelled) return;
-      setQuestions(shuffleTake(buildPaper(content, week), takeId.current));
+      const p = paperForTake(past.filter((r) => r.week === week).length);
+      setPaper(p);
+      setQuestions(shuffleTake(buildPaper(content, week, p), takeId.current));
     });
     return () => {
       cancelled = true;
     };
-  }, [level, week]);
+  }, [mode, level, week]);
 
   const done = questions !== null && index >= questions.length;
   const result = useMemo(() => (done && questions ? scoreTake(questions, answers) : null), [done, questions, answers]);
@@ -99,7 +103,7 @@ export function WeekTest({ mode, level, plan, week }: { mode: "demo" | "supabase
 
   const q = questions[index];
   return (
-    <StudyShell track="test" level={`${level} · W${week}`} count={{ n: index + 1, total: questions.length }} progress={index / questions.length}>
+    <StudyShell track="test" level={`${level} · W${week} · ${paper}`} count={{ n: index + 1, total: questions.length }} progress={index / questions.length}>
       <div className="scrollbar-none -mx-1.5 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-1.5 pt-0.5 pb-6">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div

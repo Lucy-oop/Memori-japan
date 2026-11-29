@@ -43,7 +43,14 @@ export type TestQuestion = {
   explain: { ja?: string; my?: string; en?: string };
 };
 
-export type TestPaper = { level: JlptLevel; week: number; questions: TestQuestion[] };
+/** Two papers per week; retakes alternate A → B → A… so every test question gets used. */
+export type PaperId = "A" | "B";
+export type TestPaper = { level: JlptLevel; week: number; paper: PaperId; questions: TestQuestion[] };
+
+/** Paper for the next take, given how many times this week was taken before. */
+export function paperForTake(previousTakes: number): PaperId {
+  return previousTakes % 2 === 0 ? "A" : "B";
+}
 
 // ---------------------------------------------------------------- kana ---
 
@@ -211,18 +218,26 @@ function grammarQ(p: GrammarPattern): TestQuestion {
 
 const DAYS = Array.from({ length: PLAN_DAYS - 1 }, (_, i) => i + 1);
 
-/** One item per day (Days 1–6), seeded; days with nothing are skipped. */
-function onePerDay<T extends { day: number }>(items: T[], rand: () => number, ok: (t: T) => boolean = () => true): T[] {
+/**
+ * One item per day (Days 1–6). Each day's items are shuffled the same way for
+ * both papers; Paper A takes the first (preferring `ok` items), Paper B the
+ * second — so the two papers don't overlap. Days with nothing are skipped.
+ */
+function onePerDay<T extends { day: number }>(items: T[], rand: () => number, slot: number, ok: (t: T) => boolean = () => true): T[] {
   return DAYS.flatMap((d) => {
     const today = shuffle(items.filter((i) => i.day === d), rand);
-    const pick = today.find(ok) ?? today[0];
+    const ranked = [...today.filter(ok), ...today.filter((t) => !ok(t))];
+    const pick = ranked[slot] ?? ranked[0];
     return pick ? [pick] : [];
   });
 }
 
 /** The fixed paper for one week. Fewer questions only if the week lacks content. */
-export function buildPaper(content: LevelContent, week: number): TestPaper {
-  const rand = rng(`week-test:${content.level}:w${week}`);
+export function buildPaper(content: LevelContent, week: number, paper: PaperId = "A"): TestPaper {
+  // Picking uses the same stream for both papers; distractors get their own.
+  const pickRand = rng(`week-test:${content.level}:w${week}`);
+  const rand = rng(`week-test:${content.level}:w${week}:${paper}`);
+  const slot = paper === "A" ? 0 : 1;
   const inWeek = <T extends { week: number; day: number }>(list: T[]) => list.filter((i) => i.week === week && i.day < PLAN_DAYS);
   const kanji = inWeek(content.kanji);
   const goi = inWeek(content.goi);
@@ -230,7 +245,7 @@ export function buildPaper(content: LevelContent, week: number): TestPaper {
   const questions: TestQuestion[] = [];
 
   // 漢字: one card per day; the two with the best same-sound swaps become writing questions.
-  const kPicks = onePerDay(kanji, rand);
+  const kPicks = onePerDay(kanji, pickRand, slot);
   const writeIds = new Set(
     [...kPicks]
       .sort((a, b) => sameSoundSwaps(b, content.kanji).length - sameSoundSwaps(a, content.kanji).length || a.day - b.day)
@@ -242,16 +257,16 @@ export function buildPaper(content: LevelContent, week: number): TestPaper {
   for (const k of kPicks.filter((k) => writeIds.has(k.id))) push(kanjiWrite(k, kanji, content.kanji, rand));
 
   // 語彙: one word per day, preferring words whose example can be blanked; first 3 blankable → context.
-  const gPicks = onePerDay(goi, rand, canBlank);
+  const gPicks = onePerDay(goi, pickRand, slot, canBlank);
   const ctxIds = new Set(gPicks.filter(canBlank).slice(0, SECTION_SIZES.goiContext).map((g) => g.id));
   const meaning = gPicks.filter((g) => !ctxIds.has(g.id)).slice(0, SECTION_SIZES.goiMeaning);
   for (const g of meaning) push(goiMeaning(g, goi, content.goi, rand));
   for (const g of gPicks.filter((g) => ctxIds.has(g.id))) push(goiContext(g, goi, content.goi, rand));
 
   // 文法: one pattern per day.
-  for (const p of onePerDay(grammar, rand)) push(grammarQ(p));
+  for (const p of onePerDay(grammar, pickRand, slot)) push(grammarQ(p));
 
-  return { level: content.level, week, questions };
+  return { level: content.level, week, paper, questions };
 
   function push(q: TestQuestion | null) {
     if (q) questions.push(q);
