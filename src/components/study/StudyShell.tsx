@@ -49,12 +49,12 @@ export function StudyShell({
         >
           <X size={22} aria-hidden />
         </Link>
-        <p className="flex flex-1 items-center gap-2 font-bold text-ink">
+        <p className="flex min-w-0 flex-1 items-center gap-2 font-bold whitespace-nowrap text-ink">
           <span lang="ja" className={`font-serif-jp text-xl ${color}`}>
             {glyph}
           </span>
-          {t(label)}
-          <span className="rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-ink-muted">{level}</span>
+          <span className="truncate">{t(label)}</span>
+          <span className="shrink-0 rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-ink-muted">{level}</span>
         </p>
         {headerExtra}
         {count && (

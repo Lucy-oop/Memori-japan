@@ -63,6 +63,17 @@ export function RubyText({
     } else if (blank !== undefined && seg.base.includes(BLANK)) {
       const [b, a] = seg.base.split(BLANK);
       nodes.push(<Fragment key={i}>{b}{blank}{a}</Fragment>);
+    } else if (at >= 0 && marked && (start < at || pos > end)) {
+      // Plain text that only partly overlaps the highlight: mark just that slice.
+      const from = Math.max(at - start, 0);
+      const to = Math.min(end - start, seg.base.length);
+      nodes.push(
+        <Fragment key={i}>
+          {seg.base.slice(0, from)}
+          <mark className={`bg-transparent ${highlightClass}`}>{seg.base.slice(from, to)}</mark>
+          {seg.base.slice(to)}
+        </Fragment>,
+      );
     } else nodes.push(wrap(seg.base));
   });
   return <span className="[overflow-wrap:anywhere] [word-break:keep-all]">{nodes}</span>;
