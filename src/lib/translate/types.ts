@@ -51,7 +51,15 @@ export type TranslateInput =
   | { mode: "image"; image: { data: string; mediaType: "image/jpeg" | "image/png" | "image/webp" } };
 
 /** GET /api/translate and the quota part of every POST response. */
-export type QuotaInfo = { live: boolean; sample: boolean; limit: number; remaining: number; resetsAt: string };
+export type QuotaInfo = {
+  live: boolean;
+  sample: boolean;
+  limit: number;
+  remaining: number;
+  resetsAt: string;
+  /** "client": read photos in the browser (OCR) and send text; "server": send the photo. */
+  ocr?: "client" | "server";
+};
 
 export const MAX_TEXT = 1500;
 /** Base64 length cap (~1.9 MB binary). The client sends ~150–300 KB. */

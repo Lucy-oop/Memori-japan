@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { cleanOcr } from "./ocr";
 import type { LevelContent } from "@/content/types";
 import { N3_GOI } from "@/content/n3/goi";
 import { N3_GRAMMAR } from "@/content/n3/grammar";
@@ -63,5 +64,12 @@ describe("matching built-in content", () => {
     expect(matchGrammar([content], g("ないわけにはいかない"))?.id).toBe("n3-g-wake-ni-wa-ikanai");
     expect(matchGrammar([content], g("x", "〜ほど（程度）"))?.id).toBe("n3-g-hodo-degree");
     expect(matchGrammar([content], g("〜てもいい"))).toBeNull();
+  });
+});
+
+describe("cleanOcr", () => {
+  it("removes the spaces Tesseract puts between Japanese characters", () => {
+    expect(cleanOcr("駐 車 場 に 車 を\n\n止 め な い で く だ さ い 。 ")).toBe("駐車場に車を\n止めないでください。");
+    expect(cleanOcr("Open 9 am - 5 pm")).toBe("Open 9 am - 5 pm");
   });
 });

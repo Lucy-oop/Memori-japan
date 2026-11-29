@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { isTranslateLive, SAMPLE_RESULT, TranslateError, translateWithClaude } from "@/lib/translate/server";
+import { translateFree } from "@/lib/translate/freePipeline";
+import { translateProvider } from "@/lib/translate/provider";
+import { SAMPLE_RESULT, TranslateError, translateWithClaude } from "@/lib/translate/server";
 import {
   jstDay,
   MAX_IMAGE_B64,
@@ -12,7 +14,9 @@ import {
 } from "@/lib/translate/types";
 
 // Study Lens API. Signed-in learners only.
-// - Demo mode, or no ANTHROPIC_API_KEY yet: returns a sample result, no credit used.
+// - Provider (lib/translate/provider): DeepL ($0 pipeline; photos are read in
+//   the browser and arrive as text) or Anthropic (Claude; photos sent as is).
+// - Demo mode, or no key at all: returns a sample result, no credit used.
 // - Otherwise: one credit per request (TRANSLATE_DAILY_LIMIT, default 15, resets
 //   00:00 JST), refunded if the translation fails.
 
@@ -37,14 +41,22 @@ export async function GET() {
   const session = await getSession();
   if (!session) return json({ error: "auth" }, 401);
   const limit = dailyLimit();
-  const sample = session.mode === "demo" || !isTranslateLive();
+  const provider = translateProvider();
+  const sample = session.mode === "demo" || provider === "sample";
   let remaining = limit;
   if (!sample) {
     const used = await usedToday();
     if (used === null) return json({ error: "setup" }, 503);
     remaining = Math.max(0, limit - used);
   }
-  const quota: QuotaInfo = { live: !sample, sample, limit, remaining, resetsAt: nextJstMidnight(new Date()).toISOString() };
+  const quota: QuotaInfo = {
+    live: !sample,
+    sample,
+    limit,
+    remaining,
+    resetsAt: nextJstMidnight(new Date()).toISOString(),
+    ocr: !sample && provider === "deepl" ? "client" : "server",
+  };
   return json({ quota });
 }
 
@@ -82,10 +94,14 @@ export async function POST(request: Request) {
   const limit = dailyLimit();
   const resetsAt = nextJstMidnight(new Date()).toISOString();
 
-  if (session.mode === "demo" || !isTranslateLive()) {
+  const provider = translateProvider();
+  if (session.mode === "demo" || provider === "sample") {
     const quota: QuotaInfo = { live: false, sample: true, limit, remaining: limit, resetsAt };
     return json({ result: SAMPLE_RESULT, quota });
   }
+
+  // The DeepL pipeline reads photos in the browser; only text comes here.
+  if (provider === "deepl" && input.mode === "image") return json({ error: "invalid" }, 400);
 
   const supabase = await createSupabaseServerClient();
   const start = await supabase.rpc("start_translate_request", { p_limit: limit });
@@ -105,10 +121,10 @@ export async function POST(request: Request) {
   };
 
   try {
-    const result = await translateWithClaude(input);
+    const result = provider === "deepl" && input.mode === "text" ? await translateFree(input.text, input.zawgyi) : await translateWithClaude(input);
     // If the credit was already settled (e.g. refunded by hand), don't hand out the result.
     if (!(await finish(true))) return json({ error: "cancelled" }, 409);
-    const quota: QuotaInfo = { live: true, sample: false, limit, remaining: row.remaining, resetsAt };
+    const quota: QuotaInfo = { live: true, sample: false, limit, remaining: row.remaining, resetsAt, ocr: provider === "deepl" ? "client" : "server" };
     return json({ result, quota });
   } catch (error) {
     await finish(false); // refund

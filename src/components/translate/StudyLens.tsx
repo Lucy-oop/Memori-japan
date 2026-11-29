@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Camera, ChevronDown, ClipboardPaste, ImageUp, LoaderCircle, Sparkles, Trash2, WifiOff, X } from "lucide-react";
+import { Camera, ChevronDown, ClipboardPaste, ImageUp, LoaderCircle, ScanText, Sparkles, Trash2, WifiOff, X } from "lucide-react";
 import { ART, FramedIllustration } from "@/components/brand/Illustration";
 import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
 import type { LevelContent } from "@/content/types";
@@ -33,6 +33,8 @@ const ERRORS: Record<string, MessageKey> = {
   auth: "lens.err.failed",
   offline: "lens.err.offline",
   image: "lens.err.image",
+  ocr: "lens.err.ocr",
+  noText: "lens.err.noText",
 };
 
 function readRecent(): Recent[] {
@@ -52,6 +54,8 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
   const [mode, setMode] = useState<Mode>("text");
   const [text, setText] = useState("");
   const [image, setImage] = useState<{ data: string; previewUrl: string } | null>(null);
+  /** Free pipeline: text read from the photo in the browser (editable before translating). */
+  const [ocr, setOcr] = useState<{ status: "idle" | "reading" | "done"; progress: number; text: string }>({ status: "idle", progress: 0, text: "" });
   const [quota, setQuota] = useState<QuotaInfo | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -87,8 +91,11 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
 
   const zawgyi = mode === "text" && looksLikeZawgyi(text);
   const outOfCredits = quota !== null && !quota.sample && quota.remaining <= 0;
-  const ready = mode === "text" ? text.trim().length > 0 : image !== null;
+  const clientOcr = quota?.ocr === "client";
+  const ready = mode === "text" ? text.trim().length > 0 : clientOcr ? ocr.status === "done" && ocr.text.trim().length > 0 : image !== null;
   const canSubmit = ready && !loading && online && !outOfCredits;
+  /** Free pipeline, Image tab: the photo still has to be read before translating. */
+  const needsOcr = mode === "image" && clientOcr && image !== null && ocr.status !== "done";
 
   const resetTime = quota
     ? new Intl.DateTimeFormat(locale === "my" ? "my-MM" : "en", { hour: "numeric", minute: "2-digit" }).format(new Date(quota.resetsAt))
@@ -100,6 +107,7 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
     try {
       const { data, previewUrl } = await compressImage(file);
       setImage({ data, previewUrl });
+      setOcr({ status: "idle", progress: 0, text: "" });
     } catch {
       setError("image");
     }
@@ -124,6 +132,22 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
     }
   };
 
+  /** Read the photo's Japanese in the browser (tesseract.js, loaded on demand). */
+  const readPhoto = async () => {
+    if (!image) return;
+    setError(null);
+    setOcr({ status: "reading", progress: 0, text: "" });
+    try {
+      const { readJapanese } = await import("@/lib/translate/ocr");
+      const found = await readJapanese(image.previewUrl, (p) => setOcr((o) => ({ ...o, progress: p })));
+      setOcr({ status: "done", progress: 1, text: found });
+      if (!found) setError("noText");
+    } catch {
+      setOcr({ status: "idle", progress: 0, text: "" });
+      setError(navigator.onLine ? "ocr" : "offline");
+    }
+  };
+
   const submit = async () => {
     if (!canSubmit) return;
     setLoading(true);
@@ -132,7 +156,9 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
       const body =
         mode === "text"
           ? { mode: "text", text: text.trim(), zawgyi }
-          : { mode: "image", image: { data: image!.data, mediaType: "image/jpeg" } };
+          : clientOcr
+            ? { mode: "text", text: ocr.text.trim(), zawgyi: false }
+            : { mode: "image", image: { data: image!.data, mediaType: "image/jpeg" } };
       const res = await fetch("/api/translate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const json = (await res.json()) as { result?: TranslateResult; quota?: QuotaInfo; error?: string; hint?: string };
       if (json.quota) setQuota(json.quota);
@@ -305,7 +331,10 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
                 <img src={image.previewUrl} alt={t("lens.preview")} className="max-h-72 w-full rounded-[16px] object-contain" />
                 <button
                   type="button"
-                  onClick={() => setImage(null)}
+                  onClick={() => {
+                    setImage(null);
+                    setOcr({ status: "idle", progress: 0, text: "" });
+                  }}
                   aria-label={t("lens.removeImage")}
                   className="absolute top-2 right-2 grid size-10 place-items-center rounded-full bg-surface/90 text-ink shadow-card"
                 >
@@ -337,7 +366,30 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
             )}
             <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void pickImage(e.target.files?.[0])} />
             <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => void pickImage(e.target.files?.[0])} />
-            <p className="mt-3 text-center text-xs text-ink-muted">{t("lens.imageHint")}</p>
+            {clientOcr && image && ocr.status === "reading" && (
+              <div className="mt-3" role="status">
+                <p className="mb-1.5 flex items-center justify-center gap-1.5 text-sm text-ink-muted">
+                  <LoaderCircle size={16} className="animate-spin" aria-hidden />
+                  {t("lens.ocrReading")} <span className="tabular">{Math.round(ocr.progress * 100)}%</span>
+                </p>
+                <div className="h-1.5 overflow-hidden rounded-full bg-sand">
+                  <motion.div className="h-full origin-left rounded-full bg-terracotta" animate={{ scaleX: ocr.progress }} transition={{ duration: 0.2 }} />
+                </div>
+              </div>
+            )}
+            {clientOcr && image && ocr.status === "done" && (
+              <label className="mt-3 block">
+                <span className="mb-1 block text-xs font-semibold text-ink-muted">{t("lens.ocrFound")}</span>
+                <textarea
+                  lang="ja"
+                  value={ocr.text}
+                  onChange={(e) => setOcr((o) => ({ ...o, text: e.target.value.slice(0, MAX_TEXT) }))}
+                  rows={3}
+                  className="text-jp w-full resize-none rounded-[16px] border border-hairline bg-surface p-3 text-ink outline-none focus:border-terracotta/60"
+                />
+              </label>
+            )}
+            <p className="mt-3 text-center text-xs text-ink-muted">{t(clientOcr ? "lens.ocrTip" : "lens.imageHint")}</p>
           </div>
         )}
       </motion.div>
@@ -346,12 +398,12 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
         <motion.button
           type="button"
           whileTap={canSubmit ? snappyTap : undefined}
-          onClick={() => void submit()}
-          disabled={!canSubmit}
+          onClick={() => void (needsOcr ? readPhoto() : submit())}
+          disabled={needsOcr ? ocr.status === "reading" || !online : !canSubmit}
           className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark disabled:bg-[#E7DDD0] disabled:text-[#9A8E80] disabled:shadow-none dark:shadow-none dark:disabled:bg-sand dark:disabled:text-ink-muted"
         >
-          {loading ? <LoaderCircle size={20} className="animate-spin" aria-hidden /> : <Sparkles size={20} aria-hidden />}
-          {t(loading ? "lens.reading" : "lens.translate")}
+          {loading || ocr.status === "reading" ? <LoaderCircle size={20} className="animate-spin" aria-hidden /> : needsOcr ? <ScanText size={20} aria-hidden /> : <Sparkles size={20} aria-hidden />}
+          {t(loading ? "lens.reading" : needsOcr ? "lens.ocrRead" : "lens.translate")}
         </motion.button>
         {!online && (
           <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-ink-muted">
