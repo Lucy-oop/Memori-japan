@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { loadLevel } from "@/content";
 import { Choice } from "@/components/study/GrammarQuiz";
+import { FuriganaToggle, RubyText, useFurigana, useFuriganaToggle } from "@/components/study/RubyText";
 import { StudyLoading, StudyShell } from "@/components/study/StudyShell";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { JlptLevel, LevelPlan } from "@/lib/profile";
@@ -28,6 +29,9 @@ export function WeekTest({ mode, level, plan, week }: { mode: "demo" | "supabase
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
+  // Exam mode: furigana off unless the learner turns it on (grammar questions only).
+  const furi = useFurigana();
+  const [showFuri, toggleFuri] = useFuriganaToggle("test");
 
   useEffect(() => {
     let cancelled = false;
@@ -103,7 +107,13 @@ export function WeekTest({ mode, level, plan, week }: { mode: "demo" | "supabase
 
   const q = questions[index];
   return (
-    <StudyShell track="test" level={`${level} · W${week} · ${paper}`} count={{ n: index + 1, total: questions.length }} progress={index / questions.length}>
+    <StudyShell
+      track="test"
+      level={`${level} · W${week} · ${paper}`}
+      count={{ n: index + 1, total: questions.length }}
+      progress={index / questions.length}
+      headerExtra={q.section === "grammar" ? <FuriganaToggle on={showFuri} onToggle={toggleFuri} /> : undefined}
+    >
       <div className="scrollbar-none -mx-1.5 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-1.5 pt-0.5 pb-6">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
@@ -118,12 +128,13 @@ export function WeekTest({ mode, level, plan, week }: { mode: "demo" | "supabase
               <span className="rounded-full bg-sand px-2.5 py-1">{t(`test.section.${q.section}`)}</span>
               <span className="hidden md:inline">{t("test.examNote")}</span>
             </p>
-            <Stem q={q} ask={t(`test.ask.${q.section}`)} />
+            <Stem q={q} ask={t(`test.ask.${q.section}`)} markup={q.section === "grammar" ? furi.get(`${q.itemId}:s`) : undefined} showFuri={showFuri} />
             <ul className="flex flex-col gap-2.5" role="list">
               {q.options.map((opt, i) => (
                 <li key={`${q.id}-${i}`}>
                   <Choice
                     label={opt}
+                    labelNode={q.section === "grammar" ? <RubyText markup={furi.option(opt)} text={opt} show={showFuri} /> : undefined}
                     n={i + 1}
                     state={picked === null ? "idle" : picked === i ? "picked" : "dim"}
                     disabled={picked !== null}
@@ -141,7 +152,7 @@ export function WeekTest({ mode, level, plan, week }: { mode: "demo" | "supabase
 }
 
 /** The question card: the word / reading / meaning / sentence being asked about. */
-function Stem({ q, ask }: { q: TestQuestion; ask: string }) {
+function Stem({ q, ask, markup, showFuri }: { q: TestQuestion; ask: string; markup?: string; showFuri: boolean }) {
   const big = q.section === "kanjiRead" || q.section === "kanjiWrite";
   return (
     <section className="rounded-[28px] border border-[#EBE2D6] bg-surface px-4 py-5 shadow-card dark:border-hairline dark:shadow-none">
@@ -156,12 +167,16 @@ function Stem({ q, ask }: { q: TestQuestion; ask: string }) {
           {q.promptSub && <p lang="en" className="mt-1 text-ink-muted">{q.promptSub}</p>}
         </div>
       ) : (
-        <p lang="ja" className="text-jp mt-2 text-[1.2rem] leading-[1.9] text-pretty text-ink [line-break:strict]">
-          <BlankSentence text={q.prompt} />
+        <p lang="ja" className={`text-jp mt-2 text-[1.2rem] text-pretty text-ink [line-break:strict] ${markup && showFuri ? "leading-[2.3]" : "leading-[1.9]"}`}>
+          {markup ? <RubyText markup={markup} text={q.prompt} show={showFuri} blank={<BlankBox />} /> : <BlankSentence text={q.prompt} />}
         </p>
       )}
     </section>
   );
+}
+
+function BlankBox() {
+  return <span className="mx-0.5 inline-flex h-[1.55em] min-w-16 items-center justify-center rounded-lg border border-dashed border-terracotta/60 bg-sand px-2.5 align-middle">{"\u3000"}</span>;
 }
 
 export function BlankSentence({ text, fill }: { text: string; fill?: string }) {

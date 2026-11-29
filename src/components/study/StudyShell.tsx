@@ -23,8 +23,11 @@ export function StudyShell({
   count,
   progress = 0,
   closeHref = "/",
+  headerExtra,
   children,
 }: {
+  /** Small control beside the count (e.g. the ふりがな toggle). */
+  headerExtra?: React.ReactNode;
   track: StudyTrack;
   closeHref?: string;
   level: string;
@@ -53,6 +56,7 @@ export function StudyShell({
           {t(label)}
           <span className="rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-ink-muted">{level}</span>
         </p>
+        {headerExtra}
         {count && (
           <span className="tabular rounded-full bg-sand px-2.5 py-1 text-xs font-bold text-ink-muted">
             {count.n} / {count.total}

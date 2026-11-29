@@ -5,16 +5,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, X } from "lucide-react";
 import type { GrammarPattern } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { snappyTap, softSpring } from "@/lib/motion";
+import { softSpring } from "@/lib/motion";
 import { PrimaryButton } from "./FlashCard";
 import { GrammarSummary } from "./GrammarSummary";
-import { Highlighted } from "./Highlighted";
+import { FuriganaToggle, RubyText, useFurigana, useFuriganaToggle } from "./RubyText";
 import { ConfusableNotes } from "@/components/confusables/ConfusableNotes";
 import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
 import { useGrammarLesson } from "./useGrammarLesson";
 
-const BLANK = "（　）";
 
 /**
  * Grammar MC: pick one of four. Answering locks the choices, colours them
@@ -30,6 +29,8 @@ export function GrammarQuiz(props: SessionProps) {
   const [chosen, setChosen] = useState<number | null>(null);
   const shownAt = useRef(Date.now());
   const panelRef = useRef<HTMLDivElement>(null);
+  const furi = useFurigana();
+  const [showFuri, toggleFuri] = useFuriganaToggle("daily");
 
   const item = items[index];
   // Never carry audio over to the next question or off the screen.
@@ -79,8 +80,18 @@ export function GrammarQuiz(props: SessionProps) {
   const right = chosen === q.answer;
 
   return (
-    <StudyShell track="grammar" level={badge ?? props.level} closeHref={closeHref} count={{ n: index + 1, total: items.length }} progress={(index + (answered ? 1 : 0)) / items.length}>
-      <div className="scrollbar-none -mx-1.5 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-1.5 pt-0.5 pb-6">
+    <StudyShell
+      track="grammar"
+      level={badge ?? props.level}
+      closeHref={closeHref}
+      count={{ n: index + 1, total: items.length }}
+      progress={(index + (answered ? 1 : 0)) / items.length}
+      headerExtra={<FuriganaToggle on={showFuri} onToggle={toggleFuri} />}
+    >
+      <div className="relative flex min-h-0 flex-1 flex-col">
+      {/* Unanswered: a calm dusk-navy ridge fills the empty floor; it fades away as the note arrives. */}
+      <AnimatePresence>{!answered && <GrammarFloor key="floor" />}</AnimatePresence>
+      <div className="scrollbar-none relative -mx-1.5 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-1.5 pt-0.5 pb-6">
         {/* The question sits just under the header, answered or not. */}
         <div className="mt-2 flex flex-col gap-3">
         <motion.section
@@ -88,11 +99,18 @@ export function GrammarQuiz(props: SessionProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="rounded-[28px] border border-[#EBE2D6] bg-surface px-4 py-5 shadow-card dark:border-hairline dark:shadow-none"
+          className="relative overflow-hidden rounded-[28px] border border-[#EBE2D6] bg-surface py-5 pr-4 pl-5 shadow-card dark:border-hairline dark:shadow-none"
         >
+          {/* Grammar's dusk-navy marker. */}
+          <span aria-hidden className="absolute top-5 bottom-5 left-0 w-1 rounded-r-full bg-grammar/70 dark:bg-[#9DB0C6]/70" />
           <p className="text-xs font-semibold text-ink-muted">{t("grammar.choose")}</p>
-          <p lang="ja" className="text-jp mt-2 text-[1.2rem] leading-[1.9] text-pretty text-ink [line-break:strict]">
-            <Sentence sentence={q.sentence} fill={answered ? q.options[q.answer] : null} />
+          <p lang="ja" className={`text-jp mt-2 text-[1.2rem] text-pretty text-ink [line-break:strict] ${showFuri ? "leading-[2.3]" : "leading-[1.9]"}`}>
+            <RubyText
+              markup={furi.get(`${q.id}:s`)}
+              text={q.sentence}
+              show={showFuri}
+              blank={<Blank fill={answered ? q.options[q.answer] : null} fillMarkup={furi.option(q.options[q.answer])} showFuri={showFuri} />}
+            />
           </p>
         </motion.section>
 
@@ -101,6 +119,7 @@ export function GrammarQuiz(props: SessionProps) {
             <li key={`${q.id}-${i}`}>
               <Choice
                 label={opt}
+                labelNode={<RubyText markup={furi.option(opt)} text={opt} show={showFuri} />}
                 n={i + 1}
                 state={!answered ? "idle" : i === q.answer ? "right" : i === chosen ? "wrong" : "dim"}
                 disabled={answered}
@@ -127,8 +146,14 @@ export function GrammarQuiz(props: SessionProps) {
                 </p>
 
                 <div className="mt-3 flex items-start gap-1">
-                  <p lang="ja" className="text-jp flex-1 text-ink" style={RULED_STYLE}>
-                    <Highlighted text={q.full} part={q.options[q.answer]} className="font-semibold text-grammar dark:text-[#9DB0C6]" />
+                  <p lang="ja" className={`text-jp flex-1 text-ink ${showFuri ? "leading-[2.2]" : ""}`} style={showFuri ? undefined : RULED_STYLE}>
+                    <RubyText
+                      markup={furi.get(`${q.id}:f`)}
+                      text={q.full}
+                      show={showFuri}
+                      highlight={q.options[q.answer]}
+                      highlightClass="font-semibold text-grammar dark:text-[#9DB0C6]"
+                    />
                   </p>
                   <SpeakButton size={18} text={q.full} />
                 </div>
@@ -143,6 +168,7 @@ export function GrammarQuiz(props: SessionProps) {
           )}
         </AnimatePresence>
         </div>
+      </div>
       </div>
 
       {/* Solid washi bar with a soft fade, so the note never looks cut off under it. */}
@@ -164,42 +190,73 @@ export function GrammarQuiz(props: SessionProps) {
 }
 
 /**
- * The question sentence; the blank shows as a box. Once answered it always
- * holds the correct answer, in sage — never the right answer in red.
+ * The blank, sized to the line: a dashed box until answered, then it always
+ * holds the correct answer in sage — never the right answer in red.
  */
-function Sentence({ sentence, fill }: { sentence: string; fill: string | null }) {
-  const [before, after = ""] = sentence.split(BLANK);
+function Blank({ fill, fillMarkup, showFuri }: { fill: string | null; fillMarkup?: string; showFuri: boolean }) {
   return (
-    <>
-      {before}
-      <span
-        className={`mx-0.5 inline-flex min-w-16 items-center justify-center rounded-lg border px-2.5 py-0.5 align-baseline leading-[1.5] transition-colors ${
-          fill === null
-            ? "border-dashed border-terracotta/60 bg-sand"
-            : "border-correct/30 bg-correct-soft font-semibold text-[#2F5A3D] dark:border-correct/40 dark:bg-correct/20 dark:text-[#A3C8AD]"
-        }`}
-      >
-        {fill === null ? (
-          "\u3000"
-        ) : (
-          // The correct answer springs into the blank.
-          <motion.span
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 420, damping: 22 }}
-            className="inline-block"
-          >
-            {fill}
-          </motion.span>
-        )}
-      </span>
-      {after}
-    </>
+    <span
+      className={`mx-0.5 inline-flex h-[1.55em] min-w-16 items-center justify-center rounded-lg border px-2.5 align-middle leading-none transition-colors ${
+        fill === null
+          ? "border-dashed border-terracotta/60 bg-sand"
+          : "border-correct/30 bg-correct-soft font-semibold text-[#2F5A3D] dark:border-correct/40 dark:bg-correct/20 dark:text-[#A3C8AD]"
+      } ${fill !== null && showFuri && fillMarkup ? "h-auto py-0.5" : ""}`}
+    >
+      {fill === null ? (
+        "\u3000"
+      ) : (
+        // The correct answer springs into the blank.
+        <motion.span
+          initial={{ scale: 0.85, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 420, damping: 22 }}
+          className="inline-block"
+        >
+          <RubyText markup={fillMarkup} text={fill} show={showFuri} />
+        </motion.span>
+      )}
+    </span>
+  );
+}
+
+/** A low dusk-navy ridge with pines, anchored to the bottom of the unanswered quiz. */
+function GrammarFloor() {
+  return (
+    <motion.svg
+      aria-hidden
+      viewBox="0 0 400 140"
+      preserveAspectRatio="xMidYMax slice"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: { duration: 0.6, delay: 0.1 } }}
+      exit={{ opacity: 0, y: 12, transition: { duration: 0.35 } }}
+      className="pointer-events-none absolute inset-x-[-1rem] bottom-0 h-40 w-[calc(100%+2rem)] text-grammar dark:text-[#9DB0C6]"
+    >
+      <path d="M0 92 Q60 64 120 80 T240 70 Q300 58 340 74 T400 70 V140 H0 Z" fill="currentColor" opacity="0.06" />
+      <path d="M0 112 Q90 92 180 106 T400 98 V140 H0 Z" fill="currentColor" opacity="0.09" />
+      {[
+        [34, 120, 30],
+        [52, 124, 42],
+        [330, 118, 36],
+        [352, 124, 46],
+        [372, 122, 30],
+      ].map(([x, b, h]) => (
+        <path key={x} d={`M${x} ${b - h} L${x - h * 0.28} ${b} H${x + h * 0.28} Z`} fill="currentColor" opacity="0.12" />
+      ))}
+      {/* A few sakura petals resting on the slope. */}
+      {[
+        [150, 108],
+        [214, 102],
+        [262, 110],
+      ].map(([x, y]) => (
+        <ellipse key={x} cx={x} cy={y} rx="3" ry="1.8" transform={`rotate(-24 ${x} ${y})`} fill="#E8A2A0" opacity="0.35" />
+      ))}
+    </motion.svg>
   );
 }
 
 export function Choice({
   label,
+  labelNode,
   lang = "ja",
   n,
   state,
@@ -207,6 +264,8 @@ export function Choice({
   onClick,
 }: {
   label: string;
+  /** Rich label (e.g. with furigana); `label` stays the accessible text. */
+  labelNode?: React.ReactNode;
   lang?: string;
   n: number;
   /** picked = chosen in exam mode (no right/wrong shown yet). */
@@ -215,7 +274,7 @@ export function Choice({
   onClick: () => void;
 }) {
   const styles = {
-    idle: "border border-[#EBE2D6] bg-surface text-ink shadow-card hover:bg-washi dark:border-hairline dark:shadow-none",
+    idle: "border border-[#EBE2D6] bg-surface text-ink shadow-card hover:border-[#2B394A]/35 hover:bg-washi dark:border-hairline dark:shadow-none dark:hover:border-[#9DB0C6]/40",
     right: "bg-correct-soft text-correct ring-2 ring-correct/60 dark:bg-correct/20 dark:text-[#A3C8AD]",
     wrong: "bg-wrong-soft text-wrong ring-2 ring-wrong/50 dark:bg-wrong/15 dark:text-[#EE9A8C]",
     dim: "border border-[#EBE2D6] bg-surface/70 text-ink-muted opacity-60 dark:border-hairline",
@@ -244,14 +303,15 @@ export function Choice({
       disabled={disabled}
       aria-keyshortcuts={String(n)}
       animate={feedback}
-      whileTap={disabled ? undefined : snappyTap}
+      whileTap={disabled ? undefined : { scale: 0.97, transition: { type: "spring", stiffness: 520, damping: 26 } }}
+      aria-label={labelNode ? `${n}. ${label}` : undefined}
       className={`flex min-h-14 w-full items-center gap-3 rounded-[22px] px-3.5 py-2 text-left transition-colors ${styles}`}
     >
       <span className={`tabular grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${medallion}`}>
         {state === "right" ? <DrawnCheck /> : state === "wrong" ? <X size={16} strokeWidth={3} aria-hidden /> : n}
       </span>
       <span lang={lang} className={`flex-1 text-lg ${lang === "ja" ? "text-jp" : ""}`}>
-        {label}
+        {labelNode ?? label}
       </span>
     </motion.button>
   );

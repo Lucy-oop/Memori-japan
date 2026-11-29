@@ -19,11 +19,12 @@ export function CardIllustration({
   /** Much lighter: the art continuing on a card's back. */
   faint?: boolean;
 }) {
-  const mask = `linear-gradient(${fade}, black 40%, transparent)`;
+  // A tall, soft alpha fade so the art melts into the paper.
+  const mask = `linear-gradient(${fade}, black 0%, black 45%, transparent 100%)`;
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute inset-x-0 ${faint ? "opacity-25 dark:opacity-10" : "opacity-90 dark:opacity-25"} ${fade === "to top" ? "bottom-0" : "top-0"} ${className}`}
+      className={`pointer-events-none absolute inset-x-0 ${faint ? "opacity-20 dark:opacity-[0.08]" : "opacity-85 dark:opacity-25"} ${fade === "to top" ? "bottom-0" : "top-0"} ${className}`}
       style={{ maskImage: mask, WebkitMaskImage: mask }}
     >
       <Image src={src} alt="" fill sizes="(max-width: 480px) 100vw, 448px" className="object-cover" style={{ objectPosition: position }} />

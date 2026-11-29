@@ -46,3 +46,13 @@ export function inPlanOrder<T extends LessonRef>(items: T[], startWeek: number, 
   const isFromStart = (i: T) => i.week > startWeek || (i.week === startWeek && i.day >= startDay);
   return [...sorted.filter(isFromStart), ...sorted.filter((i) => !isFromStart(i))];
 }
+
+/** Grammar furigana markup for a level (empty for levels without it). Loaded only by grammar screens. */
+export async function loadFurigana(level: JlptLevel): Promise<Record<string, string>> {
+  switch (level) {
+    case "N3":
+      return (await import("./n3/furigana")).N3_FURIGANA;
+    default:
+      return {};
+  }
+}

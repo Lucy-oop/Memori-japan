@@ -114,7 +114,7 @@ export function GoiSession({
             >
               <Lightbulb size={16} aria-hidden className="text-hard" />
               {hint ? (
-                <span lang="ja" className="text-jp text-base text-ink">
+                <span lang="ja" className="text-jp text-lg font-bold text-ink">
                   {current.kana[0]}…
                 </span>
               ) : (
@@ -123,6 +123,7 @@ export function GoiSession({
             </motion.button>
           </div>
         }
+        tag={current.week > 0 ? `W${current.week} · D${current.day}` : undefined}
         backFooter={<ArchiveButton onArchive={() => void s.archiveCurrent()} />}
         back={
           <div className="flex flex-col gap-5">

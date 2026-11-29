@@ -47,6 +47,7 @@ export function FlashCard({
   front,
   back,
   backFooter,
+  tag,
 }: {
   cardKey: string;
   revealed: boolean;
@@ -62,6 +63,8 @@ export function FlashCard({
   back: React.ReactNode;
   /** Pinned to the bottom of the back face (e.g. "Already know"). */
   backFooter?: React.ReactNode;
+  /** Quiet lesson tag in the card's top-left, e.g. "W2 · D5". */
+  tag?: string;
 }) {
   const { t } = useLocale();
   const exitDir = useRef(1);
@@ -113,22 +116,31 @@ export function FlashCard({
                 onKeyDown={(e) => {
                   if (e.key === "Enter") onReveal();
                 }}
-                className="absolute inset-0 flex cursor-pointer flex-col overflow-hidden rounded-[32px] bg-surface shadow-card backface-hidden select-none dark:border dark:border-hairline dark:shadow-none"
+                className="absolute inset-0 flex cursor-pointer flex-col overflow-hidden rounded-[32px] bg-linear-to-b from-[#FFFEFB] to-[#FAF5EC] border border-[#EAE0D2]/80 shadow-[0_10px_30px_rgba(47,43,39,0.08)] dark:from-[#2B2723] dark:to-[#221F1B] dark:border-[#3A342E] dark:shadow-none backface-hidden select-none"
               >
-                <CardIllustration src={illustration} className="h-36" position="50% 80%" />
-                <div className="relative flex flex-1 flex-col justify-center px-6 pb-28">{front}</div>
+                <CardIllustration src={illustration} className="h-44" position="50% 80%" />
+                {tag && <LessonTag>{tag}</LessonTag>}
+                {/* Optical centre of the paper above the art, not of the whole card. */}
+                <div className="relative flex flex-1 flex-col justify-center px-6 pt-10 pb-36">{front}</div>
+                {step.n === 1 && (
+                  <p className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
+                    <span className="rounded-full bg-[#FFFEFB]/75 px-3 py-1 text-xs font-medium text-ink-muted backdrop-blur-sm dark:bg-black/25">{t("study.tapToFlip")}</span>
+                  </p>
+                )}
               </div>
               {/* Back */}
               <div
                 aria-hidden={!revealed}
                 style={{ transform: "rotateY(180deg)" }}
-                className="absolute inset-0 flex flex-col overflow-hidden rounded-[32px] bg-surface shadow-card backface-hidden dark:border dark:border-hairline dark:shadow-none"
+                className="absolute inset-0 flex flex-col overflow-hidden rounded-[32px] bg-linear-to-b from-[#FFFEFB] to-[#FAF5EC] border border-[#EAE0D2]/80 shadow-[0_10px_30px_rgba(47,43,39,0.08)] dark:from-[#2B2723] dark:to-[#221F1B] dark:border-[#3A342E] dark:shadow-none backface-hidden"
               >
                 {/* The same art, faintly, so flipping feels like turning the same card over. */}
-                <CardIllustration src={illustration} className="h-28" position="50% 80%" faint />
+                <CardIllustration src={illustration} className="h-36" position="50% 80%" faint />
+                {tag && <LessonTag>{tag}</LessonTag>}
                 <div className="scrollbar-none relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-6 pb-20">{revealed && back}</div>
                 {revealed && backFooter && (
-                  <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
+                  // A soft paper fade behind the pill so long notes never run under it.
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-linear-to-t from-[#FAF5EC] via-[#FAF5EC]/85 to-transparent pt-8 pb-4 dark:from-[#221F1B] dark:via-[#221F1B]/85">
                     <div className="pointer-events-auto">{backFooter}</div>
                   </div>
                 )}
@@ -251,11 +263,15 @@ export function PrimaryButton({
       onClick={onClick}
       disabled={disabled}
       whileTap={disabled ? undefined : snappyTap}
-      className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 font-semibold text-white shadow-cta transition-colors hover:bg-terracotta-dark disabled:opacity-60 dark:shadow-none"
+      className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 font-semibold text-white shadow-[0_6px_18px_rgba(216,107,73,0.25)] transition-colors hover:bg-terracotta-dark disabled:opacity-60 dark:shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
     >
       {children}
     </motion.button>
   );
+}
+
+function LessonTag({ children }: { children: React.ReactNode }) {
+  return <span className="tabular absolute top-4 left-5 z-10 text-[11px] font-semibold tracking-wide text-ink-muted/60">{children}</span>;
 }
 
 /** Editorial vertical timeline: a thin hairline with small terracotta dots. */

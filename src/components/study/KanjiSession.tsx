@@ -42,6 +42,7 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, scope
             {current.compound}
           </h2>
         }
+        tag={`W${current.week} · D${current.day}`}
         backFooter={<ArchiveButton onArchive={() => void s.archiveCurrent()} />}
         back={
           <div className="flex flex-col gap-5">

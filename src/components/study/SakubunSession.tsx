@@ -10,7 +10,7 @@ import { snappyTap, softSpring } from "@/lib/motion";
 import { PrimaryButton } from "./FlashCard";
 import { NoteCard, PatternNote } from "./GrammarQuiz";
 import { GrammarSummary } from "./GrammarSummary";
-import { Highlighted } from "./Highlighted";
+import { FuriganaToggle, RubyText, useFurigana, useFuriganaToggle } from "./RubyText";
 import { ConfusableNotes } from "@/components/confusables/ConfusableNotes";
 import { NoVoiceNote, SpeakButton, useStopSpeechOn } from "./SpeakButton";
 import { StudyLoading, StudyShell, type SessionProps } from "./StudyShell";
@@ -50,6 +50,8 @@ const GRADES: {
 export function SakubunSession(props: SessionProps) {
   const { badge, closeHref, onDone } = props;
   const { t, locale } = useLocale();
+  const furi = useFurigana();
+  const [showFuri, toggleFuri] = useFuriganaToggle("daily");
   const { items: lesson, record, tally } = useGrammarLesson(props);
   const items = useMemo(() => lesson?.sakubun ?? [], [lesson]);
   const [index, setIndex] = useState(0);
@@ -146,6 +148,7 @@ export function SakubunSession(props: SessionProps) {
       closeHref={closeHref}
       count={{ n: index + 1, total: items.length }}
       progress={index / items.length}
+      headerExtra={<FuriganaToggle on={showFuri} onToggle={toggleFuri} />}
     >
       <div className="scrollbar-none -mx-1.5 flex min-h-0 flex-1 flex-col gap-3 overflow-x-hidden overflow-y-auto px-1.5 pt-0.5 pb-4">
         <motion.section
@@ -240,11 +243,13 @@ export function SakubunSession(props: SessionProps) {
                   {t("sakubun.model")}
                 </p>
                 <div className="mt-1 flex items-start gap-1">
-                  <p lang="ja" className="text-jp flex-1 text-xl text-ink">
-                    <Highlighted
+                  <p lang="ja" className={`text-jp flex-1 text-xl text-ink ${showFuri ? "leading-[2.3]" : ""}`}>
+                    <RubyText
+                      markup={furi.get(s.id)}
                       text={s.answer}
-                      part={s.highlight}
-                      className="font-semibold text-grammar underline decoration-grammar/40 decoration-2 underline-offset-4 dark:text-[#9DB0C6]"
+                      show={showFuri}
+                      highlight={s.highlight}
+                      highlightClass="font-semibold text-grammar underline decoration-grammar/40 decoration-2 underline-offset-4 dark:text-[#9DB0C6]"
                     />
                   </p>
                   <SpeakButton text={s.answer} />
