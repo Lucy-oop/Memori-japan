@@ -133,7 +133,7 @@ Days with ≠ 8 kanji are marked † — a kanji may be missing or misread there
 **Confusable notes that change:** 検索, 面積, 注意, 注文 and 住所 leave the Kanji deck. So the 険・験・検, 績・積, 駐・注・住 and
 address notes keep their deck items (危険 試験 経験 / 成績 / 駐車場 / 宛先) and show the dropped words as plain text.
 
-**Status (2026-11-30):** Day 7 cards approved (a); ~325 cards OK. Weeks 1–5 complete (W1 58, W2–W5 filled; reviews in docs/review/kanji-n3-w1…w5.md). Week 6 holds only its kept cards until refilled.
+**Status (2026-11-30):** Done. All six weeks filled: 325 cards (Days 1–7), reviews in docs/review/kanji-n3-w1…w6.md. The 険・験・検 note now uses the 経験 Kanji card. Unplaced † kanji are still to come before the D1 id lock.
 
 ### Decisions (answered)
 1. **Day 7 kanji.** The book teaches ~6–8 kanji on each 7日目. Memori's Day 7 has been "review + weekly test, no new items". Options:

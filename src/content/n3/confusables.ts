@@ -116,7 +116,7 @@ export const N3_CONFUSABLES: Confusable[] = [
   },
   {
     id: "n3-c-ken-trio",
-    items: [k("kiken"), k("shiken"), v("keiken"), { text: "検索", reading: "けんさく", meaningMy: "ရှာဖွေခြင်း", meaningEn: "search" }],
+    items: [k("kiken"), k("shiken"), k("keiken"), { text: "検索", reading: "けんさく", meaningMy: "ရှာဖွေခြင်း", meaningEn: "search" }],
     noteEn: "険・験・検 share the same right side. 険 (阝, a hill) = steep, danger: 危険. 験 (馬, a horse) = test, experience: 試験・経験. 検 (木, wood) = examine, search: 検索.",
     noteMy: "険・験・検 ညာဘက်ခြမ်း တူတယ်။ 険 (阝 = တောင်ကုန်း) = မတ်စောက်၊ အန္တရာယ် — 危険။ 験 (馬 = မြင်း) = စမ်းသပ်၊ အတွေ့အကြုံ — 試験・経験။ 検 (木 = သစ်ပင်) = စစ်ဆေး၊ ရှာဖွေ — 検索။",
   },
