@@ -1,7 +1,7 @@
 # N3 Kanji Week 1 「でかける①」 — Burmese spot-check
 
-**new** = written for the realignment; **kept** = an existing card (same id and text) placed here. Day 7 follows the book, which teaches kanji on 7日目 too.
-Please check the card's Burmese meaning, and the Burmese meanings of the kanji added in this week (bottom table). Note fixes in the Fix column or in chat.
+**new** = written for the realignment; **kept** = an existing card (same id and text) placed here.
+Check each card's Burmese meaning, and the meanings of the kanji first added this week (bottom table). Note fixes in Fix or in chat.
 
 ## Day 1 · 駐車場
 
@@ -22,7 +22,7 @@ Please check the card's Burmese meaning, and the Burmese meanings of the kanji a
 |---|---|---|---|---|---|
 | kept | 横断 | おうだん | လမ်းဖြတ်ကူးခြင်း | crossing (a road) | |
 | **new** | 押す | おす | တွန်းသည်၊ နှိပ်သည် | to push; to press | |
-| kept | 葬式 | そうしき | ဈာပန | funeral | |
+| **new** | 入学式 | にゅうがくしき | ကျောင်းဝင်ပွဲ | entrance ceremony | |
 | **new** | 信じる | しんじる | ယုံကြည်သည် | to believe | |
 | kept | 信号 | しんごう | မီးပွိုင့် | traffic light | |
 | **new** | 確認 | かくにん | အတည်ပြုခြင်း၊ စစ်ဆေးခြင်း | confirmation; checking | |
@@ -96,7 +96,7 @@ Please check the card's Burmese meaning, and the Burmese meanings of the kanji a
 | **new** | 若い | わかい | ငယ်ရွယ်သော | young | |
 | **new** | 島 | しま | ကျွန်း | island | |
 
-## Kanji added this week (shown under 'Kanji in this word')
+## Kanji first added this week
 
 | Kanji | Meaning (MY) | Meaning (EN) | 音 | 訓 | Fix |
 |---|---|---|---|---|---|
@@ -104,6 +104,7 @@ Please check the card's Burmese meaning, and the Burmese meanings of the kanji a
 | 向 | ဦးတည်သည် | face, toward | コウ | む・く、む・かう、む・こう | |
 | 心 | စိတ်၊ နှလုံး | heart, mind | シン | こころ | |
 | 押 | တွန်းသည်၊ နှိပ်သည် | push | オウ | お・す、お・さえる | |
+| 学 | သင်ယူသည် | study, learning | ガク | まな・ぶ | |
 | 確 | သေချာသည် | certain | カク | たし・か、たし・かめる | |
 | 認 | အသိအမှတ်ပြုသည် | recognize | ニン | みと・める | |
 | 飛 | ပျံသန်းသည် | fly | ヒ | と・ぶ、と・ばす | |
