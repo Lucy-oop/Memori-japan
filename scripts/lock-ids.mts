@@ -1,0 +1,21 @@
+// npm run ids:lock — adds newly shipped content ids to src/content/id-lock.json.
+// Refuses to drop an id: removing a shipped id would orphan learners' progress.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { assembleLevel } from "../src/content/assemble";
+import { collectIds, diffLock, type IdLock } from "../src/content/idLock";
+import { LEVEL_SOURCES } from "../src/content/sources";
+import type { JlptLevel } from "../src/lib/profile";
+
+const path = "src/content/id-lock.json";
+const old: IdLock = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : {};
+const levels = await Promise.all(
+  (Object.keys(LEVEL_SOURCES) as JlptLevel[]).map(async (l) => assembleLevel(l, await LEVEL_SOURCES[l]!.modules())),
+);
+const now = collectIds(levels);
+const { removed, unlocked } = diffLock(old, now);
+if (removed.length) {
+  console.error(`Refusing: ${removed.length} locked id(s) are gone from the content:\n  ${removed.join("\n  ")}`);
+  process.exit(1);
+}
+writeFileSync(path, JSON.stringify(now, null, 2) + "\n");
+console.log(`id lock: ${unlocked.length} new id(s) locked`);

@@ -1,7 +1,7 @@
 // Ties content, the learner's plan and their progress together. Pure: used by
 // Home (server first render, then client) and by study sessions.
 
-import { inPlanOrder } from "@/content";
+import { inPlanOrder } from "@/content/levels";
 import type { LessonRef, LevelContent } from "@/content/types";
 import type { LevelPlan } from "./profile";
 import type { ProgressSnapshot } from "./progress/types";

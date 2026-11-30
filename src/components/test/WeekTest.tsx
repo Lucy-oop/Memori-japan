@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, X } from "lucide-react";
-import { loadLevel } from "@/content";
+import { loadLevel } from "@/lib/content/packs";
 import { allQuestions, type LevelContent } from "@/content/types";
 import { ConfusableNotes } from "@/components/confusables/ConfusableNotes";
 import { PrimaryButton } from "@/components/study/FlashCard";

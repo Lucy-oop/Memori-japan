@@ -6,7 +6,8 @@
 // know"). The session components only render the card faces.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AVAILABLE_LEVELS, loadLevel } from "@/content";
+import { AVAILABLE_LEVELS } from "@/content/levels";
+import { loadLevel } from "@/lib/content/packs";
 import type { LevelContent } from "@/content/types";
 import { FLASHCARD_SIZES, lessonItems, pickScope, type GymItem, type Scope, type Signals } from "@/lib/gym";
 import { applyMistake, gradeResult, LEECH_MISSES, localDay } from "@/lib/mistakes";

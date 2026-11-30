@@ -1,7 +1,8 @@
 // Builds the /mistakes list from stored progress + built-in content.
 // `buildMistakes` is pure (unit-tested); `loadMistakes` fetches the inputs.
 
-import { AVAILABLE_LEVELS, loadLevel } from "@/content";
+import { AVAILABLE_LEVELS } from "@/content/levels";
+import { loadLevel } from "@/lib/content/packs";
 import type { GoiCard, GrammarPattern, GrammarQuestion, KanjiCard, LevelContent, SakubunItem } from "@/content/types";
 import { allQuestions } from "@/content/types";
 import { normalize, type GrammarItemState } from "@/lib/grammar/progress";

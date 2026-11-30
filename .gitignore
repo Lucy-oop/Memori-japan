@@ -44,3 +44,9 @@ next-env.d.ts
 
 # Textbook photos used only as a local reference (never committed)
 docs/soumatome/
+
+# Generated at build (npm run packs / Serwist)
+public/packs/
+public/sw.js
+public/sw.js.map
+public/swe-worker-*.js

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { saveCheckpoint } from "@/app/(app)/me/actions";
-import { AVAILABLE_LEVELS } from "@/content";
+import { AVAILABLE_LEVELS } from "@/content/levels";
 import { SakuraFall } from "@/components/illustrations/SakuraFall";
 import { CardIllustration } from "@/components/study/CardIllustration";
 import { useLocale } from "@/lib/i18n/LocaleProvider";

@@ -52,6 +52,7 @@ function redirectKeepingCookies(request: NextRequest, from: NextResponse, path: 
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|icons/|manifest\\.webmanifest|icon\\.svg|apple-icon\\.png|.*\\.(?:png|jpg|jpeg|svg|webp|ico)$).*)",
+    // Static files skip auth: content packs, the service worker and its helper.
+    "/((?!_next/static|_next/image|icons/|packs/|sw\\.js|swe-worker-|manifest\\.webmanifest|icon\\.svg|apple-icon\\.png|.*\\.(?:png|jpg|jpeg|svg|webp|ico)$).*)",
   ],
 };

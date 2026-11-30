@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeftRight, ChevronRight } from "lucide-react";
-import { loadLevel } from "@/content";
+import { loadLevel } from "@/lib/content/packs";
 import type { LevelContent } from "@/content/types";
 import { Sheet } from "@/components/shell/Sheet";
 import { confusablesFor, type PeekItem, type ResolvedConfusable } from "@/lib/confusables";

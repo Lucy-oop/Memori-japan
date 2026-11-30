@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { loadFurigana } from "@/content";
+import { loadFurigana } from "@/lib/content/packs";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { snappyTap } from "@/lib/motion";
 import { isLevel, type JlptLevel } from "@/lib/profile";

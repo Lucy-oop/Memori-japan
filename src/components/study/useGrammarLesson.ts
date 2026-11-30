@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AVAILABLE_LEVELS, loadLevel } from "@/content";
+import { AVAILABLE_LEVELS } from "@/content/levels";
+import { loadLevel } from "@/lib/content/packs";
 import type { GrammarPattern, GrammarQuestion, SakubunItem } from "@/content/types";
 import { allQuestions } from "@/content/types";
 import { applyResult, type GrammarItemState, type GrammarKind, type GrammarResult } from "@/lib/grammar/progress";

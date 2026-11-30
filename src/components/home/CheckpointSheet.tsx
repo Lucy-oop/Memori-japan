@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { saveCheckpoint } from "@/app/(app)/me/actions";
 import { LevelArt } from "@/components/brand/Illustration";
 import { Sheet } from "@/components/shell/Sheet";
-import { AVAILABLE_LEVELS } from "@/content";
+import { AVAILABLE_LEVELS } from "@/content/levels";
 import type { LevelContent } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { pillSpring, snappyTap, softSpring } from "@/lib/motion";

@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeftRight, Search, StarOff, Trash2, X } from "lucide-react";
-import { AVAILABLE_LEVELS, loadLevel } from "@/content";
+import { AVAILABLE_LEVELS } from "@/content/levels";
+import { loadLevel } from "@/lib/content/packs";
 import type { Confusable, LevelContent } from "@/content/types";
 import { PeekSheet } from "@/components/confusables/ConfusableNotes";
 import { SpeakButton } from "@/components/study/SpeakButton";
