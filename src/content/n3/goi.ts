@@ -3420,6 +3420,50 @@ export const N3_GOI: GoiCard[] = [
       my: "အားမနာပါနဲ့၊ များများ စားပါ။",
     },
   },
+  {
+    id: "n3-v-ojama-shimasu", level: "N3", week: 5, day: 2,
+    kana: "おじゃまします", kanji: "お邪魔します", pos: "expression",
+    meaningMy: "(သူတစ်ပါးအိမ် ဝင်ချိန်) ခွင့်ပြုပါဦး", meaningEn: "excuse me for intruding (entering a home)",
+    example: {
+      ja: "「どうぞ、上がってください。」「お邪魔します。」",
+      reading: "「どうぞ、あがってください。」「おじゃまします。」",
+      en: "\"Please come in.\" \"Thank you — excuse me for intruding.\"",
+      my: "\"ဝင်ပါ။\" \"ခွင့်ပြုပါဦး။\"",
+    },
+  },
+  {
+    id: "n3-v-osaki-ni-shitsurei", level: "N3", week: 5, day: 2,
+    kana: "おさきにしつれいします", kanji: "お先に失礼します", pos: "expression",
+    meaningMy: "အရင် ပြန်ခွင့်ပြုပါ", meaningEn: "excuse me for leaving first",
+    example: {
+      ja: "今日は用事があるので、お先に失礼します。",
+      reading: "きょうはようじがあるので、おさきにしつれいします。",
+      en: "I have an errand today, so excuse me for leaving first.",
+      my: "ဒီနေ့ ကိစ္စရှိလို့ အရင် ပြန်ခွင့်ပြုပါ။",
+    },
+  },
+  {
+    id: "n3-v-osewa-ni-narimasu", level: "N3", week: 5, day: 2,
+    kana: "おせわになります", kanji: "お世話になります", pos: "expression",
+    meaningMy: "(ကူညီမှုအတွက်) ကျေးဇူးတင်ပါသည်", meaningEn: "thank you for your help (from now on)",
+    example: {
+      ja: "今日からお世話になります。よろしくお願いします。",
+      reading: "きょうからおせわになります。よろしくおねがいします。",
+      en: "Thank you for having me from today. I look forward to working with you.",
+      my: "ဒီနေ့ကစပြီး အကူအညီတွေ ရယူရပါတော့မယ်။ ကူညီပေးကြပါဦး။",
+    },
+  },
+  {
+    id: "n3-v-gobusata", level: "N3", week: 5, day: 2,
+    kana: "ごぶさたしています", kanji: "ご無沙汰しています", pos: "expression",
+    meaningMy: "မတွေ့ရတာ ကြာပါပြီ", meaningEn: "it's been a long time (polite)",
+    example: {
+      ja: "先生、ご無沙汰しています。お元気でしたか。",
+      reading: "せんせい、ごぶさたしています。おげんきでしたか。",
+      en: "Teacher, it's been a long time. Have you been well?",
+      my: "ဆရာ၊ မတွေ့ရတာ ကြာပါပြီ။ နေကောင်းရဲ့လား။",
+    },
+  },
   // ---- Week 5 「いろいろ表現しましょう」, Day 3 · どんな人が好き？
   {
     id: "n3-v-otonashii", level: "N3", week: 5, day: 3,
@@ -3753,6 +3797,72 @@ export const N3_GOI: GoiCard[] = [
       my: "ကုန်းမြင့်ပေါ်က မနက်ခင်းမှာ လေက လန်းဆန်းတယ်။",
     },
   },
+  {
+    id: "n3-v-hotto-suru", level: "N3", week: 5, day: 5,
+    kana: "ほっとする", kanji: null, pos: "expression",
+    meaningMy: "စိတ်သက်သာရာ ရသည်", meaningEn: "to feel relieved",
+    example: {
+      ja: "試験が終わって、ほっとした。",
+      reading: "しけんがおわって、ほっとした。",
+      en: "I was relieved when the exam was over.",
+      my: "စာမေးပွဲ ပြီးသွားတော့ စိတ်သက်သာရာ ရသွားတယ်။",
+    },
+  },
+  {
+    id: "n3-v-iraira", level: "N3", week: 5, day: 5,
+    kana: "いらいら", kanji: null, pos: "suru-verb",
+    meaningMy: "စိတ်တိုခြင်း", meaningEn: "being irritated",
+    example: {
+      ja: "電車が来なくて、いらいらした。",
+      reading: "でんしゃがこなくて、いらいらした。",
+      en: "The train didn't come and I got irritated.",
+      my: "ရထား မလာလို့ စိတ်တိုလာတယ်။",
+    },
+  },
+  {
+    id: "n3-v-dokidoki", level: "N3", week: 5, day: 5,
+    kana: "どきどき", kanji: null, pos: "suru-verb",
+    meaningMy: "ရင်ခုန်ခြင်း", meaningEn: "heart pounding (nerves, excitement)",
+    example: {
+      ja: "発表の前は、いつもどきどきする。",
+      reading: "はっぴょうのまえは、いつもどきどきする。",
+      en: "My heart always pounds before a presentation.",
+      my: "တင်ပြချိန် မတိုင်ခင် အမြဲ ရင်ခုန်နေတယ်။",
+    },
+  },
+  {
+    id: "n3-v-kuyashii", level: "N3", week: 5, day: 5,
+    kana: "くやしい", kanji: "悔しい", pos: "i-adjective",
+    meaningMy: "နာကျည်းသော၊ မကျေမနပ်ဖြစ်သော", meaningEn: "frustrating; vexing",
+    example: {
+      ja: "一点差で負けて、本当に悔しい。",
+      reading: "いってんさでまけて、ほんとうにくやしい。",
+      en: "Losing by one point is really frustrating.",
+      my: "တစ်မှတ်ကွာနဲ့ ရှုံးလို့ တကယ် နာကျည်းတယ်။",
+    },
+  },
+  {
+    id: "n3-v-ochikomu", level: "N3", week: 5, day: 5,
+    kana: "おちこむ", kanji: "落ち込む", pos: "verb",
+    meaningMy: "စိတ်ဓာတ်ကျသည်", meaningEn: "to feel down",
+    example: {
+      ja: "失敗して落ち込んでいる友達を励ました。",
+      reading: "しっぱいしておちこんでいるともだちをはげました。",
+      en: "I cheered up a friend who was down after a failure.",
+      my: "မအောင်မြင်လို့ စိတ်ဓာတ်ကျနေတဲ့ သူငယ်ချင်းကို အားပေးခဲ့တယ်။",
+    },
+  },
+  {
+    id: "n3-v-taikutsu", level: "N3", week: 5, day: 5,
+    kana: "たいくつ", kanji: "退屈", pos: "na-adjective",
+    meaningMy: "ပျင်းစရာကောင်းသော", meaningEn: "boring; bored",
+    example: {
+      ja: "雨で外に出られず、退屈な一日だった。",
+      reading: "あめでそとにでられず、たいくつないちにちだった。",
+      en: "I couldn't go out because of the rain; it was a boring day.",
+      my: "မိုးရွာလို့ အပြင်မထွက်နိုင်ဘဲ ပျင်းစရာ တစ်နေ့ ဖြစ်ခဲ့တယ်။",
+    },
+  },
   // ---- Week 5 「いろいろ表現しましょう」, Day 6 · どんなようすですか？②
   {
     id: "n3-v-mushiatsui", level: "N3", week: 5, day: 6,
@@ -3818,6 +3928,72 @@ export const N3_GOI: GoiCard[] = [
       reading: "しゅうまつは、おとうとのめんどうをみなければならない。",
       en: "I have to look after my little brother at the weekend.",
       my: "စနေ၊ တနင်္ဂနွေမှာ ညီလေးကို စောင့်ရှောက်ရမယ်။",
+    },
+  },
+  {
+    id: "n3-v-sotto", level: "N3", week: 5, day: 6,
+    kana: "そっと", kanji: null, pos: "adverb",
+    meaningMy: "ဖြည်းဖြည်းလေး၊ တိတ်တိတ်လေး", meaningEn: "gently; quietly",
+    example: {
+      ja: "赤ちゃんが寝ているので、そっとドアを閉めた。",
+      reading: "あかちゃんがねているので、そっとドアをしめた。",
+      en: "The baby was asleep, so I closed the door gently.",
+      my: "ကလေး အိပ်နေလို့ တံခါးကို ဖြည်းဖြည်းလေး ပိတ်လိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-boroboro", level: "N3", week: 5, day: 6,
+    kana: "ぼろぼろ", kanji: null, pos: "na-adjective",
+    meaningMy: "စုတ်ပြတ်နေသော", meaningEn: "worn out; tattered",
+    example: {
+      ja: "何年も使ったかばんがぼろぼろになった。",
+      reading: "なんねんもつかったかばんがぼろぼろになった。",
+      en: "The bag I'd used for years got worn out.",
+      my: "နှစ်တွေကြာအောင် သုံးခဲ့တဲ့ အိတ်က စုတ်ပြတ်သွားပြီ။",
+    },
+  },
+  {
+    id: "n3-v-betabeta", level: "N3", week: 5, day: 6,
+    kana: "べたべた", kanji: null, pos: "suru-verb",
+    meaningMy: "စေးကပ်ကပ် ဖြစ်ခြင်း", meaningEn: "being sticky",
+    example: {
+      ja: "汗で体がべたべたする。",
+      reading: "あせでからだがべたべたする。",
+      en: "My body is sticky with sweat.",
+      my: "ချွေးတွေနဲ့ ကိုယ်တွေ စေးကပ်နေတယ်။",
+    },
+  },
+  {
+    id: "n3-v-fuwafuwa", level: "N3", week: 5, day: 6,
+    kana: "ふわふわ", kanji: null, pos: "adverb",
+    meaningMy: "ဖောင်းဖောင်းအိအိ", meaningEn: "fluffy; soft",
+    example: {
+      ja: "このパンはふわふわでおいしい。",
+      reading: "このパンはふわふわでおいしい。",
+      en: "This bread is fluffy and delicious.",
+      my: "ဒီပေါင်မုန့်က ဖောင်းဖောင်းအိအိနဲ့ စားကောင်းတယ်။",
+    },
+  },
+  {
+    id: "n3-v-bonyari", level: "N3", week: 5, day: 6,
+    kana: "ぼんやり", kanji: null, pos: "adverb",
+    meaningMy: "ငေးငိုင်လျက်၊ ဝိုးတဝါး", meaningEn: "absent-mindedly; vaguely",
+    example: {
+      ja: "窓の外をぼんやり見ていた。",
+      reading: "まどのそとをぼんやりみていた。",
+      en: "I was gazing absent-mindedly out of the window.",
+      my: "ပြတင်းပေါက် အပြင်ကို ငေးကြည့်နေခဲ့တယ်။",
+    },
+  },
+  {
+    id: "n3-v-barabara", level: "N3", week: 5, day: 6,
+    kana: "ばらばら", kanji: null, pos: "na-adjective",
+    meaningMy: "ကွဲကွဲပြားပြား၊ ပြန့်ကျဲနေသော", meaningEn: "scattered; all different",
+    example: {
+      ja: "みんなの意見がばらばらで、なかなか決まらない。",
+      reading: "みんなのいけんがばらばらで、なかなかきまらない。",
+      en: "Everyone's opinions are all over the place, so we can't decide.",
+      my: "အားလုံးရဲ့ အမြင်တွေ မတူကြလို့ ဆုံးဖြတ်လို့ မရသေးဘူး။",
     },
   },
   // ---- Week 6 「まとめて覚えましょう」, Day 1 · かなりがんばっています
