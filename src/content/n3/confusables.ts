@@ -116,7 +116,7 @@ export const N3_CONFUSABLES: Confusable[] = [
   },
   {
     id: "n3-c-ken-trio",
-    items: [v("kiken"), k("kiken"), k("shiken"), v("keiken"), k("kensaku")],
+    items: [k("kiken"), k("shiken"), v("keiken"), k("kensaku")],
     noteEn: "険・験・検 share the same right side. 険 (阝, a hill) = steep, danger: 危険. 験 (馬, a horse) = test, experience: 試験・経験. 検 (木, wood) = examine, search: 検索.",
     noteMy: "険・験・検 ညာဘက်ခြမ်း တူတယ်။ 険 (阝 = တောင်ကုန်း) = မတ်စောက်၊ အန္တရာယ် — 危険။ 験 (馬 = မြင်း) = စမ်းသပ်၊ အတွေ့အကြုံ — 試験・経験။ 検 (木 = သစ်ပင်) = စစ်ဆေး၊ ရှာဖွေ — 検索။",
   },
@@ -128,7 +128,7 @@ export const N3_CONFUSABLES: Confusable[] = [
   },
   {
     id: "n3-c-seki",
-    items: [v("seiseki"), k("menseki"), v("tsumoru")],
+    items: [v("seiseki"), k("menseki")],
     noteEn: "績 has 糸 (thread) — results you've built up: 成績. 積 has 禾 (grain) — piling up, size: 面積・積もる.",
     noteMy: "績 မှာ 糸 (ချည်) ပါတယ် — စုဆောင်းရလာတဲ့ ရလဒ် — 成績။ 積 မှာ 禾 (ကောက်ပဲ) ပါတယ် — ပုံလာတာ၊ အကျယ်အဝန်း — 面積・積もる။",
   },
