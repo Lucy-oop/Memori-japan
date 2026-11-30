@@ -41,7 +41,7 @@ describe("buildPaper (N3)", () => {
    * N3 Kanji is being realigned to the book week by week (docs/n3-syllabus-map.md).
    * Weeks listed here still hold only their kept cards; take a week out when it's refilled.
    */
-  const KANJI_REFILLING = [4, 5, 6];
+  const KANJI_REFILLING = [5, 6];
   it("has every finished week complete, so its paper is held to the full 18 questions", () => {
     expect([1, 2, 3, 4, 5, 6].filter((w) => !KANJI_REFILLING.includes(w) && !full(w))).toEqual([]);
   });
