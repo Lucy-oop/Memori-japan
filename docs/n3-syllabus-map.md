@@ -62,62 +62,83 @@ and conjunctions. Many of these return as Kanji cards in Kanji Weeks 2 and 6 (�
 
 ---
 
-## Kanji (漢字) — one card per target kanji, ~8 per day
+## Kanji (漢字): one card per target kanji (proposal from the book's 付録「漢字・語彙リスト」)
 
-The contents pages give each day's title; the **target kanji per day** come from the day pages / 付録 漢字・語彙リスト (p.107).
-Confirmed so far: W1 D1 駐 無 満 向 禁 関 係 断 · W1 D2 横 押 式 信 号 確 認 飛.
+**How I read it.** The appendix lists each kanji with its serial number and the page of every word that uses it.
+Each lesson day is two pages (W1 D1 = p. 12 … W6 D6 = p. 102). The 7日目 pages (pp. 24–26, 40–42, 56–58, 72–74, 88–90, 104–106)
+**also introduce kanji**, so the book has 42 days of about 8 kanji each. I read about 325 of its ~333 kanji from the photos.
+The small circled numbers were sometimes hard to read, so the day for each kanji comes from its page numbers.
 
-| | Book day | Target kanji | Existing cards likely kept here (pending the kanji list) |
+Card legend: **bold** = an existing Memori card kept or moved (id unchanged) · plain = new card.
+Days with ≠ 8 kanji are marked † — a kanji may be missing or misread there, so please check those against the book.
+
+| | Book day | Target kanji | Planned card for each kanji |
 |---|---|---|---|
 | **W1** | **でかける①** | | |
-| D1 | 駐車場 | 駐 無 満 向 禁 関 係 断 | 駐車場 · 関係 ←W6D6 |
-| D2 | 横断歩道 | 横 押 式 信 号 確 認 飛 | 横断 歩道 ←W1D1 · 信号 ←W5D2 |
-| D3 | サイン | ? | 非常口 営業中 定休日 閉店 立入禁止 危険 注意 消火器 (to sort by target kanji) |
-| D4 | 駅のホーム | ? | 改札口 乗車券 終電 |
-| D5 | 特急電車 | ? | 指定席 |
-| D6 | バス | ? | 運転 ←W5D2 |
+| D1 | 駐車場 | 駐 無 満 向 禁 関 係 断 | **駐車場** 無料 **満席** 向かう **立入禁止** 関心 **関係** 断る |
+| D2 | 横断歩道 | 横 押 式 信 号 確 認 飛 | **横断** 押す **葬式** 信じる **信号** 確認 認める 飛行機 |
+| D3 | サイン | 危 非 常 段 階 箱 捨 険 | 危ない **非常口** 日常 値段 階段 ごみ箱 捨てる **危険** |
+| D4 † | 駅のホーム | 各 次 快 速 過 普 鉄 線 面 | 各駅 次回 快速 速度 通過 普通 地下鉄 ～番線 **画面** |
+| D5 | 特急電車 | 由 定 指 席 窓 側 番 路 | 自由席 **定休日** **指定席** **欠席** 窓口 内側 番号 線路 |
+| D6 † | バス | 両 券 降 座 整 替 優 停 現 | 両親 **乗車券** 降りる 座席 整理券 **両替** 優先席 **停電** **現金** |
+| D7 | (実戦問題 pages) | 皿 末 未 血 晩 助 若 島 | 灰皿 週末 未来 出血 今晩 助ける 若い 島 |
 | **W2** | **でかける②** | | |
-| D1 | レストラン | ? | 予約 満席 会計 ←W2D1 |
-| D2 | 禁煙 | ? | 禁煙 ←W1D1 |
-| D3 | 観光地図 | ? | 観光 旅館 宿泊 ←W3D3 · 神社 寺院 伝統 ←W5D3 |
-| D4 | 街の地図 | ? | 銀行 郵便 ←W3D1 · 空港 ←W3D3 |
-| D5 | 病院 | ? | 症状 診察 薬局 入院 ←W2D4 |
-| D6 | 困ったときは | ? | 警察 犯人 泥棒 盗難 ←W5D4 · 地震 津波 停電 防災 ←W6D3 · 事故 事件 ←W4D3 |
+| D1 † | レストラン | 内 予 営 備 準 案 約 | 以内 予定 **営業中** 備える 準備 **案内** **予約** |
+| D2 | 禁煙 | 当 協 全 客 解 煙 様 願 | **担当** 協力 全部 お客様 理解 **禁煙** 様子 願う |
+| D3 † | 観光地図 | 神 美 術 港 園 遊 観 | **神社** 美しい **美術** **空港** **保育園** 遊園地 **観光** |
+| D4 | 街の地図 | 公 交 局 役 差 点 郵 橋 | 公園 交差点 **薬局** 市役所 差出人 点数 **郵便** 歩道橋 |
+| D5 | 病院 | 付 形 折 受 科 骨 婦 鼻 | 付ける 人形 右折 **受付** 内科 **骨折** 主婦 耳鼻科 |
+| D6 † | 困ったときは | 伝 困 防 故 消 察 警 | **伝統** 困る **防災** **事故** **消火器** **警察** 警官 |
+| D7 † | (実戦問題 pages) | 束 昔 授 組 絵 渡 | 約束 昔 **授業** **番組** 絵本 渡す |
 | **W3** | **つかう** | | |
-| D1 | 要冷蔵 | ? | 冷凍 ←W2D2 |
-| D2 | 消費期限 | ? | — |
-| D3 | 自動販売機 | ? | 両替 現金 ←W1D5 |
-| D4 | レシピ | ? | 材料 野菜 調味料 ←W2D2 |
-| D5 | コピー機・留守番電話 | ? | — |
-| D6 | 携帯電話 | ? | 画面 充電 検索 保存 ←W3D4 |
+| D1 | 要冷蔵 | 冷 召 必 存 要 庫 凍 蔵 | 冷たい 召し上がる 必ず **保存** **必要** 車庫 **冷凍** 冷蔵庫 |
+| D2 | 消費期限 | 法 限 造 温 期 費 製 賞 | 方法 期限 造る **気温** 期間 消費者 製品 賞金 |
+| D3 | 自動販売機 | 氷 返 販 減 湯 量 増 機 | 氷 返事 販売 減る お湯 数量 増える 自動販売機 |
+| D4 † | レシピ | 材 卵 乳 表 粉 混 袋 焼 裏 | **材料** 卵 牛乳 表す 小麦粉 混ぜる 手袋 焼く 裏 |
+| D5 † | コピー機・留守番電話 | 件 再 守 留 数 濃 薄 | **事件** 再生 守る 留守 数字 濃い 薄い |
+| D6 | 携帯電話 | 了 示 完 戻 接 続 登 録 | 終了 表示 完了 戻る **面接** 接続 登録 録画 |
+| D7 † | (実戦問題 pages) | 石 育 師 馬 種 類 | 石けん **育児** 教師 乗馬 種類 書類 |
 | **W4** | **かう** | | |
-| D1 | 日用品 | ? | 洗濯 ←W2D3 |
-| D2 | 広告メール | ? | 割引 税込 ←W1D5 |
-| D3 | 通信販売 | ? | 送料 振込 ←W3D1 |
-| D4 | 申込書 | ? | 申込書 記入 受付 案内 ←W1D3 · 住所 ←W2D3 |
-| D5 | 注文 | ? | 注文 ←W2D1 |
-| D6 | 不在通知 | ? | 玄関 ←W2D3 |
+| D1 | 日用品 | 冊 枚 油 紅 砂 塩 緑 個 | ～冊 ～枚 油 紅茶 砂糖 塩 緑茶 個人 |
+| D2 † | 広告メール | 支 払 告 利 値 商 割 | 支店 支払い **報告** 便利 値段 商品 **割引** |
+| D3 | 通信販売 | 込 米 価 級 型 格 残 税 | **振込** 米 価格 高級 大型 **性格** **残業** **税込** |
+| D4 | 申込書 | 申 性 例 記 連 歳 齢 給 | **申込書** 女性 例えば **記入** 連絡 二十歳 年齢 **給料** |
+| D5 | 注文 | 宅 希 届 荷 配 望 換 額 | 宅配 希望 届ける 荷物 配達 望む 交換 金額 |
+| D6 † | 不在通知 | 衣 在 取 帯 達 預 勤 | 衣類 不在 **取引** 時間帯 友達 預ける 通勤 |
+| D7 † | (実戦問題 pages) | 戸 夫 角 苦 船 細 湖 | 戸 **夫婦** 角 苦手 船 細かい 湖 |
 | **W5** | **かく** | | |
-| D1 | メールを送る | ? | 報告 名刺 ←W5D5 |
-| D2 | アンケート | ? | 趣味 性格 ←W3D5/W3D6 |
-| D3 | 日本語クラス | ? | 授業 宿題 試験 欠席 ←W3D2 · 敬語 ←W5D5 |
-| D4 | 作文 | ? | 感謝 ←W3D6 · 小説 作品 ←W6D4 |
-| D5 | 問診票—歯科で | ? | — |
-| D6 | 問診票—健康診断 | ? | 体重 健康 筋肉 骨折 ←W4D5 |
+| D1 † | メールを送る | 失 礼 汗 伺 念 笑 涙 遅 顔 | 失礼 お礼 汗 伺う 残念 笑う 涙 遅れる 笑顔 |
+| D2 | アンケート | 査 単 移 感 想 調 簡 難 | 調査 単語 移動 **感謝** 感想 **調味料** 簡単 難しい |
+| D3 † | 日本語クラス | 直 宿 最 復 違 辞 適 練 選 | **正直** **宿題** 最近 復習 間違える 辞書 快適 **練習** 選ぶ |
+| D4 † | 作文 | 曲 寺 君 祝 昨 婚 奥 結 寝 | 曲がる **寺院** 君 祝日 昨日 **結婚** 奥さん **結局** 寝坊 |
+| D5 | 問診票—歯科で | 他 汚 虫 治 並 歯 痛 熱 | その他 汚い 虫歯 治る 並ぶ 歯医者 頭痛 熱 |
+| D6 † | 問診票—健康診断 | 吸 身 呼 息 疲 眠 欲 | 吸う 身長 呼ぶ 息子 疲れる 眠い 食欲 |
+| D7 † | (実戦問題 pages) | 初 泣 泊 厚 葉 鳴 | 初めて 泣く **宿泊** 厚い 言葉 鳴る |
 | **W6** | **よむ** | | |
-| D1 | 天気予報 | ? | 予報 湿度 気温 台風 ←W2D5 |
-| D2 | 求人広告 | ? | 面接 履歴書 応募 採用 ←W4D1 · 給料 残業 担当 会議 ←W2D6 |
-| D3 | スポーツ記事 | ? | 試合 練習 優勝 ←W3D5 · 新聞 放送 ←W6D1 |
-| D4 | 経済 | ? | 経済 ←W4D3 · 取引 計算 ←W5D5/W5D6 |
-| D5 | 地球温暖化 | ? | 自然 環境 森林 資源 ←W4D4 |
-| D6 | 政治 | ? | 政治 ←W4D3 |
+| D1 | 天気予報 | 吹 波 雪 雲 晴 報 暖 震 | 吹く **津波** 雪 雲 晴れる **予報** 暖かい **地震** |
+| D2 † | 求人広告 | 技 求 容 務 課 職 | 技術 求人 内容 事務所 課長 職場 |
+| D3 † | スポーツ記事 | 反 決 対 投 果 負 流 球 勝 | 反対 決勝 対する 投げる 結果 負ける **流行** 野球 **優勝** |
+| D4 † | 経済 | 成 易 相 経 済 貿 戦 輸 験 | 成長 易しい 相談 経験 **経済** 貿易 戦争 輸入 **試験** |
+| D5 † | 地球温暖化 | 化 比 因 原 際 議 | 変化 比べる 原因 原料 国際 **会議** |
+| D6 | 政治 | 欠 改 否 実 的 政 府 専 | 欠点 **改札口** 否定 **実験** 目的 **政治** 政府 専門 |
+| D7 † | (実戦問題 pages) | 亡 加 忙 忘 労 祭 情 | 亡くなる 参加 忙しい 忘れる 苦労 祭り 情報 |
 
-The current 144 Kanji cards would mostly stay (about 100), each kept only where it uses one of that day's target kanji.
-About 190 cards are new, giving roughly 288 in total. The final keep/move/drop for each card is decided once the per-day kanji are known.
+**Totals (as read):** ~325 kanji → ~325 cards. **77 existing cards kept or moved** (ids unchanged), **~248 new**, **67 dropped**.
 
----
+**Dropped** (their kanji aren't targets in this book, or the kanji is already covered by a better word):
+歩道 閉店 注意 終電 注文 会計 野菜 家賃 住所 玄関 洗濯 症状 診察 入院 湿度 台風 銀行 送料 旅館 充電 検索 趣味 試合 恋人 履歴書 応募 採用 近所
+自治会 回覧板 騒音 自然 環境 森林 資源 体重 健康 筋肉 洋服 着物 試着 誕生 親戚 運転 免許 渋滞 犯人 泥棒 盗難 敬語 名刺 計算 面積 距離 映画 放送
+新聞 家事 掃除 音楽 作品 小説 親切 我慢 素直 特別.
 
-**Status:** done (2026-11-30). All six weeks are rewritten and every day has 12 words: 236 kept or moved, 196 new, 196 dropped. Review sheets: docs/review/goi-n3-w1…w6.md.
+**Confusable notes that change:** 検索, 面積, 注意, 注文 and 住所 leave the Kanji deck. So the 険・験・検, 績・積, 駐・注・住 and
+address notes keep their deck items (危険 試験 経験 / 成績 / 駐車場 / 宛先) and show the dropped words as plain text.
+
+### Decisions needed
+1. **Day 7 kanji.** The book teaches ~6–8 kanji on each 7日目. Memori's Day 7 has been "review + weekly test, no new items". Options:
+   - **(a) Recommended:** allow Kanji cards on Day 7, matching the book. Memori's Day 7 "today" already drills the whole week, and the test can include them.
+   - (b) Fold each week's Day 7 kanji into Day 6, which would then have ~15.
+2. **Size:** about **325 cards**, not 288, because of the Day 7 kanji.
+3. **Days marked †:** please check those against your book, since a kanji may be missing or misread there.
 
 ## Effects elsewhere
 - **Card ids:** kept and moved cards keep their ids. Dropped ids are removed before D1 writes the id lock. Any progress on dropped cards is ignored, so nothing breaks.
