@@ -1614,6 +1614,127 @@ export const N3_GOI: GoiCard[] = [
       my: "ချီးကျူးခံရလို့ သူ နည်းနည်း ရှက်သွားတယ်။",
     },
   },
+  {
+    id: "n3-v-sasou", level: "N3", week: 3, day: 1,
+    kana: "さそう", kanji: "誘う", pos: "verb",
+    meaningMy: "ဖိတ်ခေါ်သည်", meaningEn: "to invite; to ask out",
+    example: {
+      ja: "好きな人を映画に誘った。",
+      reading: "すきなひとをえいがにさそった。",
+      en: "I asked the person I like to a movie.",
+      my: "ကြိုက်တဲ့သူကို ရုပ်ရှင်ကြည့်ဖို့ ခေါ်လိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-tsugou", level: "N3", week: 3, day: 1,
+    kana: "つごう", kanji: "都合", pos: "noun",
+    meaningMy: "အဆင်ပြေမှု (အချိန်)", meaningEn: "convenience; (one's) schedule",
+    example: {
+      ja: "土曜日の都合はどう？",
+      reading: "どようびのつごうはどう？",
+      en: "How's your schedule on Saturday?",
+      my: "စနေနေ့ အဆင်ပြေလား။",
+    },
+  },
+  {
+    id: "n3-v-machiawase", level: "N3", week: 3, day: 1,
+    kana: "まちあわせ", kanji: "待ち合わせ", pos: "suru-verb",
+    meaningMy: "ချိန်းဆို တွေ့ဆုံခြင်း", meaningEn: "meeting up (at an agreed place)",
+    example: {
+      ja: "駅の改札で待ち合わせしよう。",
+      reading: "えきのかいさつでまちあわせしよう。",
+      en: "Let's meet at the station ticket gates.",
+      my: "ဘူတာ လက်မှတ်ဂိတ်မှာ ချိန်းတွေ့ကြရအောင်။",
+    },
+  },
+  {
+    id: "n3-v-kotowaru", level: "N3", week: 3, day: 1,
+    kana: "ことわる", kanji: "断る", pos: "verb",
+    meaningMy: "ငြင်းဆိုသည်", meaningEn: "to turn down; to refuse",
+    example: {
+      ja: "忙しくて、せっかくの誘いを断った。",
+      reading: "いそがしくて、せっかくのさそいをことわった。",
+      en: "I was busy, so I turned down the kind invitation.",
+      my: "အလုပ်များလို့ ခေါ်တာကို ငြင်းလိုက်ရတယ်။",
+    },
+  },
+  {
+    id: "n3-v-yuuenchi", level: "N3", week: 3, day: 1,
+    kana: "ゆうえんち", kanji: "遊園地", pos: "noun",
+    meaningMy: "အပန်းဖြေ ကစားကွင်း", meaningEn: "amusement park",
+    example: {
+      ja: "週末、彼女と遊園地に行った。",
+      reading: "しゅうまつ、かのじょとゆうえんちにいった。",
+      en: "On the weekend I went to an amusement park with my girlfriend.",
+      my: "စနေတနင်္ဂနွေမှာ ရည်းစားနဲ့ အပန်းဖြေကစားကွင်း သွားခဲ့တယ်။",
+    },
+  },
+  {
+    id: "n3-v-kokuhaku", level: "N3", week: 3, day: 1,
+    kana: "こくはく", kanji: "告白", pos: "suru-verb",
+    meaningMy: "(အချစ်) ဖွင့်ပြောခြင်း", meaningEn: "confessing (one's feelings)",
+    example: {
+      ja: "勇気を出して告白した。",
+      reading: "ゆうきをだしてこくはくした。",
+      en: "I plucked up my courage and confessed my feelings.",
+      my: "သတ္တိမွေးပြီး ချစ်ကြောင်း ဖွင့်ပြောလိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-kataomoi", level: "N3", week: 3, day: 1,
+    kana: "かたおもい", kanji: "片思い", pos: "noun",
+    meaningMy: "တစ်ဖက်သတ် အချစ်", meaningEn: "one-sided love",
+    example: {
+      ja: "三年間ずっと片思いだった。",
+      reading: "さんねんかんずっとかたおもいだった。",
+      en: "It was one-sided love for three whole years.",
+      my: "သုံးနှစ်လုံးလုံး တစ်ဖက်သတ် ချစ်ခဲ့တာ။",
+    },
+  },
+  {
+    id: "n3-v-tsukiau", level: "N3", week: 3, day: 1,
+    kana: "つきあう", kanji: "付き合う", pos: "verb",
+    meaningMy: "(ချစ်သူအဖြစ်) တွဲသည်၊ အဖော်လုပ်ပေးသည်", meaningEn: "to go out with; to keep (someone) company",
+    example: {
+      ja: "二人は大学時代から付き合っている。",
+      reading: "ふたりはだいがくじだいからつきあっている。",
+      en: "The two have been going out since university.",
+      my: "သူတို့နှစ်ယောက် တက္ကသိုလ်တုန်းကတည်းက တွဲနေကြတာ။",
+    },
+  },
+  {
+    id: "n3-v-furareru", level: "N3", week: 3, day: 1,
+    kana: "ふられる", kanji: "振られる", pos: "verb",
+    meaningMy: "(ချစ်သူက) ပစ်ခံရသည်", meaningEn: "to be dumped; to be turned down",
+    example: {
+      ja: "彼女に振られて、落ち込んでいる。",
+      reading: "かのじょにふられて、おちこんでいる。",
+      en: "He was dumped by his girlfriend and is feeling down.",
+      my: "ရည်းစားက ပစ်သွားလို့ စိတ်ဓာတ်ကျနေတယ်။",
+    },
+  },
+  {
+    id: "n3-v-kinenbi", level: "N3", week: 3, day: 1,
+    kana: "きねんび", kanji: "記念日", pos: "noun",
+    meaningMy: "အမှတ်တရနေ့၊ နှစ်ပတ်လည်နေ့", meaningEn: "anniversary",
+    example: {
+      ja: "付き合って一年の記念日にプレゼントをもらった。",
+      reading: "つきあっていちねんのきねんびにプレゼントをもらった。",
+      en: "I got a present on our one-year anniversary.",
+      my: "တွဲလာတာ တစ်နှစ်ပြည့်တဲ့နေ့မှာ လက်ဆောင် ရခဲ့တယ်။",
+    },
+  },
+  {
+    id: "n3-v-yakei", level: "N3", week: 3, day: 1,
+    kana: "やけい", kanji: "夜景", pos: "noun",
+    meaningMy: "ညဘက် မြင်ကွင်း", meaningEn: "night view",
+    example: {
+      ja: "山の上から見た夜景がとてもきれいだった。",
+      reading: "やまのうえからみたやけいがとてもきれいだった。",
+      en: "The night view from the top of the mountain was beautiful.",
+      my: "တောင်ပေါ်ကနေ မြင်ရတဲ့ ညမြင်ကွင်းက အရမ်းလှတယ်။",
+    },
+  },
   // ---- Week 3 「休日を楽しみましょう」, Day 2 · したくをしましょう
   {
     id: "n3-v-saizu", level: "N3", week: 3, day: 2,
@@ -1701,6 +1822,50 @@ export const N3_GOI: GoiCard[] = [
       reading: "このくつは、サイズがぴったりだ。",
       en: "These shoes are exactly the right size.",
       my: "ဒီဖိနပ်က အရွယ်အစား အတိအကျ ကိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-keshou", level: "N3", week: 3, day: 2,
+    kana: "けしょう", kanji: "化粧", pos: "suru-verb",
+    meaningMy: "မိတ်ကပ် လိမ်းခြင်း", meaningEn: "makeup; putting on makeup",
+    example: {
+      ja: "出かける前に、急いで化粧をした。",
+      reading: "でかけるまえに、いそいでけしょうをした。",
+      en: "I hurriedly put on makeup before going out.",
+      my: "အပြင်မထွက်ခင် အမြန် မိတ်ကပ် လိမ်းလိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-kamigata", level: "N3", week: 3, day: 2,
+    kana: "かみがた", kanji: "髪型", pos: "noun",
+    meaningMy: "ဆံပင်ပုံစံ", meaningEn: "hairstyle",
+    example: {
+      ja: "髪型を変えたら、雰囲気が変わったね。",
+      reading: "かみがたをかえたら、ふんいきがかわったね。",
+      en: "Changing your hairstyle changed your whole look.",
+      my: "ဆံပင်ပုံစံ ပြောင်းလိုက်တော့ ပုံစံပါ ပြောင်းသွားတယ်နော်။",
+    },
+  },
+  {
+    id: "n3-v-kagami", level: "N3", week: 3, day: 2,
+    kana: "かがみ", kanji: "鏡", pos: "noun",
+    meaningMy: "မှန်", meaningEn: "mirror",
+    example: {
+      ja: "鏡の前で服をチェックした。",
+      reading: "かがみのまえでふくをチェックした。",
+      en: "I checked my clothes in front of the mirror.",
+      my: "မှန်ရှေ့မှာ အဝတ်အစားကို စစ်ကြည့်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-midashinami", level: "N3", week: 3, day: 2,
+    kana: "みだしなみ", kanji: "身だしなみ", pos: "noun",
+    meaningMy: "သပ်သပ်ရပ်ရပ် ဝတ်စားဆင်ယင်မှု", meaningEn: "personal grooming; neat appearance",
+    example: {
+      ja: "面接では身だしなみが大切だ。",
+      reading: "めんせつではみだしなみがたいせつだ。",
+      en: "In an interview, a neat appearance matters.",
+      my: "အင်တာဗျူးမှာ သပ်သပ်ရပ်ရပ် ဝတ်စားဖို့ အရေးကြီးတယ်။",
     },
   },
   // ---- Week 3 「休日を楽しみましょう」, Day 3 · 買い物をしましょう
@@ -1825,6 +1990,17 @@ export const N3_GOI: GoiCard[] = [
       my: "လျှော့စျေးပစ္စည်းတွေကို ပြန်အပ်လို့ မရပါ။",
     },
   },
+  {
+    id: "n3-v-reji", level: "N3", week: 3, day: 3,
+    kana: "レジ", kanji: null, pos: "noun",
+    meaningMy: "ငွေရှင်းကောင်တာ", meaningEn: "checkout; cash register",
+    example: {
+      ja: "レジに長い列ができていた。",
+      reading: "レジにながいれつができていた。",
+      en: "There was a long line at the checkout.",
+      my: "ငွေရှင်းကောင်တာမှာ လူတန်းရှည်ကြီး ဖြစ်နေတယ်။",
+    },
+  },
   // ---- Week 3 「休日を楽しみましょう」, Day 4 · 食事に行きましょう
   {
     id: "n3-v-gaishoku", level: "N3", week: 3, day: 4,
@@ -1936,6 +2112,161 @@ export const N3_GOI: GoiCard[] = [
       my: "စောင့်ရတာ အားနာပါတယ်။ ကာရီ ရပါပြီ။",
     },
   },
+  {
+    id: "n3-v-menyuu", level: "N3", week: 3, day: 4,
+    kana: "メニュー", kanji: null, pos: "noun",
+    meaningMy: "ဟင်းစာရင်း (menu)", meaningEn: "menu",
+    example: {
+      ja: "メニューを見て、何を食べるか決めた。",
+      reading: "メニューをみて、なにをたべるかきめた。",
+      en: "I looked at the menu and decided what to eat.",
+      my: "မီနူးကို ကြည့်ပြီး ဘာစားမလဲ ဆုံးဖြတ်လိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-osusume", level: "N3", week: 3, day: 4,
+    kana: "おすすめ", kanji: null, pos: "noun",
+    meaningMy: "အကြံပြုချက် (ဆိုင်ရဲ့ ထူးခြားဟင်း)", meaningEn: "recommendation",
+    example: {
+      ja: "この店のおすすめは何ですか。",
+      reading: "このみせのおすすめはなんですか。",
+      en: "What do you recommend at this restaurant?",
+      my: "ဒီဆိုင်မှာ ဘာက အကောင်းဆုံးလဲ။",
+    },
+  },
+  // ---- Week 3 「休日を楽しみましょう」, Day 5 · お酒を飲みましょう
+  {
+    id: "n3-v-kanpai", level: "N3", week: 3, day: 5,
+    kana: "かんぱい", kanji: "乾杯", pos: "suru-verb",
+    meaningMy: "ခွက်ချင်းတိုက်ခြင်း (cheers)", meaningEn: "a toast; cheers",
+    example: {
+      ja: "みんなの健康に乾杯しよう。",
+      reading: "みんなのけんこうにかんぱいしよう。",
+      en: "Let's drink a toast to everyone's health.",
+      my: "အားလုံးရဲ့ ကျန်းမာရေးအတွက် ခွက်ချင်း တိုက်ကြရအောင်။",
+    },
+  },
+  {
+    id: "n3-v-you-drunk", level: "N3", week: 3, day: 5,
+    kana: "よう", kanji: "酔う", pos: "verb",
+    meaningMy: "မူးသည်", meaningEn: "to get drunk",
+    example: {
+      ja: "彼はビール一杯で酔ってしまう。",
+      reading: "かれはビールいっぱいでよってしまう。",
+      en: "He gets drunk on a single glass of beer.",
+      my: "သူက ဘီယာ တစ်ခွက်နဲ့တင် မူးသွားတတ်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-futsukayoi", level: "N3", week: 3, day: 5,
+    kana: "ふつかよい", kanji: "二日酔い", pos: "noun",
+    meaningMy: "အရက်နာကျခြင်း", meaningEn: "hangover",
+    example: {
+      ja: "飲みすぎて、二日酔いで頭が痛い。",
+      reading: "のみすぎて、ふつかよいであたまがいたい。",
+      en: "I drank too much and have a hangover headache.",
+      my: "အရက်များသွားလို့ အရက်နာကျပြီး ခေါင်းကိုက်နေတယ်။",
+    },
+  },
+  {
+    id: "n3-v-izakaya", level: "N3", week: 3, day: 5,
+    kana: "いざかや", kanji: "居酒屋", pos: "noun",
+    meaningMy: "ဂျပန် စားသောက်ဆိုင် (izakaya)", meaningEn: "Japanese-style pub",
+    example: {
+      ja: "仕事の後、同僚と居酒屋に寄った。",
+      reading: "しごとのあと、どうりょうといざかやによった。",
+      en: "After work I dropped by an izakaya with colleagues.",
+      my: "အလုပ်ဆင်းပြီး လုပ်ဖော်ကိုင်ဖက်တွေနဲ့ အိဇာကာယာ ဝင်ခဲ့တယ်။",
+    },
+  },
+  {
+    id: "n3-v-nomikai", level: "N3", week: 3, day: 5,
+    kana: "のみかい", kanji: "飲み会", pos: "noun",
+    meaningMy: "စားသောက်ပွဲ", meaningEn: "drinking party",
+    example: {
+      ja: "金曜日に会社の飲み会がある。",
+      reading: "きんようびにかいしゃののみかいがある。",
+      en: "There's a company drinking party on Friday.",
+      my: "သောကြာနေ့ ကုမ္ပဏီ စားသောက်ပွဲ ရှိတယ်။",
+    },
+  },
+  {
+    id: "n3-v-otsumami", level: "N3", week: 3, day: 5,
+    kana: "おつまみ", kanji: null, pos: "noun",
+    meaningMy: "အမြည်း", meaningEn: "snacks (with drinks)",
+    example: {
+      ja: "ビールのおつまみに何か頼もうか。",
+      reading: "ビールのおつまみになにかたのもうか。",
+      en: "Shall we order something to snack on with the beer?",
+      my: "ဘီယာနဲ့ စားဖို့ အမြည်း တစ်ခုခု မှာမလား။",
+    },
+  },
+  {
+    id: "n3-v-ikki", level: "N3", week: 3, day: 5,
+    kana: "いっき", kanji: "一気", pos: "noun",
+    meaningMy: "တစ်ကျိုက်တည်း", meaningEn: "in one go; chugging",
+    example: {
+      ja: "お酒の一気飲みは危ないからやめよう。",
+      reading: "おさけのいっきのみはあぶないからやめよう。",
+      en: "Chugging alcohol is dangerous, so let's not.",
+      my: "အရက်ကို တစ်ကျိုက်တည်း သောက်တာ အန္တရာယ်ရှိလို့ မလုပ်ကြနဲ့။",
+    },
+  },
+  {
+    id: "n3-v-tsugu", level: "N3", week: 3, day: 5,
+    kana: "つぐ", kanji: "注ぐ", pos: "verb",
+    meaningMy: "(ခွက်ထဲ) ငှဲ့သည်", meaningEn: "to pour (a drink)",
+    example: {
+      ja: "先輩のグラスにビールを注いだ。",
+      reading: "せんぱいのグラスにビールをついだ。",
+      en: "I poured beer into my senior's glass.",
+      my: "စီနီယာရဲ့ ဖန်ခွက်ထဲ ဘီယာ ငှဲ့ပေးလိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-geko", level: "N3", week: 3, day: 5,
+    kana: "げこ", kanji: "下戸", pos: "noun",
+    meaningMy: "အရက် မသောက်နိုင်သူ", meaningEn: "someone who can't drink",
+    example: {
+      ja: "私は下戸なので、ウーロン茶にします。",
+      reading: "わたしはげこなので、ウーロンちゃにします。",
+      en: "I can't drink, so I'll have oolong tea.",
+      my: "ကျွန်တော် အရက်မသောက်နိုင်လို့ ဝူလုံလက်ဖက်ရည်ပဲ သောက်မယ်။",
+    },
+  },
+  {
+    id: "n3-v-ogoru", level: "N3", week: 3, day: 5,
+    kana: "おごる", kanji: null, pos: "verb",
+    meaningMy: "(စားသောက်စရိတ်) ဒကာခံသည်", meaningEn: "to treat (someone to food or drink)",
+    example: {
+      ja: "今日は私がおごるよ。",
+      reading: "きょうはわたしがおごるよ。",
+      en: "Today's on me.",
+      my: "ဒီနေ့ ကျွန်တော် ဒကာခံမယ်။",
+    },
+  },
+  {
+    id: "n3-v-nijikai", level: "N3", week: 3, day: 5,
+    kana: "にじかい", kanji: "二次会", pos: "noun",
+    meaningMy: "ဆက်ပွဲ (ဒုတိယ ပွဲ)", meaningEn: "after-party",
+    example: {
+      ja: "二次会はカラオケに行くことになった。",
+      reading: "にじかいはカラオケにいくことになった。",
+      en: "It was decided the after-party would be karaoke.",
+      my: "ဆက်ပွဲအတွက် ကာရာအိုကေ သွားဖို့ ဖြစ်သွားတယ်။",
+    },
+  },
+  {
+    id: "n3-v-nomihoudai", level: "N3", week: 3, day: 5,
+    kana: "のみほうだい", kanji: "飲み放題", pos: "noun",
+    meaningMy: "စိတ်ကြိုက် သောက်ခွင့်", meaningEn: "all-you-can-drink",
+    example: {
+      ja: "この店は二時間飲み放題で三千円だ。",
+      reading: "このみせはにじかんのみほうだいでさんぜんえんだ。",
+      en: "This place offers two hours of all-you-can-drink for 3,000 yen.",
+      my: "ဒီဆိုင်က နှစ်နာရီ စိတ်ကြိုက်သောက်ခွင့်ကို ယန်း သုံးထောင်ပါ။",
+    },
+  },
   // ---- Week 3 「休日を楽しみましょう」, Day 6 · お金を払いましょう
   {
     id: "n3-v-zeikomi", level: "N3", week: 3, day: 6,
@@ -2045,6 +2376,28 @@ export const N3_GOI: GoiCard[] = [
       reading: "きょうはわりかんにしよう。",
       en: "Let's split the bill today.",
       my: "ဒီနေ့ ကိုယ့်ဖိုးကိုယ် ခွဲရှင်းကြရအောင်။",
+    },
+  },
+  {
+    id: "n3-v-bunkatsubarai", level: "N3", week: 3, day: 6,
+    kana: "ぶんかつばらい", kanji: "分割払い", pos: "noun",
+    meaningMy: "အရစ်ကျ ပေးချေခြင်း", meaningEn: "installment payment",
+    example: {
+      ja: "高いパソコンを分割払いで買った。",
+      reading: "たかいパソコンをぶんかつばらいでかった。",
+      en: "I bought an expensive computer in installments.",
+      my: "ဈေးကြီးတဲ့ ကွန်ပျူတာကို အရစ်ကျနဲ့ ဝယ်ခဲ့တယ်။",
+    },
+  },
+  {
+    id: "n3-v-kozeni", level: "N3", week: 3, day: 6,
+    kana: "こぜに", kanji: "小銭", pos: "noun",
+    meaningMy: "အကြွေ", meaningEn: "small change; coins",
+    example: {
+      ja: "小銭がないので、千円札で払った。",
+      reading: "こぜにがないので、せんえんさつではらった。",
+      en: "I had no coins, so I paid with a 1,000-yen note.",
+      my: "အကြွေ မရှိလို့ ယန်းတစ်ထောင်တန်နဲ့ ပေးလိုက်တယ်။",
     },
   },
   // ---- Week 4 「勉強や仕事をしましょう」, Day 1 · 学校へ行きましょう①
