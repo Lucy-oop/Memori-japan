@@ -1,5 +1,6 @@
 // Day 7 weekly test (実戦問題): a fixed 18-question paper per (level, week),
-// built from Days 1–6 of that week. Same paper every take; only the option
+// built from that week's lessons (Kanji: Days 1–7, as the book teaches kanji
+// on Day 7 too; Goi and Grammar: Days 1–6). Same paper every take; only the option
 // order is reshuffled. Pure functions — no storage, no React.
 //
 //   漢字 reading 4 · 漢字 writing 2 · 語彙 meaning 3 · 語彙 in context 3 · 文法 6
@@ -216,15 +217,16 @@ function grammarQ(p: GrammarPattern): TestQuestion {
 
 // --------------------------------------------------------------- paper ---
 
-const DAYS = Array.from({ length: PLAN_DAYS - 1 }, (_, i) => i + 1);
+const STUDY_DAYS = Array.from({ length: PLAN_DAYS - 1 }, (_, i) => i + 1);
+const ALL_DAYS = Array.from({ length: PLAN_DAYS }, (_, i) => i + 1);
 
 /**
  * One item per day (Days 1–6). Each day's items are shuffled the same way for
  * both papers; Paper A takes the first (preferring `ok` items), Paper B the
  * second — so the two papers don't overlap. Days with nothing are skipped.
  */
-function onePerDay<T extends { day: number }>(items: T[], rand: () => number, slot: number, ok: (t: T) => boolean = () => true): T[] {
-  return DAYS.flatMap((d) => {
+function onePerDay<T extends { day: number }>(items: T[], rand: () => number, slot: number, ok: (t: T) => boolean = () => true, days = STUDY_DAYS): T[] {
+  return days.flatMap((d) => {
     const today = shuffle(items.filter((i) => i.day === d), rand);
     const ranked = [...today.filter(ok), ...today.filter((t) => !ok(t))];
     const pick = ranked[slot] ?? ranked[0];
@@ -238,14 +240,14 @@ export function buildPaper(content: LevelContent, week: number, paper: PaperId =
   const pickRand = rng(`week-test:${content.level}:w${week}`);
   const rand = rng(`week-test:${content.level}:w${week}:${paper}`);
   const slot = paper === "A" ? 0 : 1;
-  const inWeek = <T extends { week: number; day: number }>(list: T[]) => list.filter((i) => i.week === week && i.day < PLAN_DAYS);
-  const kanji = inWeek(content.kanji);
+  const inWeek = <T extends { week: number; day: number }>(list: T[], lastDay = PLAN_DAYS - 1) => list.filter((i) => i.week === week && i.day <= lastDay);
+  const kanji = inWeek(content.kanji, PLAN_DAYS);
   const goi = inWeek(content.goi);
   const grammar = inWeek(content.grammar);
   const questions: TestQuestion[] = [];
 
   // 漢字: one card per day; the two with the best same-sound swaps become writing questions.
-  const kPicks = onePerDay(kanji, pickRand, slot);
+  const kPicks = onePerDay(kanji, pickRand, slot, undefined, ALL_DAYS);
   const writeIds = new Set(
     [...kPicks]
       .sort((a, b) => sameSoundSwaps(b, content.kanji).length - sameSoundSwaps(a, content.kanji).length || a.day - b.day)

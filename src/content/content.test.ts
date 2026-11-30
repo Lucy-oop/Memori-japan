@@ -33,13 +33,15 @@ describe("built-in content", async () => {
     }
   });
 
-  it("places items on study days 1–6 of weeks 1–6, at their own level", () => {
+  it("places items in weeks 1–6 at their own level: Goi and Grammar on Days 1–6, Kanji on Days 1–7", () => {
     for (const l of levels) {
       for (const item of [...l.kanji, ...l.goi, ...l.grammar]) {
         expect(item.level, item.id).toBe(l.level);
         expect(item.week >= 1 && item.week <= 6, item.id).toBe(true);
-        expect(item.day >= 1 && item.day <= 6, `${item.id}: day 7 is review only`).toBe(true);
       }
+      // The 総まとめ 漢字 book teaches kanji on Day 7 too; Goi and Grammar keep Day 7 for review.
+      for (const item of l.kanji) expect(item.day >= 1 && item.day <= 7, item.id).toBe(true);
+      for (const item of [...l.goi, ...l.grammar]) expect(item.day >= 1 && item.day <= 6, `${item.id}: day 7 is review only`).toBe(true);
     }
   });
 

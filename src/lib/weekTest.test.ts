@@ -37,19 +37,24 @@ const full = (week: number) =>
   );
 
 describe("buildPaper (N3)", () => {
-  it("has all six weeks complete, so every paper is held to the full 18 questions", () => {
-    expect([1, 2, 3, 4, 5, 6].filter((w) => !full(w))).toEqual([]);
+  /**
+   * N3 Kanji is being realigned to the book week by week (docs/n3-syllabus-map.md).
+   * Weeks listed here still hold only their kept cards; take a week out when it's refilled.
+   */
+  const KANJI_REFILLING = [2, 3, 4, 5, 6];
+  it("has every finished week complete, so its paper is held to the full 18 questions", () => {
+    expect([1, 2, 3, 4, 5, 6].filter((w) => !KANJI_REFILLING.includes(w) && !full(w))).toEqual([]);
   });
 
   for (let week = 1; week <= 6; week++) {
-    it(`week ${week}: every question is well-formed, from Days 1–6 of that week`, () => {
+    it(`week ${week}: every question is well-formed, from that week's lessons`, () => {
       for (const paper of ["A", "B"] as const) {
         const qs = buildPaper(N3, week, paper).questions;
         expect(qs.length).toBeGreaterThanOrEqual(12);
         for (const q of qs) {
           expect(new Set(q.options).size).toBe(4);
           const l = lesson.get(q.itemId)!;
-          expect([l.week, l.day <= 6]).toEqual([week, true]);
+          expect([l.week, l.day <= (q.track === "kanji" ? 7 : 6)]).toEqual([week, true]);
         }
         expect(new Set(qs.map((q) => q.itemId)).size).toBe(qs.length);
       }
@@ -68,7 +73,7 @@ describe("buildPaper (N3)", () => {
       expect(grammar).toEqual(all);
     });
 
-    it(`week ${week}: 18 questions from Days 1–6, four distinct options, one answer`, () => {
+    it(`week ${week}: 18 questions from the week's lessons, four distinct options, one answer`, () => {
       const paper = buildPaper(N3, week);
       expect(paper.questions).toHaveLength(18);
       const bySection = Object.fromEntries(Object.keys(SECTION_SIZES).map((s) => [s, paper.questions.filter((q) => q.section === s).length]));
@@ -80,7 +85,7 @@ describe("buildPaper (N3)", () => {
         expect(q.answer).toBeLessThan(4);
         const l = lesson.get(q.itemId)!;
         expect(l.week).toBe(week);
-        expect(l.day).toBeLessThanOrEqual(6);
+        expect(l.day).toBeLessThanOrEqual(q.track === "kanji" ? 7 : 6);
         if (q.section === "goiContext") expect(q.prompt).toContain(BLANK);
       }
       expect(new Set(paper.questions.map((q) => q.itemId)).size).toBe(18);

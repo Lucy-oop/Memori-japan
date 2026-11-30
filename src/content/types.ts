@@ -8,7 +8,7 @@ export type LessonRef = {
   level: JlptLevel;
   /** 1–6 */
   week: number;
-  /** 1–6 (7 is the review day and carries no new items) */
+  /** 1–7. Day 7 is the review + test day: no new Goi or Grammar, but the 漢字 book teaches kanji on it too. */
   day: number;
 };
 

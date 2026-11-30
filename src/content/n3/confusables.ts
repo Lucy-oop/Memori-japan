@@ -116,19 +116,19 @@ export const N3_CONFUSABLES: Confusable[] = [
   },
   {
     id: "n3-c-ken-trio",
-    items: [k("kiken"), k("shiken"), v("keiken"), k("kensaku")],
+    items: [k("kiken"), k("shiken"), v("keiken"), { text: "検索", reading: "けんさく", meaningMy: "ရှာဖွေခြင်း", meaningEn: "search" }],
     noteEn: "険・験・検 share the same right side. 険 (阝, a hill) = steep, danger: 危険. 験 (馬, a horse) = test, experience: 試験・経験. 検 (木, wood) = examine, search: 検索.",
     noteMy: "険・験・検 ညာဘက်ခြမ်း တူတယ်။ 険 (阝 = တောင်ကုန်း) = မတ်စောက်၊ အန္တရာယ် — 危険။ 験 (馬 = မြင်း) = စမ်းသပ်၊ အတွေ့အကြုံ — 試験・経験။ 検 (木 = သစ်ပင်) = စစ်ဆေး၊ ရှာဖွေ — 検索။",
   },
   {
     id: "n3-c-chuu-trio",
-    items: [v("chuusha"), k("chuushajou"), k("chuui"), k("chuumon"), k("juusho")],
+    items: [v("chuusha"), k("chuushajou"), { text: "注意", reading: "ちゅうい", meaningMy: "သတိပြုခြင်း", meaningEn: "caution" }, { text: "住所", reading: "じゅうしょ", meaningMy: "နေရပ်လိပ်စာ", meaningEn: "address" }],
     noteEn: "駐・注・住 all contain 主. 駐 (馬) = stop and stay: 駐車. 注 (氵, water) = pour, pay attention: 注意・注文. 住 (亻, person) = live: 住所.",
     noteMy: "駐・注・住 မှာ 主 ပါတယ်။ 駐 (馬) = ရပ်နားထားတာ — 駐車။ 注 (氵 = ရေ) = လောင်းထည့်၊ အာရုံစိုက် — 注意・注文။ 住 (亻 = လူ) = နေထိုင် — 住所။",
   },
   {
     id: "n3-c-seki",
-    items: [v("seiseki"), k("menseki")],
+    items: [v("seiseki"), { text: "面積", reading: "めんせき", meaningMy: "အကျယ်အဝန်း", meaningEn: "area (size)" }],
     noteEn: "績 has 糸 (thread) — results you've built up: 成績. 積 has 禾 (grain) — piling up, size: 面積・積もる.",
     noteMy: "績 မှာ 糸 (ချည်) ပါတယ် — စုဆောင်းရလာတဲ့ ရလဒ် — 成績။ 積 မှာ 禾 (ကောက်ပဲ) ပါတယ် — ပုံလာတာ၊ အကျယ်အဝန်း — 面積・積もる။",
   },
@@ -152,7 +152,7 @@ export const N3_CONFUSABLES: Confusable[] = [
   },
   {
     id: "n3-c-address",
-    items: [k("juusho"), v("atesaki")],
+    items: [{ text: "住所", reading: "じゅうしょ", meaningMy: "နေရပ်လိပ်စာ", meaningEn: "address (where someone lives)" }, v("atesaki")],
     noteEn: "Both are 'address'. 住所 is where someone lives (forms, ID cards). 宛先 is who and where a letter, parcel or email is going to.",
     noteMy: "နှစ်ခုလုံး 'လိပ်စာ' ပါ။ 住所 — တစ်ယောက်ယောက် နေထိုင်တဲ့နေရာ (ဖောင်၊ မှတ်ပုံတင်)။ 宛先 — စာ၊ ပါဆယ်၊ အီးမေးလ် ပို့မယ့် လက်ခံသူနဲ့ နေရာ။",
   },
