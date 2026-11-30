@@ -4,17 +4,33 @@
 
 import { MAX_TEXT } from "./types";
 
-/** Tesseract puts spaces between Japanese characters; take them out. */
+const JA = /[぀-ヿ一-龯々]/g;
+
+/**
+ * Tidy Tesseract output:
+ * - take out the spaces it puts between Japanese characters;
+ * - drop stray Latin bits inside Japanese lines (yy, zo, l, |);
+ * - drop runs of look-alike noise (ロロ, ーー, ||, __);
+ * - drop lines with fewer than 2 Japanese characters (margins, page numbers, smudges).
+ */
 export function cleanOcr(raw: string): string {
-  return raw
-    .replace(/(?<=[぀-ヿ一-龯々ー、。「」！？（）・])[ \t　]+(?=[぀-ヿ一-龯々ー、。「」！？（）・])/g, "")
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\n{2,}/g, "\n")
-    .trim()
-    .slice(0, MAX_TEXT);
+  const lines = raw
+    .replace(/(?<=[぀-ヿ一-龯々ー、。「」！？（）・])[ \t\u3000]+(?=[぀-ヿ一-龯々ー、。「」！？（）・])/g, "")
+    .split(/\n/)
+    .map((line) =>
+      line
+        .replace(/(?<=[぀-ヿ一-龯々、。])\s*\b[A-Za-z]{1,3}\b\s*(?=[぀-ヿ一-龯々、。]|$)/g, "")
+        .replace(/(?<=^|[぀-ヿ一-龯々、。]\s?)[A-Za-z]{1,3}\s+(?=[぀-ヿ一-龯々])/g, "")
+        .replace(/([ロ口ー一|｜_~^`'"])\1+/g, "")
+        .replace(/[|｜_~^`]/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim(),
+    )
+    .filter((line) => (line.match(JA)?.length ?? 0) >= 2);
+  return lines.join("\n").slice(0, MAX_TEXT);
 }
 
-export async function readJapanese(image: string, onProgress: (p: number) => void): Promise<string> {
+export async function readJapanese(image: string | HTMLCanvasElement, onProgress: (p: number) => void): Promise<string> {
   const { createWorker } = await import("tesseract.js");
   const worker = await createWorker("jpn", 1, {
     logger: (m: { status: string; progress: number }) => {

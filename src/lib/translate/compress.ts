@@ -22,7 +22,7 @@ export async function compressImage(file: File, max = 1024): Promise<{ data: str
   return { data: dataUrl.slice(dataUrl.indexOf(",") + 1), mediaType: "image/jpeg", previewUrl: dataUrl };
 }
 
-async function loadBitmap(file: File): Promise<ImageBitmap | HTMLImageElement> {
+export async function loadBitmap(file: File): Promise<ImageBitmap | HTMLImageElement> {
   try {
     return await createImageBitmap(file, { imageOrientation: "from-image" });
   } catch {

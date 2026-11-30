@@ -64,6 +64,7 @@ export function ResultCard({
   grammar,
   onToggleSave,
   busyKey,
+  kanaDefault = false,
 }: {
   result: TranslateResult;
   sample: boolean;
@@ -71,10 +72,16 @@ export function ResultCard({
   grammar: GrammarView[];
   onToggleSave: (v: VocabView) => void;
   busyKey: string | null;
+  /** Show the full hiragana line from the start (photo translations). */
+  kanaDefault?: boolean;
 }) {
   const { t, locale } = useLocale();
   const [wordKey, setWordKey] = useState<string | null>(null);
   const [grammarIdx, setGrammarIdx] = useState<number | null>(null);
+  const [showKana, setShowKana] = useState(kanaDefault);
+  // The whole sentence in kana: each piece's reading, or the piece itself.
+  const kana = result.segments.map((s) => s.reading || s.text).join("");
+  const hasKanji = result.segments.some((s) => s.reading);
   const word = vocab.find((v) => v.key === wordKey) ?? null;
   const gram = grammarIdx === null ? null : grammar[grammarIdx];
   // Opening/closing a sheet or a new result stops any audio.
@@ -109,6 +116,19 @@ export function ResultCard({
               <SpeakButton text={result.japanese} />
               <CopyButton text={result.japanese} label={t("lens.copyJa")} />
             </div>
+          </motion.div>
+        )}
+        {result.japanese && hasKanji && (
+          <motion.div variants={fadeUp} className="-mt-2">
+            <button type="button" role="switch" aria-checked={showKana} aria-label={t("lens.kanaToggle")} onClick={() => setShowKana((k) => !k)}
+              className={`flex min-h-8 items-center rounded-full px-3 text-xs font-bold transition-colors ${showKana ? "bg-goi-soft text-goi dark:bg-goi/15" : "bg-sand text-ink-muted hover:text-ink"}`}>
+              <span lang="ja">{t("lens.kana")}</span>
+            </button>
+            {showKana && (
+              <p lang="ja" className="text-jp mt-1.5 rounded-[14px] bg-washi px-3 py-2 text-base leading-relaxed text-ink-muted dark:bg-sand/60">
+                {kana}
+              </p>
+            )}
           </motion.div>
         )}
         <NoVoiceNote />

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Camera, ChevronDown, ClipboardPaste, ImageUp, LoaderCircle, ScanText, Sparkles, Trash2, WifiOff, X } from "lucide-react";
+import { Camera, ChevronDown, ClipboardPaste, Crop as CropIcon, ImageUp, LoaderCircle, Maximize, ScanText, Sparkles, Trash2, WifiOff, X } from "lucide-react";
 import { ART, FramedIllustration } from "@/components/brand/Illustration";
 import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
 import type { LevelContent } from "@/content/types";
@@ -12,12 +12,14 @@ import { loadAllContent } from "@/lib/mistakesList";
 import { fadeUp, snappyTap, softSpring, stagger, pillSpring } from "@/lib/motion";
 import { getMyWordsStore, newPersonalId, type MyWord } from "@/lib/progress/myWordsStore";
 import { compressImage } from "@/lib/translate/compress";
+import { DEFAULT_CROP, FULL_IMAGE, type Crop } from "@/lib/translate/ocrPrep";
+import { CropBox } from "./CropBox";
 import { matchGrammar, matchVocab } from "@/lib/translate/match";
 import { looksLikeZawgyi, MAX_TEXT, type QuotaInfo, type TranslateResult } from "@/lib/translate/types";
 import { ResultCard, type GrammarView, type VocabView } from "./ResultCard";
 
 type Mode = "text" | "image";
-type Recent = { id: string; at: string; sample: boolean; result: TranslateResult };
+type Recent = { id: string; at: string; sample: boolean; result: TranslateResult; source?: Mode };
 
 const RECENT_KEY = "memori-lens-recent-v1";
 const QUICK_TRY = "駐車場に車を止めてはいけません。";
@@ -54,8 +56,12 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
   const [mode, setMode] = useState<Mode>("text");
   const [text, setText] = useState("");
   const [image, setImage] = useState<{ data: string; previewUrl: string } | null>(null);
-  /** Free pipeline: text read from the photo in the browser (editable before translating). */
-  const [ocr, setOcr] = useState<{ status: "idle" | "reading" | "done"; progress: number; text: string }>({ status: "idle", progress: 0, text: "" });
+  /** Free pipeline: the original photo (full resolution, for OCR) and the crop frame on it. */
+  const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
+  const [crop, setCrop] = useState<Crop>(DEFAULT_CROP);
+  /** Text read from the cropped area in the browser (editable before translating). */
+  const [ocr, setOcr] = useState<{ status: "idle" | "reading" | "done"; progress: number; text: string; thumb: string }>({ status: "idle", progress: 0, text: "", thumb: "" });
+  const resultRef = useRef<HTMLDivElement>(null);
   const [quota, setQuota] = useState<QuotaInfo | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -101,16 +107,40 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
     ? new Intl.DateTimeFormat(locale === "my" ? "my-MM" : "en", { hour: "numeric", minute: "2-digit" }).format(new Date(quota.resetsAt))
     : "";
 
+  /** Start over with no photo; an old result never lingers under a new one. */
+  const clearPhoto = () => {
+    setImage(null);
+    setPhoto((p) => {
+      if (p) URL.revokeObjectURL(p.url);
+      return null;
+    });
+    setOcr({ status: "idle", progress: 0, text: "", thumb: "" });
+    setCurrent(null);
+  };
+
   const pickImage = async (file: File | undefined) => {
     if (!file) return;
     setError(null);
+    setCurrent(null);
     try {
       const { data, previewUrl } = await compressImage(file);
       setImage({ data, previewUrl });
-      setOcr({ status: "idle", progress: 0, text: "" });
+      setPhoto((p) => {
+        if (p) URL.revokeObjectURL(p.url);
+        return { file, url: URL.createObjectURL(file) };
+      });
+      setCrop(DEFAULT_CROP);
+      setOcr({ status: "idle", progress: 0, text: "", thumb: "" });
     } catch {
       setError("image");
     }
+  };
+
+  /** Back to the crop frame (keeps the photo and the frame). */
+  const recrop = () => {
+    setOcr((o) => ({ ...o, status: "idle", progress: 0 }));
+    setCurrent(null);
+    setError(null);
   };
 
   const pasteText = async () => {
@@ -134,16 +164,19 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
 
   /** Read the photo's Japanese in the browser (tesseract.js, loaded on demand). */
   const readPhoto = async () => {
-    if (!image) return;
+    if (!photo) return;
     setError(null);
-    setOcr({ status: "reading", progress: 0, text: "" });
+    setCurrent(null);
+    setOcr({ status: "reading", progress: 0, text: "", thumb: "" });
     try {
-      const { readJapanese } = await import("@/lib/translate/ocr");
-      const found = await readJapanese(image.previewUrl, (p) => setOcr((o) => ({ ...o, progress: p })));
-      setOcr({ status: "done", progress: 1, text: found });
+      // Crop at full resolution, scale, grayscale + auto-levels, then Tesseract.
+      const [{ prepareForOcr }, { readJapanese }] = await Promise.all([import("@/lib/translate/ocrPrep"), import("@/lib/translate/ocr")]);
+      const { canvas, thumb } = await prepareForOcr(photo.file, crop);
+      const found = await readJapanese(canvas, (p) => setOcr((o) => ({ ...o, progress: p })));
+      setOcr({ status: "done", progress: 1, text: found, thumb });
       if (!found) setError("noText");
     } catch {
-      setOcr({ status: "idle", progress: 0, text: "" });
+      setOcr({ status: "idle", progress: 0, text: "", thumb: "" });
       setError(navigator.onLine ? "ocr" : "offline");
     }
   };
@@ -168,8 +201,10 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
         return;
       }
       setHint(null);
-      const entry: Recent = { id: crypto.randomUUID(), at: new Date().toISOString(), sample: Boolean(json.quota?.sample), result: json.result };
+      const entry: Recent = { id: crypto.randomUUID(), at: new Date().toISOString(), sample: Boolean(json.quota?.sample), result: json.result, source: mode };
       setCurrent(entry);
+      // Bring the new result into view (it sits below the input on phones).
+      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
       const next = [entry, ...readRecent()].slice(0, 10);
       setRecent(next);
       try {
@@ -278,6 +313,7 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
             role="radio"
             aria-checked={mode === m}
             onClick={() => {
+              if (m !== mode) setCurrent(null);
               setMode(m);
               setError(null);
             }}
@@ -325,16 +361,44 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
           </div>
         ) : (
           <div className="rounded-[24px] border-2 border-dashed border-hairline bg-washi/60 p-4">
-            {image ? (
+            {image && clientOcr && photo ? (
+              ocr.status === "done" ? (
+                // After scanning: the photo folds into a thumbnail bar so the text and Translate stay above the fold.
+                <div className="flex items-center gap-3 rounded-[16px] bg-surface p-2 pr-1 shadow-card dark:shadow-none">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- local thumbnail */}
+                  <img src={ocr.thumb || image.previewUrl} alt="" className="h-10 w-14 shrink-0 rounded-[10px] bg-sand object-cover" />
+                  <span className="min-w-0 flex-1 text-xs leading-tight font-semibold text-ink">{t("lens.cropped")}</span>
+                  <button type="button" onClick={recrop} className="flex min-h-10 shrink-0 items-center gap-1 rounded-full px-2.5 text-sm font-semibold text-terracotta hover:bg-sand">
+                    <CropIcon size={15} aria-hidden />
+                    {t("lens.recrop")}
+                  </button>
+                  <button type="button" onClick={clearPhoto} aria-label={t("lens.removeImage")} className="grid size-10 place-items-center rounded-full text-ink-muted hover:bg-sand">
+                    <X size={18} aria-hidden />
+                  </button>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <CropBox src={photo.url} crop={crop} onChange={setCrop} label={t("lens.cropLabel")} />
+                  <div className="flex items-center justify-between gap-2">
+                    <button type="button" onClick={() => setCrop(crop === FULL_IMAGE ? DEFAULT_CROP : FULL_IMAGE)}
+                      className="flex min-h-10 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm font-semibold text-ink shadow-card hover:bg-sand dark:shadow-none">
+                      <Maximize size={15} aria-hidden />
+                      {t(crop === FULL_IMAGE ? "lens.cropBand" : "lens.fullImage")}
+                    </button>
+                    <button type="button" onClick={clearPhoto} className="flex min-h-10 items-center gap-1 rounded-full px-3 text-sm font-semibold text-ink-muted hover:bg-sand">
+                      <X size={16} aria-hidden />
+                      {t("lens.removeShort")}
+                    </button>
+                  </div>
+                </div>
+              )
+            ) : image ? (
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element -- local data URL preview */}
                 <img src={image.previewUrl} alt={t("lens.preview")} className="max-h-72 w-full rounded-[16px] object-contain" />
                 <button
                   type="button"
-                  onClick={() => {
-                    setImage(null);
-                    setOcr({ status: "idle", progress: 0, text: "" });
-                  }}
+                  onClick={clearPhoto}
                   aria-label={t("lens.removeImage")}
                   className="absolute top-2 right-2 grid size-10 place-items-center rounded-full bg-surface/90 text-ink shadow-card"
                 >
@@ -389,7 +453,9 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
                 />
               </label>
             )}
-            <p className="mt-3 text-center text-xs text-ink-muted">{t(clientOcr ? "lens.ocrTip" : "lens.imageHint")}</p>
+            {!(clientOcr && ocr.status === "done") && (
+              <p className="mt-3 text-center text-xs text-ink-muted">{t(clientOcr ? (image ? "lens.cropTip" : "lens.ocrTip") : "lens.imageHint")}</p>
+            )}
           </div>
         )}
       </motion.div>
@@ -458,7 +524,7 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
 
       <AnimatePresence mode="wait">
         {current && (
-          <motion.div key={current.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={softSpring}>
+          <motion.div ref={resultRef} className="scroll-mt-4" key={current.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={softSpring}>
             <ResultCard
               result={current.result}
               sample={current.sample}
@@ -466,6 +532,7 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
               grammar={grammar}
               onToggleSave={(v) => void toggleSave(v)}
               busyKey={busyKey}
+              kanaDefault={current.source === "image"}
             />
           </motion.div>
         )}

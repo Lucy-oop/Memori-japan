@@ -55,7 +55,8 @@ export async function GET() {
     limit,
     remaining,
     resetsAt: nextJstMidnight(new Date()).toISOString(),
-    ocr: !sample && provider === "deepl" ? "client" : "server",
+    // Photos are read in the browser whenever DeepL is the provider — demo mode too (OCR is free; the result stays a sample).
+    ocr: provider === "deepl" ? "client" : "server",
   };
   return json({ quota });
 }
@@ -96,7 +97,7 @@ export async function POST(request: Request) {
 
   const provider = translateProvider();
   if (session.mode === "demo" || provider === "sample") {
-    const quota: QuotaInfo = { live: false, sample: true, limit, remaining: limit, resetsAt };
+    const quota: QuotaInfo = { live: false, sample: true, limit, remaining: limit, resetsAt, ocr: provider === "deepl" ? "client" : "server" };
     return json({ result: SAMPLE_RESULT, quota });
   }
 

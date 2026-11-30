@@ -70,6 +70,7 @@ describe("matching built-in content", () => {
 describe("cleanOcr", () => {
   it("removes the spaces Tesseract puts between Japanese characters", () => {
     expect(cleanOcr("駐 車 場 に 車 を\n\n止 め な い で く だ さ い 。 ")).toBe("駐車場に車を\n止めないでください。");
-    expect(cleanOcr("Open 9 am - 5 pm")).toBe("Open 9 am - 5 pm");
+    // Japanese-only reader: a line with no Japanese is margin noise.
+    expect(cleanOcr("Open 9 am - 5 pm")).toBe("");
   });
 });
