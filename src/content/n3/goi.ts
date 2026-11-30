@@ -2,8 +2,8 @@ import type { GoiCard } from "../types";
 
 // N3 vocabulary, ordered like the 総まとめ N3 語彙 book (week/day themes only —
 // word choice within each theme, every example and all Burmese/English are
-// Memori's own). Map: docs/n3-syllabus-map.md. Weeks 2–6 are being refilled
-// week by week; Burmese (`*My`) is a draft pending native review.
+// Memori's own). Map: docs/n3-syllabus-map.md. Burmese (`*My`) is a draft
+// pending native review.
 
 export const N3_GOI: GoiCard[] = [
   // ---- Week 1 「家事をしましょう」, Day 1 · キッチンで／リビングで
@@ -926,6 +926,17 @@ export const N3_GOI: GoiCard[] = [
       my: "မုန်တိုင်းကြောင့် ပွဲကို နောက်အပတ်ကို ရွှေ့လိုက်တယ်။",
     },
   },
+  {
+    id: "n3-v-yosan", level: "N3", week: 2, day: 1,
+    kana: "よさん", kanji: "予算", pos: "noun",
+    meaningMy: "ခန့်မှန်းသုံးငွေ (ဘတ်ဂျက်)", meaningEn: "budget",
+    example: {
+      ja: "旅行の予算は一人三万円ぐらいです。",
+      reading: "りょこうのよさんはひとりさんまんえんぐらいです。",
+      en: "The travel budget is about 30,000 yen per person.",
+      my: "ခရီးစရိတ်က တစ်ယောက်ကို ယန်း သုံးသောင်းလောက်ပါ။",
+    },
+  },
   // ---- Week 2 「外出しましょう」, Day 2 · 電車に乗りましょう①
   {
     id: "n3-v-hassha", level: "N3", week: 2, day: 2,
@@ -991,6 +1002,72 @@ export const N3_GOI: GoiCard[] = [
       reading: "していせきをよやくしておいた。",
       en: "I booked a reserved seat in advance.",
       my: "နေရာသတ်မှတ်ထိုင်ခုံကို ကြိုတင် ဘိုကင်လုပ်ထားတယ်။",
+    },
+  },
+  {
+    id: "n3-v-jikokuhyou", level: "N3", week: 2, day: 2,
+    kana: "じこくひょう", kanji: "時刻表", pos: "noun",
+    meaningMy: "(ရထား၊ ဘတ်စ်) အချိန်ဇယား", meaningEn: "timetable",
+    example: {
+      ja: "時刻表で次の電車の時間を調べた。",
+      reading: "じこくひょうでつぎのでんしゃのじかんをしらべた。",
+      en: "I checked the next train's time on the timetable.",
+      my: "အချိန်ဇယားမှာ နောက်ရထားရဲ့ အချိန်ကို ရှာကြည့်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-kakueki-teisha", level: "N3", week: 2, day: 2,
+    kana: "かくえきていしゃ", kanji: "各駅停車", pos: "noun",
+    meaningMy: "ဘူတာတိုင်း ရပ်သော ရထား", meaningEn: "local train (stops at every station)",
+    example: {
+      ja: "各駅停車は遅いけど、すいている。",
+      reading: "かくえきていしゃはおそいけど、すいている。",
+      en: "The local train is slow, but it isn't crowded.",
+      my: "ဘူတာတိုင်း ရပ်တဲ့ ရထားက နှေးပေမဲ့ လူရှင်းတယ်။",
+    },
+  },
+  {
+    id: "n3-v-kaisoku", level: "N3", week: 2, day: 2,
+    kana: "かいそく", kanji: "快速", pos: "noun",
+    meaningMy: "အမြန်ရထား (ဘူတာအချို့သာ ရပ်)", meaningEn: "rapid train",
+    example: {
+      ja: "快速に乗れば、十分早く着くよ。",
+      reading: "かいそくにのれば、じゅっぷんはやくつくよ。",
+      en: "If you take the rapid, you'll arrive ten minutes earlier.",
+      my: "အမြန်ရထားနဲ့ဆို ဆယ်မိနစ် စောရောက်မယ်။",
+    },
+  },
+  {
+    id: "n3-v-unchin", level: "N3", week: 2, day: 2,
+    kana: "うんちん", kanji: "運賃", pos: "noun",
+    meaningMy: "ကားခ၊ ရထားခ", meaningEn: "fare",
+    example: {
+      ja: "子どもの運賃は大人の半分です。",
+      reading: "こどものうんちんはおとなのはんぶんです。",
+      en: "The children's fare is half the adult fare.",
+      my: "ကလေးရထားခက လူကြီးရဲ့ တစ်ဝက်ပါ။",
+    },
+  },
+  {
+    id: "n3-v-hoomu", level: "N3", week: 2, day: 2,
+    kana: "ホーム", kanji: null, pos: "noun",
+    meaningMy: "(ဘူတာ) ပလက်ဖောင်း", meaningEn: "(station) platform",
+    example: {
+      ja: "三番ホームから電車が出ます。",
+      reading: "さんばんホームからでんしゃがでます。",
+      en: "The train leaves from platform 3.",
+      my: "ပလက်ဖောင်း နံပါတ် ၃ ကနေ ရထား ထွက်ပါမယ်။",
+    },
+  },
+  {
+    id: "n3-v-miokuru", level: "N3", week: 2, day: 2,
+    kana: "みおくる", kanji: "見送る", pos: "verb",
+    meaningMy: "(ခရီးထွက်သူကို) လိုက်ပို့နှုတ်ဆက်သည်", meaningEn: "to see (someone) off",
+    example: {
+      ja: "駅まで友達を見送りに行った。",
+      reading: "えきまでともだちをみおくりにいった。",
+      en: "I went to the station to see my friend off.",
+      my: "သူငယ်ချင်းကို ဘူတာအထိ လိုက်ပို့ခဲ့တယ်။",
     },
   },
   // ---- Week 2 「外出しましょう」, Day 3 · 電車に乗りましょう②
@@ -1069,6 +1146,61 @@ export const N3_GOI: GoiCard[] = [
       reading: "とうきょうえきでしんかんせんにのりかえてください。",
       en: "Please change to the shinkansen at Tokyo Station.",
       my: "တိုကျိုဘူတာမှာ ရှင်ကန်ဆန် ရထားကို ပြောင်းစီးပါ။",
+    },
+  },
+  {
+    id: "n3-v-komu", level: "N3", week: 2, day: 3,
+    kana: "こむ", kanji: "混む", pos: "verb",
+    meaningMy: "(လူ) ကျပ်သည်", meaningEn: "to be crowded",
+    example: {
+      ja: "朝の電車はとても混む。",
+      reading: "あさのでんしゃはとてもこむ。",
+      en: "Morning trains get very crowded.",
+      my: "မနက်ပိုင်း ရထားက အရမ်း ကျပ်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-yuusenseki", level: "N3", week: 2, day: 3,
+    kana: "ゆうせんせき", kanji: "優先席", pos: "noun",
+    meaningMy: "ဦးစားပေး ထိုင်ခုံ", meaningEn: "priority seat",
+    example: {
+      ja: "お年寄りが座れるように、優先席を空けた。",
+      reading: "おとしよりがすわれるように、ゆうせんせきをあけた。",
+      en: "I left the priority seat free so an elderly person could sit.",
+      my: "သက်ကြီးရွယ်အိုတွေ ထိုင်နိုင်အောင် ဦးစားပေးထိုင်ခုံကို ဖယ်ပေးလိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-nesugosu", level: "N3", week: 2, day: 3,
+    kana: "ねすごす", kanji: "寝過ごす", pos: "verb",
+    meaningMy: "အိပ်ပျော်ပြီး (မှတ်တိုင်) လွန်သွားသည်", meaningEn: "to sleep past (one's stop); to oversleep",
+    example: {
+      ja: "電車で寝過ごして、終点まで行ってしまった。",
+      reading: "でんしゃでねすごして、しゅうてんまでいってしまった。",
+      en: "I fell asleep on the train and ended up at the last stop.",
+      my: "ရထားပေါ်မှာ အိပ်ပျော်သွားလို့ ဂိတ်ဆုံးအထိ ရောက်သွားတယ်။",
+    },
+  },
+  {
+    id: "n3-v-shuuten", level: "N3", week: 2, day: 3,
+    kana: "しゅうてん", kanji: "終点", pos: "noun",
+    meaningMy: "ဂိတ်ဆုံး", meaningEn: "last stop; terminus",
+    example: {
+      ja: "この電車の終点は東京です。",
+      reading: "このでんしゃのしゅうてんはとうきょうです。",
+      en: "This train terminates at Tokyo.",
+      my: "ဒီရထားရဲ့ ဂိတ်ဆုံးက တိုကျိုပါ။",
+    },
+  },
+  {
+    id: "n3-v-chien", level: "N3", week: 2, day: 3,
+    kana: "ちえん", kanji: "遅延", pos: "suru-verb",
+    meaningMy: "(ယာဉ်) နောက်ကျခြင်း", meaningEn: "delay",
+    example: {
+      ja: "事故で電車に遅延が出ている。",
+      reading: "じこででんしゃにちえんがでている。",
+      en: "Trains are delayed because of an accident.",
+      my: "မတော်တဆမှုကြောင့် ရထားတွေ နောက်ကျနေတယ်။",
     },
   },
   // ---- Week 2 「外出しましょう」, Day 4 · 車に乗りましょう①
@@ -1171,6 +1303,39 @@ export const N3_GOI: GoiCard[] = [
       my: "မိုးရွာတဲ့နေ့တွေမှာ အမြန်နှုန်းကို လျှော့ပါ။",
     },
   },
+  {
+    id: "n3-v-untenshu", level: "N3", week: 2, day: 4,
+    kana: "うんてんしゅ", kanji: "運転手", pos: "noun",
+    meaningMy: "ယာဉ်မောင်း", meaningEn: "driver",
+    example: {
+      ja: "タクシーの運転手に道を教えた。",
+      reading: "タクシーのうんてんしゅにみちをおしえた。",
+      en: "I told the taxi driver the way.",
+      my: "တက္ကစီ ယာဉ်မောင်းကို လမ်းပြပေးလိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-usetsu", level: "N3", week: 2, day: 4,
+    kana: "うせつ", kanji: "右折", pos: "suru-verb",
+    meaningMy: "ညာဘက်ကွေ့ခြင်း", meaningEn: "right turn",
+    example: {
+      ja: "次の信号を右折してください。",
+      reading: "つぎのしんごうをうせつしてください。",
+      en: "Please turn right at the next light.",
+      my: "နောက်မီးပွိုင့်မှာ ညာဘက် ကွေ့ပေးပါ။",
+    },
+  },
+  {
+    id: "n3-v-shiitoberuto", level: "N3", week: 2, day: 4,
+    kana: "シートベルト", kanji: null, pos: "noun",
+    meaningMy: "ထိုင်ခုံ ခါးပတ်", meaningEn: "seat belt",
+    example: {
+      ja: "後ろの席でもシートベルトをしめてね。",
+      reading: "うしろのせきでもシートベルトをしめてね。",
+      en: "Wear your seat belt in the back seat too.",
+      my: "နောက်ခုံမှာလည်း ထိုင်ခုံခါးပတ် ပတ်နော်။",
+    },
+  },
   // ---- Week 2 「外出しましょう」, Day 5 · 車に乗りましょう②
   {
     id: "n3-v-oikosu", level: "N3", week: 2, day: 5,
@@ -1269,6 +1434,39 @@ export const N3_GOI: GoiCard[] = [
       reading: "くるまをしゃこにいれた。",
       en: "I put the car in the garage.",
       my: "ကားကို ကားဂိုဒေါင်ထဲ ထည့်လိုက်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-juutai", level: "N3", week: 2, day: 5,
+    kana: "じゅうたい", kanji: "渋滞", pos: "suru-verb",
+    meaningMy: "(ယာဉ်) ကြပ်ခြင်း", meaningEn: "traffic jam",
+    example: {
+      ja: "連休は高速道路がひどく渋滞する。",
+      reading: "れんきゅうはこうそくどうろがひどくじゅうたいする。",
+      en: "Expressways get badly jammed during long holidays.",
+      my: "ရုံးပိတ်ရက်ရှည်တွေမှာ အမြန်လမ်းမကြီးပေါ် ကားအရမ်း ကြပ်တယ်။",
+    },
+  },
+  {
+    id: "n3-v-panku", level: "N3", week: 2, day: 5,
+    kana: "パンク", kanji: null, pos: "suru-verb",
+    meaningMy: "(ဘီး) ပေါက်ခြင်း", meaningEn: "flat tire; puncture",
+    example: {
+      ja: "自転車のタイヤがパンクしてしまった。",
+      reading: "じてんしゃのタイヤがパンクしてしまった。",
+      en: "My bicycle tire got a puncture.",
+      my: "စက်ဘီး ဘီးပေါက်သွားတယ်။",
+    },
+  },
+  {
+    id: "n3-v-menkyoshou", level: "N3", week: 2, day: 5,
+    kana: "めんきょしょう", kanji: "免許証", pos: "noun",
+    meaningMy: "ယာဉ်မောင်းလိုင်စင်", meaningEn: "driver's license",
+    example: {
+      ja: "運転するときは、免許証を持っていなければならない。",
+      reading: "うんてんするときは、めんきょしょうをもっていなければならない。",
+      en: "You must carry your license when you drive.",
+      my: "ကားမောင်းရင် လိုင်စင်ကို ယူထားရမယ်။",
     },
   },
   // ---- Week 2 「外出しましょう」, Day 6 · 用事を済ませましょう
