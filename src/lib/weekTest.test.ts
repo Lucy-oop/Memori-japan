@@ -37,8 +37,8 @@ const full = (week: number) =>
   );
 
 describe("buildPaper (N3)", () => {
-  it("has at least the realigned Week 1 at full strength", () => {
-    expect(full(1)).toBe(true);
+  it("has all six weeks complete, so every paper is held to the full 18 questions", () => {
+    expect([1, 2, 3, 4, 5, 6].filter((w) => !full(w))).toEqual([]);
   });
 
   for (let week = 1; week <= 6; week++) {

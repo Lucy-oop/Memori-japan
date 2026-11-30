@@ -117,7 +117,7 @@ About 190 cards are new, giving roughly 288 in total. The final keep/move/drop f
 
 ---
 
-**Status:** Week 1 rewritten (2026-11-30). Every move and drop above is applied, so Weeks 2–6 already hold only their kept words and get the rest week by week.
+**Status:** done (2026-11-30). All six weeks are rewritten and every day has 12 words: 236 kept or moved, 196 new, 196 dropped. Review sheets: docs/review/goi-n3-w1…w6.md.
 
 ## Effects elsewhere
 - **Card ids:** kept and moved cards keep their ids. Dropped ids are removed before D1 writes the id lock. Any progress on dropped cards is ignored, so nothing breaks.
