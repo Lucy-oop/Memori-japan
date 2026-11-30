@@ -134,6 +134,20 @@
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* No double-tap-zoom wait on anything tappable: taps fire immediately. */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  summary,
+  [role="button"],
+  [role="tab"],
+  [role="radio"] {
+    touch-action: manipulation;
+  }
 }
 
 /* Japanese sentences: Noto Sans JP, generous leading. */

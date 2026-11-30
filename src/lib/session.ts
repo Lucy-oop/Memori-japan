@@ -67,16 +67,20 @@ export const getSession = cache(async (): Promise<Session | null> => {
   if (!isSupabaseConfigured) return null;
 
   const supabase = await createSupabaseServerClient();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return null;
+  // Verified locally (cached ES256 keys), so the only network wait is the
+  // profile + plans read below. RLS still checks the JWT on every query.
+  const { data: auth } = await supabase.auth.getClaims();
+  const claims = auth?.claims;
+  if (!claims?.sub) return null;
+  const user = { id: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
 
   const [{ data: row }, { data: planRows }] = await Promise.all([
     supabase
       .from("profiles")
       .select("display_name, target_level, start_week, start_day, daily_new_limit, onboarded_at")
-      .eq("id", data.user.id)
+      .eq("id", user.id)
       .maybeSingle(),
-    loadPlanRows(supabase, data.user.id),
+    loadPlanRows(supabase, user.id),
   ]);
 
   let profile: Profile = EMPTY_PROFILE;
@@ -97,7 +101,7 @@ export const getSession = cache(async (): Promise<Session | null> => {
     });
   }
 
-  return { mode: "supabase", userId: data.user.id, email: data.user.email ?? null, profile };
+  return { mode: "supabase", userId: user.id, email: user.email, profile };
 });
 
 /** Demo mode keeps the exam choice in its own cookie. */

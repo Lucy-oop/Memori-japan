@@ -6,6 +6,7 @@
 //   archiving works offline; the last list is cached for offline sessions.
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { createOutbox } from "./outbox";
 import type { Track } from "./types";
 
 export type Archived = { track: Track; cardId: string; archivedAt: string };
@@ -76,33 +77,22 @@ async function send(op: Op) {
   if (res.error) throw res.error;
 }
 
-async function flush() {
-  let queue = readJson<Op[]>(QUEUE_KEY, []);
-  try {
-    while (queue.length > 0) {
-      await send(queue[0]);
-      queue = queue.slice(1);
-      writeJson(QUEUE_KEY, queue);
-    }
-  } catch {
-    // Still offline: keep the rest.
-  }
-}
-
-if (typeof window !== "undefined") window.addEventListener("online", () => void flush());
+const outbox = createOutbox<Op>(QUEUE_KEY, send);
+const flush = outbox.flush;
 
 /** Cached list with queued-but-unsent changes applied. */
 function applyQueue(list: Archived[]): Archived[] {
   let out = list;
-  for (const op of readJson<Op[]>(QUEUE_KEY, [])) {
+  for (const op of outbox.pending()) {
     out = without(out, op.track, op.cardId);
     if (op.op === "archive") out = [{ track: op.track, cardId: op.cardId, archivedAt: op.at }, ...out];
   }
   return out;
 }
 
+/** Optimistic: the cache reflects the change at once; Supabase catches up in the background. */
 function enqueue(op: Op) {
-  writeJson(QUEUE_KEY, [...readJson<Op[]>(QUEUE_KEY, []), op]);
+  outbox.push(op);
   writeJson(CACHE_KEY, applyQueue(readJson<Archived[]>(CACHE_KEY, [])));
 }
 
@@ -125,11 +115,9 @@ const supabaseStore: ArchiveStore = {
   },
   async archive(track, cardId) {
     enqueue({ op: "archive", track, cardId, at: new Date().toISOString() });
-    await flush();
   },
   async restore(track, cardId) {
     enqueue({ op: "restore", track, cardId, at: new Date().toISOString() });
-    await flush();
   },
 };
 

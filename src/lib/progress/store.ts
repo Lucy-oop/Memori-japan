@@ -9,6 +9,7 @@
 
 import type { StoredCard } from "@/lib/srs/scheduler";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { createOutbox } from "./outbox";
 import type { ProgressSnapshot, Track } from "./types";
 
 export type { ProgressSnapshot, Track };
@@ -182,31 +183,15 @@ async function send(r: ReviewRecord) {
   if (log.error) throw log.error;
 }
 
-let flushing: Promise<void> | null = null;
+const outbox = createOutbox<ReviewRecord>(QUEUE_KEY, send);
 
-/** Re-send queued reviews in order; stops at the first failure. */
+/** Send queued reviews in order; stops at the first failure (kept for later). */
 export function flushSyncQueue(): Promise<void> {
-  flushing ??= (async () => {
-    try {
-      let queue = readJson<ReviewRecord[]>(QUEUE_KEY, []);
-      while (queue.length > 0) {
-        await send(queue[0]);
-        queue = queue.slice(1);
-        writeJson(QUEUE_KEY, queue);
-      }
-    } catch {
-      // Still offline (or the server refused): keep the rest for later.
-    } finally {
-      flushing = null;
-    }
-  })();
-  return flushing;
+  return outbox.flush();
 }
 
-if (typeof window !== "undefined") window.addEventListener("online", () => void flushSyncQueue());
-
 function applyPending(track: Track, snap: ProgressSnapshot): ProgressSnapshot {
-  const pending = readJson<ReviewRecord[]>(QUEUE_KEY, []).filter((r) => r.track === track);
+  const pending = outbox.pending().filter((r) => r.track === track);
   if (pending.length === 0) return snap;
   const states = { ...snap.states };
   for (const r of pending) states[r.cardId] = r.card;
@@ -246,14 +231,9 @@ const supabaseStore: ProgressStore = {
       return applyPending(track, readJson<ProgressSnapshot>(cacheKey(track), { states: {}, introducedToday: [], reviewedToday: [] }));
     }
   },
+  // Optimistic: queue it and return; the card advances without waiting on Supabase.
   async save(r) {
-    try {
-      await flushSyncQueue();
-      if (readJson<ReviewRecord[]>(QUEUE_KEY, []).length > 0) throw new Error("queue not empty");
-      await send(r);
-    } catch {
-      writeJson(QUEUE_KEY, [...readJson<ReviewRecord[]>(QUEUE_KEY, []), r]);
-    }
+    outbox.push(r);
   },
 };
 

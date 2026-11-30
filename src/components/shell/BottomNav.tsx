@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BookOpen, House, Languages, RotateCcw, type LucideIcon } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -31,6 +32,10 @@ function isActive(pathname: string, href: string) {
 export function BottomNav() {
   const pathname = usePathname();
   const { t } = useLocale();
+  // Optimistic highlight: the tapped tab lights up on click, before the
+  // route commits (whileTap already gives pointer-down feedback); it hands back to the pathname once navigation lands.
+  const [tapped, setTapped] = useState<string | null>(null);
+  useEffect(() => setTapped(null), [pathname]);
   if (FOCUS_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`))) return null;
 
   return (
@@ -40,14 +45,18 @@ export function BottomNav() {
     >
       <ul className="grid grid-cols-4">
         {TABS.map(({ href, label, icon: Icon }) => {
-          const active = isActive(pathname, href);
+          const active = tapped ? tapped === href : isActive(pathname, href);
           return (
             <li key={href}>
               <MotionLink
                 href={href}
-                aria-current={active ? "page" : undefined}
+                // Full prefetch (not just the loading shell): the four tabs are tiny
+                // RSC payloads, so the real screen is usually already here on tap.
+                prefetch
+                onClick={() => setTapped(href)}
+                aria-current={isActive(pathname, href) ? "page" : undefined}
                 whileTap={snappyTap}
-                className={`relative flex min-h-13 flex-col items-center justify-center gap-1 rounded-full text-[11px] leading-none font-semibold transition-colors ${
+                className={`relative flex min-h-13 touch-manipulation flex-col items-center justify-center gap-1 rounded-full text-[11px] leading-none font-semibold transition-colors ${
                   active ? "text-terracotta" : "text-ink-muted hover:text-ink"
                 }`}
               >

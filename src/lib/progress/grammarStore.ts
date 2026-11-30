@@ -7,6 +7,7 @@
 
 import { normalize, type GrammarItemState, type GrammarResult } from "@/lib/grammar/progress";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { createOutbox } from "./outbox";
 
 export type GrammarAttempt = {
   state: GrammarItemState;
@@ -124,31 +125,12 @@ async function send(a: GrammarAttempt) {
   if (log.error) throw log.error;
 }
 
-let flushing: Promise<void> | null = null;
-
-function flush(): Promise<void> {
-  flushing ??= (async () => {
-    try {
-      let queue = readJson<GrammarAttempt[]>(QUEUE_KEY, []);
-      while (queue.length > 0) {
-        await send(queue[0]);
-        queue = queue.slice(1);
-        writeJson(QUEUE_KEY, queue);
-      }
-    } catch {
-      // Still offline: keep the rest for later.
-    } finally {
-      flushing = null;
-    }
-  })();
-  return flushing;
-}
-
-if (typeof window !== "undefined") window.addEventListener("online", () => void flush());
+const outbox = createOutbox<GrammarAttempt>(QUEUE_KEY, send);
+const flush = outbox.flush;
 
 function withPending(states: GrammarStates): GrammarStates {
   const out = { ...states };
-  for (const a of readJson<GrammarAttempt[]>(QUEUE_KEY, [])) out[a.state.itemId] = normalize(a.state);
+  for (const a of outbox.pending()) out[a.state.itemId] = normalize(a.state);
   return out;
 }
 
@@ -166,14 +148,9 @@ const supabaseStore: GrammarStore = {
       return withPending(Object.fromEntries(Object.entries(cached).map(([k, v]) => [k, normalize(v)])));
     }
   },
+  // Optimistic: queue it and return; the next question shows at once.
   async save(a) {
-    try {
-      await flush();
-      if (readJson<GrammarAttempt[]>(QUEUE_KEY, []).length > 0) throw new Error("queue not empty");
-      await send(a);
-    } catch {
-      writeJson(QUEUE_KEY, [...readJson<GrammarAttempt[]>(QUEUE_KEY, []), a]);
-    }
+    outbox.push(a);
   },
 };
 

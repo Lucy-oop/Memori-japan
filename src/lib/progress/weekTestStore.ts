@@ -15,6 +15,7 @@ import { blankCard } from "@/lib/srs/scheduler";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import type { TestQuestion, TestScore } from "@/lib/weekTest";
 import { getGrammarStore } from "./grammarStore";
+import { createOutbox } from "./outbox";
 import { getProgressStore, newClientId } from "./store";
 
 export type WeekTestResult = {
@@ -110,23 +111,13 @@ async function send(r: WeekTestResult) {
   if (error) throw error;
 }
 
-async function flush() {
-  let queue = readJson<WeekTestResult[]>(QUEUE_KEY, []);
-  try {
-    while (queue.length > 0) {
-      await send(queue[0]);
-      queue = queue.slice(1);
-      writeJson(QUEUE_KEY, queue);
-    }
-  } catch {
-    // Still offline: keep the rest.
-  }
-}
+const outbox = createOutbox<WeekTestResult>(QUEUE_KEY, send);
+const flush = outbox.flush;
 
 const supabaseStore: WeekTestStore = {
   async list(level) {
     await flush();
-    const pending = readJson<WeekTestResult[]>(QUEUE_KEY, []).filter((r) => r.level === level);
+    const pending = outbox.pending().filter((r) => r.level === level);
     try {
       const { data, error } = await getSupabaseBrowserClient().from("week_tests").select("*").eq("level", level).order("taken_at");
       if (error) throw error;
@@ -137,11 +128,7 @@ const supabaseStore: WeekTestStore = {
     }
   },
   async save(r) {
-    try {
-      await send(r);
-    } catch {
-      writeJson(QUEUE_KEY, [...readJson<WeekTestResult[]>(QUEUE_KEY, []), r]);
-    }
+    outbox.push(r);
   },
 };
 

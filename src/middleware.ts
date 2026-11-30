@@ -28,8 +28,11 @@ export async function middleware(request: NextRequest) {
         },
       },
     });
-    const { data } = await supabase.auth.getUser();
-    signedIn = Boolean(data.user);
+    // getClaims verifies the JWT locally against the project's cached ES256
+    // keys (no Auth round trip); it only hits the network to refresh an
+    // expired session. getUser() would cost a Tokyo round trip per request.
+    const { data } = await supabase.auth.getClaims();
+    signedIn = Boolean(data?.claims.sub);
   }
 
   const isPublic = PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(p));

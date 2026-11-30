@@ -71,7 +71,6 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
   const [recent, setRecent] = useState<Recent[]>([]);
   const [contents, setContents] = useState<LevelContent[]>([]);
   const [mine, setMine] = useState<MyWord[]>([]);
-  const [busyKey, setBusyKey] = useState<string | null>(null);
   const [online, setOnline] = useState(true);
   const [showMine, setShowMine] = useState(false);
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -236,51 +235,59 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
     [current, contents],
   );
 
+  // Save / unsave flip on tap; the request runs behind it and only a failure
+  // rolls the list back. The ref stops a double tap racing its own request.
+  const inFlight = useRef(new Set<string>());
+  const putBack = (w: MyWord) =>
+    setMine((m) => [w, ...m.filter((x) => x.cardId !== w.cardId)].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+  const takeOut = (w: MyWord) => setMine((m) => m.filter((x) => x.cardId !== w.cardId));
+
   const toggleSave = useCallback(
     async (v: VocabView) => {
-      setBusyKey(v.key);
+      if (inFlight.current.has(v.key)) return;
+      inFlight.current.add(v.key);
       setError(null);
+      const existing = savedByKey.get(v.key);
+      const w: MyWord = existing ?? {
+        cardId: v.match ? v.match.card.id : newPersonalId(),
+        track: v.match ? v.match.track : "goi",
+        builtin: Boolean(v.match),
+        word: v.word,
+        reading: v.reading,
+        pos: v.pos,
+        meaningMy: v.meaningMy,
+        meaningEn: v.meaningEn,
+        exampleJa: v.exampleJa,
+        exampleMy: v.exampleMy,
+        exampleEn: v.exampleEn,
+        createdAt: new Date().toISOString(),
+      };
+      if (existing) takeOut(w);
+      else putBack(w);
       try {
-        const existing = savedByKey.get(v.key);
-        if (existing) {
-          await words.remove(existing);
-          setMine((m) => m.filter((w) => w.cardId !== existing.cardId));
-        } else {
-          const w: MyWord = {
-            cardId: v.match ? v.match.card.id : newPersonalId(),
-            track: v.match ? v.match.track : "goi",
-            builtin: Boolean(v.match),
-            word: v.word,
-            reading: v.reading,
-            pos: v.pos,
-            meaningMy: v.meaningMy,
-            meaningEn: v.meaningEn,
-            exampleJa: v.exampleJa,
-            exampleMy: v.exampleMy,
-            exampleEn: v.exampleEn,
-            createdAt: new Date().toISOString(),
-          };
-          await words.save(w);
-          setMine((m) => [w, ...m.filter((x) => x.cardId !== w.cardId)]);
-        }
+        await (existing ? words.remove(w) : words.save(w));
       } catch {
+        if (existing) putBack(w);
+        else takeOut(w);
         setError("save");
       } finally {
-        setBusyKey(null);
+        inFlight.current.delete(v.key);
       }
     },
     [savedByKey, words],
   );
 
   const removeWord = async (w: MyWord) => {
-    setBusyKey(w.cardId);
+    if (inFlight.current.has(w.cardId)) return;
+    inFlight.current.add(w.cardId);
+    takeOut(w);
     try {
       await words.remove(w);
-      setMine((m) => m.filter((x) => x.cardId !== w.cardId));
     } catch {
+      putBack(w);
       setError("save");
     } finally {
-      setBusyKey(null);
+      inFlight.current.delete(w.cardId);
     }
   };
 
@@ -531,7 +538,6 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
               vocab={vocab}
               grammar={grammar}
               onToggleSave={(v) => void toggleSave(v)}
-              busyKey={busyKey}
               kanaDefault={current.source === "image"}
             />
           </motion.div>
@@ -598,7 +604,6 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
                     <button
                       type="button"
                       onClick={() => void removeWord(w)}
-                      disabled={busyKey === w.cardId}
                       aria-label={t("lens.remove", { word: w.word })}
                       className="grid size-10 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-wrong-soft hover:text-wrong disabled:opacity-50"
                     >

@@ -160,7 +160,7 @@ export function useSrsSession<C extends { id: string }>({
       const result = gradeResult(grade);
       out.card.mistake =
         result === "wrong" && out.stateBefore < 2 ? prev?.mistake : applyMistake(prev?.mistake, result, at);
-      await store.save({
+      void store.save({
         track,
         cardId: current.id,
         card: out.card,

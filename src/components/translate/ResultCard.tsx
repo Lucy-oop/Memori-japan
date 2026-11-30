@@ -63,7 +63,6 @@ export function ResultCard({
   vocab,
   grammar,
   onToggleSave,
-  busyKey,
   kanaDefault = false,
 }: {
   result: TranslateResult;
@@ -71,7 +70,6 @@ export function ResultCard({
   vocab: VocabView[];
   grammar: GrammarView[];
   onToggleSave: (v: VocabView) => void;
-  busyKey: string | null;
   /** Show the full hiragana line from the start (photo translations). */
   kanaDefault?: boolean;
 }) {
@@ -222,7 +220,6 @@ export function ResultCard({
             <motion.button
               type="button"
               whileTap={snappyTap}
-              disabled={busyKey === word.key}
               onClick={() => onToggleSave(word)}
               className={`flex min-h-14 w-full items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors disabled:opacity-60 ${
                 word.saved ? "bg-sand text-ink hover:bg-hairline" : "bg-terracotta text-white shadow-cta hover:bg-terracotta-dark dark:shadow-none"

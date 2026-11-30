@@ -37,6 +37,8 @@ export function CheckpointSheet({
   plan,
   content,
   onSaved,
+  onFailed,
+  failed = false,
 }: {
   open: boolean;
   onClose: () => void;
@@ -45,6 +47,10 @@ export function CheckpointSheet({
   /** The selected level's content, for the "unlocks" summary. */
   content: LevelContent | null;
   onSaved: (level: JlptLevel, checkpoint: Lesson, tracks: Partial<Record<GymTrack, Lesson>> | null) => void;
+  /** A same-level save was shown optimistically and then failed: restore `before`. */
+  onFailed?: (before: LevelPlan) => void;
+  /** Reopened after such a failure: show the error. */
+  failed?: boolean;
 }) {
   const { t } = useLocale();
   const shared = trackCheckpoint({ ...plan, tracks: undefined }, "goi");
@@ -66,8 +72,8 @@ export function CheckpointSheet({
     setCp(trackCheckpoint({ ...plan, tracks: undefined }, "goi"));
     setCustom(Boolean(plan.tracks));
     setTracks({ goi: trackCheckpoint(plan, "goi"), kanji: trackCheckpoint(plan, "kanji"), grammar: trackCheckpoint(plan, "grammar") });
-    setError(false);
-  }, [open, level, plan]);
+    setError(failed);
+  }, [open, level, plan, failed]);
 
   const unlockIdx = lessonIndex(cp);
   const counts =
@@ -80,9 +86,19 @@ export function CheckpointSheet({
       : null;
 
   const save = async () => {
-    setSaving(true);
     setError(false);
     const overrides = custom ? tracks : null;
+    if (lvl === level) {
+      // Same level: close and show the new checkpoint at once; roll back only on failure.
+      const before = plan;
+      onSaved(lvl, cp, overrides);
+      onClose();
+      const res = await saveCheckpoint(lvl, cp, overrides).catch(() => ({ ok: false }));
+      if (!res.ok) onFailed?.(before);
+      return;
+    }
+    // Switching level re-renders Home for the new level, so that waits for the server.
+    setSaving(true);
     const res = await saveCheckpoint(lvl, cp, overrides);
     setSaving(false);
     if (!res.ok) {

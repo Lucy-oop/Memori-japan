@@ -32,13 +32,19 @@ export function ScopeSheet({ open, onClose, track }: { open: boolean; onClose: (
     if (open) setScope(lastScope());
   }, [open]);
 
+  const href = track === "all" ? `/study/session?scope=${scope}` : `/study/${track}?scope=${scope}`;
+  // Warm the chosen session route while the sheet is open, so Start switches screens at once.
+  useEffect(() => {
+    if (open) router.prefetch(href);
+  }, [open, href, router]);
+
   const start = () => {
     try {
       localStorage.setItem(LAST_SCOPE_KEY, scope);
     } catch {
       // Not remembered; fine.
     }
-    router.push(track === "all" ? `/study/session?scope=${scope}` : `/study/${track}?scope=${scope}`);
+    router.push(href);
   };
 
   return (

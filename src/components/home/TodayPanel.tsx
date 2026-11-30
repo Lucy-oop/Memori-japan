@@ -67,6 +67,7 @@ export function TodayPanel({
   // The device clock decides "today"; null on the server render.
   const [now, setNow] = useState<Date | null>(null);
   const [cpOpen, setCpOpen] = useState(false);
+  const [cpFailed, setCpFailed] = useState(false);
   const [scopeFor, setScopeFor] = useState<"all" | GymTrack | null>(null);
   const [nudgeHidden, setNudgeHidden] = useState(true);
 
@@ -157,6 +158,11 @@ export function TodayPanel({
   const next = nextLesson(shared);
   // Day 7: the hero card becomes that week's test (実戦問題).
   const testDay = shared.day === PLAN_DAYS;
+  // The test button navigates in code, so warm its route (and loading shell) up front.
+  const testHref = testDay ? `/study/test?week=${shared.week}` : null;
+  useEffect(() => {
+    if (testHref) router.prefetch(testHref);
+  }, [router, testHref]);
   const [testBest, setTestBest] = useState<{ right: number; total: number } | null>(null);
   useEffect(() => {
     if (!testDay) return;
@@ -195,11 +201,12 @@ export function TodayPanel({
     const tracks = plan.tracks
       ? Object.fromEntries(GYM_TRACKS.map((tr) => [tr, nextLesson(trackCheckpoint(plan, tr)) ?? trackCheckpoint(plan, tr)]))
       : null;
-    const res = await saveCheckpoint(level, next, tracks);
-    if (res.ok) {
-      setPlan({ ...plan, checkpoint: next, ...(tracks ? { tracks } : {}) });
-      router.refresh();
-    }
+    // Optimistic: the next lesson shows at once; a failed save puts the old one back.
+    // (The action's revalidatePath refreshes the server props in the same response.)
+    const before = plan;
+    setPlan({ ...plan, checkpoint: next, ...(tracks ? { tracks } : {}) });
+    const res = await saveCheckpoint(level, next, tracks).catch(() => ({ ok: false }));
+    if (!res.ok) setPlan(before);
   };
 
   const strip = now ? weekStrip(days, now) : null;
@@ -281,7 +288,7 @@ export function TodayPanel({
         {testDay ? (
           <>
             <ContinueCard
-              onClick={() => router.push(`/study/test?week=${shared.week}`)}
+              onClick={() => router.push(testHref ?? "/study")}
               finished={false}
               title={t("test.homeTitle", { n: shared.week })}
               subtitle={testBest ? t("test.homeBest", { r: testBest.right, t: testBest.total }) : t("test.homeSub", { n: PAPER_SIZE, m: 5 })}
@@ -322,14 +329,20 @@ export function TodayPanel({
 
       <CheckpointSheet
         open={cpOpen}
-        onClose={() => setCpOpen(false)}
+        onClose={() => {
+          setCpOpen(false);
+          setCpFailed(false);
+        }}
         level={level}
         plan={plan}
         content={content}
-        onSaved={(_lvl, checkpoint, tracks) => {
-          setPlan({ ...plan, checkpoint, tracks: tracks ?? undefined });
-          router.refresh();
+        onSaved={(_lvl, checkpoint, tracks) => setPlan({ ...plan, checkpoint, tracks: tracks ?? undefined })}
+        onFailed={(before) => {
+          setPlan(before);
+          setCpFailed(true);
+          setCpOpen(true);
         }}
+        failed={cpFailed}
       />
       <ScopeSheet open={scopeFor !== null} onClose={() => setScopeFor(null)} track={scopeFor ?? "all"} />
     </motion.div>

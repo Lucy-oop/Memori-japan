@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BackHeader, PAGE_MAIN } from "@/components/shell/PageHeader";
+import { BackHeader } from "@/components/shell/PageHeader";
+import { PAGE_MAIN } from "@/components/shell/pageMain";
 import { StatsView } from "@/components/stats/StatsView";
 import { getT } from "@/lib/i18n/server";
 import { getExamSession, getSession } from "@/lib/session";

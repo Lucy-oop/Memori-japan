@@ -103,7 +103,7 @@ export function useGrammarLesson({
       const state: GrammarItemState = applyResult(states.current[itemId], itemId, kind, result, at);
       states.current = { ...states.current, [itemId]: state };
       setTally((t) => ({ ...t, [result]: t[result] + 1 }));
-      await store.save({ state, result, choice, answeredAt: at.toISOString(), durationMs, clientId: newClientId() });
+      void store.save({ state, result, choice, answeredAt: at.toISOString(), durationMs, clientId: newClientId() });
     },
     [store],
   );

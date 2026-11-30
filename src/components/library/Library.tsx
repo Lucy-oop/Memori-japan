@@ -54,7 +54,6 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
   const [filter, setFilter] = useState<Filter>("all");
   const [shown, setShown] = useState(PAGE);
   const [peek, setPeek] = useState<{ item: PeekItem; level: JlptLevel } | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -108,13 +107,13 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
 
   useEffect(() => setShown(PAGE), [filter, q]);
 
+  // Optimistic: the row leaves at once; a failed request puts it back.
   const remove = async (w: MyWord) => {
-    setBusy(w.cardId);
+    setMine((m) => m.filter((x) => x.cardId !== w.cardId));
     try {
       await store.remove(w);
-      setMine((m) => m.filter((x) => x.cardId !== w.cardId));
-    } finally {
-      setBusy(null);
+    } catch {
+      setMine((m) => (m.some((x) => x.cardId === w.cardId) ? m : [w, ...m].sort((a, b) => b.createdAt.localeCompare(a.createdAt))));
     }
   };
 
@@ -214,7 +213,7 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
                     {e.lesson && <span className="tabular hidden shrink-0 text-[11px] font-semibold text-ink-muted/70 sm:inline">W{e.lesson.week}·D{e.lesson.day}</span>}
                     {e.kind !== "grammar" && <SpeakButton size={18} text={e.reading ?? e.label} />}
                     {e.word && (
-                      <button type="button" disabled={busy === e.word.cardId} onClick={() => void remove(e.word!)}
+                      <button type="button" onClick={() => void remove(e.word!)}
                         aria-label={t(e.word.builtin ? "library.unsave" : "library.delete", { word: e.word.word })}
                         className="grid size-10 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-wrong-soft hover:text-wrong disabled:opacity-50">
                         {e.word.builtin ? <StarOff size={18} aria-hidden /> : <Trash2 size={18} aria-hidden />}

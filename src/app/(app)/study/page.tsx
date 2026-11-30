@@ -2,7 +2,8 @@
 // the learner's checkpoint, searchable (sessions start from Home).
 import type { Metadata } from "next";
 import { Library } from "@/components/library/Library";
-import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
+import { PageHeader } from "@/components/shell/PageHeader";
+import { PAGE_MAIN } from "@/components/shell/pageMain";
 import { WeeklyTests } from "@/components/test/WeeklyTests";
 import { AVAILABLE_LEVELS } from "@/content";
 import { getT } from "@/lib/i18n/server";
