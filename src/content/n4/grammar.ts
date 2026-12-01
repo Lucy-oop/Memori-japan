@@ -185,4 +185,184 @@ export const N4_GRAMMAR: GrammarPattern[] = [
       { id: "n4-g-node-s3", my: "အခု အလုပ်များနေလို့ နောက်မှ ဖုန်းပြန်ဆက်ပါမယ်။", en: "I'm busy right now, so I'll call you back later.", answer: "今忙しいので、後で電話します。", highlight: "忙しいので", alternatives: ["今、忙しいので、後でまた電話します。"], hints: [{ ja: "忙しい", reading: "いそがしい" }] },
     ],
   },
+  // ------------------------------------------------------------ W2 D1 ---
+  {
+    id: "n4-g-ageru-morau", level: "N4", week: 2, day: 1,
+    pattern: "あげる／もらう", formation: "A は B に N を あげる ／ B は A に（から）N を もらう",
+    meaningEn: "give (to someone else) / receive", meaningMy: "(သူတစ်ပါးအား) ပေးသည် / လက်ခံရရှိသည်",
+    explanationEn: "あげる is giving outward from the speaker's side: 私は友だちに本をあげました. もらう is receiving: 私は友だちに（から）本をもらいました. When something is given to you, don't use あげる; that's くれる.",
+    explanationMy: "あげる က ကိုယ့်ဘက်ကနေ တခြားသူကို ပေးတာပါ: 私は友だちに本をあげました (သူငယ်ချင်းကို စာအုပ် ပေးခဲ့တယ်)။ もらう က လက်ခံရတာပါ: 私は友だちに（から）本をもらいました (သူငယ်ချင်းဆီက စာအုပ် ရခဲ့တယ်)။ ကိုယ့်ကို ပေးတာဆိုရင် あげる မသုံးပါနဲ့၊ くれる ကို သုံးပါ။",
+    questions: [
+      { id: "n4-g-ageru-morau-q1", sentence: "私は妹に誕生日のプレゼントを（　）。妹はとても喜びました。", options: ["くれました", "あげました", "くださいました", "くれさせました"], answer: 1, full: "私は妹に誕生日のプレゼントをあげました。妹はとても喜びました。", translationEn: "I gave my younger sister a birthday present. She was very happy.", translationMy: "ညီမလေးကို မွေးနေ့လက်ဆောင် ပေးခဲ့တယ်။ ညီမလေး အရမ်း ပျော်သွားတယ်။" },
+      { id: "n4-g-ageru-morau-q2", sentence: "私は先生（　）辞書をもらいました。", options: ["を", "から", "で", "へ"], answer: 1, full: "私は先生から辞書をもらいました。", translationEn: "I got a dictionary from my teacher.", translationMy: "ဆရာ့ဆီက အဘိဓာန် ရခဲ့တယ်။" },
+      { id: "n4-g-ageru-morau-q3", sentence: "「そのかばん、いいね。」「ありがとう。姉に（　）んだ。」", options: ["あげた", "くれた", "やった", "もらった"], answer: 3, full: "「そのかばん、いいね。」「ありがとう。姉にもらったんだ。」", translationEn: "\"That bag's nice.\" \"Thanks. I got it from my sister.\"", translationMy: "\"အဲဒီ အိတ်လေး လှတယ်။\" \"ကျေးဇူး။ အစ်မဆီက ရထားတာ။\"" },
+    ],
+    sakubun: [
+      { id: "n4-g-ageru-morau-s1", my: "သူငယ်ချင်းကို ချောကလက် ပေးခဲ့တယ်။", en: "I gave my friend some chocolate.", answer: "友だちにチョコレートをあげました。", highlight: "あげました", alternatives: [], hints: [] },
+      { id: "n4-g-ageru-morau-s2", my: "အဘွားဆီက ပိုက်ဆံ ရခဲ့တယ်။", en: "I got some money from my grandmother.", answer: "祖母にお金をもらいました。", highlight: "もらいました", alternatives: ["祖母からお金をもらいました。"], hints: [{ ja: "祖母", reading: "そぼ" }] },
+      { id: "n4-g-ageru-morau-s3", my: "မွေးနေ့မှာ ဘာ ရခဲ့လဲ။", en: "What did you get for your birthday?", answer: "誕生日に何をもらいましたか。", highlight: "もらいましたか", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D1 ---
+  {
+    id: "n4-g-kureru", level: "N4", week: 2, day: 1,
+    pattern: "くれる", formation: "（だれかが）私（のほうの人）に N を くれる",
+    meaningEn: "give (to me or my side)", meaningMy: "(ကိုယ့်ကို / ကိုယ့်ဘက်က လူကို) ပေးသည်",
+    explanationEn: "くれる is used when someone gives something to you or to someone on your side (family, friends): 友だちが私に花をくれました. The giver is the subject with が. Compare: 私が友だちにあげる (I give), 友だちが私にくれる (my friend gives me).",
+    explanationMy: "くれる က တစ်ယောက်ယောက်က ကိုယ့်ကို ဒါမှမဟုတ် ကိုယ့်ဘက်က လူ (မိသားစု၊ သူငယ်ချင်း) ကို ပေးတဲ့အခါ သုံးပါတယ်: 友だちが私に花をくれました (သူငယ်ချင်းက ကျွန်တော့်ကို ပန်း ပေးခဲ့တယ်)။ ပေးတဲ့သူကို が နဲ့ ပြပါ။ နှိုင်းယှဉ်ကြည့်ပါ: 私が友だちにあげる (ကျွန်တော်က ပေးတယ်)၊ 友だちが私にくれる (သူငယ်ချင်းက ကျွန်တော့်ကို ပေးတယ်)။",
+    questions: [
+      { id: "n4-g-kureru-q1", sentence: "父が私に時計を（　）。", options: ["あげました", "くれました", "もらいました", "やりました"], answer: 1, full: "父が私に時計をくれました。", translationEn: "My father gave me a watch.", translationMy: "အဖေက ကျွန်တော့်ကို နာရီ ပေးခဲ့တယ်။" },
+      { id: "n4-g-kureru-q2", sentence: "友だち（　）妹にお菓子をくれました。", options: ["を", "から", "が", "で"], answer: 2, full: "友だちが妹にお菓子をくれました。", translationEn: "My friend gave my younger sister some sweets.", translationMy: "သူငယ်ချင်းက ညီမလေးကို မုန့် ပေးခဲ့တယ်။" },
+      { id: "n4-g-kureru-q3", sentence: "「このペン、だれが（　）の？」「おじさんがくれたの。」", options: ["あげた", "もらった", "やった", "くれた"], answer: 3, full: "「このペン、だれがくれたの？」「おじさんがくれたの。」", translationEn: "\"Who gave you this pen?\" \"My uncle did.\"", translationMy: "\"ဒီ ဘောပင် ဘယ်သူ ပေးတာလဲ။\" \"ဦးလေး ပေးတာ။\"" },
+    ],
+    sakubun: [
+      { id: "n4-g-kureru-s1", my: "သူငယ်ချင်းက ကျွန်မကို ပန်းစည်း ပေးခဲ့တယ်။", en: "My friend gave me a bouquet.", answer: "友だちが私に花束をくれました。", highlight: "くれました", alternatives: ["友だちが花束をくれました。"], hints: [{ ja: "花束", reading: "はなたば" }] },
+      { id: "n4-g-kureru-s2", my: "အမေက ညီလေးကို ဖိနပ်အသစ် ပေးခဲ့တယ်။", en: "My mother gave my younger brother new shoes.", answer: "母が弟に新しい靴をくれました。", highlight: "くれました", alternatives: [], hints: [] },
+      { id: "n4-g-kureru-s3", my: "ဒီ ဓာတ်ပုံကို ဘယ်သူ ပေးတာလဲ။", en: "Who gave you this photo?", answer: "この写真はだれがくれたんですか。", highlight: "くれたんですか", alternatives: ["この写真、だれがくれたの？"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D2 ---
+  {
+    id: "n4-g-te-ageru", level: "N4", week: 2, day: 2,
+    pattern: "〜てあげる", formation: "V-て + あげる",
+    meaningEn: "do ~ for someone (as a favour)", meaningMy: "(သူတစ်ပါးအတွက်) ~ပေးသည်",
+    explanationEn: "V-て + あげる means doing something for someone else's benefit: 友だちに道を教えてあげました. Said straight to the person (〜てあげます) it can sound condescending, so with seniors use 〜ましょうか instead.",
+    explanationMy: "V-て + あげる က တခြားသူ အကျိုးအတွက် တစ်ခုခု လုပ်ပေးတာပါ: 友だちに道を教えてあげました (သူငယ်ချင်းကို လမ်း ပြပေးခဲ့တယ်)။ အဲဒီလူကို တိုက်ရိုက် 〜てあげます လို့ ပြောရင် အထက်စီးဆန်တတ်လို့ အကြီးအကဲကို 〜ましょうか (~ပေးရမလား) လို့ ပြောပါ။",
+    questions: [
+      { id: "n4-g-te-ageru-q1", sentence: "弟に宿題を（　）あげました。", options: ["手伝い", "手伝って", "手伝う", "手伝った"], answer: 1, full: "弟に宿題を手伝ってあげました。", translationEn: "I helped my younger brother with his homework.", translationMy: "ညီလေးရဲ့ အိမ်စာကို ကူလုပ်ပေးခဲ့တယ်။" },
+      { id: "n4-g-te-ageru-q2", sentence: "私はおばあさんの荷物を持って（　）。", options: ["くれました", "くださいました", "あげました", "くれさせました"], answer: 2, full: "私はおばあさんの荷物を持ってあげました。", translationEn: "I carried an elderly lady's bag for her.", translationMy: "အဘွားအိုရဲ့ ပစ္စည်းကို သယ်ပေးခဲ့တယ်။" },
+      { id: "n4-g-te-ageru-q3", sentence: "寝る前に、子どもに絵本を（　）あげました。", options: ["読み", "読む", "読んだ", "読んで"], answer: 3, full: "寝る前に、子どもに絵本を読んであげました。", translationEn: "Before bed, I read my child a picture book.", translationMy: "မအိပ်ခင် ကလေးကို ပုံပြင်စာအုပ် ဖတ်ပြပေးခဲ့တယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-ageru-s1", my: "သူငယ်ချင်းကို ဂျပန်စာ သင်ပေးခဲ့တယ်။", en: "I taught my friend some Japanese.", answer: "友だちに日本語を教えてあげました。", highlight: "教えてあげました", alternatives: [], hints: [] },
+      { id: "n4-g-te-ageru-s2", my: "ညီမလေးကို ကိတ်မုန့် လုပ်ပေးခဲ့တယ်။", en: "I made a cake for my younger sister.", answer: "妹にケーキを作ってあげました。", highlight: "作ってあげました", alternatives: [], hints: [] },
+      { id: "n4-g-te-ageru-s3", my: "ကလေးကို ဓာတ်ပုံ ရိုက်ပေးခဲ့တယ်။", en: "I took a photo of the child for them.", answer: "子どもの写真を撮ってあげました。", highlight: "撮ってあげました", alternatives: [], hints: [{ ja: "撮る", reading: "とる" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D2 ---
+  {
+    id: "n4-g-te-morau", level: "N4", week: 2, day: 2,
+    pattern: "〜てもらう", formation: "（私は）人 に V-て もらう",
+    meaningEn: "have someone do ~ (for me); get someone to ~", meaningMy: "(သူတစ်ပါးက) ~ပေးတာကို ခံယူရသည်",
+    explanationEn: "〜てもらう says you received a favour: 友だちに引っ越しを手伝ってもらいました (I got my friend to help me move). The helper takes に, and the sentence is told from the receiver's side, usually with gratitude.",
+    explanationMy: "〜てもらう က ကိုယ့်အတွက် တစ်ယောက်ယောက်က လုပ်ပေးတာကို ခံယူရတာပါ: 友だちに引っ越しを手伝ってもらいました (သူငယ်ချင်းက အိမ်ပြောင်းတာ ကူပေးခဲ့တယ်)။ ကူညီပေးတဲ့သူကို に နဲ့ ပြပြီး လက်ခံရသူဘက်က ကျေးဇူးတင်စိတ်နဲ့ ပြောတာ များပါတယ်။",
+    questions: [
+      { id: "n4-g-te-morau-q1", sentence: "先生に作文を（　）もらいました。", options: ["直し", "直して", "直す", "直した"], answer: 1, full: "先生に作文を直してもらいました。", translationEn: "I had my teacher correct my essay.", translationMy: "ဆရာက ကျွန်တော့် စာစီစာကုံးကို ပြင်ပေးခဲ့တယ်။" },
+      { id: "n4-g-te-morau-q2", sentence: "友だち（　）駅まで車で送ってもらいました。", options: ["が", "を", "に", "で"], answer: 2, full: "友だちに駅まで車で送ってもらいました。", translationEn: "My friend gave me a lift to the station.", translationMy: "သူငယ်ချင်းက ဘူတာအထိ ကားနဲ့ လိုက်ပို့ပေးခဲ့တယ်။" },
+      { id: "n4-g-te-morau-q3", sentence: "私がわからなかったところを、田中さんに説明して（　）。", options: ["あげました", "くれました", "やりました", "もらいました"], answer: 3, full: "私がわからなかったところを、田中さんに説明してもらいました。", translationEn: "I had Mr Tanaka explain the parts I didn't understand.", translationMy: "ကျွန်တော် နားမလည်ခဲ့တဲ့ နေရာတွေကို တာနာကာစံက ရှင်းပြပေးခဲ့တယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-morau-s1", my: "အမေက ကျွန်မကို ထမင်းဘူး လုပ်ပေးခဲ့တယ်။", en: "My mother made me a packed lunch.", answer: "母にお弁当を作ってもらいました。", highlight: "作ってもらいました", alternatives: [], hints: [{ ja: "お弁当", reading: "おべんとう" }] },
+      { id: "n4-g-te-morau-s2", my: "သူငယ်ချင်းက ကျွန်တော့်ကို စာအုပ် ငှားပေးခဲ့တယ်။", en: "My friend lent me a book.", answer: "友だちに本を貸してもらいました。", highlight: "貸してもらいました", alternatives: [], hints: [] },
+      { id: "n4-g-te-morau-s3", my: "ဆရာက ကျွန်တော့်ကို ခန်းဂျီး ဖတ်နည်း သင်ပေးခဲ့တယ်။", en: "My teacher taught me how to read the kanji.", answer: "先生に漢字の読み方を教えてもらいました。", highlight: "教えてもらいました", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D3 ---
+  {
+    id: "n4-g-te-kureru", level: "N4", week: 2, day: 3,
+    pattern: "〜てくれる", formation: "人 が（私に）V-て くれる",
+    meaningEn: "(someone) does ~ for me", meaningMy: "(ကိုယ့်အတွက်) ~ပေးသည်",
+    explanationEn: "〜てくれる says someone kindly did something for you, told from their side with が: 友だちが引っ越しを手伝ってくれました. 〜てくれませんか is a polite request: Could you…?",
+    explanationMy: "〜てくれる က တစ်ယောက်ယောက်က ကိုယ့်အတွက် ကြင်ကြင်နာနာ လုပ်ပေးတာကို ပြောတာပါ၊ လုပ်ပေးသူကို が နဲ့ ပြပါတယ်: 友だちが引っ越しを手伝ってくれました (သူငယ်ချင်းက အိမ်ပြောင်းတာ ကူပေးခဲ့တယ်)။ 〜てくれませんか က ယဉ်ကျေးစွာ တောင်းဆိုတာပါ (~ပေးနိုင်မလား)။",
+    questions: [
+      { id: "n4-g-te-kureru-q1", sentence: "父が駅まで迎えに来て（　）。", options: ["あげました", "もらいました", "くれました", "やりました"], answer: 2, full: "父が駅まで迎えに来てくれました。", translationEn: "My father came to pick me up at the station.", translationMy: "အဖေက ဘူတာအထိ လာကြိုပေးခဲ့တယ်။" },
+      { id: "n4-g-te-kureru-q2", sentence: "すみません、ちょっと窓を閉めて（　）か。", options: ["あげません", "くれません", "やりません", "さしあげません"], answer: 1, full: "すみません、ちょっと窓を閉めてくれませんか。", translationEn: "Excuse me, could you close the window?", translationMy: "တစ်ဆိတ်လောက်၊ ပြတင်းပေါက် ပိတ်ပေးနိုင်မလား။" },
+      { id: "n4-g-te-kureru-q3", sentence: "山田さんが写真を（　）くれました。", options: ["撮り", "撮る", "撮った", "撮って"], answer: 3, full: "山田さんが写真を撮ってくれました。", translationEn: "Ms Yamada took a photo for us.", translationMy: "ယာမာဒါစံက ဓာတ်ပုံ ရိုက်ပေးခဲ့တယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-kureru-s1", my: "သူငယ်ချင်းက ကျွန်တော့်ကို လမ်း ပြပေးခဲ့တယ်။", en: "My friend showed me the way.", answer: "友だちが道を教えてくれました。", highlight: "教えてくれました", alternatives: [], hints: [] },
+      { id: "n4-g-te-kureru-s2", my: "ဒီ စာကို ဖတ်ပေးနိုင်မလား။", en: "Could you read this letter for me?", answer: "この手紙を読んでくれませんか。", highlight: "読んでくれませんか", alternatives: [], hints: [] },
+      { id: "n4-g-te-kureru-s3", my: "အမေက မနက်တိုင်း နိုးပေးတယ်။", en: "My mother wakes me up every morning.", answer: "母が毎朝起こしてくれます。", highlight: "起こしてくれます", alternatives: [], hints: [{ ja: "起こす", reading: "おこす" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D3 ---
+  {
+    id: "n4-g-te-hoshii", level: "N4", week: 2, day: 3,
+    pattern: "〜てほしい", formation: "人 に V-て ほしい ／ V-ないで ほしい",
+    meaningEn: "want someone (else) to ~", meaningMy: "(သူတစ်ပါးအား) ~စေချင်သည်",
+    explanationEn: "〜てほしい says you want someone else to do something: 父に早く帰ってほしい (I want my father to come home early). The person takes に; for not doing, use 〜ないでほしい. Compare 〜たい, which is about doing it yourself.",
+    explanationMy: "〜てほしい က တခြားသူကို တစ်ခုခု လုပ်စေချင်တာကို ပြောတာပါ: 父に早く帰ってほしい (အဖေ စောစော ပြန်လာစေချင်တယ်)။ အဲဒီလူကို に နဲ့ ပြပြီး မလုပ်စေချင်ရင် 〜ないでほしい ကို သုံးပါ။ ကိုယ်တိုင် လုပ်ချင်တာဆိုရင်တော့ 〜たい ပါ။",
+    questions: [
+      { id: "n4-g-te-hoshii-q1", sentence: "子どもには、たくさん本を（　）ほしいです。", options: ["読み", "読んで", "読む", "読んだ"], answer: 1, full: "子どもには、たくさん本を読んでほしいです。", translationEn: "I want my children to read lots of books.", translationMy: "ကလေးတွေ စာအုပ်တွေ အများကြီး ဖတ်စေချင်တယ်။" },
+      { id: "n4-g-te-hoshii-q2", sentence: "体に悪いから、部屋でたばこを（　）ほしいです。", options: ["吸わなくて", "吸って", "吸わないで", "吸わず"], answer: 2, full: "体に悪いから、部屋でたばこを吸わないでほしいです。", translationEn: "It's bad for your health, so I'd like you not to smoke in the room.", translationMy: "ကျန်းမာရေးအတွက် မကောင်းလို့ အခန်းထဲမှာ ဆေးလိပ် မသောက်စေချင်ဘူး။" },
+      { id: "n4-g-te-hoshii-q3", sentence: "「誕生日に何がほしい？」「プレゼントはいらないけど、一緒に（　）ほしいな。」", options: ["いる", "いた", "い", "いて"], answer: 3, full: "「誕生日に何がほしい？」「プレゼントはいらないけど、一緒にいてほしいな。」", translationEn: "\"What do you want for your birthday?\" \"I don't need a present. I just want you to be with me.\"", translationMy: "\"မွေးနေ့မှာ ဘာ လိုချင်လဲ။\" \"လက်ဆောင် မလိုပါဘူး၊ အတူ ရှိနေစေချင်တာပဲ။\"" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-hoshii-s1", my: "အဖေ စောစော ပြန်လာစေချင်တယ်။", en: "I want my father to come home early.", answer: "父に早く帰ってほしいです。", highlight: "帰ってほしい", alternatives: [], hints: [] },
+      { id: "n4-g-te-hoshii-s2", my: "ဒီ ကိစ္စကို ဘယ်သူ့ကိုမှ မပြောစေချင်ဘူး။", en: "I don't want you to tell anyone about this.", answer: "このことはだれにも言わないでほしいです。", highlight: "言わないでほしい", alternatives: [], hints: [] },
+      { id: "n4-g-te-hoshii-s3", my: "ဆရာ ဖြည်းဖြည်း ပြောစေချင်တယ်။", en: "I'd like the teacher to speak slowly.", answer: "先生にゆっくり話してほしいです。", highlight: "話してほしい", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D4 ---
+  {
+    id: "n4-g-tagaru", level: "N4", week: 2, day: 4,
+    pattern: "〜たがる", formation: "V-ます形 + たがる（〜たがって います）",
+    meaningEn: "(someone else) wants to ~", meaningMy: "(သူတစ်ပါး) ~ချင်နေသည်",
+    explanationEn: "〜たい is only for yourself (or for asking the listener). For a third person's wishes use 〜たがる, usually as 〜たがっています: 弟は新しいゲームを買いたがっています (My brother wants to buy a new game). ほしい becomes ほしがる in the same way.",
+    explanationMy: "〜たい ကို ကိုယ့်အတွက် (ဒါမှမဟုတ် နားထောင်သူကို မေးတဲ့အခါ) ပဲ သုံးပါတယ်။ တတိယလူရဲ့ ဆန္ဒဆိုရင် 〜たがる ကို 〜たがっています ပုံစံနဲ့ သုံးပါ: 弟は新しいゲームを買いたがっています (ညီလေးက ဂိမ်းအသစ် ဝယ်ချင်နေတယ်)။ ほしい လည်း ほしがる လို့ အလားတူ ပြောင်းပါတယ်။",
+    questions: [
+      { id: "n4-g-tagaru-q1", sentence: "弟は犬を（　）がっています。", options: ["飼いたい", "飼いた", "飼う", "飼って"], answer: 1, full: "弟は犬を飼いたがっています。", translationEn: "My younger brother wants to keep a dog.", translationMy: "ညီလေးက ခွေး မွေးချင်နေတယ်။" },
+      { id: "n4-g-tagaru-q2", sentence: "子どもたちは外で（　）たがっています。", options: ["遊ぶ", "遊んで", "遊び", "遊ば"], answer: 2, full: "子どもたちは外で遊びたがっています。", translationEn: "The children want to play outside.", translationMy: "ကလေးတွေက အပြင်မှာ ကစားချင်နေကြတယ်။" },
+      { id: "n4-g-tagaru-q3", sentence: "妹は新しいスマホを（　）。", options: ["ほしいです", "ほしたがっています", "ほしくています", "ほしがっています"], answer: 3, full: "妹は新しいスマホをほしがっています。", translationEn: "My younger sister wants a new smartphone.", translationMy: "ညီမလေးက စမတ်ဖုန်း အသစ် လိုချင်နေတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-tagaru-s1", my: "ညီလေးက ဂျပန်ကို သွားချင်နေတယ်။", en: "My younger brother wants to go to Japan.", answer: "弟は日本へ行きたがっています。", highlight: "行きたがっています", alternatives: ["弟は日本に行きたがっています。"], hints: [] },
+      { id: "n4-g-tagaru-s2", my: "ကလေးက ကိတ်မုန့် စားချင်နေတယ်။", en: "The child wants to eat cake.", answer: "子どもはケーキを食べたがっています。", highlight: "食べたがっています", alternatives: [], hints: [] },
+      { id: "n4-g-tagaru-s3", my: "အမေက ကား အသစ် လိုချင်နေတယ်။", en: "My mother wants a new car.", answer: "母は新しい車をほしがっています。", highlight: "ほしがっています", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D4 ---
+  {
+    id: "n4-g-nasai", level: "N4", week: 2, day: 4,
+    pattern: "〜なさい", formation: "V-ます形 + なさい",
+    meaningEn: "do ~ (an instruction from a parent or teacher)", meaningMy: "~လော့ (မိဘ၊ ဆရာ၏ ညွှန်ကြားချက်)",
+    explanationEn: "〜なさい is a firm but not rude instruction, used by parents to children, by teachers to students and in test instructions: 早く寝なさい (Go to bed now). Don't use it to people above you.",
+    explanationMy: "〜なさい က ခိုင်ခိုင်မာမာ ညွှန်ကြားတာပါ၊ ရိုင်းတော့ မရိုင်းပါဘူး။ မိဘက ကလေးကို၊ ဆရာက ကျောင်းသားကို ပြောတာ၊ စာမေးပွဲ ညွှန်ကြားချက်တွေမှာ သုံးပါတယ်: 早く寝なさい (မြန်မြန် အိပ်တော့)။ ကိုယ့်ထက် အကြီးကို မသုံးပါနဲ့။",
+    questions: [
+      { id: "n4-g-nasai-q1", sentence: "もう九時ですよ。早く（　）なさい。", options: ["寝る", "寝", "寝て", "寝た"], answer: 1, full: "もう九時ですよ。早く寝なさい。", translationEn: "It's already nine o'clock. Go to bed now.", translationMy: "ကိုးနာရီ ရှိနေပြီ။ မြန်မြန် အိပ်တော့။" },
+      { id: "n4-g-nasai-q2", sentence: "次の文を読んで、質問に（　）なさい。", options: ["答える", "答えて", "答え", "答えた"], answer: 2, full: "次の文を読んで、質問に答えなさい。", translationEn: "Read the following passage and answer the questions.", translationMy: "အောက်ပါ စာပိုဒ်ကို ဖတ်ပြီး မေးခွန်းတွေကို ဖြေပါ။" },
+      { id: "n4-g-nasai-q3", sentence: "ゲームばかりしていないで、宿題を（　）なさい。", options: ["する", "して", "しろ", "し"], answer: 3, full: "ゲームばかりしていないで、宿題をしなさい。", translationEn: "Stop playing games all the time and do your homework.", translationMy: "ဂိမ်းပဲ မကစားနေနဲ့၊ အိမ်စာ လုပ်တော့။" },
+    ],
+    sakubun: [
+      { id: "n4-g-nasai-s1", my: "အခန်း သန့်ရှင်းရေး လုပ်တော့။", en: "Clean your room.", answer: "部屋を掃除しなさい。", highlight: "しなさい", alternatives: [], hints: [] },
+      { id: "n4-g-nasai-s2", my: "ဆေး သောက်လိုက်။", en: "Take your medicine.", answer: "薬を飲みなさい。", highlight: "飲みなさい", alternatives: [], hints: [] },
+      { id: "n4-g-nasai-s3", my: "မစားခင် လက်ဆေးလိုက်။", en: "Wash your hands before you eat.", answer: "食べる前に手を洗いなさい。", highlight: "洗いなさい", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D5 ---
+  {
+    id: "n4-g-sonkeigo", level: "N4", week: 2, day: 5,
+    pattern: "尊敬語（お〜になる・いらっしゃる）", formation: "お + V-ます形 + に なる ／ いらっしゃる（行く・来る・いる）・召し上がる（食べる・飲む）・おっしゃる（言う）・ご覧になる（見る）",
+    meaningEn: "respectful language (raising the other person)", meaningMy: "ရိုသေစကား (တစ်ဖက်လူကို မြှင့်၍ ပြောခြင်း)",
+    explanationEn: "尊敬語 raises the person doing the action: customers, teachers, bosses. Regular verbs become お〜になる (お読みになる). Common verbs have special forms: いらっしゃる (go, come, be), 召し上がる (eat, drink), おっしゃる (say), ご覧になる (see). Never use it about yourself.",
+    explanationMy: "尊敬語 က လုပ်ရပ် လုပ်တဲ့ တစ်ဖက်လူ (ဖောက်သည်၊ ဆရာ၊ အထက်လူကြီး) ကို မြှင့်ပြီး ပြောတာပါ။ ပုံမှန် ကြိယာတွေက お〜になる ဖြစ်ပါတယ် (お読みになる)။ အသုံးများတဲ့ ကြိယာတွေမှာ သီးသန့်ပုံစံ ရှိပါတယ်: いらっしゃる (သွား/လာ/ရှိ)၊ 召し上がる (စား/သောက်)၊ おっしゃる (ပြော)၊ ご覧になる (ကြည့်)။ ကိုယ့်အကြောင်း ပြောရင် ဘယ်တော့မှ မသုံးပါနဲ့။",
+    questions: [
+      { id: "n4-g-sonkeigo-q1", sentence: "社長は何時にこちらへ（　）か。", options: ["まいります", "いらっしゃいます", "おります", "いたします"], answer: 1, full: "社長は何時にこちらへいらっしゃいますか。", translationEn: "What time will the president be coming here?", translationMy: "ဥက္ကဋ္ဌ ဒီကို ဘယ်နှနာရီ ကြွမလဲ။" },
+      { id: "n4-g-sonkeigo-q2", sentence: "先生、ケーキをどうぞ（　）ください。", options: ["いただいて", "食べられて", "召し上がって", "お食べして"], answer: 2, full: "先生、ケーキをどうぞ召し上がってください。", translationEn: "Please have some cake, sir.", translationMy: "ဆရာ၊ ကိတ်မုန့် သုံးဆောင်ပါ။" },
+      { id: "n4-g-sonkeigo-q3", sentence: "田中様はもうこの資料をお読み（　）か。", options: ["しました", "いたしました", "でした", "になりました"], answer: 3, full: "田中様はもうこの資料をお読みになりましたか。", translationEn: "Has Mr Tanaka already read these documents?", translationMy: "တာနာကာ ဆရာက ဒီ စာရွက်စာတမ်းတွေကို ဖတ်ပြီးပြီလား။" },
+    ],
+    sakubun: [
+      { id: "n4-g-sonkeigo-s1", my: "ဆရာ မနက်ဖြန် ဘယ်ကို ကြွမလဲ။", en: "Where will you be going tomorrow, sir?", answer: "先生は明日どちらへいらっしゃいますか。", highlight: "いらっしゃいますか", alternatives: ["先生、明日はどちらにいらっしゃいますか。"], hints: [] },
+      { id: "n4-g-sonkeigo-s2", my: "ဒီ ရုပ်ရှင်ကို ကြည့်ဖူးပါသလား။ (ရိုသေစကား)", en: "Have you seen this film? (respectful)", answer: "この映画をご覧になったことがありますか。", highlight: "ご覧になった", alternatives: [], hints: [{ ja: "ご覧", reading: "ごらん" }] },
+      { id: "n4-g-sonkeigo-s3", my: "ဥက္ကဋ္ဌက ဒီ စာအုပ်ကို ဖတ်ပြီးပါပြီ။ (ရိုသေစကား)", en: "The president has read this book. (respectful)", answer: "社長はこの本をお読みになりました。", highlight: "お読みになりました", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D6 ---
+  {
+    id: "n4-g-kenjougo", level: "N4", week: 2, day: 6,
+    pattern: "謙譲語（お〜する・まいる）", formation: "お + V-ます形 + する（いたす）／ まいる（行く・来る）・おる（いる）・申す（言う）・いただく（もらう・食べる）・拝見する（見る）",
+    meaningEn: "humble language (lowering yourself)", meaningMy: "နှိမ့်ချစကား (မိမိကိုယ်ကို နှိမ့်၍ ပြောခြင်း)",
+    explanationEn: "謙譲語 lowers your own action to show respect to the listener: お持ちします (Let me carry that for you). Special forms: まいる (go, come), おる (be), 申す (say), いただく (receive, eat), 拝見する (see). Use it for yourself, your company and your family, never for the other person.",
+    explanationMy: "謙譲語 က ကိုယ့်လုပ်ရပ်ကို နှိမ့်ပြီး နားထောင်သူကို လေးစားကြောင်း ပြတာပါ: お持ちします (ကျွန်တော် သယ်ပေးပါမယ်)။ သီးသန့်ပုံစံတွေ: まいる (သွား/လာ)၊ おる (ရှိ)၊ 申す (ပြော)၊ いただく (လက်ခံ/စား)၊ 拝見する (ကြည့်)။ ကိုယ့်အတွက်၊ ကိုယ့်ကုမ္ပဏီ၊ မိသားစုအတွက်ပဲ သုံးပြီး တစ်ဖက်လူအတွက် ဘယ်တော့မှ မသုံးပါနဲ့။",
+    questions: [
+      { id: "n4-g-kenjougo-q1", sentence: "荷物、重そうですね。私が（　）ましょうか。", options: ["お持ちになり", "お持ちし", "持たれ", "お持ちなさい"], answer: 1, full: "荷物、重そうですね。私がお持ちしましょうか。", translationEn: "Your bag looks heavy. Shall I carry it for you?", translationMy: "ပစ္စည်းက လေးပုံရတယ်နော်။ ကျွန်တော် သယ်ပေးရမလား။" },
+      { id: "n4-g-kenjougo-q2", sentence: "初めまして。ミャンマーから来たアウンと（　）。", options: ["おっしゃいます", "いらっしゃいます", "申します", "ございます"], answer: 2, full: "初めまして。ミャンマーから来たアウンと申します。", translationEn: "How do you do. My name is Aung, and I'm from Myanmar.", translationMy: "တွေ့ရတာ ဝမ်းသာပါတယ်။ မြန်မာပြည်က လာတဲ့ အောင် လို့ ခေါ်ပါတယ်။" },
+      { id: "n4-g-kenjougo-q3", sentence: "明日の三時に、そちらへ（　）。", options: ["いらっしゃいます", "おいでになります", "来られます", "まいります"], answer: 3, full: "明日の三時に、そちらへまいります。", translationEn: "I will come to your office at three tomorrow.", translationMy: "မနက်ဖြန် သုံးနာရီမှာ အဲဒီကို လာခဲ့ပါမယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-kenjougo-s1", my: "နောက်မှ ဖုန်းပြန်ဆက်ပါ့မယ်။ (နှိမ့်ချစကား)", en: "I'll call you back later. (humble)", answer: "後でお電話します。", highlight: "お電話します", alternatives: ["後ほどお電話いたします。"], hints: [] },
+      { id: "n4-g-kenjougo-s2", my: "ကျွန်မ ဒီ ကုမ္ပဏီမှာ အလုပ်လုပ်နေပါတယ်။ (နှိမ့်ချစကား)", en: "I work at this company. (humble)", answer: "私はこの会社で働いております。", highlight: "働いております", alternatives: [], hints: [] },
+      { id: "n4-g-kenjougo-s3", my: "ကော်ဖီ သုံးဆောင်ပါမယ်။ (နှိမ့်ချစကား)", en: "I'll have some coffee, thank you. (humble)", answer: "コーヒーをいただきます。", highlight: "いただきます", alternatives: [], hints: [] },
+    ],
+  },
 ];
