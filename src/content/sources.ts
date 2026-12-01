@@ -10,7 +10,7 @@ type LevelSource = {
 };
 
 export const LEVEL_SOURCES: Partial<Record<JlptLevel, LevelSource>> = {
-  // Being written (D3); not in AVAILABLE_LEVELS yet, so not shipped or packed.
+  // N5 and N4 are written but not in AVAILABLE_LEVELS yet (D5), so not shipped or packed.
   N5: {
     modules: async () => {
       const [{ N5_KANJI }, { N5_GOI }, { N5_GRAMMAR }, { N5_TESTS }] = await Promise.all([
@@ -22,6 +22,18 @@ export const LEVEL_SOURCES: Partial<Record<JlptLevel, LevelSource>> = {
       return { kanji: N5_KANJI, goi: N5_GOI, grammar: N5_GRAMMAR, tests: N5_TESTS };
     },
     furigana: async () => (await import("./n5/furigana")).N5_FURIGANA,
+  },
+  N4: {
+    modules: async () => {
+      const [{ N4_KANJI }, { N4_GOI }, { N4_GRAMMAR }, { N4_TESTS }] = await Promise.all([
+        import("./n4/kanji"),
+        import("./n4/goi"),
+        import("./n4/grammar"),
+        import("./n4/tests"),
+      ]);
+      return { kanji: N4_KANJI, goi: N4_GOI, grammar: N4_GRAMMAR, tests: N4_TESTS };
+    },
+    furigana: async () => (await import("./n4/furigana")).N4_FURIGANA,
   },
   N3: {
     modules: async () => {
