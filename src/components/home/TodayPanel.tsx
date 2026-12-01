@@ -215,9 +215,9 @@ export function TodayPanel({
   const custom = Boolean(plan.tracks);
 
   return (
-    <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-5">
-      {/* Hero: the scene, with the Today card rising over its lower edge. */}
-      <motion.section variants={fadeUp}>
+    <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8">
+      {/* Hero: the scene, with the Today card rising over its lower edge. Left column on desktop. */}
+      <motion.section variants={fadeUp} className="lg:row-span-5">
         <div className="relative overflow-hidden rounded-[28px]">
           <NatureScene className="block aspect-[400/250] w-full" />
           <div className="absolute top-4 left-5">

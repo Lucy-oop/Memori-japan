@@ -57,7 +57,7 @@ export function Sheet({
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={sheetSpring}
-            className="relative flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] bg-surface shadow-card md:rounded-[28px] dark:border dark:border-hairline"
+            className="relative flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden md:max-w-lg rounded-t-[28px] bg-surface shadow-card md:rounded-[28px] dark:border dark:border-hairline"
           >
             <header className="shrink-0 px-5 pt-3">
               <div className="mx-auto h-1 w-10 rounded-full bg-hairline md:hidden" aria-hidden />

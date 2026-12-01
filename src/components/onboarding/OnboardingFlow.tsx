@@ -54,7 +54,7 @@ export function OnboardingFlow() {
   const isLast = step === STEPS - 1;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)]">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 md:max-w-xl pt-[max(env(safe-area-inset-top),1rem)]">
       <header className="grid h-12 grid-cols-[1fr_auto_1fr] items-center">
         <button
           type="button"

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Settings } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 
-export { PAGE_MAIN } from "./pageMain";
+export { PAGE_MAIN, PAGE_MAIN_WIDE } from "./pageMain";
 
 /** Tab title (+ optional subtitle / icon) with the ⚙ Settings button, identical on every main tab. */
 export function PageHeader({ title, subtitle, icon }: { title: string; subtitle?: React.ReactNode; icon?: React.ReactNode }) {

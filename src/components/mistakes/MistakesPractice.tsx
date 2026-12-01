@@ -88,7 +88,7 @@ export function MistakesPractice({
 
   const total = tally.right + tally.close + tally.wrong;
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-3 px-4 py-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center md:max-w-xl gap-3 px-4 py-8">
       {tally.right > 0 && <SakuraFall />}
       <motion.section
         initial={{ opacity: 0, y: 16, scale: 0.98 }}

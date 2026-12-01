@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArchivedList } from "@/components/settings/ArchivedList";
 import { LevelSwitcher } from "@/components/settings/LevelSwitcher";
 import { SignOutButton } from "@/components/settings/SignOutButton";
+import { PAGE_MAIN } from "@/components/shell/pageMain";
 import { LocaleSwitch, MotionSwitch, ThemeSwitch } from "@/components/settings/PreferenceSwitches";
 import { AVAILABLE_LEVELS } from "@/content";
 import { getT } from "@/lib/i18n/server";
@@ -15,7 +16,7 @@ export default async function MePage() {
   const { profile } = session;
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col gap-5 px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-32">
+    <main className={`${PAGE_MAIN} gap-5`}>
       <h1 className="text-2xl font-bold text-ink">{t("nav.me")}</h1>
 
       <section className="rounded-card border border-hairline bg-surface p-5 shadow-card dark:shadow-none">

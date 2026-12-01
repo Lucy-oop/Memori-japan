@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { BottomNav } from "@/components/shell/BottomNav";
+import { AppFrame } from "@/components/shell/AppFrame";
 import { SyncAgent } from "@/components/shell/SyncAgent";
 import { getSession } from "@/lib/session";
 
@@ -10,8 +10,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!session.profile.onboarded) redirect("/onboarding");
   return (
     <>
-      {children}
-      <BottomNav />
+      <AppFrame>{children}</AppFrame>
       <SyncAgent userId={session.mode === "supabase" ? session.userId : null} />
     </>
   );

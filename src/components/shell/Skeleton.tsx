@@ -1,16 +1,16 @@
 // Route-level loading skeletons. Server components with no data and no text,
 // so Next can prefetch them with each <Link> and show them the instant a tab
 // or button is tapped, while the real page streams in.
-import { PAGE_MAIN } from "./pageMain";
+import { PAGE_MAIN, PAGE_MAIN_WIDE } from "./pageMain";
 
 /** One warm-paper placeholder block (pulses only when motion is allowed). */
 export function Bone({ className = "" }: { className?: string }) {
   return <div aria-hidden className={`rounded-card bg-sand motion-safe:animate-pulse ${className}`} />;
 }
 
-function Shell({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+function Shell({ children, className = "", wide = false }: { children: React.ReactNode; className?: string; wide?: boolean }) {
   return (
-    <main className={`${PAGE_MAIN} ${className}`} aria-busy="true">
+    <main className={`${wide ? PAGE_MAIN_WIDE : PAGE_MAIN} ${className}`} aria-busy="true">
       {children}
     </main>
   );
@@ -39,18 +39,22 @@ function Rows({ n, h = "h-16" }: { n: number; h?: string }) {
 
 export function HomeSkeleton() {
   return (
-    <Shell className="gap-5">
+    <Shell className="gap-5" wide>
       <HeaderBones />
-      <Bone className="aspect-[400/250] w-full rounded-[28px]" />
-      <Bone className="h-36 rounded-[24px]" />
-      <Rows n={3} h="h-14" />
+      <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
+        <Bone className="aspect-[400/250] w-full rounded-[28px]" />
+        <div className="flex flex-col gap-5">
+          <Bone className="h-36 rounded-[24px]" />
+          <Rows n={3} h="h-14" />
+        </div>
+      </div>
     </Shell>
   );
 }
 
-export function TabSkeleton({ rows = 5, lead = true }: { rows?: number; lead?: boolean }) {
+export function TabSkeleton({ rows = 5, lead = true, wide = false }: { rows?: number; lead?: boolean; wide?: boolean }) {
   return (
-    <Shell>
+    <Shell wide={wide}>
       <HeaderBones />
       {lead && <Bone className="h-32 rounded-[24px]" />}
       <Bone className="h-11 rounded-full" />
@@ -71,7 +75,7 @@ export function TranslateSkeleton() {
 
 export function ProgressSkeleton() {
   return (
-    <Shell className="md:max-w-3xl">
+    <Shell wide>
       <HeaderBones back />
       <Bone className="h-28 rounded-[24px]" />
       <Bone className="h-40 rounded-[24px]" />
@@ -85,7 +89,7 @@ export function SessionSkeleton() {
   return (
     <main
       aria-busy="true"
-      className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(env(safe-area-inset-bottom),1.25rem)]"
+      className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-4 md:max-w-2xl md:px-8 pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(env(safe-area-inset-bottom),1.25rem)]"
     >
       <div className="flex items-center gap-3">
         <Bone className="size-9 rounded-full" />

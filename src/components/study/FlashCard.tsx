@@ -76,7 +76,7 @@ export function FlashCard({
   return (
     <>
       {/* The card fills the space between the header and the controls (capped), so there's no dead gap. */}
-      <div className="relative mt-1 mb-5 min-h-[340px] w-full flex-1 md:max-h-[580px]" style={{ perspective: 1200 }}>
+      <div className="relative mt-1 mb-5 min-h-[340px] w-full flex-1 md:max-h-[720px]" style={{ perspective: 1200 }}>
         {/* The deck: two paper cards peeking 6px and 12px beneath the current one; they step up as a card leaves. */}
         <motion.div
           key={`l2-${cardKey}`}

@@ -78,7 +78,7 @@ export function WeekTestResults({
   const mixHref = `/study/session?scope=mix`;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-3 px-4 pt-[max(env(safe-area-inset-top),1.5rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)]">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-3 px-4 md:max-w-2xl md:px-8 pt-[max(env(safe-area-inset-top),1.5rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)]">
       {right > 0 && <SakuraFall />}
       <motion.section
         initial={{ opacity: 0, y: 16, scale: 0.98 }}

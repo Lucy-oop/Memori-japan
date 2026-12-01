@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import { Library } from "@/components/library/Library";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { PAGE_MAIN } from "@/components/shell/pageMain";
+import { PAGE_MAIN_WIDE } from "@/components/shell/pageMain";
 import { WeeklyTests } from "@/components/test/WeeklyTests";
 import { AVAILABLE_LEVELS } from "@/content";
 import { getT } from "@/lib/i18n/server";
@@ -19,10 +19,17 @@ export default async function StudyPage() {
   const ready = AVAILABLE_LEVELS.includes(level);
 
   return (
-    <main className={PAGE_MAIN}>
+    <main className={PAGE_MAIN_WIDE}>
       <PageHeader title={t("nav.study")} />
-      {ready && <WeeklyTests mode={session.mode} level={level} plan={plan} />}
-      <Library mode={session.mode} level={level} plan={plan} />
+      {/* Desktop: weekly tests beside the Library. */}
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:items-start lg:gap-8">
+        {ready && (
+          <div className="lg:sticky lg:top-10">
+            <WeeklyTests mode={session.mode} level={level} plan={plan} />
+          </div>
+        )}
+        <Library mode={session.mode} level={level} plan={plan} />
+      </div>
     </main>
   );
 }

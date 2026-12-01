@@ -28,7 +28,7 @@ export function SessionSummary({ stats, emptyBody }: { stats: SessionStats; empt
   const next = stats.nextDue ? durationParts(new Date(stats.nextDue).getTime() - Date.now()) : null;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-5 px-4 py-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center md:max-w-xl gap-5 px-4 py-8">
       {!empty && <SakuraFall />}
       <motion.section
         initial={{ opacity: 0, y: 16, scale: 0.98 }}

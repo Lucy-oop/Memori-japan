@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BackHeader } from "@/components/shell/PageHeader";
-import { PAGE_MAIN } from "@/components/shell/pageMain";
+import { PAGE_MAIN_WIDE } from "@/components/shell/pageMain";
 import { StatsView } from "@/components/stats/StatsView";
 import { getT } from "@/lib/i18n/server";
 import { getExamSession, getSession } from "@/lib/session";
@@ -13,7 +13,7 @@ export default async function ProgressPage() {
   if (!session) return null;
   const level = session.profile.targetLevel ?? "N3";
   return (
-    <main className={`${PAGE_MAIN} pb-[calc(3rem+env(safe-area-inset-bottom))] md:max-w-3xl`}>
+    <main className={`${PAGE_MAIN_WIDE} pb-[calc(3rem+env(safe-area-inset-bottom))]`}>
       <BackHeader title={t("progress.title")} />
       <StatsView mode={session.mode} level={level} plan={session.profile.plans[level] ?? null} savedExam={savedExam} />
     </main>
