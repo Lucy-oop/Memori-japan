@@ -8,6 +8,7 @@
 
 import type { GoiCard, LevelContent, PartOfSpeech } from "@/content/types";
 import type { JlptLevel } from "@/lib/profile";
+import { kvGet, kvSet } from "@/lib/kv";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 export type MyWord = {
@@ -119,10 +120,11 @@ const supabaseStore: MyWordsStore = {
       const res = await getSupabaseBrowserClient().from("my_words").select("*").order("created_at", { ascending: false });
       if (res.error) throw res.error;
       const words = (res.data as Row[]).map(fromRow);
-      writeJson(CACHE_KEY, words);
+      await kvSet(CACHE_KEY, words);
       return words;
     } catch {
-      return readJson<MyWord[]>(CACHE_KEY, []);
+      // Offline: the last saved list, so saved words still show up for review.
+      return kvGet<MyWord[]>(CACHE_KEY, []);
     }
   },
   async save(w) {
@@ -143,14 +145,14 @@ const supabaseStore: MyWordsStore = {
       { onConflict: "user_id,card_id" },
     );
     if (res.error) throw res.error;
-    writeJson(CACHE_KEY, [w, ...readJson<MyWord[]>(CACHE_KEY, []).filter((x) => x.cardId !== w.cardId)]);
+    await kvSet(CACHE_KEY, [w, ...(await kvGet<MyWord[]>(CACHE_KEY, [])).filter((x) => x.cardId !== w.cardId)]);
   },
   async remove({ cardId, builtin }) {
     const sb = getSupabaseBrowserClient();
     const res = await sb.from("my_words").delete().eq("card_id", cardId);
     if (res.error) throw res.error;
     if (!builtin) await sb.from("card_states").delete().eq("track", "goi").eq("card_id", cardId);
-    writeJson(CACHE_KEY, readJson<MyWord[]>(CACHE_KEY, []).filter((x) => x.cardId !== cardId));
+    await kvSet(CACHE_KEY, (await kvGet<MyWord[]>(CACHE_KEY, [])).filter((x) => x.cardId !== cardId));
   },
 };
 

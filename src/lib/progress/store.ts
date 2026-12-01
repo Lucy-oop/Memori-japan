@@ -9,7 +9,8 @@
 
 import type { StoredCard } from "@/lib/srs/scheduler";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
-import { createOutbox } from "./outbox";
+import { kvGet, kvSet } from "@/lib/kv";
+import { createOutbox, flushOutbox } from "./outbox";
 import type { ProgressSnapshot, Track } from "./types";
 
 export type { ProgressSnapshot, Track };
@@ -185,13 +186,13 @@ async function send(r: ReviewRecord) {
 
 const outbox = createOutbox<ReviewRecord>(QUEUE_KEY, send);
 
-/** Send queued reviews in order; stops at the first failure (kept for later). */
+/** Send queued writes in order; stops at the first failure (kept for later). */
 export function flushSyncQueue(): Promise<void> {
-  return outbox.flush();
+  return flushOutbox();
 }
 
-function applyPending(track: Track, snap: ProgressSnapshot): ProgressSnapshot {
-  const pending = outbox.pending().filter((r) => r.track === track);
+async function applyPending(track: Track, snap: ProgressSnapshot): Promise<ProgressSnapshot> {
+  const pending = (await outbox.pending()).filter((r) => r.track === track);
   if (pending.length === 0) return snap;
   const states = { ...snap.states };
   for (const r of pending) states[r.cardId] = r.card;
@@ -224,16 +225,16 @@ const supabaseStore: ProgressStore = {
           })),
         ),
       };
-      writeJson(cacheKey(track), snap);
+      await kvSet(cacheKey(track), snap);
       return applyPending(track, snap);
     } catch {
       // Offline or tables missing: last known snapshot plus anything queued.
-      return applyPending(track, readJson<ProgressSnapshot>(cacheKey(track), { states: {}, introducedToday: [], reviewedToday: [] }));
+      return applyPending(track, await kvGet<ProgressSnapshot>(cacheKey(track), { states: {}, introducedToday: [], reviewedToday: [] }));
     }
   },
   // Optimistic: queue it and return; the card advances without waiting on Supabase.
   async save(r) {
-    outbox.push(r);
+    await outbox.push(r);
   },
 };
 

@@ -3,6 +3,7 @@ import { ChartLine, Settings } from "lucide-react";
 import { AVAILABLE_LEVELS, loadLevel } from "@/content";
 import { Wordmark } from "@/components/brand/SakuraMark";
 import { TodayPanel } from "@/components/home/TodayPanel";
+import { SyncBadge } from "@/components/shell/SyncBadge";
 import { gymPools, lessonStatus } from "@/lib/gym";
 import { getT } from "@/lib/i18n/server";
 import { trackCheckpoint } from "@/lib/profile";
@@ -38,8 +39,9 @@ export default async function HomePage() {
       <header className="flex items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-0.5">
+          <SyncBadge />
           {session.mode === "demo" && (
-            <span className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-ink-muted">
+            <span className="rounded-full bg-sand px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-ink-muted">
               {t("home.demoBadge")}
             </span>
           )}

@@ -70,6 +70,9 @@ const en = {
   "onb.finish": "Start studying",
 
   "home.demoBadge": "Demo mode",
+  "sync.offline": "Offline",
+  "sync.pending": "{n} to sync",
+  "sync.syncing": "Syncing…",
   "home.dailyLimit": "{n} new cards a day",
   "home.signOut": "Sign out",
   "home.todayLesson": "Today's lesson",
@@ -487,6 +490,9 @@ const my: Record<MessageKey, string> = {
   "onb.finish": "စတင်လေ့လာရန်",
 
   "home.demoBadge": "Demo mode",
+  "sync.offline": "အော့ဖ်လိုင်း",
+  "sync.pending": "{n} ခု မပို့ရသေး",
+  "sync.syncing": "ပို့နေတယ်…",
   "home.dailyLimit": "တစ်နေ့ ကတ်အသစ် {n} ခု",
   "home.signOut": "အကောင့်မှ ထွက်ရန်",
   "home.todayLesson": "ယနေ့ သင်ခန်းစာ",

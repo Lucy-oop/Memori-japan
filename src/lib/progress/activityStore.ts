@@ -5,6 +5,7 @@
 // review_logs + grammar_attempts. Falls back to the last cached result offline.
 
 import { toDays } from "@/lib/activity";
+import { kvGet, kvSet } from "@/lib/kv";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 const LOOKBACK_DAYS = 120;
@@ -42,13 +43,9 @@ export async function loadActiveDays(mode: "demo" | "supabase"): Promise<Set<str
       // grammar_attempts may not exist yet on an older database: ignore its error.
       ...((answers.error ? [] : answers.data) as { answered_at: string }[]).map((r) => r.answered_at),
     ]);
-    try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify([...days]));
-    } catch {
-      // Not cached; fine.
-    }
+    await kvSet(CACHE_KEY, [...days]);
     return days;
   } catch {
-    return new Set(readJson<string[]>(CACHE_KEY, []));
+    return new Set(await kvGet<string[]>(CACHE_KEY, []));
   }
 }

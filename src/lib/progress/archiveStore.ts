@@ -6,6 +6,7 @@
 //   archiving works offline; the last list is cached for offline sessions.
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { kvGet, kvSet } from "@/lib/kv";
 import { createOutbox } from "./outbox";
 import type { Track } from "./types";
 
@@ -81,9 +82,9 @@ const outbox = createOutbox<Op>(QUEUE_KEY, send);
 const flush = outbox.flush;
 
 /** Cached list with queued-but-unsent changes applied. */
-function applyQueue(list: Archived[]): Archived[] {
+async function applyQueue(list: Archived[]): Promise<Archived[]> {
   let out = list;
-  for (const op of outbox.pending()) {
+  for (const op of await outbox.pending()) {
     out = without(out, op.track, op.cardId);
     if (op.op === "archive") out = [{ track: op.track, cardId: op.cardId, archivedAt: op.at }, ...out];
   }
@@ -91,9 +92,9 @@ function applyQueue(list: Archived[]): Archived[] {
 }
 
 /** Optimistic: the cache reflects the change at once; Supabase catches up in the background. */
-function enqueue(op: Op) {
-  outbox.push(op);
-  writeJson(CACHE_KEY, applyQueue(readJson<Archived[]>(CACHE_KEY, [])));
+async function enqueue(op: Op) {
+  await outbox.push(op);
+  await kvSet(CACHE_KEY, await applyQueue(await kvGet<Archived[]>(CACHE_KEY, [])));
 }
 
 const supabaseStore: ArchiveStore = {
@@ -107,17 +108,17 @@ const supabaseStore: ArchiveStore = {
         cardId: r.card_id,
         archivedAt: r.archived_at,
       }));
-      writeJson(CACHE_KEY, list);
+      await kvSet(CACHE_KEY, list);
       return applyQueue(list);
     } catch {
-      return applyQueue(readJson<Archived[]>(CACHE_KEY, []));
+      return applyQueue(await kvGet<Archived[]>(CACHE_KEY, []));
     }
   },
   async archive(track, cardId) {
-    enqueue({ op: "archive", track, cardId, at: new Date().toISOString() });
+    await enqueue({ op: "archive", track, cardId, at: new Date().toISOString() });
   },
   async restore(track, cardId) {
-    enqueue({ op: "restore", track, cardId, at: new Date().toISOString() });
+    await enqueue({ op: "restore", track, cardId, at: new Date().toISOString() });
   },
 };
 

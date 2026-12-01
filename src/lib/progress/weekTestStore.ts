@@ -117,7 +117,7 @@ const flush = outbox.flush;
 const supabaseStore: WeekTestStore = {
   async list(level) {
     await flush();
-    const pending = outbox.pending().filter((r) => r.level === level);
+    const pending = (await outbox.pending()).filter((r) => r.level === level);
     try {
       const { data, error } = await getSupabaseBrowserClient().from("week_tests").select("*").eq("level", level).order("taken_at");
       if (error) throw error;
@@ -128,7 +128,7 @@ const supabaseStore: WeekTestStore = {
     }
   },
   async save(r) {
-    outbox.push(r);
+    await outbox.push(r);
   },
 };
 

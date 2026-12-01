@@ -7,6 +7,7 @@
 
 import { normalize, type GrammarItemState, type GrammarResult } from "@/lib/grammar/progress";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { kvGet, kvSet } from "@/lib/kv";
 import { createOutbox } from "./outbox";
 
 export type GrammarAttempt = {
@@ -128,9 +129,9 @@ async function send(a: GrammarAttempt) {
 const outbox = createOutbox<GrammarAttempt>(QUEUE_KEY, send);
 const flush = outbox.flush;
 
-function withPending(states: GrammarStates): GrammarStates {
+async function withPending(states: GrammarStates): Promise<GrammarStates> {
   const out = { ...states };
-  for (const a of outbox.pending()) out[a.state.itemId] = normalize(a.state);
+  for (const a of await outbox.pending()) out[a.state.itemId] = normalize(a.state);
   return out;
 }
 
@@ -141,16 +142,16 @@ const supabaseStore: GrammarStore = {
       const res = await getSupabaseBrowserClient().from("grammar_states").select("*");
       if (res.error) throw res.error;
       const states = Object.fromEntries((res.data as StateRow[]).map((r) => [r.item_id, fromRow(r)]));
-      writeJson(CACHE_KEY, states);
+      await kvSet(CACHE_KEY, states);
       return withPending(states);
     } catch {
-      const cached = readJson<GrammarStates>(CACHE_KEY, {});
+      const cached = await kvGet<GrammarStates>(CACHE_KEY, {});
       return withPending(Object.fromEntries(Object.entries(cached).map(([k, v]) => [k, normalize(v)])));
     }
   },
   // Optimistic: queue it and return; the next question shows at once.
   async save(a) {
-    outbox.push(a);
+    await outbox.push(a);
   },
 };
 

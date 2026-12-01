@@ -1,9 +1,8 @@
 // TEMPORARY Me page: just enough settings to live with until we design it.
 import Link from "next/link";
-import { LogOut } from "lucide-react";
-import { signOut } from "@/app/actions";
 import { ArchivedList } from "@/components/settings/ArchivedList";
 import { LevelSwitcher } from "@/components/settings/LevelSwitcher";
+import { SignOutButton } from "@/components/settings/SignOutButton";
 import { LocaleSwitch, MotionSwitch, ThemeSwitch } from "@/components/settings/PreferenceSwitches";
 import { AVAILABLE_LEVELS } from "@/content";
 import { getT } from "@/lib/i18n/server";
@@ -53,15 +52,7 @@ export default async function MePage() {
 
       <ArchivedList mode={session.mode} />
 
-      <form action={signOut}>
-        <button
-          type="submit"
-          className="flex min-h-12 items-center gap-2 rounded-full bg-sand px-5 font-semibold text-ink"
-        >
-          <LogOut size={18} aria-hidden />
-          {t("home.signOut")}
-        </button>
-      </form>
+      <SignOutButton label={t("home.signOut")} />
 
       <Link href="/styleguide" className="text-sm text-ink-muted underline underline-offset-4">
         Styleguide

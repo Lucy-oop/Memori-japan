@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { DEMO_COOKIE } from "@/lib/seed-data";
 import { SUPABASE_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/supabase/config";
 
-const PUBLIC_PREFIXES = ["/login", "/auth/", "/styleguide"];
+const PUBLIC_PREFIXES = ["/login", "/auth/", "/styleguide", "/~offline"];
 
 /**
  * Refreshes the Supabase session cookie on every request and gates the app:

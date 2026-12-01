@@ -66,6 +66,10 @@ export async function idbDelete(name: StoreName, key: IDBValidKey): Promise<void
   await result((await store(name, "readwrite")).delete(key));
 }
 
+export async function idbClear(name: StoreName): Promise<void> {
+  await result((await store(name, "readwrite")).clear());
+}
+
 export async function idbAll<T>(name: StoreName): Promise<T[]> {
   return (await result((await store(name, "readonly")).getAll())) as T[];
 }
