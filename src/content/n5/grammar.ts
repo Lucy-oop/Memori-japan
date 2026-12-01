@@ -221,4 +221,112 @@ export const N5_GRAMMAR: GrammarPattern[] = [
       { id: "n5-g-ga-hoshii-s3", my: "ပိတ်ရက်ရှည် လိုချင်တယ်။", en: "I want a long holiday.", answer: "長い休みがほしいです。", highlight: "休みがほしいです", alternatives: [], hints: [{ ja: "休み", reading: "やすみ" }] },
     ],
   },
+  // ------------------------------------------------------------ W3 D1 ---
+  {
+    id: "n5-g-wa-ni-arimasu", level: "N5", week: 3, day: 1,
+    pattern: "N は（場所）に あります／います", formation: "N（もの）は 場所 に あります ／ N（人・動物）は 場所 に います",
+    meaningEn: "N is (located) in/at ~", meaningMy: "N သည် (နေရာ)တွင် ရှိသည်",
+    explanationEn: "To say where something you're already talking about is, put it first with は and the place with に: トイレは二階にあります (The toilet is on the second floor). Use います for people and animals. どこにありますか asks where.",
+    explanationMy: "ပြောနေတဲ့ ပစ္စည်းတစ်ခု ဘယ်မှာ ရှိလဲ ပြောချင်ရင် အဲဒီပစ္စည်းကို は နဲ့ ရှေ့မှာ ထားပြီး နေရာကို に နဲ့ ပြပါ: トイレは二階にあります (အိမ်သာက နှစ်ထပ်မှာ ရှိတယ်)။ လူ၊ တိရစ္ဆာန်ဆိုရင် います ကို သုံးပါ။ どこにありますか က 'ဘယ်မှာ ရှိလဲ' လို့ မေးတာပါ။",
+    questions: [
+      { id: "n5-g-wa-ni-arimasu-q1", sentence: "「トイレはどこにありますか。」「二階（　）あります。」", options: ["を", "で", "に", "へ"], answer: 2, full: "「トイレはどこにありますか。」「二階にあります。」", translationEn: "\"Where is the toilet?\" \"It's on the second floor.\"", translationMy: "\"အိမ်သာ ဘယ်မှာ ရှိလဲ။\" \"နှစ်ထပ်မှာ ရှိပါတယ်။\"" },
+      { id: "n5-g-wa-ni-arimasu-q2", sentence: "田中さんは今、会議室に（　）。", options: ["あります", "います", "にいます", "がいます"], answer: 1, full: "田中さんは今、会議室にいます。", translationEn: "Mr Tanaka is in the meeting room now.", translationMy: "တာနာကာစံက အခု အစည်းအဝေးခန်းထဲမှာ ရှိတယ်။" },
+      { id: "n5-g-wa-ni-arimasu-q3", sentence: "「私の傘は（　）にありますか。」「ドアの横にありますよ。」", options: ["どれ", "どこ", "だれ", "なに"], answer: 1, full: "「私の傘はどこにありますか。」「ドアの横にありますよ。」", translationEn: "\"Where's my umbrella?\" \"It's by the door.\"", translationMy: "\"ကျွန်တော့် ထီး ဘယ်မှာ ရှိလဲ။\" \"တံခါးဘေးမှာ ရှိတယ်လေ။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-wa-ni-arimasu-s1", my: "ဘဏ်က ဘူတာရှေ့မှာ ရှိတယ်။", en: "The bank is in front of the station.", answer: "銀行は駅の前にあります。", highlight: "駅の前にあります", alternatives: [], hints: [{ ja: "銀行", reading: "ぎんこう" }] },
+      { id: "n5-g-wa-ni-arimasu-s2", my: "အမေ အခု မီးဖိုချောင်ထဲမှာ ရှိတယ်။", en: "My mother is in the kitchen now.", answer: "母は今、台所にいます。", highlight: "台所にいます", alternatives: ["母は今台所にいます。"], hints: [{ ja: "台所", reading: "だいどころ" }] },
+      { id: "n5-g-wa-ni-arimasu-s3", my: "ခင်ဗျားရဲ့ အိတ် ဘယ်မှာ ရှိလဲ။", en: "Where is your bag?", answer: "あなたのかばんはどこにありますか。", highlight: "どこにありますか", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D2 ---
+  {
+    id: "n5-g-no-ue", level: "N5", week: 3, day: 2,
+    pattern: "N の 上／下／中／前／後ろ", formation: "N + の + 上・下・中・前・後ろ・となり（+ に）",
+    meaningEn: "on / under / in / in front of / behind N", meaningMy: "N ၏ အပေါ် / အောက် / အထဲ / ရှေ့ / နောက်",
+    explanationEn: "Position words come after the noun with の: 机の上 (on the desk), 箱の中 (in the box), 駅の前 (in front of the station). Add に to say where something is: 机の上にあります.",
+    explanationMy: "နေရာပြ စကားလုံးတွေကို နာမ်နောက်မှာ の နဲ့ တွဲပါ: 机の上 (စားပွဲပေါ်)၊ 箱の中 (သေတ္တာထဲ)၊ 駅の前 (ဘူတာရှေ့)။ ဘယ်မှာ ရှိလဲ ပြောရင် に ထည့်ပါ: 机の上にあります။",
+    questions: [
+      { id: "n5-g-no-ue-q1", sentence: "本は机の（　）にあります。", options: ["上の", "上", "上を", "上へ"], answer: 1, full: "本は机の上にあります。", translationEn: "The book is on the desk.", translationMy: "စာအုပ်က စားပွဲပေါ်မှာ ရှိတယ်။" },
+      { id: "n5-g-no-ue-q2", sentence: "かばんの（　）に財布があります。", options: ["中", "右に", "中で", "上を"], answer: 0, full: "かばんの中に財布があります。", translationEn: "There's a wallet in the bag.", translationMy: "အိတ်ထဲမှာ ပိုက်ဆံအိတ် ရှိတယ်။" },
+      { id: "n5-g-no-ue-q3", sentence: "駅（　）前に本屋があります。", options: ["に", "の", "で", "が"], answer: 1, full: "駅の前に本屋があります。", translationEn: "There's a bookshop in front of the station.", translationMy: "ဘူတာရှေ့မှာ စာအုပ်ဆိုင် ရှိတယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-no-ue-s1", my: "ကုလားထိုင်အောက်မှာ ကြောင် ရှိတယ်။", en: "There's a cat under the chair.", answer: "いすの下に猫がいます。", highlight: "いすの下に", alternatives: [], hints: [{ ja: "猫", reading: "ねこ" }] },
+      { id: "n5-g-no-ue-s2", my: "သေတ္တာထဲမှာ ဘာ ရှိလဲ။", en: "What's in the box?", answer: "箱の中に何がありますか。", highlight: "箱の中に", alternatives: [], hints: [{ ja: "箱", reading: "はこ" }] },
+      { id: "n5-g-no-ue-s3", my: "ကျွန်တော့် အိမ်က ကျောင်းနောက်မှာ ရှိတယ်။", en: "My house is behind the school.", answer: "私の家は学校の後ろにあります。", highlight: "学校の後ろに", alternatives: ["私のうちは学校の後ろにあります。"], hints: [{ ja: "後ろ", reading: "うしろ" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D3 ---
+  {
+    id: "n5-g-te-kudasai", level: "N5", week: 3, day: 3,
+    pattern: "〜て ください", formation: "V-て形 + ください",
+    meaningEn: "please (do) ~", meaningMy: "~ပါ (တောင်းဆိုခြင်း)",
+    explanationEn: "The て-form + ください is a polite request: ここに名前を書いてください (Please write your name here). て-forms: 書く→書いて, 読む→読んで, 見る→見て, する→して, 来る→来て.",
+    explanationMy: "て-ပုံစံ + ください က ယဉ်ကျေးစွာ တောင်းဆိုတာပါ: ここに名前を書いてください (ဒီမှာ နာမည် ရေးပေးပါ)။ て-ပုံစံ: 書く→書いて၊ 読む→読んで၊ 見る→見て၊ する→して၊ 来る→来て။",
+    questions: [
+      { id: "n5-g-te-kudasai-q1", sentence: "すみません、もう一度（　）ください。", options: ["言い", "言って", "言う", "言った"], answer: 1, full: "すみません、もう一度言ってください。", translationEn: "Sorry, could you say that again, please?", translationMy: "တစ်ဆိတ်လောက်၊ နောက်တစ်ခါ ပြန်ပြောပေးပါ။" },
+      { id: "n5-g-te-kudasai-q2", sentence: "この漢字の読み方を（　）ください。", options: ["教える", "教えた", "教えて", "教え"], answer: 2, full: "この漢字の読み方を教えてください。", translationEn: "Please tell me how to read this kanji.", translationMy: "ဒီ ခန်းဂျီးကို ဘယ်လို ဖတ်လဲ သင်ပေးပါ။" },
+      { id: "n5-g-te-kudasai-q3", sentence: "駅の前で左に（　）ください。", options: ["曲がりて", "曲がんで", "曲がいて", "曲がって"], answer: 3, full: "駅の前で左に曲がってください。", translationEn: "Please turn left in front of the station.", translationMy: "ဘူတာရှေ့မှာ ဘယ်ဘက်ကို ကွေ့ပါ။" },
+    ],
+    sakubun: [
+      { id: "n5-g-te-kudasai-s1", my: "ဒီမှာ ခဏ စောင့်ပေးပါ။", en: "Please wait here a moment.", answer: "ここで少し待ってください。", highlight: "待ってください", alternatives: ["ちょっとここで待ってください。"], hints: [{ ja: "待つ", reading: "まつ" }] },
+      { id: "n5-g-te-kudasai-s2", my: "ဖြည်းဖြည်း ပြောပေးပါ။", en: "Please speak slowly.", answer: "ゆっくり話してください。", highlight: "話してください", alternatives: ["ゆっくり言ってください。"], hints: [] },
+      { id: "n5-g-te-kudasai-s3", my: "ဒီ စာကြောင်းကို ဖတ်ပေးပါ။", en: "Please read this sentence.", answer: "この文を読んでください。", highlight: "読んでください", alternatives: [], hints: [{ ja: "文", reading: "ぶん" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D4 ---
+  {
+    id: "n5-g-te-iru", level: "N5", week: 3, day: 4,
+    pattern: "〜ている（いま している）", formation: "V-て形 + います",
+    meaningEn: "be ~ing (an action in progress)", meaningMy: "~နေသည်",
+    explanationEn: "V-て + います says an action is going on right now: 今、雨が降っています (It's raining now). 何をしていますか asks what someone is doing.",
+    explanationMy: "V-て + います က အခု လုပ်နေဆဲ လုပ်ရပ်ကို ပြပါတယ်: 今、雨が降っています (အခု မိုးရွာနေတယ်)။ 何をしていますか က 'ဘာလုပ်နေလဲ' လို့ မေးတာပါ။",
+    questions: [
+      { id: "n5-g-te-iru-q1", sentence: "「今、何をしていますか。」「本を（　）います。」", options: ["読み", "読んで", "読む", "読んだ"], answer: 1, full: "「今、何をしていますか。」「本を読んでいます。」", translationEn: "\"What are you doing now?\" \"I'm reading a book.\"", translationMy: "\"အခု ဘာလုပ်နေလဲ။\" \"စာအုပ် ဖတ်နေတယ်။\"" },
+      { id: "n5-g-te-iru-q2", sentence: "外で子どもたちが（　）。", options: ["遊びています", "遊ぶています", "遊んでください", "遊んでいます"], answer: 3, full: "外で子どもたちが遊んでいます。", translationEn: "The children are playing outside.", translationMy: "ကလေးတွေ အပြင်မှာ ကစားနေကြတယ်။" },
+      { id: "n5-g-te-iru-q3", sentence: "「もしもし、今どこですか。」「今、電車に（　）います。」", options: ["乗んで", "乗って", "乗りて", "乗った"], answer: 1, full: "「もしもし、今どこですか。」「今、電車に乗っています。」", translationEn: "\"Hello, where are you now?\" \"I'm on the train.\"", translationMy: "\"ဟယ်လို၊ အခု ဘယ်မှာလဲ။\" \"အခု ရထားစီးနေတယ်။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-te-iru-s1", my: "အခု မိုး ရွာနေတယ်။", en: "It's raining now.", answer: "今、雨が降っています。", highlight: "降っています", alternatives: ["今雨が降っています。"], hints: [{ ja: "降る", reading: "ふる" }] },
+      { id: "n5-g-te-iru-s2", my: "အဖေက တီဗီ ကြည့်နေတယ်။", en: "My father is watching TV.", answer: "父はテレビを見ています。", highlight: "見ています", alternatives: [], hints: [] },
+      { id: "n5-g-te-iru-s3", my: "ဘာ လုပ်နေလဲ။", en: "What are you doing?", answer: "何をしていますか。", highlight: "していますか", alternatives: ["今、何をしていますか。"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D5 ---
+  {
+    id: "n5-g-te-mo-ii", level: "N5", week: 3, day: 5,
+    pattern: "〜ても いいです", formation: "V-て形 + も いいです（か）",
+    meaningEn: "may ~; it's OK to ~", meaningMy: "~လို့ ရသည် (ခွင့်ပြုခြင်း)",
+    explanationEn: "V-て + もいいです gives permission, and with か it asks for it: 写真を撮ってもいいですか (May I take a photo?). Answer はい、どうぞ (yes, go ahead) or すみません、ちょっと… (sorry, that's a bit…).",
+    explanationMy: "V-て + もいいです က ခွင့်ပြုတာပါ၊ か ထည့်ရင် ခွင့်တောင်းတာ ဖြစ်ပါတယ်: 写真を撮ってもいいですか (ဓာတ်ပုံ ရိုက်လို့ ရမလား)။ ပြန်ဖြေရင် はい、どうぞ (ရပါတယ်) ဒါမှမဟုတ် すみません、ちょっと… (တောင်းပန်ပါတယ်၊ နည်းနည်း…) လို့ ဖြေပါ။",
+    questions: [
+      { id: "n5-g-te-mo-ii-q1", sentence: "「ここに座っても（　）ですか。」「はい、どうぞ。」", options: ["よく", "いい", "いけない", "だめ"], answer: 1, full: "「ここに座ってもいいですか。」「はい、どうぞ。」", translationEn: "\"May I sit here?\" \"Yes, go ahead.\"", translationMy: "\"ဒီမှာ ထိုင်လို့ ရမလား။\" \"ဟုတ်ကဲ့၊ ထိုင်ပါ။\"" },
+      { id: "n5-g-te-mo-ii-q2", sentence: "窓を（　）もいいですか。", options: ["開け", "開ける", "開けて", "開けた"], answer: 2, full: "窓を開けてもいいですか。", translationEn: "May I open the window?", translationMy: "ပြတင်းပေါက် ဖွင့်လို့ ရမလား။" },
+      { id: "n5-g-te-mo-ii-q3", sentence: "「この辞書を（　）もいいですか。」「ええ、いいですよ。」", options: ["使い", "使う", "使った", "使って"], answer: 3, full: "「この辞書を使ってもいいですか。」「ええ、いいですよ。」", translationEn: "\"May I use this dictionary?\" \"Sure.\"", translationMy: "\"ဒီ အဘိဓာန် သုံးလို့ ရမလား။\" \"ရပါတယ်။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-te-mo-ii-s1", my: "ဒီ ဖုန်း သုံးလို့ ရမလား။", en: "May I use this phone?", answer: "この電話を使ってもいいですか。", highlight: "使ってもいいですか", alternatives: [], hints: [{ ja: "使う", reading: "つかう" }] },
+      { id: "n5-g-te-mo-ii-s2", my: "ဓာတ်ပုံ ရိုက်လို့ ရပါတယ်။", en: "You may take photos.", answer: "写真を撮ってもいいです。", highlight: "撮ってもいいです", alternatives: ["写真をとってもいいです。"], hints: [{ ja: "撮る", reading: "とる" }] },
+      { id: "n5-g-te-mo-ii-s3", my: "ဒီနေ့ စောစော ပြန်လို့ ရမလား။", en: "May I go home early today?", answer: "今日は早く帰ってもいいですか。", highlight: "帰ってもいいですか", alternatives: [], hints: [{ ja: "早く", reading: "はやく" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D6 ---
+  {
+    id: "n5-g-te-wa-ikemasen", level: "N5", week: 3, day: 6,
+    pattern: "〜ては いけません", formation: "V-て形 + は いけません",
+    meaningEn: "must not ~", meaningMy: "~၍ မဖြစ်ပါ (တားမြစ်ခြင်း)",
+    explanationEn: "V-て + はいけません forbids something: ここでたばこを吸ってはいけません (You must not smoke here). It's strong, so it's used mostly for rules and signs, and as the no-answer to 〜てもいいですか.",
+    explanationMy: "V-て + はいけません က တစ်ခုခုကို တားမြစ်တာပါ: ここでたばこを吸ってはいけません (ဒီမှာ ဆေးလိပ် မသောက်ရဘူး)။ အဓိပ္ပာယ် ပြင်းလို့ စည်းကမ်း၊ ဆိုင်းဘုတ်တွေမှာ အများဆုံး သုံးပြီး 〜てもいいですか ကို 'မရဘူး' လို့ ဖြေတဲ့အခါလည်း သုံးပါတယ်။",
+    questions: [
+      { id: "n5-g-te-wa-ikemasen-q1", sentence: "図書館で大きい声で（　）はいけません。", options: ["話し", "話して", "話す", "話した"], answer: 1, full: "図書館で大きい声で話してはいけません。", translationEn: "You must not talk loudly in the library.", translationMy: "စာကြည့်တိုက်ထဲမှာ အသံကျယ်ကျယ်နဲ့ စကား မပြောရဘူး။" },
+      { id: "n5-g-te-wa-ikemasen-q2", sentence: "「ここで写真を撮ってもいいですか。」「いいえ、撮っては（　）。」", options: ["いいです", "ください", "いけません", "います"], answer: 2, full: "「ここで写真を撮ってもいいですか。」「いいえ、撮ってはいけません。」", translationEn: "\"May I take photos here?\" \"No, you mustn't.\"", translationMy: "\"ဒီမှာ ဓာတ်ပုံ ရိုက်လို့ ရမလား။\" \"ဟင့်အင်း၊ မရိုက်ရပါဘူး။\"" },
+      { id: "n5-g-te-wa-ikemasen-q3", sentence: "授業中に携帯電話を使っ（　）いけません。", options: ["てに", "てを", "てが", "ては"], answer: 3, full: "授業中に携帯電話を使ってはいけません。", translationEn: "You must not use your phone during class.", translationMy: "အတန်းချိန်မှာ ဖုန်း မသုံးရဘူး။" },
+    ],
+    sakubun: [
+      { id: "n5-g-te-wa-ikemasen-s1", my: "ဒီမှာ ဆေးလိပ် မသောက်ရဘူး။", en: "You must not smoke here.", answer: "ここでたばこを吸ってはいけません。", highlight: "吸ってはいけません", alternatives: [], hints: [{ ja: "吸う", reading: "すう" }] },
+      { id: "n5-g-te-wa-ikemasen-s2", my: "ဒီ အခန်းထဲ မဝင်ရဘူး။", en: "You must not enter this room.", answer: "この部屋に入ってはいけません。", highlight: "入ってはいけません", alternatives: [], hints: [{ ja: "入る", reading: "はいる" }] },
+      { id: "n5-g-te-wa-ikemasen-s3", my: "စာမေးပွဲမှာ အဘိဓာန် မကြည့်ရဘူး။", en: "You must not look at a dictionary during the test.", answer: "テストで辞書を見てはいけません。", highlight: "見てはいけません", alternatives: [], hints: [{ ja: "辞書", reading: "じしょ" }] },
+    ],
+  },
 ];

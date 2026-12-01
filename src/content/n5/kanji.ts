@@ -234,4 +234,118 @@ export const N5_KANJI: KanjiCard[] = [
     meaningEn: "telephone; phone call", meaningMy: "တယ်လီဖုန်း၊ ဖုန်းခေါ်ခြင်း",
     parts: [C.電, C.話],
   },
+  // ---- Week 3 「町と場所」, Day 1 · 自然
+  {
+    id: "n5-k-yama", level: "N5", week: 3, day: 1,
+    compound: "山", reading: "やま",
+    meaningEn: "mountain", meaningMy: "တောင်",
+    parts: [C.山],
+  },
+  {
+    id: "n5-k-kawa", level: "N5", week: 3, day: 1,
+    compound: "川", reading: "かわ",
+    meaningEn: "river", meaningMy: "မြစ်",
+    parts: [C.川],
+  },
+  {
+    id: "n5-k-tenki", level: "N5", week: 3, day: 1,
+    compound: "天気", reading: "てんき",
+    meaningEn: "weather", meaningMy: "ရာသီဥတု",
+    parts: [C.天, C.気],
+  },
+  // ---- Week 3 「町と場所」, Day 2 · どこにありますか
+  {
+    id: "n5-k-ue", level: "N5", week: 3, day: 2,
+    compound: "上", reading: "うえ",
+    meaningEn: "above; on top", meaningMy: "အပေါ်",
+    parts: [C.上],
+  },
+  {
+    id: "n5-k-shita", level: "N5", week: 3, day: 2,
+    compound: "下", reading: "した",
+    meaningEn: "below; under", meaningMy: "အောက်",
+    parts: [C.下],
+  },
+  {
+    id: "n5-k-naka", level: "N5", week: 3, day: 2,
+    compound: "中", reading: "なか",
+    meaningEn: "inside; middle", meaningMy: "အထဲ၊ အလယ်",
+    parts: [C.中],
+  },
+  // ---- Week 3 「町と場所」, Day 3 · 道をきく
+  {
+    id: "n5-k-migi", level: "N5", week: 3, day: 3,
+    compound: "右", reading: "みぎ",
+    meaningEn: "right (side)", meaningMy: "ညာဘက်",
+    parts: [C.右],
+  },
+  {
+    id: "n5-k-hidari", level: "N5", week: 3, day: 3,
+    compound: "左", reading: "ひだり",
+    meaningEn: "left (side)", meaningMy: "ဘယ်ဘက်",
+    parts: [C.左],
+  },
+  {
+    id: "n5-k-soto", level: "N5", week: 3, day: 3,
+    compound: "外", reading: "そと",
+    meaningEn: "outside", meaningMy: "အပြင်",
+    parts: [C.外],
+  },
+  // ---- Week 3 「町と場所」, Day 4 · 方角
+  {
+    id: "n5-k-higashi", level: "N5", week: 3, day: 4,
+    compound: "東", reading: "ひがし",
+    meaningEn: "east", meaningMy: "အရှေ့ဘက်",
+    parts: [C.東],
+  },
+  {
+    id: "n5-k-nishi", level: "N5", week: 3, day: 4,
+    compound: "西", reading: "にし",
+    meaningEn: "west", meaningMy: "အနောက်ဘက်",
+    parts: [C.西],
+  },
+  {
+    id: "n5-k-kita", level: "N5", week: 3, day: 4,
+    compound: "北", reading: "きた",
+    meaningEn: "north", meaningMy: "မြောက်ဘက်",
+    parts: [C.北],
+  },
+  // ---- Week 3 「町と場所」, Day 5 · 旅行
+  {
+    id: "n5-k-minami", level: "N5", week: 3, day: 5,
+    compound: "南", reading: "みなみ",
+    meaningEn: "south", meaningMy: "တောင်ဘက်",
+    parts: [C.南],
+  },
+  {
+    id: "n5-k-sora", level: "N5", week: 3, day: 5,
+    compound: "空", reading: "そら",
+    meaningEn: "sky", meaningMy: "ကောင်းကင်",
+    parts: [C.空],
+  },
+  {
+    id: "n5-k-ame", level: "N5", week: 3, day: 5,
+    compound: "雨", reading: "あめ",
+    meaningEn: "rain", meaningMy: "မိုး",
+    parts: [C.雨],
+  },
+  // ---- Week 3 「町と場所」, Day 6 · 会社・電車
+  {
+    id: "n5-k-kaisha", level: "N5", week: 3, day: 6,
+    compound: "会社", reading: "かいしゃ",
+    meaningEn: "company; office", meaningMy: "ကုမ္ပဏီ",
+    parts: [C.会, C.社],
+  },
+  {
+    id: "n5-k-densha", level: "N5", week: 3, day: 6,
+    compound: "電車", reading: "でんしゃ",
+    meaningEn: "(electric) train", meaningMy: "ရထား",
+    parts: [C.電, C.車],
+  },
+  {
+    id: "n5-k-denki", level: "N5", week: 3, day: 6,
+    compound: "電気", reading: "でんき",
+    meaningEn: "electricity; (electric) light", meaningMy: "လျှပ်စစ်၊ မီး",
+    parts: [C.電, C.気],
+  },
 ];
