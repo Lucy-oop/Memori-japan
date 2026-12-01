@@ -456,4 +456,154 @@ export const N4_KANJI: KanjiCard[] = [
     meaningEn: "to change (something)", meaningMy: "ပြောင်းလဲသည်",
     parts: [C.変],
   },
+  // ---- Week 4 「準備」, Day 1 · 家事
+  {
+    id: "n4-k-kaji", level: "N4", week: 4, day: 1,
+    compound: "家事", reading: "かじ",
+    meaningEn: "housework", meaningMy: "အိမ်အလုပ်",
+    parts: [C.家, C.事],
+  },
+  {
+    id: "n4-k-youi", level: "N4", week: 4, day: 1,
+    compound: "用意", reading: "ようい",
+    meaningEn: "preparation", meaningMy: "ပြင်ဆင်ခြင်း",
+    parts: [C.用, C.意],
+  },
+  {
+    id: "n4-k-souji", level: "N4", week: 4, day: 1,
+    compound: "掃除", reading: "そうじ",
+    meaningEn: "cleaning", meaningMy: "သန့်ရှင်းရေးလုပ်ခြင်း",
+    parts: [C.掃, C.除],
+  },
+  {
+    id: "n4-k-sentaku", level: "N4", week: 4, day: 1,
+    compound: "洗濯", reading: "せんたく",
+    meaningEn: "laundry; washing", meaningMy: "အဝတ်လျှော်ခြင်း",
+    parts: [C.洗, C.濯],
+  },
+  // ---- Week 4 「準備」, Day 2 · 開ける・閉める
+  {
+    id: "n4-k-aku", level: "N4", week: 4, day: 2,
+    compound: "開く", reading: "あく",
+    meaningEn: "to open (by itself)", meaningMy: "ပွင့်သည်",
+    parts: [C.開],
+  },
+  {
+    id: "n4-k-shimeru", level: "N4", week: 4, day: 2,
+    compound: "閉める", reading: "しめる",
+    meaningEn: "to close; to shut (something)", meaningMy: "ပိတ်သည်",
+    parts: [C.閉],
+  },
+  {
+    id: "n4-k-ireru", level: "N4", week: 4, day: 2,
+    compound: "入れる", reading: "いれる",
+    meaningEn: "to put in", meaningMy: "ထည့်သည်",
+    parts: [C.入],
+  },
+  {
+    id: "n4-k-kesu", level: "N4", week: 4, day: 2,
+    compound: "消す", reading: "けす",
+    meaningEn: "to turn off; to erase", meaningMy: "(မီး) ပိတ်သည်၊ ဖျက်သည်",
+    parts: [C.消],
+  },
+  // ---- Week 4 「準備」, Day 3 · 家の中
+  {
+    id: "n4-k-tatemono", level: "N4", week: 4, day: 3,
+    compound: "建物", reading: "たてもの",
+    meaningEn: "building", meaningMy: "အဆောက်အအုံ",
+    parts: [C.建, C.物],
+  },
+  {
+    id: "n4-k-daidokoro", level: "N4", week: 4, day: 3,
+    compound: "台所", reading: "だいどころ",
+    meaningEn: "kitchen", meaningMy: "မီးဖိုချောင်",
+    parts: [C.台, C.所],
+  },
+  {
+    id: "n4-k-genkan", level: "N4", week: 4, day: 3,
+    compound: "玄関", reading: "げんかん",
+    meaningEn: "entrance hall (of a house)", meaningMy: "အိမ်ဝင်ပေါက်",
+    parts: [C.玄, C.関],
+  },
+  {
+    id: "n4-k-nikai", level: "N4", week: 4, day: 3,
+    compound: "二階", reading: "にかい",
+    meaningEn: "second floor; upstairs", meaningMy: "ဒုတိယထပ်၊ အပေါ်ထပ်",
+    parts: [C.二, C.階],
+  },
+  // ---- Week 4 「準備」, Day 4 · 動かす
+  {
+    id: "n4-k-hakobu", level: "N4", week: 4, day: 4,
+    compound: "運ぶ", reading: "はこぶ",
+    meaningEn: "to carry", meaningMy: "သယ်ဆောင်သည်",
+    parts: [C.運],
+  },
+  {
+    id: "n4-k-ugoku", level: "N4", week: 4, day: 4,
+    compound: "動く", reading: "うごく",
+    meaningEn: "to move; to work (of a machine)", meaningMy: "လှုပ်ရှားသည်၊ (စက်) အလုပ်လုပ်သည်",
+    parts: [C.動],
+  },
+  {
+    id: "n4-k-tomaru", level: "N4", week: 4, day: 4,
+    compound: "止まる", reading: "とまる",
+    meaningEn: "to stop (by itself)", meaningMy: "ရပ်သည်",
+    parts: [C.止],
+  },
+  {
+    id: "n4-k-atsumeru", level: "N4", week: 4, day: 4,
+    compound: "集める", reading: "あつめる",
+    meaningEn: "to collect; to gather", meaningMy: "စုဆောင်းသည်",
+    parts: [C.集],
+  },
+  // ---- Week 4 「準備」, Day 5 · 服
+  {
+    id: "n4-k-youfuku", level: "N4", week: 4, day: 5,
+    compound: "洋服", reading: "ようふく",
+    meaningEn: "(Western) clothes", meaningMy: "အနောက်တိုင်း အဝတ်အစား",
+    parts: [C.洋, C.服],
+  },
+  {
+    id: "n4-k-kimono", level: "N4", week: 4, day: 5,
+    compound: "着物", reading: "きもの",
+    meaningEn: "kimono", meaningMy: "ဂျပန် ရိုးရာ ဝတ်စုံ",
+    parts: [C.着, C.物],
+  },
+  {
+    id: "n4-k-kiru", level: "N4", week: 4, day: 5,
+    compound: "着る", reading: "きる",
+    meaningEn: "to put on; to wear (on the body)", meaningMy: "(အင်္ကျီ) ဝတ်သည်",
+    parts: [C.着],
+  },
+  {
+    id: "n4-k-iro", level: "N4", week: 4, day: 5,
+    compound: "色", reading: "いろ",
+    meaningEn: "colour", meaningMy: "အရောင်",
+    parts: [C.色],
+  },
+  // ---- Week 4 「準備」, Day 6 · 色
+  {
+    id: "n4-k-kuroi", level: "N4", week: 4, day: 6,
+    compound: "黒い", reading: "くろい",
+    meaningEn: "black", meaningMy: "မည်းသော",
+    parts: [C.黒],
+  },
+  {
+    id: "n4-k-akai", level: "N4", week: 4, day: 6,
+    compound: "赤い", reading: "あかい",
+    meaningEn: "red", meaningMy: "နီသော",
+    parts: [C.赤],
+  },
+  {
+    id: "n4-k-aoi", level: "N4", week: 4, day: 6,
+    compound: "青い", reading: "あおい",
+    meaningEn: "blue", meaningMy: "ပြာသော",
+    parts: [C.青],
+  },
+  {
+    id: "n4-k-chairo", level: "N4", week: 4, day: 6,
+    compound: "茶色", reading: "ちゃいろ",
+    meaningEn: "brown", meaningMy: "အညိုရောင်",
+    parts: [C.茶, C.色],
+  },
 ];

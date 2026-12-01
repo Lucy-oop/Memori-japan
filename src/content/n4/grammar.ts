@@ -545,4 +545,184 @@ export const N4_GRAMMAR: GrammarPattern[] = [
       { id: "n4-g-nai-to-ikenai-s3", my: "ဆေးသောက်ရမယ်။ (ရင်းရင်းနှီးနှီး)", en: "I've got to take my medicine. (casual)", answer: "薬を飲まないと。", highlight: "飲まないと", alternatives: ["薬を飲まなくちゃ。"], hints: [] },
     ],
   },
+  // ------------------------------------------------------------ W4 D1 ---
+  {
+    id: "n4-g-te-shimau", level: "N4", week: 4, day: 1,
+    pattern: "〜てしまう", formation: "V-て + しまう（〜ちゃう・〜じゃう）",
+    meaningEn: "end up ~ (regret) / finish ~ completely", meaningMy: "~လိုက်မိသည် (နောင်တ) / အပြီးသတ် ~လိုက်သည်",
+    explanationEn: "〜てしまう has two uses: finishing something completely (宿題を全部やってしまいました) and something regrettable happening (財布をなくしてしまいました, I've gone and lost my wallet). In casual speech it becomes 〜ちゃう, or 〜じゃう after verbs whose て-form ends in で.",
+    explanationMy: "〜てしまう မှာ အသုံး နှစ်မျိုး ရှိပါတယ်: တစ်ခုခုကို အပြီးသတ် လုပ်လိုက်တာ (宿題を全部やってしまいました = အိမ်စာ အားလုံး ပြီးအောင် လုပ်လိုက်ပြီ) နဲ့ မဖြစ်စေချင်တာ ဖြစ်သွားတာ (財布をなくしてしまいました = ပိုက်ဆံအိတ် ပျောက်သွားတယ်)။ ရင်းနှီးတဲ့ စကားမှာ 〜ちゃう ဖြစ်ပြီး て-ပုံစံ で နဲ့ ဆုံးတဲ့ ကြိယာတွေမှာ 〜じゃう ဖြစ်ပါတယ်။",
+    questions: [
+      { id: "n4-g-te-shimau-q1", sentence: "電車に傘を（　）しまいました。", options: ["忘れ", "忘れて", "忘れる", "忘れた"], answer: 1, full: "電車に傘を忘れてしまいました。", translationEn: "I've gone and left my umbrella on the train.", translationMy: "ရထားပေါ်မှာ ထီး မေ့ကျန်ခဲ့ပြီ။" },
+      { id: "n4-g-te-shimau-q2", sentence: "ごめん、ケーキ、全部食べ（　）。", options: ["ちった", "じゃった", "ちゃった", "ちょった"], answer: 2, full: "ごめん、ケーキ、全部食べちゃった。", translationEn: "Sorry, I ate all the cake.", translationMy: "တောင်းပန်ပါတယ်၊ ကိတ်မုန့် အကုန် စားပစ်လိုက်မိပြီ။" },
+      { id: "n4-g-te-shimau-q3", sentence: "宿題はもう（　）しまいました。", options: ["やり", "やる", "やった", "やって"], answer: 3, full: "宿題はもうやってしまいました。", translationEn: "I've already finished my homework.", translationMy: "အိမ်စာကို အပြီး လုပ်ပြီးသွားပြီ။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-shimau-s1", my: "ပိုက်ဆံအိတ် ပျောက်သွားပြီ။", en: "I've lost my wallet.", answer: "財布をなくしてしまいました。", highlight: "なくしてしまいました", alternatives: [], hints: [] },
+      { id: "n4-g-te-shimau-s2", my: "ဒီ စာအုပ်ကို တစ်ညတည်းနဲ့ အကုန် ဖတ်ပြီးသွားတယ်။", en: "I read this whole book in one night.", answer: "この本を一晩で全部読んでしまいました。", highlight: "読んでしまいました", alternatives: [], hints: [{ ja: "一晩", reading: "ひとばん" }] },
+      { id: "n4-g-te-shimau-s3", my: "အိပ်ရာထ နောက်ကျသွားပြီ။ (ရင်းရင်းနှီးနှီး)", en: "I overslept. (casual)", answer: "寝坊しちゃった。", highlight: "しちゃった", alternatives: ["寝坊してしまった。"], hints: [{ ja: "寝坊", reading: "ねぼう" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D1 ---
+  {
+    id: "n4-g-te-oku", level: "N4", week: 4, day: 1,
+    pattern: "〜ておく", formation: "V-て + おく（〜とく）",
+    meaningEn: "do ~ in advance; leave ~ as it is", meaningMy: "ကြိုတင် ~ထားသည် / ~ထားလိုက်သည်",
+    explanationEn: "〜ておく means doing something in preparation (旅行の前に、ホテルを予約しておきます) or leaving something in a certain state (窓を開けておいてください, Please leave the window open). Casually it becomes 〜とく.",
+    explanationMy: "〜ておく က ကြိုတင်ပြင်ဆင်ပြီး လုပ်ထားတာ (旅行の前に、ホテルを予約しておきます = ခရီးမထွက်ခင် ဟိုတယ် ကြိုမှာထားမယ်) ဒါမှမဟုတ် အခြေအနေတစ်ခုအတိုင်း ထားထားတာ (窓を開けておいてください = ပြတင်းပေါက် ဖွင့်ထားပါ) ကို ပြောတာပါ။ ရင်းနှီးရင် 〜とく ပါ။",
+    questions: [
+      { id: "n4-g-te-oku-q1", sentence: "お客さんが来るので、部屋を掃除して（　）。", options: ["おくます", "おきます", "おけます", "おかます"], answer: 1, full: "お客さんが来るので、部屋を掃除しておきます。", translationEn: "Guests are coming, so I'll clean the room beforehand.", translationMy: "ဧည့်သည် လာမှာမို့ အခန်းကို ကြိုပြီး သန့်ရှင်းရေး လုပ်ထားမယ်။" },
+      { id: "n4-g-te-oku-q2", sentence: "会議の前に、資料を（　）おいてください。", options: ["コピーし", "コピーする", "コピーして", "コピーした"], answer: 2, full: "会議の前に、資料をコピーしておいてください。", translationEn: "Please copy the documents before the meeting.", translationMy: "အစည်းအဝေး မတိုင်ခင် စာရွက်စာတမ်းတွေကို ကော်ပီ ကူးထားပါ။" },
+      { id: "n4-g-te-oku-q3", sentence: "暑いから、窓を開けて（　）ね。", options: ["おって", "おきて", "おけて", "おいて"], answer: 3, full: "暑いから、窓を開けておいてね。", translationEn: "It's hot, so leave the window open, OK?", translationMy: "ပူလို့ ပြတင်းပေါက် ဖွင့်ထားနော်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-oku-s1", my: "အစည်းအဝေး မတိုင်ခင် ဒီ စာရွက်တွေကို ဖတ်ထားပါ။", en: "Please read these documents before the meeting.", answer: "会議の前に、この資料を読んでおいてください。", highlight: "読んでおいて", alternatives: [], hints: [{ ja: "資料", reading: "しりょう" }] },
+      { id: "n4-g-te-oku-s2", my: "ဘီယာကို ရေခဲသေတ္တာထဲ ထည့်ထားမယ်။", en: "I'll put the beer in the fridge (so it's cold).", answer: "ビールを冷蔵庫に入れておきます。", highlight: "入れておきます", alternatives: [], hints: [{ ja: "冷蔵庫", reading: "れいぞうこ" }] },
+      { id: "n4-g-te-oku-s3", my: "တံခါးကို ဖွင့်ထားလိုက်။ (ရင်းရင်းနှီးနှီး)", en: "Leave the door open. (casual)", answer: "ドアを開けといて。", highlight: "開けといて", alternatives: ["ドアを開けておいて。"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D2 ---
+  {
+    id: "n4-g-te-miru", level: "N4", week: 4, day: 2,
+    pattern: "〜てみる", formation: "V-て + みる",
+    meaningEn: "try ~ing (to see what it's like)", meaningMy: "~ကြည့်သည် (စမ်းကြည့်ခြင်း)",
+    explanationEn: "〜てみる means doing something to see what happens or what it's like: この服を着てみてもいいですか (May I try this on?). 〜てみたい means I'd like to try.",
+    explanationMy: "〜てみる က ဘယ်လိုလဲ သိရအောင် စမ်းပြီး လုပ်ကြည့်တာပါ: この服を着てみてもいいですか (ဒီ အဝတ်ကို ဝတ်ကြည့်လို့ ရမလား)။ 〜てみたい = စမ်းကြည့်ချင်တယ်။",
+    questions: [
+      { id: "n4-g-te-miru-q1", sentence: "このくつ、（　）みてもいいですか。", options: ["はき", "はいて", "はく", "はいた"], answer: 1, full: "このくつ、はいてみてもいいですか。", translationEn: "May I try these shoes on?", translationMy: "ဒီ ဖိနပ်ကို စီးကြည့်လို့ ရမလား။" },
+      { id: "n4-g-te-miru-q2", sentence: "おいしいかどうかわからないので、少し（　）みます。", options: ["食べ", "食べる", "食べて", "食べた"], answer: 2, full: "おいしいかどうかわからないので、少し食べてみます。", translationEn: "I don't know if it's good, so I'll try a little.", translationMy: "စားလို့ ကောင်းမကောင်း မသိလို့ နည်းနည်း စားကြည့်မယ်။" },
+      { id: "n4-g-te-miru-q3", sentence: "一度、富士山に登って（　）です。", options: ["みるたい", "みったい", "みいたい", "みたい"], answer: 3, full: "一度、富士山に登ってみたいです。", translationEn: "I'd like to climb Mount Fuji once.", translationMy: "တစ်ခါလောက် ဖူဂျီတောင် တက်ကြည့်ချင်တယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-miru-s1", my: "ဒီ အင်္ကျီကို ဝတ်ကြည့်လို့ ရမလား။", en: "May I try this on?", answer: "この服を着てみてもいいですか。", highlight: "着てみても", alternatives: [], hints: [] },
+      { id: "n4-g-te-miru-s2", my: "ဂျပန် ဟင်းလျာ ချက်ကြည့်ချင်တယ်။", en: "I'd like to try cooking Japanese food.", answer: "日本料理を作ってみたいです。", highlight: "作ってみたい", alternatives: [], hints: [] },
+      { id: "n4-g-te-miru-s3", my: "ဒီ ဆိုင်ကို တစ်ခါ သွားကြည့်ကြစို့။", en: "Let's try going to this shop once.", answer: "この店に一度行ってみましょう。", highlight: "行ってみましょう", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D2 ---
+  {
+    id: "n4-g-te-aru", level: "N4", week: 4, day: 2,
+    pattern: "〜てある", formation: "他動詞 V-て + ある（N が V-て あります）",
+    meaningEn: "has been ~ed (deliberately, and stays that way)", meaningMy: "(တမင်) ~ထားသည် (ရလဒ် အခြေအနေ)",
+    explanationEn: "A transitive verb-て + ある describes a state someone left on purpose: 窓が開けてあります (The window has been opened, for a reason). The thing takes が. Compare 窓が開いています (the window is simply open).",
+    explanationMy: "ကံပါ ကြိယာ (他動詞)-て + ある က တစ်ယောက်ယောက်က တမင် ပြင်ဆင်ထားခဲ့တဲ့ အခြေအနေကို ပြောတာပါ: 窓が開けてあります (ပြတင်းပေါက်ကို ဖွင့်ထားတယ် — ရည်ရွယ်ချက်ရှိရှိ)။ ပစ္စည်းကို が နဲ့ ပြပါ။ 窓が開いています (ပြတင်းပေါက် ပွင့်နေတယ် — ရိုးရိုး အခြေအနေ) နဲ့ နှိုင်းယှဉ်ကြည့်ပါ။",
+    questions: [
+      { id: "n4-g-te-aru-q1", sentence: "壁にカレンダーが（　）あります。", options: ["はり", "はって", "はる", "はった"], answer: 1, full: "壁にカレンダーがはってあります。", translationEn: "A calendar has been put up on the wall.", translationMy: "နံရံမှာ ပြက္ခဒိန် ကပ်ထားတယ်။" },
+      { id: "n4-g-te-aru-q2", sentence: "テーブルの上に、もうお皿が並べて（　）。", options: ["います", "おきます", "あります", "しまいます"], answer: 2, full: "テーブルの上に、もうお皿が並べてあります。", translationEn: "The plates have already been set out on the table.", translationMy: "စားပွဲပေါ်မှာ ပန်းကန်တွေ စီထားပြီးပြီ။" },
+      { id: "n4-g-te-aru-q3", sentence: "教室のドアに名前が（　）あります。", options: ["書き", "書く", "書いた", "書いて"], answer: 3, full: "教室のドアに名前が書いてあります。", translationEn: "Names are written on the classroom door.", translationMy: "စာသင်ခန်း တံခါးမှာ နာမည်တွေ ရေးထားတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-aru-s1", my: "ဒီ စာရွက်မှာ နာမည် ရေးထားတယ်။", en: "A name is written on this paper.", answer: "この紙に名前が書いてあります。", highlight: "書いてあります", alternatives: [], hints: [] },
+      { id: "n4-g-te-aru-s2", my: "ပြတင်းပေါက်ကို (တမင်) ဖွင့်ထားတယ်။", en: "The window has been left open (on purpose).", answer: "窓が開けてあります。", highlight: "開けてあります", alternatives: [], hints: [] },
+      { id: "n4-g-te-aru-s3", my: "ဟိုတယ်ကို ကြိုမှာထားပြီးပြီ။", en: "The hotel has already been booked.", answer: "ホテルはもう予約してあります。", highlight: "予約してあります", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D3 ---
+  {
+    id: "n4-g-te-iru-kekka", level: "N4", week: 4, day: 3,
+    pattern: "〜ている（結果の状態）", formation: "自動詞 V-て + いる（N が V-て います）",
+    meaningEn: "is ~ (the state left by a change)", meaningMy: "~နေသည် (ပြောင်းလဲမှု၏ ရလဒ် အခြေအနေ)",
+    explanationEn: "With verbs of change, 〜ている describes the state that remains, not an action in progress: 窓が開いています (The window is open), 電気がついています (The light is on), 結婚しています (I'm married).",
+    explanationMy: "အခြေအနေ ပြောင်းလဲမှုကို ပြတဲ့ ကြိယာတွေနဲ့ဆိုရင် 〜ている က လုပ်နေဆဲ လုပ်ရပ် မဟုတ်ဘဲ ကျန်နေတဲ့ အခြေအနေကို ပြပါတယ်: 窓が開いています (ပြတင်းပေါက် ပွင့်နေတယ်)၊ 電気がついています (မီး လင်းနေတယ်)၊ 結婚しています (အိမ်ထောင် ရှိတယ်)။",
+    questions: [
+      { id: "n4-g-te-iru-kekka-q1", sentence: "見て。窓が（　）いますよ。", options: ["割って", "割れて", "割れ", "割り"], answer: 1, full: "見て。窓が割れていますよ。", translationEn: "Look. The window's broken.", translationMy: "ကြည့်စမ်း။ ပြတင်းပေါက် ကွဲနေတယ်။" },
+      { id: "n4-g-te-iru-kekka-q2", sentence: "部屋の電気が（　）いるから、だれかいるでしょう。", options: ["つけて", "つき", "ついて", "つく"], answer: 2, full: "部屋の電気がついているから、だれかいるでしょう。", translationEn: "The light's on in the room, so someone must be in.", translationMy: "အခန်းထဲ မီး လင်းနေလို့ တစ်ယောက်ယောက် ရှိမှာပဲ။" },
+      { id: "n4-g-te-iru-kekka-q3", sentence: "姉はもう（　）います。子どもが二人います。", options: ["結婚する", "結婚した", "結婚し", "結婚して"], answer: 3, full: "姉はもう結婚しています。子どもが二人います。", translationEn: "My older sister is married. She has two children.", translationMy: "အစ်မက အိမ်ထောင် ကျနေပြီ။ ကလေး နှစ်ယောက် ရှိတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-iru-kekka-s1", my: "ပြတင်းပေါက် ပွင့်နေတယ်။", en: "The window is open.", answer: "窓が開いています。", highlight: "開いています", alternatives: [], hints: [] },
+      { id: "n4-g-te-iru-kekka-s2", my: "ဒီ ဆိုင်က ဒီနေ့ ပိတ်ထားတယ်။", en: "This shop is closed today.", answer: "この店は今日閉まっています。", highlight: "閉まっています", alternatives: ["この店は今日は閉まっています。"], hints: [] },
+      { id: "n4-g-te-iru-kekka-s3", my: "စာအိတ်ထဲမှာ ဓာတ်ပုံ ပါနေတယ်။", en: "There's a photo in the envelope.", answer: "封筒に写真が入っています。", highlight: "入っています", alternatives: [], hints: [{ ja: "封筒", reading: "ふうとう" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D3 ---
+  {
+    id: "n4-g-jidoushi-tadoushi", level: "N4", week: 4, day: 3,
+    pattern: "自動詞と他動詞（開く／開ける）", formation: "N が 自動詞（開く・閉まる・つく・消える・止まる）／ N を 他動詞（開ける・閉める・つける・消す・止める）",
+    meaningEn: "intransitive and transitive verb pairs", meaningMy: "ကံမဲ့ ကြိယာ နှင့် ကံပါ ကြိယာ အတွဲများ",
+    explanationEn: "Many verbs come in pairs. Intransitive verbs describe what happens by itself and take が: ドアが開きます. Transitive verbs describe what someone does to something and take を: ドアを開けます. Common pairs: 開く／開ける, 閉まる／閉める, つく／つける, 消える／消す, 止まる／止める.",
+    explanationMy: "ကြိယာ အများအပြားက အတွဲလိုက် ရှိပါတယ်။ ကံမဲ့ကြိယာ (自動詞) က အလိုလို ဖြစ်တာကို ပြပြီး が ယူပါတယ်: ドアが開きます (တံခါး ပွင့်တယ်)။ ကံပါကြိယာ (他動詞) က တစ်ယောက်ယောက်က တစ်ခုခုကို လုပ်တာကို ပြပြီး を ယူပါတယ်: ドアを開けます (တံခါး ဖွင့်တယ်)။ အသုံးများတဲ့ အတွဲတွေ: 開く／開ける၊ 閉まる／閉める၊ つく／つける၊ 消える／消す၊ 止まる／止める။",
+    questions: [
+      { id: "n4-g-jidoushi-tadoushi-q1", sentence: "風でドアが（　）。", options: ["開けました", "開きました", "開けさせました", "開けてあげました"], answer: 1, full: "風でドアが開きました。", translationEn: "The door blew open in the wind.", translationMy: "လေကြောင့် တံခါး ပွင့်သွားတယ်။" },
+      { id: "n4-g-jidoushi-tadoushi-q2", sentence: "寝る前に、電気を（　）ください。", options: ["消えて", "消し", "消して", "消す"], answer: 2, full: "寝る前に、電気を消してください。", translationEn: "Please turn off the light before you go to bed.", translationMy: "မအိပ်ခင် မီး ပိတ်ပါ။" },
+      { id: "n4-g-jidoushi-tadoushi-q3", sentence: "駅の前に車が（　）います。", options: ["止めて", "止まり", "止める", "止まって"], answer: 3, full: "駅の前に車が止まっています。", translationEn: "There's a car stopped in front of the station.", translationMy: "ဘူတာရှေ့မှာ ကား ရပ်ထားတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-jidoushi-tadoushi-s1", my: "ပြတင်းပေါက် ပိတ်ပါ။", en: "Please close the window.", answer: "窓を閉めてください。", highlight: "窓を閉めて", alternatives: [], hints: [] },
+      { id: "n4-g-jidoushi-tadoushi-s2", my: "ရုတ်တရက် မီး ပျက်သွားတယ်။", en: "Suddenly the lights went out.", answer: "急に電気が消えました。", highlight: "電気が消えました", alternatives: [], hints: [] },
+      { id: "n4-g-jidoushi-tadoushi-s3", my: "ဘတ်စ်ကားက ဘူတာရှေ့မှာ ရပ်တယ်။", en: "The bus stops in front of the station.", answer: "バスは駅の前に止まります。", highlight: "止まります", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D4 ---
+  {
+    id: "n4-g-te-kuru", level: "N4", week: 4, day: 4,
+    pattern: "〜てくる", formation: "V-て + くる",
+    meaningEn: "go and ~ (and come back); have been ~ing (up to now)", meaningMy: "~ပြီး ပြန်လာသည် / ~လာသည် (ယခုအထိ)",
+    explanationEn: "〜てくる has two main uses: going to do something and coming back (ちょっとコンビニで買ってきます, I'll just pop out to the shop) and a change that has been building up to now (だんだん寒くなってきました, It's been getting colder).",
+    explanationMy: "〜てくる မှာ အဓိက အသုံး နှစ်မျိုး ရှိပါတယ်: တစ်ခုခု သွားလုပ်ပြီး ပြန်လာတာ (ちょっとコンビニで買ってきます = စတိုးဆိုင်မှာ ခဏ ဝယ်ပြီး ပြန်လာမယ်) နဲ့ အခုအချိန်အထိ ပြောင်းလဲလာတာ (だんだん寒くなってきました = တဖြည်းဖြည်း အေးလာတယ်)။",
+    questions: [
+      { id: "n4-g-te-kuru-q1", sentence: "ちょっとジュースを（　）きます。", options: ["買い", "買って", "買う", "買った"], answer: 1, full: "ちょっとジュースを買ってきます。", translationEn: "I'll just go and buy some juice.", translationMy: "ဖျော်ရည် ခဏ သွားဝယ်လိုက်ဦးမယ်။" },
+      { id: "n4-g-te-kuru-q2", sentence: "最近、日本語がだんだんおもしろくなって（　）。", options: ["くました", "きいました", "きました", "こました"], answer: 2, full: "最近、日本語がだんだんおもしろくなってきました。", translationEn: "Recently Japanese has been getting more and more interesting.", translationMy: "အခုတလော ဂျပန်စာက တဖြည်းဖြည်း စိတ်ဝင်စားစရာ ကောင်းလာတယ်။" },
+      { id: "n4-g-te-kuru-q3", sentence: "雨が（　）きましたね。傘を持っていますか。", options: ["降り", "降る", "降った", "降って"], answer: 3, full: "雨が降ってきましたね。傘を持っていますか。", translationEn: "It's started raining, hasn't it? Do you have an umbrella?", translationMy: "မိုး ရွာလာပြီနော်။ ထီး ပါလား။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-kuru-s1", my: "စတိုးဆိုင်မှာ ခဏ သွားဝယ်လိုက်ဦးမယ်။", en: "I'll just pop to the convenience store.", answer: "ちょっとコンビニで買ってきます。", highlight: "買ってきます", alternatives: [], hints: [] },
+      { id: "n4-g-te-kuru-s2", my: "တဖြည်းဖြည်း အေးလာတယ်။", en: "It's been getting colder and colder.", answer: "だんだん寒くなってきました。", highlight: "なってきました", alternatives: [], hints: [] },
+      { id: "n4-g-te-kuru-s3", my: "အိမ်ကနေ ထမင်းဘူး ယူလာခဲ့တယ်။", en: "I brought a packed lunch from home.", answer: "家からお弁当を持ってきました。", highlight: "持ってきました", alternatives: [], hints: [{ ja: "お弁当", reading: "おべんとう" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D4 ---
+  {
+    id: "n4-g-te-iku", level: "N4", week: 4, day: 4,
+    pattern: "〜ていく", formation: "V-て + いく",
+    meaningEn: "~ and go; go on ~ing (from now into the future)", meaningMy: "~ပြီး သွားသည် / ~သွားမည် (ယခုမှ ရှေ့သို့)",
+    explanationEn: "〜ていく points the other way from 〜てくる: doing something and then going (傘を持っていきます, I'll take an umbrella) or a change continuing from now into the future (これからも日本語の勉強を続けていきます).",
+    explanationMy: "〜ていく က 〜てくる ရဲ့ ဆန့်ကျင်ဘက် ဦးတည်ချက်ပါ: တစ်ခုခု လုပ်ပြီး သွားတာ (傘を持っていきます = ထီး ယူသွားမယ်) ဒါမှမဟုတ် အခုကနေ အနာဂတ်ဆီ ဆက်ပြောင်းလဲသွားမယ့် အရာ (これからも日本語の勉強を続けていきます = ဂျပန်စာကို ဆက်လေ့လာသွားမယ်)။",
+    questions: [
+      { id: "n4-g-te-iku-q1", sentence: "午後は雨だから、傘を持って（　）。", options: ["いくます", "いきます", "いいます", "いかます"], answer: 1, full: "午後は雨だから、傘を持っていきます。", translationEn: "It's going to rain this afternoon, so I'll take an umbrella.", translationMy: "နေ့လယ် မိုးရွာမှာမို့ ထီး ယူသွားမယ်။" },
+      { id: "n4-g-te-iku-q2", sentence: "子どもたちは、元気に学校へ（　）いきました。", options: ["走り", "走る", "走って", "走った"], answer: 2, full: "子どもたちは、元気に学校へ走っていきました。", translationEn: "The children ran off to school full of energy.", translationMy: "ကလေးတွေက တက်တက်ကြွကြွ ကျောင်းကို ပြေးသွားကြတယ်။" },
+      { id: "n4-g-te-iku-q3", sentence: "日本の人口は、これから減って（　）と言われています。", options: ["いき", "いって", "いった", "いく"], answer: 3, full: "日本の人口は、これから減っていくと言われています。", translationEn: "It is said that Japan's population will keep falling from now on.", translationMy: "ဂျပန်ရဲ့ လူဦးရေက ဒီကနေ ဆက်ပြီး ကျဆင်းသွားမယ်လို့ ဆိုကြတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-te-iku-s1", my: "ထီး ယူသွားမယ်။", en: "I'll take an umbrella.", answer: "傘を持っていきます。", highlight: "持っていきます", alternatives: [], hints: [] },
+      { id: "n4-g-te-iku-s2", my: "ဒီကနေ ဆက်ပြီး ဂျပန်စာ လေ့လာသွားမယ်။", en: "I'll keep on studying Japanese from now on.", answer: "これからも日本語の勉強を続けていきます。", highlight: "続けていきます", alternatives: [], hints: [] },
+      { id: "n4-g-te-iku-s3", my: "ကလေးက ပန်းခြံဘက်ကို ပြေးသွားတယ်။", en: "The child ran off towards the park.", answer: "子どもは公園のほうへ走っていきました。", highlight: "走っていきました", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D5 ---
+  {
+    id: "n4-g-aida", level: "N4", week: 4, day: 5,
+    pattern: "〜間／〜間に", formation: "V-ている・N の + 間（ずっと）／ 間に（そのうちのある時）",
+    meaningEn: "while ~ (throughout) / while ~ (at some point during)", meaningMy: "~နေစဉ် တစ်လျှောက်လုံး / ~နေစဉ်အတွင်း",
+    explanationEn: "間 means throughout a period: 夏休みの間、ずっと国にいました (I was back home for the whole summer holiday). 間に means at some point within it: 留守の間に、荷物が届きました (A parcel came while I was out).",
+    explanationMy: "間 က အချိန်ကာလ တစ်လျှောက်လုံးပါ: 夏休みの間、ずっと国にいました (နွေရာသီ ပိတ်ရက် တစ်လျှောက်လုံး ကိုယ့်နိုင်ငံမှာ ရှိခဲ့တယ်)။ 間に က အဲဒီကာလအတွင်း တစ်ချိန်ချိန်ပါ: 留守の間に、荷物が届きました (အိမ်မှာ မရှိတုန်း ပါဆယ် ရောက်လာတယ်)။",
+    questions: [
+      { id: "n4-g-aida-q1", sentence: "電車に乗っている（　）、ずっと本を読んでいました。", options: ["間に", "間", "までに", "前に"], answer: 1, full: "電車に乗っている間、ずっと本を読んでいました。", translationEn: "I read a book the whole time I was on the train.", translationMy: "ရထားစီးနေတုန်း တစ်လျှောက်လုံး စာအုပ် ဖတ်နေခဲ့တယ်။" },
+      { id: "n4-g-aida-q2", sentence: "留守の（　）、友だちが来たそうです。", options: ["間", "まで", "間に", "ながら"], answer: 2, full: "留守の間に、友だちが来たそうです。", translationEn: "Apparently a friend came round while I was out.", translationMy: "အိမ်မှာ မရှိတုန်း သူငယ်ချင်း လာသွားတယ်တဲ့။" },
+      { id: "n4-g-aida-q3", sentence: "夏休みの（　）、ずっとアルバイトをしていました。", options: ["間に", "までに", "前に", "間"], answer: 3, full: "夏休みの間、ずっとアルバイトをしていました。", translationEn: "I worked part-time throughout the summer holidays.", translationMy: "နွေရာသီ ပိတ်ရက် တစ်လျှောက်လုံး အချိန်ပိုင်း အလုပ်လုပ်ခဲ့တယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-aida-s1", my: "ရထားစီးနေတုန်း တစ်လျှောက်လုံး သီချင်း နားထောင်နေခဲ့တယ်။", en: "I listened to music the whole time I was on the train.", answer: "電車に乗っている間、ずっと音楽を聞いていました。", highlight: "乗っている間", alternatives: [], hints: [] },
+      { id: "n4-g-aida-s2", my: "အိမ်မှာ မရှိတုန်း ပါဆယ် ရောက်လာတယ်။", en: "A parcel arrived while I was out.", answer: "留守の間に、荷物が届きました。", highlight: "留守の間に", alternatives: [], hints: [{ ja: "留守", reading: "るす" }] },
+      { id: "n4-g-aida-s3", my: "ဂျပန်မှာ ရှိနေတုန်း ဖူဂျီတောင် တက်ချင်တယ်။", en: "I want to climb Mount Fuji while I'm in Japan.", answer: "日本にいる間に、富士山に登りたいです。", highlight: "いる間に", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D6 ---
+  {
+    id: "n4-g-made-ni", level: "N4", week: 4, day: 6,
+    pattern: "〜までに", formation: "N（時）／ V-る + までに",
+    meaningEn: "by ~ (a deadline)", meaningMy: "~မတိုင်မီ (နောက်ဆုံးအချိန်)",
+    explanationEn: "までに sets a deadline: something has to happen before or by that time. 金曜日までにレポートを出してください (Hand in the report by Friday). Compare まで (until), for something that continues up to that time: 五時まで働きます.",
+    explanationMy: "までに က နောက်ဆုံးအချိန် သတ်မှတ်တာပါ၊ အဲဒီအချိန် မတိုင်ခင် ဖြစ်ရမယ်: 金曜日までにレポートを出してください (သောကြာနေ့ မတိုင်ခင် အစီရင်ခံစာ တင်ပါ)။ まで (~အထိ) က အဲဒီအချိန်အထိ ဆက်ဖြစ်နေတာကို ပြပါတယ်: 五時まで働きます (ငါးနာရီအထိ အလုပ်လုပ်တယ်)။",
+    questions: [
+      { id: "n4-g-made-ni-q1", sentence: "この本は来週の月曜日（　）返してください。", options: ["まで", "までに", "から", "ので"], answer: 1, full: "この本は来週の月曜日までに返してください。", translationEn: "Please return this book by next Monday.", translationMy: "ဒီ စာအုပ်ကို နောက်အပတ် တနင်္လာနေ့ မတိုင်ခင် ပြန်ပေးပါ။" },
+      { id: "n4-g-made-ni-q2", sentence: "昨日は夜十時（　）会社で働きました。", options: ["までに", "から", "まで", "に"], answer: 2, full: "昨日は夜十時まで会社で働きました。", translationEn: "Yesterday I worked at the office until ten at night.", translationMy: "မနေ့က ည ဆယ်နာရီအထိ ရုံးမှာ အလုပ်လုပ်ခဲ့တယ်။" },
+      { id: "n4-g-made-ni-q3", sentence: "暗くなる（　）、家に帰りましょう。", options: ["まで", "のに", "ても", "までに"], answer: 3, full: "暗くなるまでに、家に帰りましょう。", translationEn: "Let's get home before it gets dark.", translationMy: "မှောင်မလာခင် အိမ်ပြန်ကြရအောင်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-made-ni-s1", my: "သောကြာနေ့ မတိုင်ခင် အစီရင်ခံစာ တင်ပါ။", en: "Please hand in the report by Friday.", answer: "金曜日までにレポートを出してください。", highlight: "金曜日までに", alternatives: [], hints: [] },
+      { id: "n4-g-made-ni-s2", my: "ကိုးနာရီ မတိုင်ခင် ကျောင်း ရောက်ရမယ်။", en: "I have to be at school by nine.", answer: "九時までに学校に着かなければなりません。", highlight: "九時までに", alternatives: [], hints: [] },
+      { id: "n4-g-made-ni-s3", my: "မှောင်မလာခင် ပြန်လာခဲ့နော်။ (ရင်းရင်းနှီးနှီး)", en: "Come back before it gets dark, OK? (casual)", answer: "暗くなるまでに帰ってきてね。", highlight: "暗くなるまでに", alternatives: [], hints: [] },
+    ],
+  },
 ];
