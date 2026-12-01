@@ -32,9 +32,9 @@ Per study day: **3 Kanji cards · 8 Goi words · 1 grammar pattern** → 108 Kan
 | D5 | 旅行 | 南 空 雨 | 〜ても いいです |
 | D6 | 会社・電車 | 会社 電車 電気 | 〜ては いけません |
 | **W4** | **一週間の予定** | | |
-| D1 | 曜日① | 月 火 金 | 〜て、〜 (sequence) |
-| D2 | 曜日② | 木 土 年 | 〜てから |
-| D3 | 時間 | 週 何 時間 | 〜たい |
+| D1 | 曜日① | 月曜日 火曜日 水曜日 | 〜て、〜 (sequence) |
+| D2 | 曜日② | 木曜日 金曜日 土曜日 | 〜てから |
+| D3 | 時間 | 一週間 何 時間 | 〜たい |
 | D4 | 前と後 | 午後 前 後で | 〜ないで ください |
 | D5 | 休み | 休む 入る 出る | 〜なければ なりません |
 | D6 | 家で | 帰る 読む 書く | 〜なくても いいです |
@@ -55,4 +55,4 @@ Per study day: **3 Kanji cards · 8 Goi words · 1 grammar pattern** → 108 Kan
 
 **Goi:** 8 words per day on the day's theme (W1 written: self-introduction, things, time, daily life, places, family and transport). Goi words don't repeat Kanji cards of the same level.
 
-**Status (2026-12-01):** Weeks 1–3 written. Reviews: docs/review/n5-w1.md…n5-w3.md (W1: no fixes sent).
+**Status (2026-12-01):** Weeks 1–4 written. Reviews: docs/review/n5-w1.md…n5-w4.md (W1: no fixes sent).

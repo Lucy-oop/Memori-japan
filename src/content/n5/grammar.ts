@@ -329,4 +329,112 @@ export const N5_GRAMMAR: GrammarPattern[] = [
       { id: "n5-g-te-wa-ikemasen-s3", my: "စာမေးပွဲမှာ အဘိဓာန် မကြည့်ရဘူး။", en: "You must not look at a dictionary during the test.", answer: "テストで辞書を見てはいけません。", highlight: "見てはいけません", alternatives: [], hints: [{ ja: "辞書", reading: "じしょ" }] },
     ],
   },
+  // ------------------------------------------------------------ W4 D1 ---
+  {
+    id: "n5-g-te-sequence", level: "N5", week: 4, day: 1,
+    pattern: "〜て、〜（順番）", formation: "V1-て、V2-て、V3（ます）",
+    meaningEn: "do ~ and then ~ (in order)", meaningMy: "~ပြီး ~ (အစဉ်လိုက်)",
+    explanationEn: "Link actions in the order they happen with the て-form. Only the last verb shows tense and politeness: 朝起きて、シャワーを浴びて、会社へ行きます.",
+    explanationMy: "လုပ်ရပ်တွေကို ဖြစ်တဲ့ အစဉ်အတိုင်း て-ပုံစံနဲ့ ဆက်ပါ။ နောက်ဆုံး ကြိယာကပဲ အချိန်နဲ့ ယဉ်ကျေးမှုကို ပြပါတယ်: 朝起きて、シャワーを浴びて、会社へ行きます (မနက် အိပ်ရာထ၊ ရေချိုးပြီး ရုံးသွားတယ်)။",
+    questions: [
+      { id: "n5-g-te-sequence-q1", sentence: "昨日はデパートへ（　）、靴を買いました。", options: ["行き", "行く", "行って", "行った"], answer: 2, full: "昨日はデパートへ行って、靴を買いました。", translationEn: "Yesterday I went to the department store and bought shoes.", translationMy: "မနေ့က ကုန်တိုက်သွားပြီး ဖိနပ် ဝယ်ခဲ့တယ်။" },
+      { id: "n5-g-te-sequence-q2", sentence: "毎晩、ご飯を食べて、シャワーを（　）、寝ます。", options: ["浴びって", "浴びて", "浴んで", "浴びた"], answer: 1, full: "毎晩、ご飯を食べて、シャワーを浴びて、寝ます。", translationEn: "Every evening I eat, have a shower and go to bed.", translationMy: "ညတိုင်း ထမင်းစား၊ ရေချိုးပြီး အိပ်တယ်။" },
+      { id: "n5-g-te-sequence-q3", sentence: "駅で友だちに（　）、一緒に映画を見ました。", options: ["会いて", "会んで", "会った", "会って"], answer: 3, full: "駅で友だちに会って、一緒に映画を見ました。", translationEn: "I met my friend at the station, and we watched a film together.", translationMy: "ဘူတာမှာ သူငယ်ချင်းနဲ့ တွေ့ပြီး အတူတူ ရုပ်ရှင် ကြည့်ခဲ့တယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-te-sequence-s1", my: "မနက် ခြောက်နာရီ အိပ်ရာထပြီး လမ်းလျှောက်တယ်။", en: "I get up at six in the morning and go for a walk.", answer: "朝六時に起きて、散歩します。", highlight: "起きて、", alternatives: [], hints: [{ ja: "散歩", reading: "さんぽ" }] },
+      { id: "n5-g-te-sequence-s2", my: "ဈေးဝယ်ပြီး အိမ်ပြန်ခဲ့တယ်။", en: "I did some shopping and went home.", answer: "買い物をして、家に帰りました。", highlight: "買い物をして、", alternatives: ["買い物をして、うちへ帰りました。"], hints: [{ ja: "買い物", reading: "かいもの" }] },
+      { id: "n5-g-te-sequence-s3", my: "ဒီ စာအုပ်ကို ဖတ်ပြီး အစီရင်ခံစာ ရေးပါ။", en: "Read this book and write a report.", answer: "この本を読んで、レポートを書いてください。", highlight: "読んで、", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D2 ---
+  {
+    id: "n5-g-te-kara", level: "N5", week: 4, day: 2,
+    pattern: "〜てから", formation: "V1-て + から、V2",
+    meaningEn: "after doing ~ (first), ~", meaningMy: "~ပြီးမှ ~",
+    explanationEn: "V1-てから V2 stresses that V1 comes first and then V2: 手を洗ってから、食べましょう (Let's wash our hands first, then eat).",
+    explanationMy: "V1-てから V2 က V1 ကို အရင် လုပ်ပြီးမှ V2 ကို လုပ်တယ် ဆိုတာ အလေးပေး ပြောတာပါ: 手を洗ってから、食べましょう (လက်ဆေးပြီးမှ စားကြစို့)။",
+    questions: [
+      { id: "n5-g-te-kara-q1", sentence: "宿題を（　）から、テレビを見ます。", options: ["した", "する", "して", "し"], answer: 2, full: "宿題をしてから、テレビを見ます。", translationEn: "I'll watch TV after I've done my homework.", translationMy: "အိမ်စာ လုပ်ပြီးမှ တီဗီ ကြည့်မယ်။" },
+      { id: "n5-g-te-kara-q2", sentence: "日本へ来て（　）、日本語の勉強を始めました。", options: ["まで", "から", "ので", "に"], answer: 1, full: "日本へ来てから、日本語の勉強を始めました。", translationEn: "I started studying Japanese after I came to Japan.", translationMy: "ဂျပန်ကို ရောက်ပြီးမှ ဂျပန်စာ စလေ့လာခဲ့တယ်။" },
+      { id: "n5-g-te-kara-q3", sentence: "電話を（　）から、行きます。", options: ["かけ", "かけた", "かける", "かけて"], answer: 3, full: "電話をかけてから、行きます。", translationEn: "I'll go after I've made a phone call.", translationMy: "ဖုန်းဆက်ပြီးမှ သွားမယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-te-kara-s1", my: "လက်ဆေးပြီးမှ စားပါ။", en: "Wash your hands before you eat.", answer: "手を洗ってから、食べてください。", highlight: "洗ってから", alternatives: ["手を洗ってから食べてください。"], hints: [{ ja: "洗う", reading: "あらう" }] },
+      { id: "n5-g-te-kara-s2", my: "အလုပ်ပြီးမှ ဂျင်ကို သွားမယ်။", en: "I'll go to the gym after work.", answer: "仕事が終わってから、ジムへ行きます。", highlight: "終わってから", alternatives: ["仕事が終わってから、ジムに行きます。"], hints: [{ ja: "終わる", reading: "おわる" }] },
+      { id: "n5-g-te-kara-s3", my: "ဆရာ့ကို မေးပြီးမှ ဆုံးဖြတ်မယ်။", en: "I'll decide after asking the teacher.", answer: "先生に聞いてから、決めます。", highlight: "聞いてから", alternatives: [], hints: [{ ja: "決める", reading: "きめる" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D3 ---
+  {
+    id: "n5-g-tai", level: "N5", week: 4, day: 3,
+    pattern: "〜たいです", formation: "V-ます形 + たいです",
+    meaningEn: "want to ~", meaningMy: "~ချင်သည်",
+    explanationEn: "Drop ます and add たい to say what you want to do: 食べます → 食べたいです (I want to eat). たい changes like an い-adjective: 行きたくないです (don't want to go). The object can take を or が (水が飲みたい). For things you want to have, use 〜がほしい.",
+    explanationMy: "ます ကို ဖြုတ်ပြီး たい ထည့်ရင် 'လုပ်ချင်တယ်' ဖြစ်ပါတယ်: 食べます → 食べたいです (စားချင်တယ်)။ たい က い-နာမဝိသေသနလို ပြောင်းပါတယ်: 行きたくないです (မသွားချင်ဘူး)။ ကံကို を ဒါမှမဟုတ် が နဲ့ ပြနိုင်ပါတယ် (水が飲みたい)။ ပစ္စည်း လိုချင်ရင်တော့ 〜がほしい ကို သုံးပါ။",
+    questions: [
+      { id: "n5-g-tai-q1", sentence: "夏休みに北海道へ（　）たいです。", options: ["行く", "行き", "行って", "行か"], answer: 1, full: "夏休みに北海道へ行きたいです。", translationEn: "I want to go to Hokkaido in the summer holidays.", translationMy: "နွေရာသီ ပိတ်ရက်မှာ ဟော့ကိုင်းဒိုး သွားချင်တယ်။" },
+      { id: "n5-g-tai-q2", sentence: "疲れましたから、今日はどこへも行き（　）です。", options: ["たい", "たかった", "たくない", "ない"], answer: 2, full: "疲れましたから、今日はどこへも行きたくないです。", translationEn: "I'm tired, so I don't want to go anywhere today.", translationMy: "ပင်ပန်းလို့ ဒီနေ့ ဘယ်ကိုမှ မသွားချင်ဘူး။" },
+      { id: "n5-g-tai-q3", sentence: "「何が食べたいですか。」「すしが（　）です。」", options: ["食べます", "食べたかった", "ほしいたい", "食べたい"], answer: 3, full: "「何が食べたいですか。」「すしが食べたいです。」", translationEn: "\"What do you want to eat?\" \"I want to eat sushi.\"", translationMy: "\"ဘာ စားချင်လဲ။\" \"ဆူရှီ စားချင်တယ်။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-tai-s1", my: "ဂျပန်ကို သွားချင်တယ်။", en: "I want to go to Japan.", answer: "日本へ行きたいです。", highlight: "行きたいです", alternatives: ["日本に行きたいです。"], hints: [] },
+      { id: "n5-g-tai-s2", my: "ဒီနေ့ ဘာမှ မစားချင်ဘူး။", en: "I don't want to eat anything today.", answer: "今日は何も食べたくないです。", highlight: "食べたくないです", alternatives: ["今日は何も食べたくありません。"], hints: [{ ja: "何も", reading: "なにも" }] },
+      { id: "n5-g-tai-s3", my: "အေးတဲ့ ရေ သောက်ချင်တယ်။", en: "I want to drink some cold water.", answer: "冷たい水が飲みたいです。", highlight: "飲みたいです", alternatives: ["冷たい水を飲みたいです。"], hints: [{ ja: "冷たい", reading: "つめたい" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D4 ---
+  {
+    id: "n5-g-naide-kudasai", level: "N5", week: 4, day: 4,
+    pattern: "〜ないで ください", formation: "V-ない形 + で ください",
+    meaningEn: "please don't ~", meaningMy: "မ~ပါနှင့် (တောင်းဆိုခြင်း)",
+    explanationEn: "The ない-form + でください politely asks someone not to do something: ここで写真を撮らないでください (Please don't take photos here). It's softer than 〜てはいけません.",
+    explanationMy: "ない-ပုံစံ + でください က တစ်ယောက်ယောက်ကို မလုပ်ဖို့ ယဉ်ကျေးစွာ တောင်းဆိုတာပါ: ここで写真を撮らないでください (ဒီမှာ ဓာတ်ပုံ မရိုက်ပါနဲ့)။ 〜てはいけません ထက် ပျော့ပါတယ်။",
+    questions: [
+      { id: "n5-g-naide-kudasai-q1", sentence: "危ないですから、ここで（　）ください。", options: ["遊ばなくて", "遊ばないで", "遊んで", "遊びないで"], answer: 1, full: "危ないですから、ここで遊ばないでください。", translationEn: "It's dangerous, so please don't play here.", translationMy: "အန္တရာယ်များလို့ ဒီမှာ မကစားပါနဲ့။" },
+      { id: "n5-g-naide-kudasai-q2", sentence: "授業に（　）ないでください。", options: ["遅れて", "遅れる", "遅れ", "遅れた"], answer: 2, full: "授業に遅れないでください。", translationEn: "Please don't be late for class.", translationMy: "အတန်းကို နောက်မကျပါနဲ့။" },
+      { id: "n5-g-naide-kudasai-q3", sentence: "私は大丈夫ですから、心配し（　）ください。", options: ["なくて", "ても", "ては", "ないで"], answer: 3, full: "私は大丈夫ですから、心配しないでください。", translationEn: "I'm fine, so please don't worry.", translationMy: "ကျွန်တော် အဆင်ပြေပါတယ်၊ စိတ်မပူပါနဲ့။" },
+    ],
+    sakubun: [
+      { id: "n5-g-naide-kudasai-s1", my: "ဒီမှာ ကား မရပ်ပါနဲ့။", en: "Please don't park your car here.", answer: "ここに車を止めないでください。", highlight: "止めないでください", alternatives: [], hints: [{ ja: "止める", reading: "とめる" }] },
+      { id: "n5-g-naide-kudasai-s2", my: "စာမေးပွဲချိန်မှာ ဖုန်း မကြည့်ပါနဲ့။", en: "Please don't look at your phone during the test.", answer: "テスト中、スマホを見ないでください。", highlight: "見ないでください", alternatives: ["テスト中は、スマホを見ないでください。"], hints: [{ ja: "テスト中", reading: "てすとちゅう" }] },
+      { id: "n5-g-naide-kudasai-s3", my: "မမေ့ပါနဲ့နော်။", en: "Please don't forget, OK?", answer: "忘れないでくださいね。", highlight: "忘れないでください", alternatives: ["忘れないでください。"], hints: [{ ja: "忘れる", reading: "わすれる" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D5 ---
+  {
+    id: "n5-g-nakereba", level: "N5", week: 4, day: 5,
+    pattern: "〜なければ なりません", formation: "V-ない形（〜ない → 〜なければ）+ なりません",
+    meaningEn: "must ~; have to ~", meaningMy: "~ရမည် (မဖြစ်မနေ)",
+    explanationEn: "Change ない to なければ and add なりません to say something is necessary: 明日は早く起きなければなりません (I have to get up early tomorrow). In casual speech people often shorten it to 〜なきゃ.",
+    explanationMy: "ない ကို なければ ပြောင်းပြီး なりません ထည့်ရင် မဖြစ်မနေ လုပ်ရမယ် ဆိုတဲ့ အဓိပ္ပာယ်ပါ: 明日は早く起きなければなりません (မနက်ဖြန် စောစော ထရမယ်)။ ရင်းနှီးတဲ့ စကားပြောမှာ 〜なきゃ လို့ အတိုကောက် ပြောလေ့ ရှိပါတယ်။",
+    questions: [
+      { id: "n5-g-nakereba-q1", sentence: "明日はテストですから、勉強し（　）なりません。", options: ["なくて", "なければ", "ないで", "ては"], answer: 1, full: "明日はテストですから、勉強しなければなりません。", translationEn: "There's a test tomorrow, so I have to study.", translationMy: "မနက်ဖြန် စာမေးပွဲ ရှိလို့ စာကျက်ရမယ်။" },
+      { id: "n5-g-nakereba-q2", sentence: "薬を一日三回（　）なりません。", options: ["飲みなければ", "飲んでなければ", "飲まなければ", "飲まないで"], answer: 2, full: "薬を一日三回飲まなければなりません。", translationEn: "I have to take the medicine three times a day.", translationMy: "ဆေးကို တစ်နေ့ သုံးကြိမ် သောက်ရမယ်။" },
+      { id: "n5-g-nakereba-q3", sentence: "図書館の本は来週の月曜日までに返さなければ（　）。", options: ["いいです", "ください", "なりません", "あります"], answer: 2, full: "図書館の本は来週の月曜日までに返さなければなりません。", translationEn: "I have to return the library books by next Monday.", translationMy: "စာကြည့်တိုက်က စာအုပ်တွေကို နောက်အပတ် တနင်္လာနေ့ မတိုင်ခင် ပြန်ပေးရမယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-nakereba-s1", my: "ဒီနေ့ ည ကိုးနာရီ မတိုင်ခင် အိမ်ပြန်ရမယ်။", en: "Today I have to be home by nine p.m.", answer: "今日は夜九時までに家に帰らなければなりません。", highlight: "帰らなければなりません", alternatives: [], hints: [{ ja: "までに", reading: "までに" }] },
+      { id: "n5-g-nakereba-s2", my: "မနက်ဖြန် ဆေးရုံ သွားရမယ်။", en: "I have to go to the hospital tomorrow.", answer: "明日、病院へ行かなければなりません。", highlight: "行かなければなりません", alternatives: ["明日、病院に行かなければなりません。"], hints: [{ ja: "病院", reading: "びょういん" }] },
+      { id: "n5-g-nakereba-s3", my: "ဒီ အစီရင်ခံစာကို ဒီနေ့ ရေးရမယ်။", en: "I have to write this report today.", answer: "このレポートを今日書かなければなりません。", highlight: "書かなければなりません", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W4 D6 ---
+  {
+    id: "n5-g-nakute-mo-ii", level: "N5", week: 4, day: 6,
+    pattern: "〜なくても いいです", formation: "V-ない形（〜ない → 〜なくて）+ も いいです",
+    meaningEn: "don't have to ~", meaningMy: "မ~လည်း ရသည် (မလိုအပ်ခြင်း)",
+    explanationEn: "Change ない to なくて and add もいいです to say something isn't necessary: 明日は来なくてもいいです (You don't have to come tomorrow). It's the no-answer to 〜なければなりませんか.",
+    explanationMy: "ない ကို なくて ပြောင်းပြီး もいいです ထည့်ရင် 'မလုပ်လည်း ရတယ်၊ မလိုဘူး' ဆိုတဲ့ အဓိပ္ပာယ်ပါ: 明日は来なくてもいいです (မနက်ဖြန် မလာလည်း ရတယ်)။ 〜なければなりませんか လို့ မေးရင် 'မလိုပါဘူး' လို့ ဖြေတဲ့အခါ သုံးပါတယ်။",
+    questions: [
+      { id: "n5-g-nakute-mo-ii-q1", sentence: "明日は休みですから、早く起き（　）いいです。", options: ["なければ", "なくても", "ないで", "ないでも"], answer: 1, full: "明日は休みですから、早く起きなくてもいいです。", translationEn: "Tomorrow's a day off, so you don't have to get up early.", translationMy: "မနက်ဖြန် ပိတ်ရက်မို့ စောစော မထလည်း ရတယ်။" },
+      { id: "n5-g-nakute-mo-ii-q2", sentence: "「靴を脱がなければなりませんか。」「いいえ、（　）いいです。」", options: ["脱がなければ", "脱いでは", "脱ぎなくても", "脱がなくても"], answer: 3, full: "「靴を脱がなければなりませんか。」「いいえ、脱がなくてもいいです。」", translationEn: "\"Do I have to take off my shoes?\" \"No, you don't have to.\"", translationMy: "\"ဖိနပ် ချွတ်ရမလား။\" \"ဟင့်အင်း၊ မချွတ်လည်း ရပါတယ်။\"" },
+      { id: "n5-g-nakute-mo-ii-q3", sentence: "この薬は毎日（　）もいいです。", options: ["飲まないで", "飲まなくて", "飲まなければ", "飲みなくて"], answer: 1, full: "この薬は毎日飲まなくてもいいです。", translationEn: "You don't have to take this medicine every day.", translationMy: "ဒီဆေးကို နေ့တိုင်း မသောက်လည်း ရတယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-nakute-mo-ii-s1", my: "မနက်ဖြန် မလာလည်း ရတယ်။", en: "You don't have to come tomorrow.", answer: "明日は来なくてもいいです。", highlight: "来なくてもいいです", alternatives: [], hints: [] },
+      { id: "n5-g-nakute-mo-ii-s2", my: "ဒီ စာအုပ်ကို ပြန်မပေးလည်း ရတယ်။", en: "You don't have to give this book back.", answer: "この本は返さなくてもいいです。", highlight: "返さなくてもいいです", alternatives: [], hints: [{ ja: "返す", reading: "かえす" }] },
+      { id: "n5-g-nakute-mo-ii-s3", my: "ဒီနေ့ အိမ်စာ မလုပ်လည်း ရလား။", en: "Is it OK if I don't do the homework today?", answer: "今日は宿題をしなくてもいいですか。", highlight: "しなくてもいいですか", alternatives: [], hints: [{ ja: "宿題", reading: "しゅくだい" }] },
+    ],
+  },
 ];

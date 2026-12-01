@@ -348,4 +348,118 @@ export const N5_KANJI: KanjiCard[] = [
     meaningEn: "electricity; (electric) light", meaningMy: "လျှပ်စစ်၊ မီး",
     parts: [C.電, C.気],
   },
+  // ---- Week 4 「一週間の予定」, Day 1 · 曜日①
+  {
+    id: "n5-k-getsuyoubi", level: "N5", week: 4, day: 1,
+    compound: "月曜日", reading: "げつようび",
+    meaningEn: "Monday", meaningMy: "တနင်္လာနေ့",
+    parts: [C.月, C.曜, C.日],
+  },
+  {
+    id: "n5-k-kayoubi", level: "N5", week: 4, day: 1,
+    compound: "火曜日", reading: "かようび",
+    meaningEn: "Tuesday", meaningMy: "အင်္ဂါနေ့",
+    parts: [C.火, C.曜, C.日],
+  },
+  {
+    id: "n5-k-suiyoubi", level: "N5", week: 4, day: 1,
+    compound: "水曜日", reading: "すいようび",
+    meaningEn: "Wednesday", meaningMy: "ဗုဒ္ဓဟူးနေ့",
+    parts: [C.水, C.曜, C.日],
+  },
+  // ---- Week 4 「一週間の予定」, Day 2 · 曜日②
+  {
+    id: "n5-k-mokuyoubi", level: "N5", week: 4, day: 2,
+    compound: "木曜日", reading: "もくようび",
+    meaningEn: "Thursday", meaningMy: "ကြာသပတေးနေ့",
+    parts: [C.木, C.曜, C.日],
+  },
+  {
+    id: "n5-k-kinyoubi", level: "N5", week: 4, day: 2,
+    compound: "金曜日", reading: "きんようび",
+    meaningEn: "Friday", meaningMy: "သောကြာနေ့",
+    parts: [C.金, C.曜, C.日],
+  },
+  {
+    id: "n5-k-doyoubi", level: "N5", week: 4, day: 2,
+    compound: "土曜日", reading: "どようび",
+    meaningEn: "Saturday", meaningMy: "စနေနေ့",
+    parts: [C.土, C.曜, C.日],
+  },
+  // ---- Week 4 「一週間の予定」, Day 3 · 時間
+  {
+    id: "n5-k-isshuukan", level: "N5", week: 4, day: 3,
+    compound: "一週間", reading: "いっしゅうかん",
+    meaningEn: "one week", meaningMy: "တစ်ပတ်",
+    parts: [C.一, C.週, C.間],
+  },
+  {
+    id: "n5-k-nani", level: "N5", week: 4, day: 3,
+    compound: "何", reading: "なに",
+    meaningEn: "what", meaningMy: "ဘာ",
+    parts: [C.何],
+  },
+  {
+    id: "n5-k-jikan", level: "N5", week: 4, day: 3,
+    compound: "時間", reading: "じかん",
+    meaningEn: "time; hours", meaningMy: "အချိန်၊ နာရီ",
+    parts: [C.時, C.間],
+  },
+  // ---- Week 4 「一週間の予定」, Day 4 · 前と後
+  {
+    id: "n5-k-gogo", level: "N5", week: 4, day: 4,
+    compound: "午後", reading: "ごご",
+    meaningEn: "afternoon; p.m.", meaningMy: "မွန်းလွဲပိုင်း",
+    parts: [C.午, C.後],
+  },
+  {
+    id: "n5-k-mae", level: "N5", week: 4, day: 4,
+    compound: "前", reading: "まえ",
+    meaningEn: "front; before", meaningMy: "ရှေ့၊ အရင်",
+    parts: [C.前],
+  },
+  {
+    id: "n5-k-atode", level: "N5", week: 4, day: 4,
+    compound: "後で", reading: "あとで",
+    meaningEn: "later", meaningMy: "နောက်မှ",
+    parts: [C.後],
+  },
+  // ---- Week 4 「一週間の予定」, Day 5 · 休み
+  {
+    id: "n5-k-yasumu", level: "N5", week: 4, day: 5,
+    compound: "休む", reading: "やすむ",
+    meaningEn: "to rest; to take a day off", meaningMy: "အနားယူသည်၊ ပျက်ကွက်သည်",
+    parts: [C.休],
+  },
+  {
+    id: "n5-k-hairu", level: "N5", week: 4, day: 5,
+    compound: "入る", reading: "はいる",
+    meaningEn: "to enter; to go in", meaningMy: "ဝင်သည်",
+    parts: [C.入],
+  },
+  {
+    id: "n5-k-deru", level: "N5", week: 4, day: 5,
+    compound: "出る", reading: "でる",
+    meaningEn: "to go out; to leave", meaningMy: "ထွက်သည်",
+    parts: [C.出],
+  },
+  // ---- Week 4 「一週間の予定」, Day 6 · 家で
+  {
+    id: "n5-k-kaeru", level: "N5", week: 4, day: 6,
+    compound: "帰る", reading: "かえる",
+    meaningEn: "to go home; to return", meaningMy: "ပြန်သည်",
+    parts: [C.帰],
+  },
+  {
+    id: "n5-k-yomu", level: "N5", week: 4, day: 6,
+    compound: "読む", reading: "よむ",
+    meaningEn: "to read", meaningMy: "ဖတ်သည်",
+    parts: [C.読],
+  },
+  {
+    id: "n5-k-kaku", level: "N5", week: 4, day: 6,
+    compound: "書く", reading: "かく",
+    meaningEn: "to write", meaningMy: "ရေးသည်",
+    parts: [C.書],
+  },
 ];
