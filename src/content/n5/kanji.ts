@@ -120,4 +120,118 @@ export const N5_KANJI: KanjiCard[] = [
     meaningEn: "man; male", meaningMy: "ယောက်ျား",
     parts: [C.男],
   },
+  // ---- Week 2 「食べ物と買い物」, Day 1 · 食べる・飲む
+  {
+    id: "n5-k-taberu", level: "N5", week: 2, day: 1,
+    compound: "食べる", reading: "たべる",
+    meaningEn: "to eat", meaningMy: "စားသည်",
+    parts: [C.食],
+  },
+  {
+    id: "n5-k-nomu", level: "N5", week: 2, day: 1,
+    compound: "飲む", reading: "のむ",
+    meaningEn: "to drink", meaningMy: "သောက်သည်",
+    parts: [C.飲],
+  },
+  {
+    id: "n5-k-mizu", level: "N5", week: 2, day: 1,
+    compound: "水", reading: "みず",
+    meaningEn: "water", meaningMy: "ရေ",
+    parts: [C.水],
+  },
+  // ---- Week 2 「食べ物と買い物」, Day 2 · レストランで
+  {
+    id: "n5-k-niku", level: "N5", week: 2, day: 2,
+    compound: "肉", reading: "にく",
+    meaningEn: "meat", meaningMy: "အသား",
+    parts: [C.肉],
+  },
+  {
+    id: "n5-k-sakana", level: "N5", week: 2, day: 2,
+    compound: "魚", reading: "さかな",
+    meaningEn: "fish", meaningMy: "ငါး",
+    parts: [C.魚],
+  },
+  {
+    id: "n5-k-ocha", level: "N5", week: 2, day: 2,
+    compound: "お茶", reading: "おちゃ",
+    meaningEn: "(green) tea", meaningMy: "(ဂျပန်) လက်ဖက်ရည်",
+    parts: [C.茶],
+  },
+  // ---- Week 2 「食べ物と買い物」, Day 3 · い形容詞
+  {
+    id: "n5-k-takai", level: "N5", week: 2, day: 3,
+    compound: "高い", reading: "たかい",
+    meaningEn: "expensive; high, tall", meaningMy: "ဈေးကြီးသော၊ မြင့်သော",
+    parts: [C.高],
+  },
+  {
+    id: "n5-k-yasui", level: "N5", week: 2, day: 3,
+    compound: "安い", reading: "やすい",
+    meaningEn: "cheap", meaningMy: "ဈေးပေါသော",
+    parts: [C.安],
+  },
+  {
+    id: "n5-k-atarashii", level: "N5", week: 2, day: 3,
+    compound: "新しい", reading: "あたらしい",
+    meaningEn: "new", meaningMy: "သစ်သော",
+    parts: [C.新],
+  },
+  // ---- Week 2 「食べ物と買い物」, Day 4 · な形容詞
+  {
+    id: "n5-k-furui", level: "N5", week: 2, day: 4,
+    compound: "古い", reading: "ふるい",
+    meaningEn: "old (of things)", meaningMy: "ဟောင်းသော",
+    parts: [C.古],
+  },
+  {
+    id: "n5-k-shiroi", level: "N5", week: 2, day: 4,
+    compound: "白い", reading: "しろい",
+    meaningEn: "white", meaningMy: "ဖြူသော",
+    parts: [C.白],
+  },
+  {
+    id: "n5-k-chiisai", level: "N5", week: 2, day: 4,
+    compound: "小さい", reading: "ちいさい",
+    meaningEn: "small", meaningMy: "သေးငယ်သော",
+    parts: [C.小],
+  },
+  // ---- Week 2 「食べ物と買い物」, Day 5 · 店で
+  {
+    id: "n5-k-mise", level: "N5", week: 2, day: 5,
+    compound: "店", reading: "みせ",
+    meaningEn: "shop; store", meaningMy: "ဆိုင်",
+    parts: [C.店],
+  },
+  {
+    id: "n5-k-kau", level: "N5", week: 2, day: 5,
+    compound: "買う", reading: "かう",
+    meaningEn: "to buy", meaningMy: "ဝယ်သည်",
+    parts: [C.買],
+  },
+  {
+    id: "n5-k-hanbun", level: "N5", week: 2, day: 5,
+    compound: "半分", reading: "はんぶん",
+    meaningEn: "half", meaningMy: "တစ်ဝက်",
+    parts: [C.半, C.分],
+  },
+  // ---- Week 2 「食べ物と買い物」, Day 6 · ほしいもの
+  {
+    id: "n5-k-kuruma", level: "N5", week: 2, day: 6,
+    compound: "車", reading: "くるま",
+    meaningEn: "car", meaningMy: "ကား",
+    parts: [C.車],
+  },
+  {
+    id: "n5-k-okane", level: "N5", week: 2, day: 6,
+    compound: "お金", reading: "おかね",
+    meaningEn: "money", meaningMy: "ပိုက်ဆံ",
+    parts: [C.金],
+  },
+  {
+    id: "n5-k-denwa", level: "N5", week: 2, day: 6,
+    compound: "電話", reading: "でんわ",
+    meaningEn: "telephone; phone call", meaningMy: "တယ်လီဖုန်း၊ ဖုန်းခေါ်ခြင်း",
+    parts: [C.電, C.話],
+  },
 ];

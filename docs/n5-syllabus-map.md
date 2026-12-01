@@ -29,19 +29,19 @@ Per study day: **3 Kanji cards · 8 Goi words · 1 grammar pattern** → 108 Kan
 | D2 | どこにありますか | 上 下 中 | N の 上／下／中 |
 | D3 | 道をきく | 右 左 外 | 〜て ください |
 | D4 | 方角 | 東 西 北 | 〜ている (in progress) |
-| D5 | 旅行 | 南 国 雨 | 〜ても いいです |
+| D5 | 旅行 | 南 空 雨 | 〜ても いいです |
 | D6 | 会社・電車 | 会社 電車 電気 | 〜ては いけません |
 | **W4** | **一週間の予定** | | |
 | D1 | 曜日① | 月 火 金 | 〜て、〜 (sequence) |
 | D2 | 曜日② | 木 土 年 | 〜てから |
-| D3 | 時間 | 週 何 分 | 〜たい |
+| D3 | 時間 | 週 何 時間 | 〜たい |
 | D4 | 前と後 | 午後 前 後で | 〜ないで ください |
 | D5 | 休み | 休む 入る 出る | 〜なければ なりません |
 | D6 | 家で | 帰る 読む 書く | 〜なくても いいです |
 | **W5** | **経験と比べること** | | |
 | D1 | 見る・聞く | 見る 聞く 話す | 〜たことが あります |
 | D2 | 人に会う | 言う 会う 立つ | 〜たり〜たり します |
-| D3 | 多い・少ない | 多い 少ない 大学 | A は B より〜 |
+| D3 | 多い・少ない | 多い 少ない 高校 | A は B より〜 |
 | D4 | 家族 | 女 子ども 一人 | 〜の中で〜が いちばん |
 | D5 | 体① | 目 耳 口 | 〜が 好き／上手です |
 | D6 | 体② | 手 足 先週 | 〜とき |
@@ -55,4 +55,4 @@ Per study day: **3 Kanji cards · 8 Goi words · 1 grammar pattern** → 108 Kan
 
 **Goi:** 8 words per day on the day's theme (W1 written: self-introduction, things, time, daily life, places, family and transport). Goi words don't repeat Kanji cards of the same level.
 
-**Status (2026-12-01):** Week 1 written (18 Kanji · 48 Goi · 6 grammar). Paused for the Burmese spot-check: docs/review/n5-w1.md.
+**Status (2026-12-01):** Weeks 1–2 written. Reviews: docs/review/n5-w1.md, n5-w2.md (W1: no fixes sent).

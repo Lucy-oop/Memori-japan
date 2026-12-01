@@ -32,6 +32,13 @@ describe("built-in content", async () => {
     expect(repeats(goi)).toEqual([]);
   });
 
+  it("keeps a level's Goi words and Kanji cards distinct (N5 on; N3 follows its books)", () => {
+    for (const l of levels.filter((x) => x.level !== "N3")) {
+      const cards = new Set(l.kanji.map((k) => k.compound));
+      expect(l.goi.filter((g) => cards.has(g.kanji ?? g.kana)).map((g) => g.id), l.level).toEqual([]);
+    }
+  });
+
   it("gives each kanji the same data at every level (one shared table)", () => {
     const seen = new Map<string, string>();
     for (const l of levels)

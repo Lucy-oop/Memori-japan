@@ -113,4 +113,112 @@ export const N5_GRAMMAR: GrammarPattern[] = [
       { id: "n5-g-de-shudan-s3", my: "ဒီစကားလုံးကို ဂျပန်လို ဘယ်လို ပြောလဲ။", en: "How do you say this word in Japanese?", answer: "この言葉は日本語で何と言いますか。", highlight: "日本語で", alternatives: ["これは日本語で何と言いますか。"], hints: [{ ja: "言葉", reading: "ことば" }, { ja: "何と", reading: "なんと" }] },
     ],
   },
+  // ------------------------------------------------------------ W2 D1 ---
+  {
+    id: "n5-g-o-v", level: "N5", week: 2, day: 1,
+    pattern: "N を V", formation: "N（もの）+ を + V",
+    meaningEn: "を marks the object of an action", meaningMy: "~ကို (လုပ်ရပ်ခံ ကံပြ)",
+    explanationEn: "を (read お) marks the thing an action is done to: パンを食べます (eat bread), 本を読みます (read a book). 何を (なにを) asks what.",
+    explanationMy: "を (အသံထွက် お) က လုပ်ရပ်ကို ခံရတဲ့ ပစ္စည်းကို ပြပါတယ်။ パンを食べます = ပေါင်မုန့် စားတယ်၊ 本を読みます = စာအုပ် ဖတ်တယ်။ 何を (なにを) က 'ဘာကိုလဲ' လို့ မေးတာပါ။",
+    questions: [
+      { id: "n5-g-o-v-q1", sentence: "毎朝、パン（　）食べます。", options: ["に", "を", "へ", "が"], answer: 1, full: "毎朝、パンを食べます。", translationEn: "I eat bread every morning.", translationMy: "မနက်တိုင်း ပေါင်မုန့် စားတယ်။" },
+      { id: "n5-g-o-v-q2", sentence: "「昨日、何（　）しましたか。」「映画を見ました。」", options: ["へ", "で", "を", "に"], answer: 2, full: "「昨日、何をしましたか。」「映画を見ました。」", translationEn: "\"What did you do yesterday?\" \"I watched a film.\"", translationMy: "\"မနေ့က ဘာလုပ်ခဲ့လဲ။\" \"ရုပ်ရှင် ကြည့်ခဲ့တယ်။\"" },
+      { id: "n5-g-o-v-q3", sentence: "喫茶店でコーヒー（　）飲みました。", options: ["で", "へ", "と", "を"], answer: 3, full: "喫茶店でコーヒーを飲みました。", translationEn: "I had a coffee at a café.", translationMy: "ကော်ဖီဆိုင်မှာ ကော်ဖီ သောက်ခဲ့တယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-o-v-s1", my: "မနက်တိုင်း နွားနို့ သောက်တယ်။", en: "I drink milk every morning.", answer: "毎朝、牛乳を飲みます。", highlight: "牛乳を飲みます", alternatives: ["毎朝牛乳を飲みます。"], hints: [{ ja: "牛乳", reading: "ぎゅうにゅう" }] },
+      { id: "n5-g-o-v-s2", my: "ဒီည ဘာ စားမလဲ။", en: "What will you eat tonight?", answer: "今晩、何を食べますか。", highlight: "何を食べますか", alternatives: ["今晩は何を食べますか。"], hints: [{ ja: "今晩", reading: "こんばん" }] },
+      { id: "n5-g-o-v-s3", my: "မနေ့က သူငယ်ချင်းဆီ စာ ရေးခဲ့တယ်။", en: "Yesterday I wrote a letter to a friend.", answer: "昨日、友だちに手紙を書きました。", highlight: "手紙を書きました", alternatives: ["昨日は友だちに手紙を書きました。"], hints: [{ ja: "手紙", reading: "てがみ" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D2 ---
+  {
+    id: "n5-g-masenka", level: "N5", week: 2, day: 2,
+    pattern: "〜ませんか／〜ましょう", formation: "V-ます形 + ませんか（さそう）／ ましょう",
+    meaningEn: "won't you ~? (invitation) / let's ~", meaningMy: "~ကြမလား (ဖိတ်ခေါ်ခြင်း) / ~ကြစို့",
+    explanationEn: "〜ませんか politely invites someone (Won't you…? / Shall we…?). 〜ましょう suggests doing something together (Let's…) and is the usual way to say yes to an invitation: 「ええ、行きましょう。」",
+    explanationMy: "〜ませんか က တစ်ယောက်ယောက်ကို ယဉ်ကျေးစွာ ဖိတ်ခေါ်တာပါ (~ကြမလား)။ 〜ましょう က အတူတူ လုပ်ကြစို့ လို့ အကြံပြုတာပါ။ ဖိတ်ခေါ်တာကို လက်ခံတဲ့အခါလည်း 「ええ、行きましょう。」 လို့ ပြန်ဖြေလေ့ ရှိပါတယ်။",
+    questions: [
+      { id: "n5-g-masenka-q1", sentence: "「一緒に昼ご飯を食べ（　）。」「ええ、食べましょう。」", options: ["ました", "ませんか", "ません", "ませんでした"], answer: 1, full: "「一緒に昼ご飯を食べませんか。」「ええ、食べましょう。」", translationEn: "\"Would you like to have lunch together?\" \"Sure, let's.\"", translationMy: "\"အတူတူ နေ့လယ်စာ စားကြမလား။\" \"အင်း၊ စားကြစို့။\"" },
+      { id: "n5-g-masenka-q2", sentence: "「土曜日に映画を見ませんか。」「いいですね。（　）。」", options: ["見ません", "見ました", "見ましょう", "見ませんでした"], answer: 2, full: "「土曜日に映画を見ませんか。」「いいですね。見ましょう。」", translationEn: "\"Shall we see a film on Saturday?\" \"Sounds good. Let's.\"", translationMy: "\"စနေနေ့ ရုပ်ရှင် ကြည့်ကြမလား။\" \"ကောင်းသားပဲ။ ကြည့်ကြစို့။\"" },
+      { id: "n5-g-masenka-q3", sentence: "疲れましたね。ちょっと（　）。", options: ["休みました", "休みません", "休みませんでした", "休みましょう"], answer: 3, full: "疲れましたね。ちょっと休みましょう。", translationEn: "We're tired, aren't we? Let's take a short break.", translationMy: "ပင်ပန်းပြီနော်။ ခဏ နားကြစို့။" },
+    ],
+    sakubun: [
+      { id: "n5-g-masenka-s1", my: "အတူတူ ကော်ဖီ သောက်ကြမလား။", en: "Would you like to have a coffee together?", answer: "一緒にコーヒーを飲みませんか。", highlight: "飲みませんか", alternatives: ["いっしょにコーヒーを飲みませんか。"], hints: [{ ja: "一緒に", reading: "いっしょに" }] },
+      { id: "n5-g-masenka-s2", my: "ဒီည အတူတူ ဂျပန်စာ လေ့လာကြစို့။", en: "Let's study Japanese together tonight.", answer: "今晩、一緒に日本語を勉強しましょう。", highlight: "勉強しましょう", alternatives: ["今晩、いっしょに日本語を勉強しましょう。"], hints: [{ ja: "今晩", reading: "こんばん" }] },
+      { id: "n5-g-masenka-s3", my: "နောက်အပတ် ပန်းခြံကို သွားကြမလား။", en: "Shall we go to the park next week?", answer: "来週、公園へ行きませんか。", highlight: "行きませんか", alternatives: ["来週、公園に行きませんか。"], hints: [{ ja: "公園", reading: "こうえん" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D3 ---
+  {
+    id: "n5-g-i-adj", level: "N5", week: 2, day: 3,
+    pattern: "い-adjectives：〜いです／〜くないです／〜かったです", formation: "〜い + N ／ 〜いです ／ 〜くないです ／ 〜かったです",
+    meaningEn: "describing with い-adjectives: is / isn't / was", meaningMy: "い-နာမဝိသေသန (~သည် / မ~ / ~ခဲ့သည်)",
+    explanationEn: "い-adjectives end in い and change that い: 高い → 高くないです (isn't expensive), 高かったです (was expensive). Before a noun, use the plain form: 高い本. いい is irregular: よくないです, よかったです.",
+    explanationMy: "い-နာမဝိသေသနတွေက い နဲ့ ဆုံးပြီး အဲဒီ い ကို ပြောင်းပါတယ်။ 高い → 高くないです (ဈေးမကြီးဘူး)၊ 高かったです (ဈေးကြီးခဲ့တယ်)။ နာမ်ရှေ့မှာ မူရင်းပုံစံ သုံးပါ (高い本 = ဈေးကြီးတဲ့ စာအုပ်)။ いい ကတော့ ခြွင်းချက်ပါ — よくないです၊ よかったです။",
+    questions: [
+      { id: "n5-g-i-adj-q1", sentence: "このかばんはあまり（　）です。", options: ["高い", "高かった", "高くない", "高いじゃない"], answer: 2, full: "このかばんはあまり高くないです。", translationEn: "This bag isn't very expensive.", translationMy: "ဒီအိတ်က သိပ် ဈေးမကြီးဘူး။" },
+      { id: "n5-g-i-adj-q2", sentence: "昨日はとても（　）です。", options: ["暑い", "暑かった", "暑いでした", "暑くない"], answer: 1, full: "昨日はとても暑かったです。", translationEn: "It was very hot yesterday.", translationMy: "မနေ့က အရမ်း ပူခဲ့တယ်။" },
+      { id: "n5-g-i-adj-q3", sentence: "「旅行はどうでしたか。」「とても（　）です。」", options: ["いかった", "いいかった", "よくない", "よかった"], answer: 3, full: "「旅行はどうでしたか。」「とてもよかったです。」", translationEn: "\"How was your trip?\" \"It was great.\"", translationMy: "\"ခရီးက ဘယ်လိုလဲ။\" \"အရမ်း ကောင်းခဲ့တယ်။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-i-adj-s1", my: "ဒီ ဟင်းက အရမ်း စပ်တယ်။", en: "This dish is very spicy.", answer: "この料理はとても辛いです。", highlight: "辛いです", alternatives: [], hints: [{ ja: "料理", reading: "りょうり" }, { ja: "辛い", reading: "からい" }] },
+      { id: "n5-g-i-adj-s2", my: "ဒီနေ့ မအေးဘူး။", en: "It isn't cold today.", answer: "今日は寒くないです。", highlight: "寒くないです", alternatives: ["今日は寒くありません。"], hints: [{ ja: "寒い", reading: "さむい" }] },
+      { id: "n5-g-i-adj-s3", my: "ပါတီက အရမ်း ပျော်စရာ ကောင်းခဲ့တယ်။", en: "The party was a lot of fun.", answer: "パーティーはとても楽しかったです。", highlight: "楽しかったです", alternatives: [], hints: [{ ja: "楽しい", reading: "たのしい" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D4 ---
+  {
+    id: "n5-g-na-adj", level: "N5", week: 2, day: 4,
+    pattern: "な-adjectives：〜です／〜じゃありません・〜な N", formation: "〜な + N ／ 〜です ／ 〜じゃありません ／ 〜でした",
+    meaningEn: "describing with な-adjectives: is / isn't / was", meaningMy: "な-နာမဝိသေသန (~သည် / မ~ / ~ခဲ့သည်)",
+    explanationEn: "な-adjectives behave like nouns before です: 静かです, 静かじゃありません, 静かでした. Before a noun add な: 静かな町. きれい and ゆうめい end in い but are な-adjectives.",
+    explanationMy: "な-နာမဝိသေသနတွေက です ရှေ့မှာ နာမ်လိုပဲ သုံးပါတယ်: 静かです (တိတ်ဆိတ်တယ်)၊ 静かじゃありません (မတိတ်ဆိတ်ဘူး)၊ 静かでした (တိတ်ဆိတ်ခဲ့တယ်)။ နာမ်ရှေ့မှာ な ထည့်ပါ: 静かな町 (တိတ်ဆိတ်တဲ့ မြို့)။ きれい နဲ့ ゆうめい က い နဲ့ ဆုံးပေမဲ့ な-နာမဝိသေသနတွေပါ။",
+    questions: [
+      { id: "n5-g-na-adj-q1", sentence: "ここは（　）町ですね。", options: ["静か", "静かの", "静かな", "静かい"], answer: 2, full: "ここは静かな町ですね。", translationEn: "This is a quiet town, isn't it?", translationMy: "ဒီနေရာက တိတ်ဆိတ်တဲ့ မြို့လေးပဲနော်။" },
+      { id: "n5-g-na-adj-q2", sentence: "私の部屋はあまり（　）。", options: ["きれくないです", "きれいじゃありません", "きれいくないです", "きれいな"], answer: 1, full: "私の部屋はあまりきれいじゃありません。", translationEn: "My room isn't very clean.", translationMy: "ကျွန်တော့် အခန်းက သိပ် မသန့်ရှင်းဘူး။" },
+      { id: "n5-g-na-adj-q3", sentence: "「昨日のお祭りはにぎやかでしたか。」「はい、とても（　）。」", options: ["にぎやかです", "にぎやかかったです", "にぎやかじゃありませんでした", "にぎやかでした"], answer: 3, full: "「昨日のお祭りはにぎやかでしたか。」「はい、とてもにぎやかでした。」", translationEn: "\"Was yesterday's festival lively?\" \"Yes, very.\"", translationMy: "\"မနေ့က ပွဲတော်က စည်ကားလား။\" \"ဟုတ်ကဲ့၊ အရမ်း စည်ကားခဲ့တယ်။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-na-adj-s1", my: "ကျွန်တော့် မြို့က စည်ကားတဲ့ မြို့ပါ။", en: "My town is a lively town.", answer: "私の町はにぎやかな町です。", highlight: "にぎやかな町", alternatives: [], hints: [{ ja: "町", reading: "まち" }] },
+      { id: "n5-g-na-adj-s2", my: "ဒီ အခန်းက သိပ် မတိတ်ဆိတ်ဘူး။", en: "This room isn't very quiet.", answer: "この部屋はあまり静かじゃありません。", highlight: "静かじゃありません", alternatives: ["この部屋はあまり静かではありません。"], hints: [{ ja: "部屋", reading: "へや" }, { ja: "静か", reading: "しずか" }] },
+      { id: "n5-g-na-adj-s3", my: "မနေ့က ကျွန်မ အရမ်း အားခဲ့တယ်။", en: "I had lots of free time yesterday.", answer: "昨日はとても暇でした。", highlight: "暇でした", alternatives: ["昨日はとてもひまでした。"], hints: [{ ja: "暇", reading: "ひま" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D5 ---
+  {
+    id: "n5-g-arimasu-imasu", level: "N5", week: 2, day: 5,
+    pattern: "あります／います", formation: "N（もの）が あります ／ N（人・動物）が います",
+    meaningEn: "there is / have (things: あります; people and animals: います)", meaningMy: "(ပစ္စည်း) ရှိသည် / (လူ၊ တိရစ္ဆာန်) ရှိသည်",
+    explanationEn: "Both mean there is / have. Use あります for things and plants, います for people and animals. The negatives are ありません and いません.",
+    explanationMy: "နှစ်ခုလုံး 'ရှိတယ်' ပါ။ ပစ္စည်း၊ အပင်တွေအတွက် あります၊ လူ၊ တိရစ္ဆာန်တွေအတွက် います ကို သုံးပါ။ အငြင်းက ありません／いません ပါ။",
+    questions: [
+      { id: "n5-g-arimasu-imasu-q1", sentence: "教室に学生が十人（　）。", options: ["あります", "です", "います", "がいます"], answer: 2, full: "教室に学生が十人います。", translationEn: "There are ten students in the classroom.", translationMy: "စာသင်ခန်းထဲမှာ ကျောင်းသား ဆယ်ယောက် ရှိတယ်။" },
+      { id: "n5-g-arimasu-imasu-q2", sentence: "冷蔵庫にジュースが（　）。", options: ["います", "あります", "いません", "です"], answer: 1, full: "冷蔵庫にジュースがあります。", translationEn: "There's juice in the fridge.", translationMy: "ရေခဲသေတ္တာထဲမှာ ဖျော်ရည် ရှိတယ်။" },
+      { id: "n5-g-arimasu-imasu-q3", sentence: "「犬がいますか。」「いいえ、（　）。でも、猫がいます。」", options: ["ありません", "ないです", "いります", "いません"], answer: 3, full: "「犬がいますか。」「いいえ、いません。でも、猫がいます。」", translationEn: "\"Do you have a dog?\" \"No, I don't. But I have a cat.\"", translationMy: "\"ခွေး ရှိလား။\" \"ဟင့်အင်း၊ မရှိဘူး။ ဒါပေမဲ့ ကြောင် ရှိတယ်။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-arimasu-imasu-s1", my: "ကျွန်တော့်မှာ အစ်မ နှစ်ယောက် ရှိတယ်။", en: "I have two older sisters.", answer: "私は姉が二人います。", highlight: "二人います", alternatives: ["姉が二人います。"], hints: [{ ja: "姉", reading: "あね" }, { ja: "二人", reading: "ふたり" }] },
+      { id: "n5-g-arimasu-imasu-s2", my: "ဒီနားမှာ ဘဏ် ရှိလား။", en: "Is there a bank near here?", answer: "この近くに銀行がありますか。", highlight: "銀行がありますか", alternatives: [], hints: [{ ja: "近く", reading: "ちかく" }] },
+      { id: "n5-g-arimasu-imasu-s3", my: "အခန်းထဲမှာ ဘယ်သူမှ မရှိဘူး။", en: "There's no one in the room.", answer: "部屋にだれもいません。", highlight: "だれもいません", alternatives: ["部屋の中にだれもいません。"], hints: [{ ja: "部屋", reading: "へや" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W2 D6 ---
+  {
+    id: "n5-g-ga-hoshii", level: "N5", week: 2, day: 6,
+    pattern: "〜が ほしい", formation: "N + が + ほしいです",
+    meaningEn: "want (something)", meaningMy: "(ပစ္စည်း) လိုချင်သည်",
+    explanationEn: "Says what you want to have: 車がほしいです (I want a car). The thing you want takes が, and ほしい changes like an い-adjective: ほしくないです (don't want), ほしかったです (wanted). Use it about yourself, or to ask someone else (何がほしいですか).",
+    explanationMy: "ကိုယ်လိုချင်တဲ့ ပစ္စည်းကို ပြောတာပါ: 車がほしいです (ကား လိုချင်တယ်)။ လိုချင်တဲ့ ပစ္စည်းနောက်မှာ が ထည့်ပြီး ほしい က い-နာမဝိသေသနလို ပြောင်းပါတယ်: ほしくないです (မလိုချင်ဘူး)၊ ほしかったです (လိုချင်ခဲ့တယ်)။ ကိုယ့်အကြောင်း ပြောတဲ့အခါ ဒါမှမဟုတ် တခြားလူကို မေးတဲ့အခါ (何がほしいですか) သုံးပါ။",
+    questions: [
+      { id: "n5-g-ga-hoshii-q1", sentence: "私は新しいパソコン（　）ほしいです。", options: ["を", "が", "に", "で"], answer: 1, full: "私は新しいパソコンがほしいです。", translationEn: "I want a new computer.", translationMy: "ကျွန်တော် ကွန်ပျူတာ အသစ် လိုချင်တယ်။" },
+      { id: "n5-g-ga-hoshii-q2", sentence: "「誕生日に何が（　）ですか。」「時計がほしいです。」", options: ["ほしく", "ほしくない", "ほしい", "ほしかった"], answer: 2, full: "「誕生日に何がほしいですか。」「時計がほしいです。」", translationEn: "\"What do you want for your birthday?\" \"I want a watch.\"", translationMy: "\"မွေးနေ့မှာ ဘာ လိုချင်လဲ။\" \"နာရီ လိုချင်တယ်။\"" },
+      { id: "n5-g-ga-hoshii-q3", sentence: "「今、何がほしいですか。」「何も（　）です。」", options: ["ほしい", "ほしかった", "ほしいじゃない", "ほしくない"], answer: 3, full: "「今、何がほしいですか。」「何もほしくないです。」", translationEn: "\"What do you want right now?\" \"I don't want anything.\"", translationMy: "\"အခု ဘာ လိုချင်လဲ။\" \"ဘာမှ မလိုချင်ဘူး။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-ga-hoshii-s1", my: "ကျွန်မ ကား အသစ် လိုချင်တယ်။", en: "I want a new car.", answer: "私は新しい車がほしいです。", highlight: "車がほしいです", alternatives: ["新しい車がほしいです。"], hints: [{ ja: "車", reading: "くるま" }] },
+      { id: "n5-g-ga-hoshii-s2", my: "အခု ဘာမှ မလိုချင်ဘူး။", en: "I don't want anything right now.", answer: "今は何もほしくないです。", highlight: "ほしくないです", alternatives: ["今は何もほしくありません。"], hints: [{ ja: "何も", reading: "なにも" }] },
+      { id: "n5-g-ga-hoshii-s3", my: "ပိတ်ရက်ရှည် လိုချင်တယ်။", en: "I want a long holiday.", answer: "長い休みがほしいです。", highlight: "休みがほしいです", alternatives: [], hints: [{ ja: "休み", reading: "やすみ" }] },
+    ],
+  },
 ];
