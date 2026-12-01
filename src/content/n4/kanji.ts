@@ -306,4 +306,154 @@ export const N4_KANJI: KanjiCard[] = [
     meaningEn: "attention; caution", meaningMy: "သတိထားခြင်း",
     parts: [C.注, C.意],
   },
+  // ---- Week 3 「もしも」, Day 1 · 季節
+  {
+    id: "n4-k-taifuu", level: "N4", week: 3, day: 1,
+    compound: "台風", reading: "たいふう",
+    meaningEn: "typhoon", meaningMy: "တိုင်ဖွန်း မုန်တိုင်း",
+    parts: [C.台, C.風],
+  },
+  {
+    id: "n4-k-kisetsu", level: "N4", week: 3, day: 1,
+    compound: "季節", reading: "きせつ",
+    meaningEn: "season", meaningMy: "ရာသီ",
+    parts: [C.季, C.節],
+  },
+  {
+    id: "n4-k-atsui", level: "N4", week: 3, day: 1,
+    compound: "暑い", reading: "あつい",
+    meaningEn: "hot (weather)", meaningMy: "(ရာသီဥတု) ပူသော",
+    parts: [C.暑],
+  },
+  {
+    id: "n4-k-samui", level: "N4", week: 3, day: 1,
+    compound: "寒い", reading: "さむい",
+    meaningEn: "cold (weather)", meaningMy: "(ရာသီဥတု) အေးသော",
+    parts: [C.寒],
+  },
+  // ---- Week 3 「もしも」, Day 2 · 旅行の計画
+  {
+    id: "n4-k-ryokou", level: "N4", week: 3, day: 2,
+    compound: "旅行", reading: "りょこう",
+    meaningEn: "travel; trip", meaningMy: "ခရီးသွားခြင်း",
+    parts: [C.旅, C.行],
+  },
+  {
+    id: "n4-k-shuppatsu", level: "N4", week: 3, day: 2,
+    compound: "出発", reading: "しゅっぱつ",
+    meaningEn: "departure", meaningMy: "ထွက်ခွာခြင်း",
+    parts: [C.出, C.発],
+  },
+  {
+    id: "n4-k-chizu", level: "N4", week: 3, day: 2,
+    compound: "地図", reading: "ちず",
+    meaningEn: "map", meaningMy: "မြေပုံ",
+    parts: [C.地, C.図],
+  },
+  {
+    id: "n4-k-kenbutsu", level: "N4", week: 3, day: 2,
+    compound: "見物", reading: "けんぶつ",
+    meaningEn: "sightseeing", meaningMy: "လှည့်လည်ကြည့်ရှုခြင်း",
+    parts: [C.見, C.物],
+  },
+  // ---- Week 3 「もしも」, Day 3 · 交通
+  {
+    id: "n4-k-unten", level: "N4", week: 3, day: 3,
+    compound: "運転", reading: "うんてん",
+    meaningEn: "driving", meaningMy: "(ယာဉ်) မောင်းနှင်ခြင်း",
+    parts: [C.運, C.転],
+  },
+  {
+    id: "n4-k-douro", level: "N4", week: 3, day: 3,
+    compound: "道路", reading: "どうろ",
+    meaningEn: "road", meaningMy: "လမ်းမ",
+    parts: [C.道, C.路],
+  },
+  {
+    id: "n4-k-koutsuu", level: "N4", week: 3, day: 3,
+    compound: "交通", reading: "こうつう",
+    meaningEn: "traffic; transport", meaningMy: "ယာဉ်သွားလာမှု၊ သယ်ယူပို့ဆောင်ရေး",
+    parts: [C.交, C.通],
+  },
+  {
+    id: "n4-k-jitensha", level: "N4", week: 3, day: 3,
+    compound: "自転車", reading: "じてんしゃ",
+    meaningEn: "bicycle", meaningMy: "စက်ဘီး",
+    parts: [C.自, C.転, C.車],
+  },
+  // ---- Week 3 「もしも」, Day 4 · 病気
+  {
+    id: "n4-k-byouki", level: "N4", week: 3, day: 4,
+    compound: "病気", reading: "びょうき",
+    meaningEn: "illness", meaningMy: "ရောဂါ",
+    parts: [C.病, C.気],
+  },
+  {
+    id: "n4-k-isha", level: "N4", week: 3, day: 4,
+    compound: "医者", reading: "いしゃ",
+    meaningEn: "doctor", meaningMy: "ဆရာဝန်",
+    parts: [C.医, C.者],
+  },
+  {
+    id: "n4-k-kusuri", level: "N4", week: 3, day: 4,
+    compound: "薬", reading: "くすり",
+    meaningEn: "medicine", meaningMy: "ဆေး",
+    parts: [C.薬],
+  },
+  {
+    id: "n4-k-guai", level: "N4", week: 3, day: 4,
+    compound: "具合", reading: "ぐあい",
+    meaningEn: "condition (of health or things)", meaningMy: "(ကျန်းမာရေး) အခြေအနေ",
+    parts: [C.具, C.合],
+  },
+  // ---- Week 3 「もしも」, Day 5 · 気持ち
+  {
+    id: "n4-k-anshin", level: "N4", week: 3, day: 5,
+    compound: "安心", reading: "あんしん",
+    meaningEn: "relief; peace of mind", meaningMy: "စိတ်အေးခြင်း",
+    parts: [C.安, C.心],
+  },
+  {
+    id: "n4-k-shinpai", level: "N4", week: 3, day: 5,
+    compound: "心配", reading: "しんぱい",
+    meaningEn: "worry", meaningMy: "စိုးရိမ်ခြင်း",
+    parts: [C.心, C.配],
+  },
+  {
+    id: "n4-k-fuan", level: "N4", week: 3, day: 5,
+    compound: "不安", reading: "ふあん",
+    meaningEn: "anxiety; unease", meaningMy: "စိတ်မလုံခြုံခြင်း",
+    parts: [C.不, C.安],
+  },
+  {
+    id: "n4-k-daijoubu", level: "N4", week: 3, day: 5,
+    compound: "大丈夫", reading: "だいじょうぶ",
+    meaningEn: "all right; OK", meaningMy: "အဆင်ပြေသော",
+    parts: [C.大, C.丈, C.夫],
+  },
+  // ---- Week 3 「もしも」, Day 6 · 決める
+  {
+    id: "n4-k-kimeru", level: "N4", week: 3, day: 6,
+    compound: "決める", reading: "きめる",
+    meaningEn: "to decide", meaningMy: "ဆုံးဖြတ်သည်",
+    parts: [C.決],
+  },
+  {
+    id: "n4-k-tomeru", level: "N4", week: 3, day: 6,
+    compound: "止める", reading: "とめる",
+    meaningEn: "to stop (something)", meaningMy: "ရပ်တန့်စေသည်",
+    parts: [C.止],
+  },
+  {
+    id: "n4-k-tsuzukeru", level: "N4", week: 3, day: 6,
+    compound: "続ける", reading: "つづける",
+    meaningEn: "to continue (something)", meaningMy: "ဆက်လုပ်သည်",
+    parts: [C.続],
+  },
+  {
+    id: "n4-k-kaeru", level: "N4", week: 3, day: 6,
+    compound: "変える", reading: "かえる",
+    meaningEn: "to change (something)", meaningMy: "ပြောင်းလဲသည်",
+    parts: [C.変],
+  },
 ];

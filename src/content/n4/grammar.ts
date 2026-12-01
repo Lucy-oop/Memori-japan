@@ -365,4 +365,184 @@ export const N4_GRAMMAR: GrammarPattern[] = [
       { id: "n4-g-kenjougo-s3", my: "ကော်ဖီ သုံးဆောင်ပါမယ်။ (နှိမ့်ချစကား)", en: "I'll have some coffee, thank you. (humble)", answer: "コーヒーをいただきます。", highlight: "いただきます", alternatives: [], hints: [] },
     ],
   },
+  // ------------------------------------------------------------ W3 D1 ---
+  {
+    id: "n4-g-tara", level: "N4", week: 3, day: 1,
+    pattern: "〜たら", formation: "V-た ／ い-adj-かった ／ な-adj・N だった + ら",
+    meaningEn: "if ~; when ~ (once ~ happens)", meaningMy: "~လျှင် / ~ပြီးလျှင်",
+    explanationEn: "たら is the most flexible 'if / when': 雨が降ったら、行きません (If it rains, I won't go). It also means once something has happened: 駅に着いたら、電話してください (Call me when you get to the station). Make it from the past form + ら.",
+    explanationMy: "たら က အသုံးအများဆုံး 'ရင်' ပါ: 雨が降ったら、行きません (မိုးရွာရင် မသွားဘူး)။ တစ်ခုခု ဖြစ်ပြီးရင် ဆိုတဲ့ အဓိပ္ပာယ်လည်း ရပါတယ်: 駅に着いたら、電話してください (ဘူတာ ရောက်ရင် ဖုန်းဆက်ပါ)။ အတိတ်ပုံစံ + ら နဲ့ ဖွဲ့ပါတယ်။",
+    questions: [
+      { id: "n4-g-tara-q1", sentence: "雨が（　）、試合は中止です。", options: ["降るたら", "降ったら", "降りたら", "降ってら"], answer: 1, full: "雨が降ったら、試合は中止です。", translationEn: "If it rains, the match will be cancelled.", translationMy: "မိုးရွာရင် ပွဲ ဖျက်မယ်။" },
+      { id: "n4-g-tara-q2", sentence: "仕事が（　）、すぐ帰ります。", options: ["終わるたら", "終わりたら", "終わったら", "終わってら"], answer: 2, full: "仕事が終わったら、すぐ帰ります。", translationEn: "When work is over, I'll go straight home.", translationMy: "အလုပ်ပြီးရင် ချက်ချင်း ပြန်မယ်။" },
+      { id: "n4-g-tara-q3", sentence: "もし宝くじが（　）、何をしますか。", options: ["当たるたら", "当たりたら", "当たったり", "当たったら"], answer: 3, full: "もし宝くじが当たったら、何をしますか。", translationEn: "If you won the lottery, what would you do?", translationMy: "ထီပေါက်ရင် ဘာလုပ်မလဲ။" },
+    ],
+    sakubun: [
+      { id: "n4-g-tara-s1", my: "ဘူတာ ရောက်ရင် ဖုန်းဆက်ပါ။", en: "Call me when you get to the station.", answer: "駅に着いたら、電話してください。", highlight: "着いたら", alternatives: [], hints: [] },
+      { id: "n4-g-tara-s2", my: "မနက်ဖြန် မိုးရွာရင် အိမ်မှာပဲ နေမယ်။", en: "If it rains tomorrow, I'll stay home.", answer: "明日雨が降ったら、家にいます。", highlight: "降ったら", alternatives: ["明日、雨が降ったら、うちにいます。"], hints: [] },
+      { id: "n4-g-tara-s3", my: "အချိန်ရရင် ပန်းချီပြခန်း သွားချင်တယ်။", en: "If I have time, I'd like to go to the art museum.", answer: "時間があったら、美術館に行きたいです。", highlight: "あったら", alternatives: [], hints: [{ ja: "美術館", reading: "びじゅつかん" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D1 ---
+  {
+    id: "n4-g-tara-dou", level: "N4", week: 3, day: 1,
+    pattern: "〜たらどうですか", formation: "V-た + ら どうですか（〜たら？）",
+    meaningEn: "why don't you ~? (a suggestion)", meaningMy: "~လျှင် မည်သို့နည်း (အကြံပြုခြင်း)",
+    explanationEn: "〜たらどうですか gives a friendly suggestion: 少し休んだらどうですか (Why don't you rest a little?). Casually, just 〜たら？. It's advice to the listener, so don't use it to someone senior.",
+    explanationMy: "〜たらどうですか က ဖော်ဖော်ရွေရွေ အကြံပြုတာပါ: 少し休んだらどうですか (ခဏ နားရင် ဘယ်လိုလဲ)။ ရင်းနှီးရင် 〜たら？ လို့ပဲ ပြောပါတယ်။ နားထောင်သူကို အကြံပေးတာမို့ အကြီးအကဲကို မသုံးပါနဲ့။",
+    questions: [
+      { id: "n4-g-tara-dou-q1", sentence: "顔色が悪いですね。病院へ（　）どうですか。", options: ["行くら", "行ったら", "行きたら", "行って"], answer: 1, full: "顔色が悪いですね。病院へ行ったらどうですか。", translationEn: "You look pale. Why don't you go to the hospital?", translationMy: "မျက်နှာ ဖြူဖတ်နေတယ်။ ဆေးရုံ သွားပြရင် ဘယ်လိုလဲ။" },
+      { id: "n4-g-tara-dou-q2", sentence: "「眠いなあ。」「じゃあ、少し（　）？」", options: ["寝るら", "寝てら", "寝たら", "寝ったら"], answer: 2, full: "「眠いなあ。」「じゃあ、少し寝たら？」", translationEn: "\"I'm so sleepy.\" \"Then why don't you take a nap?\"", translationMy: "\"အိပ်ချင်လိုက်တာ။\" \"ဒါဆို ခဏ အိပ်လိုက်ရင်ရော။\"" },
+      { id: "n4-g-tara-dou-q3", sentence: "そんなに疲れているなら、明日は会社を休んだら（　）ですか。", options: ["なに", "どれ", "どこ", "どう"], answer: 3, full: "そんなに疲れているなら、明日は会社を休んだらどうですか。", translationEn: "If you're that tired, why don't you take tomorrow off work?", translationMy: "အဲဒီလောက် ပင်ပန်းနေရင် မနက်ဖြန် အလုပ် နားရင် ဘယ်လိုလဲ။" },
+    ],
+    sakubun: [
+      { id: "n4-g-tara-dou-s1", my: "ခဏ နားရင် ဘယ်လိုလဲ။", en: "Why don't you take a short rest?", answer: "少し休んだらどうですか。", highlight: "休んだらどうですか", alternatives: [], hints: [] },
+      { id: "n4-g-tara-dou-s2", my: "ဆရာ့ကို မေးကြည့်ရင် ဘယ်လိုလဲ။", en: "Why don't you ask the teacher?", answer: "先生に聞いたらどうですか。", highlight: "聞いたらどうですか", alternatives: [], hints: [] },
+      { id: "n4-g-tara-dou-s3", my: "စောစော အိပ်ရင်ရော။ (ရင်းရင်းနှီးနှီး)", en: "Why don't you go to bed early? (casual)", answer: "早く寝たら？", highlight: "寝たら", alternatives: ["早く寝たらどう？"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D2 ---
+  {
+    id: "n4-g-ba", level: "N4", week: 3, day: 2,
+    pattern: "〜ば", formation: "行く→行けば ／ 食べる→食べれば ／ 安い→安ければ ／ 〜ない→〜なければ ／ する→すれば・来る→来れば",
+    meaningEn: "if ~ (a condition)", meaningMy: "~လျှင် (အခြေအနေ)",
+    explanationEn: "ば states a condition and what follows from it: 安ければ、買います (If it's cheap, I'll buy it); 練習すれば、上手になります (If you practise, you'll get better). Form: -u → -eba (行けば), る → れば (食べれば), い → ければ (安ければ), する → すれば, 来る → 来れば.",
+    explanationMy: "ば က အခြေအနေနဲ့ အဲဒီကနေ ဖြစ်လာမယ့် ရလဒ်ကို ပြပါတယ်: 安ければ、買います (ဈေးပေါရင် ဝယ်မယ်)၊ 練習すれば、上手になります (လေ့ကျင့်ရင် တော်လာမယ်)။ ပုံစံ: -u → -eba (行けば)၊ る → れば (食べれば)၊ い → ければ (安ければ)၊ する → すれば၊ 来る → 来れば။",
+    questions: [
+      { id: "n4-g-ba-q1", sentence: "この薬を（　）、すぐ治りますよ。", options: ["飲むば", "飲めば", "飲みば", "飲んば"], answer: 1, full: "この薬を飲めば、すぐ治りますよ。", translationEn: "If you take this medicine, you'll get better quickly.", translationMy: "ဒီဆေး သောက်ရင် မြန်မြန် ပျောက်မှာပါ။" },
+      { id: "n4-g-ba-q2", sentence: "天気が（　）、富士山が見えます。", options: ["いければ", "よいば", "よければ", "いいば"], answer: 2, full: "天気がよければ、富士山が見えます。", translationEn: "If the weather is good, you can see Mount Fuji.", translationMy: "ရာသီဥတု သာယာရင် ဖူဂျီတောင်ကို မြင်ရတယ်။" },
+      { id: "n4-g-ba-q3", sentence: "急が（　）、電車に間に合いませんよ。", options: ["ないば", "なけば", "なかれば", "なければ"], answer: 3, full: "急がなければ、電車に間に合いませんよ。", translationEn: "If you don't hurry, you'll miss the train.", translationMy: "မလောရင် ရထား မမီတော့ဘူးနော်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-ba-s1", my: "ဈေးပေါရင် ဝယ်မယ်။", en: "If it's cheap, I'll buy it.", answer: "安ければ、買います。", highlight: "安ければ", alternatives: [], hints: [] },
+      { id: "n4-g-ba-s2", my: "ဒီ ခလုတ်ကို နှိပ်ရင် တံခါး ပွင့်တယ်။", en: "If you press this button, the door opens.", answer: "このボタンを押せば、ドアが開きます。", highlight: "押せば", alternatives: [], hints: [{ ja: "押す", reading: "おす" }] },
+      { id: "n4-g-ba-s3", my: "အချိန် မရှိရင် နောက်မှ လုပ်လည်း ရတယ်။", en: "If you don't have time, you can do it later.", answer: "時間がなければ、後でしてもいいです。", highlight: "なければ", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D2 ---
+  {
+    id: "n4-g-nara", level: "N4", week: 3, day: 2,
+    pattern: "〜なら", formation: "普通形（な-adj・N：〜）+ なら",
+    meaningEn: "if (it's the case that) ~; if it's ~ you mean", meaningMy: "~ဆိုလျှင် (ပြောသည့်အကြောင်းကို အခြေခံ၍)",
+    explanationEn: "なら takes up what someone has just said and gives advice or an opinion about it: 京都へ行くなら、秋がいいですよ (If you're going to Kyoto, autumn is best). After a noun it means 'if it's ~ (you want)': 日本語なら、この本がいいです.",
+    explanationMy: "なら က တစ်ဖက်လူ ခုနက ပြောတဲ့ အကြောင်းကို ယူပြီး အကြံ ဒါမှမဟုတ် ထင်မြင်ချက် ပေးတာပါ: 京都へ行くなら、秋がいいですよ (ကျိုတို သွားမယ်ဆိုရင် ဆောင်းဦးရာသီက ကောင်းတယ်)။ နာမ်နောက်မှာဆိုရင် '~ဆိုရင်တော့' ပါ: 日本語なら、この本がいいです (ဂျပန်စာဆိုရင်တော့ ဒီ စာအုပ် ကောင်းတယ်)။",
+    questions: [
+      { id: "n4-g-nara-q1", sentence: "「パソコンを買いたいんです。」「パソコン（　）、駅前の店が安いですよ。」", options: ["ので", "なら", "から", "けど"], answer: 1, full: "「パソコンを買いたいんです。」「パソコンなら、駅前の店が安いですよ。」", translationEn: "\"I want to buy a computer.\" \"If it's a computer you want, the shop by the station is cheap.\"", translationMy: "\"ကွန်ပျူတာ ဝယ်ချင်လို့ပါ။\" \"ကွန်ပျူတာ ဆိုရင်တော့ ဘူတာရှေ့က ဆိုင်က ဈေးပေါတယ်။\"" },
+      { id: "n4-g-nara-q2", sentence: "北海道へ行く（　）、冬がいいですよ。", options: ["たら", "ば", "なら", "と"], answer: 2, full: "北海道へ行くなら、冬がいいですよ。", translationEn: "If you're going to Hokkaido, winter is the best time.", translationMy: "ဟော့ကိုင်းဒိုး သွားမယ်ဆိုရင် ဆောင်းရာသီက ကောင်းတယ်။" },
+      { id: "n4-g-nara-q3", sentence: "「頭が痛いんです。」「頭が痛い（　）、今日は早く帰ったほうがいいですよ。」", options: ["のに", "けど", "ても", "なら"], answer: 3, full: "「頭が痛いんです。」「頭が痛いなら、今日は早く帰ったほうがいいですよ。」", translationEn: "\"I have a headache.\" \"If you have a headache, you'd better go home early today.\"", translationMy: "\"ခေါင်းကိုက်နေလို့ပါ။\" \"ခေါင်းကိုက်ရင် ဒီနေ့ စောစော ပြန်တာ ကောင်းမယ်။\"" },
+    ],
+    sakubun: [
+      { id: "n4-g-nara-s1", my: "ဂျပန်စာ လေ့လာမယ်ဆိုရင် ဒီ စာအုပ် ကောင်းတယ်။", en: "If you're going to study Japanese, this book is good.", answer: "日本語を勉強するなら、この本がいいです。", highlight: "勉強するなら", alternatives: [], hints: [] },
+      { id: "n4-g-nara-s2", my: "ကော်ဖီ ဆိုရင်တော့ ဒီ ဆိုင်က စားလို့ ကောင်းတယ်။", en: "If it's coffee you want, this café is good.", answer: "コーヒーなら、この店がおいしいです。", highlight: "コーヒーなら", alternatives: [], hints: [] },
+      { id: "n4-g-nara-s3", my: "အားရင် အတူတူ ရုပ်ရှင် ကြည့်ကြရအောင်။", en: "If you're free, let's see a film together.", answer: "暇なら、一緒に映画を見ましょう。", highlight: "暇なら", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D3 ---
+  {
+    id: "n4-g-to-shizen", level: "N4", week: 3, day: 3,
+    pattern: "〜と（いつもそうなる）", formation: "V-る形 ／ V-ない形 + と、…",
+    meaningEn: "when(ever) ~, (always) ~; if ~, then ~ (a natural result)", meaningMy: "~လျှင် (အမြဲ) ~ (သဘာဝ ရလဒ်)",
+    explanationEn: "と links a condition to a result that always or naturally follows: 春になると、桜が咲きます (When spring comes, the cherry blossoms bloom); このボタンを押すと、お茶が出ます. The second half can't be a request, wish or invitation; use たら for those.",
+    explanationMy: "と က အခြေအနေတစ်ခုနဲ့ အမြဲ ဒါမှမဟုတ် သဘာဝအတိုင်း ဖြစ်လာမယ့် ရလဒ်ကို ဆက်ပါတယ်: 春になると、桜が咲きます (နွေဦး ရောက်ရင် ချယ်ရီပန်း ပွင့်တယ်)၊ このボタンを押すと、お茶が出ます (ဒီ ခလုတ် နှိပ်ရင် လက်ဖက်ရည် ထွက်လာတယ်)။ နောက်ပိုင်းမှာ တောင်းဆိုတာ၊ ဆန္ဒ၊ ဖိတ်ခေါ်တာ မထားရပါ၊ အဲဒါတွေအတွက် たら ကို သုံးပါ။",
+    questions: [
+      { id: "n4-g-to-shizen-q1", sentence: "このボタンを押す（　）、切符が出ます。", options: ["なら", "と", "ても", "のに"], answer: 1, full: "このボタンを押すと、切符が出ます。", translationEn: "Press this button and a ticket comes out.", translationMy: "ဒီ ခလုတ်ကို နှိပ်ရင် လက်မှတ် ထွက်လာတယ်။" },
+      { id: "n4-g-to-shizen-q2", sentence: "冬に（　）と、この湖は凍ります。", options: ["なった", "なって", "なる", "なれ"], answer: 2, full: "冬になると、この湖は凍ります。", translationEn: "When winter comes, this lake freezes.", translationMy: "ဆောင်းရာသီ ရောက်ရင် ဒီ ရေကန် ရေခဲတယ်။" },
+      { id: "n4-g-to-shizen-q3", sentence: "この道をまっすぐ行く（　）、右に銀行があります。", options: ["のに", "ても", "ので", "と"], answer: 3, full: "この道をまっすぐ行くと、右に銀行があります。", translationEn: "Go straight along this road and you'll see a bank on the right.", translationMy: "ဒီလမ်းအတိုင်း တည့်တည့် သွားရင် ညာဘက်မှာ ဘဏ် ရှိတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-to-shizen-s1", my: "နွေဦး ရောက်ရင် ချယ်ရီပန်း ပွင့်တယ်။", en: "When spring comes, the cherry blossoms bloom.", answer: "春になると、桜が咲きます。", highlight: "春になると", alternatives: [], hints: [{ ja: "桜", reading: "さくら" }, { ja: "咲く", reading: "さく" }] },
+      { id: "n4-g-to-shizen-s2", my: "ဒါကို လှည့်ရင် အသံ ကျယ်လာတယ်။", en: "Turn this and the sound gets louder.", answer: "これを回すと、音が大きくなります。", highlight: "回すと", alternatives: [], hints: [{ ja: "回す", reading: "まわす" }] },
+      { id: "n4-g-to-shizen-s3", my: "ညာဘက် ကွေ့ရင် ဘူတာ ရှိတယ်။", en: "Turn right and you'll find the station.", answer: "右に曲がると、駅があります。", highlight: "曲がると", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D3 ---
+  {
+    id: "n4-g-temo", level: "N4", week: 3, day: 3,
+    pattern: "〜ても", formation: "V-て ／ い-adj-くて ／ な-adj・N で + も",
+    meaningEn: "even if ~; even though ~", meaningMy: "~လျှင်တောင် / ~သော်လည်း",
+    explanationEn: "ても means even if / even though: 雨が降っても、行きます (Even if it rains, I'll go). いくら〜ても means however much: いくら食べても、太りません. Don't confuse it with 〜てもいい (it's OK to).",
+    explanationMy: "ても က 'ရင်တောင်' ပါ: 雨が降っても、行きます (မိုးရွာရင်တောင် သွားမယ်)။ いくら〜ても က 'ဘယ်လောက်ပဲ ~ပေမဲ့' ပါ: いくら食べても、太りません (ဘယ်လောက်ပဲ စားစား မဝဘူး)။ 〜てもいい (~လို့ ရတယ်) နဲ့ မရောပါနဲ့။",
+    questions: [
+      { id: "n4-g-temo-q1", sentence: "雨が（　）、サッカーの試合はあります。", options: ["降るても", "降っても", "降りても", "降ってでも"], answer: 1, full: "雨が降っても、サッカーの試合はあります。", translationEn: "Even if it rains, the football match will go ahead.", translationMy: "မိုးရွာရင်တောင် ဘောလုံးပွဲ ရှိမယ်။" },
+      { id: "n4-g-temo-q2", sentence: "いくら（　）、この漢字が覚えられません。", options: ["書くても", "書きても", "書いても", "書いでも"], answer: 2, full: "いくら書いても、この漢字が覚えられません。", translationEn: "However many times I write it, I can't remember this kanji.", translationMy: "ဘယ်လောက်ပဲ ရေးရေး ဒီ ခန်းဂျီးကို မမှတ်မိဘူး။" },
+      { id: "n4-g-temo-q3", sentence: "日本語が（　）、心配しないでください。", options: ["下手ても", "下手くても", "下手なでも", "下手でも"], answer: 3, full: "日本語が下手でも、心配しないでください。", translationEn: "Even if your Japanese isn't good, please don't worry.", translationMy: "ဂျပန်စကား မတော်ရင်တောင် စိတ်မပူပါနဲ့။" },
+    ],
+    sakubun: [
+      { id: "n4-g-temo-s1", my: "မိုးရွာရင်တောင် သွားမယ်။", en: "Even if it rains, I'll go.", answer: "雨が降っても、行きます。", highlight: "降っても", alternatives: [], hints: [] },
+      { id: "n4-g-temo-s2", my: "ဘယ်လောက်ပဲ စားစား မဝဘူး။", en: "However much I eat, I don't put on weight.", answer: "いくら食べても、太りません。", highlight: "食べても", alternatives: [], hints: [{ ja: "太る", reading: "ふとる" }] },
+      { id: "n4-g-temo-s3", my: "ဈေးကြီးရင်တောင် ဝယ်မယ်။", en: "I'll buy it even if it's expensive.", answer: "高くても、買います。", highlight: "高くても", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D4 ---
+  {
+    id: "n4-g-noni", level: "N4", week: 3, day: 4,
+    pattern: "〜のに", formation: "普通形（な-adj・N：〜な）+ のに",
+    meaningEn: "although ~ (unexpectedly, often with regret)", meaningMy: "~ပါလျက်နှင့် (မမျှော်လင့်ဘဲ)",
+    explanationEn: "のに links two facts where the outcome goes against expectation, often with surprise, regret or a complaint: 一生懸命勉強したのに、試験に落ちました (I studied hard, and yet I failed). After な-adjectives and nouns use な: 日曜日なのに.",
+    explanationMy: "のに က မျှော်လင့်ထားတာနဲ့ ဆန့်ကျင်တဲ့ အကြောင်း နှစ်ခုကို ဆက်ပြီး အံ့ဩတာ၊ နှမြောတာ၊ မကျေနပ်တာကို ပြပါတယ်: 一生懸命勉強したのに、試験に落ちました (အပတ်တကုတ် စာကျက်ခဲ့ပါလျက်နဲ့ စာမေးပွဲ ကျသွားတယ်)။ な-နာမဝိသေသန၊ နာမ်နောက်မှာ な ထည့်ပါ: 日曜日なのに။",
+    questions: [
+      { id: "n4-g-noni-q1", sentence: "約束した（　）、彼は来ませんでした。", options: ["ので", "のに", "から", "と"], answer: 1, full: "約束したのに、彼は来ませんでした。", translationEn: "He promised, and yet he didn't come.", translationMy: "ကတိပေးထားပါလျက်နဲ့ သူ မလာခဲ့ဘူး။" },
+      { id: "n4-g-noni-q2", sentence: "今日は日曜日（　）のに、会社に行かなければなりません。", options: ["だ", "の", "な", "で"], answer: 2, full: "今日は日曜日なのに、会社に行かなければなりません。", translationEn: "It's Sunday today, but I have to go to work.", translationMy: "ဒီနေ့ တနင်္ဂနွေနေ့ ဖြစ်ပါလျက်နဲ့ အလုပ် သွားရဦးမယ်။" },
+      { id: "n4-g-noni-q3", sentence: "薬を飲んだ（　）、まだ熱が下がりません。", options: ["ので", "から", "と", "のに"], answer: 3, full: "薬を飲んだのに、まだ熱が下がりません。", translationEn: "I took the medicine, but my fever still hasn't come down.", translationMy: "ဆေးသောက်ထားပါလျက်နဲ့ အဖျား မကျသေးဘူး။" },
+    ],
+    sakubun: [
+      { id: "n4-g-noni-s1", my: "အစောကြီး ထွက်ခဲ့ပါလျက်နဲ့ နောက်ကျသွားတယ်။", en: "I left early, and yet I was late.", answer: "早く出たのに、遅れてしまいました。", highlight: "出たのに", alternatives: [], hints: [] },
+      { id: "n4-g-noni-s2", my: "ဒီ အခန်းက ကျဉ်းပါလျက်နဲ့ ဈေးကြီးတယ်။", en: "This room is small, and yet it's expensive.", answer: "この部屋は狭いのに、高いです。", highlight: "狭いのに", alternatives: [], hints: [] },
+      { id: "n4-g-noni-s3", my: "အခု နွေရာသီ ဖြစ်ပါလျက်နဲ့ အေးနေတယ်။", en: "It's summer now, but it's cold.", answer: "今は夏なのに、寒いです。", highlight: "夏なのに", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D4 ---
+  {
+    id: "n4-g-kedo", level: "N4", week: 3, day: 4,
+    pattern: "〜けど", formation: "普通形 ／ 丁寧形 + けど（けれど・けれども）",
+    meaningEn: "but ~; ~, though (the casual が)", meaningMy: "~ပေမဲ့ (ရင်းနှီးသော が)",
+    explanationEn: "けど is the conversational version of が: 行きたいけど、時間がない (I want to go, but I don't have time). It also softens a lead-in before a question or request: すみません、駅に行きたいんですけど….",
+    explanationMy: "けど က が ရဲ့ စကားပြောပုံစံပါ: 行きたいけど、時間がない (သွားချင်ပေမဲ့ အချိန် မရှိဘူး)။ မေးခွန်း ဒါမှမဟုတ် တောင်းဆိုမှု မတိုင်ခင် စကားကို ပျော့စေဖို့လည်း သုံးပါတယ်: すみません、駅に行きたいんですけど… (တစ်ဆိတ်လောက်၊ ဘူတာ သွားချင်လို့ပါ…)။",
+    questions: [
+      { id: "n4-g-kedo-q1", sentence: "このラーメン、おいしい（　）、ちょっと高いね。", options: ["ので", "けど", "から", "と"], answer: 1, full: "このラーメン、おいしいけど、ちょっと高いね。", translationEn: "This ramen's tasty, but it's a bit pricey, isn't it?", translationMy: "ဒီ ရာမင်က စားလို့ ကောင်းပေမဲ့ နည်းနည်း ဈေးကြီးတယ်နော်။" },
+      { id: "n4-g-kedo-q2", sentence: "行きたい（　）、今日は用事があるんだ。", options: ["から", "ので", "けど", "と"], answer: 2, full: "行きたいけど、今日は用事があるんだ。", translationEn: "I'd like to go, but I've got something on today.", translationMy: "သွားချင်ပေမဲ့ ဒီနေ့ ကိစ္စ ရှိနေလို့။" },
+      { id: "n4-g-kedo-q3", sentence: "すみません、この近くに郵便局はありますか。ちょっと探しているんです（　）。", options: ["ので", "のに", "でも", "けど"], answer: 3, full: "すみません、この近くに郵便局はありますか。ちょっと探しているんですけど。", translationEn: "Excuse me, is there a post office near here? I'm looking for one.", translationMy: "တစ်ဆိတ်လောက်၊ ဒီနားမှာ စာတိုက် ရှိလား။ ရှာနေလို့ပါ။" },
+    ],
+    sakubun: [
+      { id: "n4-g-kedo-s1", my: "ဒီ ရှပ်အင်္ကျီ လှပေမဲ့ ဈေးကြီးတယ်။ (ရင်းရင်းနှီးနှီး)", en: "This shirt is nice, but expensive. (casual)", answer: "このシャツ、いいけど高いね。", highlight: "いいけど", alternatives: ["このシャツはいいけど、高い。"], hints: [] },
+      { id: "n4-g-kedo-s2", my: "ဆရာ၊ မေးစရာ ရှိလို့ပါ…", en: "Excuse me, sir, I have a question…", answer: "先生、質問があるんですけど…。", highlight: "あるんですけど", alternatives: ["先生、質問があるんですけど。"], hints: [] },
+      { id: "n4-g-kedo-s3", my: "စောစော ထခဲ့ပေမဲ့ အိပ်ချင်နေတုန်းပဲ။ (ရင်းရင်းနှီးနှီး)", en: "I got up early, but I'm still sleepy. (casual)", answer: "早く起きたけど、まだ眠い。", highlight: "起きたけど", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D5 ---
+  {
+    id: "n4-g-hou-ga-ii", level: "N4", week: 3, day: 5,
+    pattern: "〜たほうがいい／〜ないほうがいい", formation: "V-た + ほうが いい ／ V-ない + ほうが いい",
+    meaningEn: "you'd better ~ / you'd better not ~ (advice)", meaningMy: "~တာ ပိုကောင်းသည် / မ~တာ ပိုကောင်းသည် (အကြံပေးခြင်း)",
+    explanationEn: "Use the た-form for 'you'd better do it' (早く寝たほうがいいですよ) and the ない-form for 'you'd better not' (無理しないほうがいいですよ). It's fairly strong advice, so soften it with よ or と思います.",
+    explanationMy: "လုပ်သင့်တာကို အကြံပေးရင် た-ပုံစံ (早く寝たほうがいいですよ = စောစော အိပ်တာ ကောင်းမယ်)၊ မလုပ်သင့်တာဆိုရင် ない-ပုံစံ (無理しないほうがいいですよ = အလွန်အကျွံ မလုပ်တာ ကောင်းမယ်) သုံးပါ။ အကြံပေးချက် ပြင်းလို့ よ ဒါမှမဟုတ် と思います နဲ့ ပျော့အောင် ပြောပါ။",
+    questions: [
+      { id: "n4-g-hou-ga-ii-q1", sentence: "熱があるなら、早く（　）ほうがいいですよ。", options: ["寝て", "寝た", "寝ない", "寝よう"], answer: 1, full: "熱があるなら、早く寝たほうがいいですよ。", translationEn: "If you have a fever, you'd better go to bed early.", translationMy: "အဖျားရှိရင် စောစော အိပ်တာ ကောင်းမယ်။" },
+      { id: "n4-g-hou-ga-ii-q2", sentence: "夜遅くまでゲームを（　）ほうがいいですよ。", options: ["した", "して", "しない", "しなかった"], answer: 2, full: "夜遅くまでゲームをしないほうがいいですよ。", translationEn: "You'd better not play games until late at night.", translationMy: "ညနက်တဲ့အထိ ဂိမ်း မကစားတာ ကောင်းမယ်။" },
+      { id: "n4-g-hou-ga-ii-q3", sentence: "寒いから、コートを着た（　）がいいですよ。", options: ["こと", "もの", "ところ", "ほう"], answer: 3, full: "寒いから、コートを着たほうがいいですよ。", translationEn: "It's cold, so you'd better wear a coat.", translationMy: "အေးလို့ ကုတ်အင်္ကျီ ဝတ်တာ ကောင်းမယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-hou-ga-ii-s1", my: "ဆရာဝန်ဆီ သွားပြတာ ကောင်းမယ်။", en: "You'd better see a doctor.", answer: "医者に行ったほうがいいですよ。", highlight: "行ったほうがいい", alternatives: ["病院へ行ったほうがいいですよ。"], hints: [] },
+      { id: "n4-g-hou-ga-ii-s2", my: "အလွန်အကျွံ မလုပ်တာ ကောင်းမယ်။", en: "You'd better not overdo it.", answer: "無理しないほうがいいですよ。", highlight: "しないほうがいい", alternatives: [], hints: [{ ja: "無理", reading: "むり" }] },
+      { id: "n4-g-hou-ga-ii-s3", my: "ထီး ယူသွားတာ ကောင်းမယ်။", en: "You'd better take an umbrella.", answer: "傘を持って行ったほうがいいです。", highlight: "行ったほうがいい", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W3 D6 ---
+  {
+    id: "n4-g-nai-to-ikenai", level: "N4", week: 3, day: 6,
+    pattern: "〜ないといけない／〜なくてはいけない", formation: "V-ない + と いけない ／ V-なくて + は いけない",
+    meaningEn: "must ~; have to ~ (everyday)", meaningMy: "~ရမည် (နေ့စဉ်သုံး)",
+    explanationEn: "Both mean have to, like 〜なければなりません but more everyday: 明日までにレポートを出さないといけない. In casual speech they shrink to 〜ないと and 〜なくちゃ: もう帰らないと (I have to go home now).",
+    explanationMy: "နှစ်ခုလုံး 'ရမယ်' ပါ။ 〜なければなりません လိုပဲ ဒါပေမဲ့ နေ့စဉ်စကားမှာ ပိုသုံးပါတယ်: 明日までにレポートを出さないといけない (မနက်ဖြန် မတိုင်ခင် အစီရင်ခံစာ တင်ရမယ်)။ ရင်းနှီးတဲ့ စကားမှာ 〜ないと၊ 〜なくちゃ လို့ အတိုကောက် ပြောပါတယ်: もう帰らないと (ပြန်ရတော့မယ်)။",
+    questions: [
+      { id: "n4-g-nai-to-ikenai-q1", sentence: "明日は試験だから、勉強し（　）といけない。", options: ["なく", "ない", "なくて", "なければ"], answer: 1, full: "明日は試験だから、勉強しないといけない。", translationEn: "There's an exam tomorrow, so I have to study.", translationMy: "မနက်ဖြန် စာမေးပွဲ ရှိလို့ စာကျက်ရမယ်။" },
+      { id: "n4-g-nai-to-ikenai-q2", sentence: "薬は毎日飲まなくて（　）いけません。", options: ["も", "を", "は", "が"], answer: 2, full: "薬は毎日飲まなくてはいけません。", translationEn: "You have to take the medicine every day.", translationMy: "ဆေးကို နေ့တိုင်း သောက်ရမယ်။" },
+      { id: "n4-g-nai-to-ikenai-q3", sentence: "もう十時だ。早く帰ら（　）。", options: ["なくても", "ないで", "なくて", "ないと"], answer: 3, full: "もう十時だ。早く帰らないと。", translationEn: "It's already ten. I have to get home soon.", translationMy: "ဆယ်နာရီ ရှိနေပြီ။ မြန်မြန် ပြန်ရမယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-nai-to-ikenai-s1", my: "မနက်ဖြန် စောစော ထရမယ်။", en: "I have to get up early tomorrow.", answer: "明日は早く起きないといけません。", highlight: "起きないといけません", alternatives: ["明日は早く起きなくてはいけません。"], hints: [] },
+      { id: "n4-g-nai-to-ikenai-s2", my: "ဒီ စာအုပ်ကို ဒီနေ့ ပြန်ပေးရမယ်။", en: "I have to return this book today.", answer: "この本を今日返さなくてはいけません。", highlight: "返さなくてはいけません", alternatives: ["この本を今日返さないといけません。"], hints: [] },
+      { id: "n4-g-nai-to-ikenai-s3", my: "ဆေးသောက်ရမယ်။ (ရင်းရင်းနှီးနှီး)", en: "I've got to take my medicine. (casual)", answer: "薬を飲まないと。", highlight: "飲まないと", alternatives: ["薬を飲まなくちゃ。"], hints: [] },
+    ],
+  },
 ];
