@@ -725,4 +725,184 @@ export const N4_GRAMMAR: GrammarPattern[] = [
       { id: "n4-g-made-ni-s3", my: "မှောင်မလာခင် ပြန်လာခဲ့နော်။ (ရင်းရင်းနှီးနှီး)", en: "Come back before it gets dark, OK? (casual)", answer: "暗くなるまでに帰ってきてね。", highlight: "暗くなるまでに", alternatives: [], hints: [] },
     ],
   },
+  // ------------------------------------------------------------ W5 D1 ---
+  {
+    id: "n4-g-sou-da-yousu", level: "N4", week: 5, day: 1,
+    pattern: "〜そうだ（様子）", formation: "V-ます形 ／ い-adj（〜い）／ な-adj + そうだ（いい → よさそう、ない → なさそう）",
+    meaningEn: "looks ~; looks about to ~ (from what you see)", meaningMy: "~ပုံရသည် (မြင်တွေ့ရသည့်အပေါ် အခြေခံ၍)",
+    explanationEn: "Attached to a verb stem or an adjective stem, そうだ describes how something looks: このケーキはおいしそうです (This cake looks delicious); 雨が降りそうです (It looks like rain). いい becomes よさそう and ない becomes なさそう. Before a noun it's そうな: 楽しそうな顔.",
+    explanationMy: "ကြိယာ stem၊ နာမဝိသေသန stem နောက်မှာ そうだ တွဲရင် မြင်ရတဲ့ အသွင်ကို ပြောတာပါ: このケーキはおいしそうです (ဒီ ကိတ်မုန့် စားလို့ ကောင်းပုံရတယ်)၊ 雨が降りそうです (မိုးရွာတော့မယ့်ပုံပဲ)။ いい → よさそう၊ ない → なさそう ဖြစ်ပါတယ်။ နာမ်ရှေ့မှာ そうな ပါ: 楽しそうな顔 (ပျော်နေပုံရတဲ့ မျက်နှာ)။",
+    questions: [
+      { id: "n4-g-sou-da-yousu-q1", sentence: "このケーキ、とても（　）そうですね。", options: ["おいしく", "おいし", "おいしいだ", "おいしかっ"], answer: 1, full: "このケーキ、とてもおいしそうですね。", translationEn: "This cake looks really delicious, doesn't it?", translationMy: "ဒီ ကိတ်မုန့် စားလို့ အရမ်း ကောင်းပုံရတယ်နော်။" },
+      { id: "n4-g-sou-da-yousu-q2", sentence: "空が暗いですね。雨が（　）そうです。", options: ["降って", "降りて", "降り", "降れ"], answer: 2, full: "空が暗いですね。雨が降りそうです。", translationEn: "The sky's dark. It looks like rain.", translationMy: "ကောင်းကင် မှောင်နေတယ်နော်။ မိုးရွာတော့မယ့်ပုံပဲ။" },
+      { id: "n4-g-sou-da-yousu-q3", sentence: "田中さんは今日、元気が（　）そうですね。", options: ["な", "なく", "なし", "なさ"], answer: 3, full: "田中さんは今日、元気がなさそうですね。", translationEn: "Mr Tanaka doesn't look very well today, does he?", translationMy: "တာနာကာစံ ဒီနေ့ အားမရှိသလိုပဲနော်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-sou-da-yousu-s1", my: "ဒီ ဟင်း စားလို့ ကောင်းပုံရတယ်။", en: "This dish looks delicious.", answer: "この料理はおいしそうです。", highlight: "おいしそう", alternatives: [], hints: [] },
+      { id: "n4-g-sou-da-yousu-s2", my: "ကလေးတွေက ပျော်နေပုံရတယ်။", en: "The children look like they're having fun.", answer: "子どもたちは楽しそうです。", highlight: "楽しそう", alternatives: [], hints: [] },
+      { id: "n4-g-sou-da-yousu-s3", my: "ဒီ အိတ်က လေးပုံရတယ်။", en: "This bag looks heavy.", answer: "このかばんは重そうです。", highlight: "重そう", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D1 ---
+  {
+    id: "n4-g-sou-da-denbun", level: "N4", week: 5, day: 1,
+    pattern: "〜そうだ（伝聞）", formation: "普通形 + そうだ（〜によると、…そうだ）",
+    meaningEn: "I hear that ~; apparently ~ (hearsay)", meaningMy: "~တဲ့ (ကြားသိရသည်)",
+    explanationEn: "The plain form + そうだ reports something you heard or read: 明日は雨が降るそうです (I hear it'll rain tomorrow). The source often comes first with 〜によると. Compare 降りそうです (it looks like rain), which is your own guess from what you see.",
+    explanationMy: "ရိုးရိုးပုံစံ + そうだ က ကြားခဲ့၊ ဖတ်ခဲ့တဲ့ အကြောင်းကို ပြန်ပြောတာပါ: 明日は雨が降るそうです (မနက်ဖြန် မိုးရွာမယ်တဲ့)။ ကြားသိရာ အရင်းအမြစ်ကို 〜によると (~အရ) နဲ့ ရှေ့မှာ ပြလေ့ ရှိပါတယ်။ 降りそうです (မိုးရွာမယ့်ပုံ — ကိုယ်တိုင် မြင်ပြီး ခန့်မှန်းတာ) နဲ့ မတူပါဘူး။",
+    questions: [
+      { id: "n4-g-sou-da-denbun-q1", sentence: "天気予報によると、明日は雪が（　）そうです。", options: ["降り", "降る", "降って", "降ります"], answer: 1, full: "天気予報によると、明日は雪が降るそうです。", translationEn: "According to the weather forecast, it's going to snow tomorrow.", translationMy: "မိုးလေဝသ ခန့်မှန်းချက်အရ မနက်ဖြန် နှင်းကျမယ်တဲ့။" },
+      { id: "n4-g-sou-da-denbun-q2", sentence: "田中さんの話では、あの店のラーメンはとても（　）そうです。", options: ["おいし", "おいしく", "おいしい", "おいしくて"], answer: 2, full: "田中さんの話では、あの店のラーメンはとてもおいしいそうです。", translationEn: "According to Mr Tanaka, the ramen at that shop is really good.", translationMy: "တာနာကာစံ ပြောတာအရ အဲဒီဆိုင်က ရာမင် အရမ်း စားလို့ ကောင်းတယ်တဲ့။" },
+      { id: "n4-g-sou-da-denbun-q3", sentence: "ニュースによると、昨日、大きい地震が（　）そうです。", options: ["あり", "ある", "あって", "あった"], answer: 3, full: "ニュースによると、昨日、大きい地震があったそうです。", translationEn: "According to the news, there was a big earthquake yesterday.", translationMy: "သတင်းအရ မနေ့က ငလျင်ကြီး လှုပ်ခဲ့တယ်တဲ့။" },
+    ],
+    sakubun: [
+      { id: "n4-g-sou-da-denbun-s1", my: "မနက်ဖြန် မိုးရွာမယ်တဲ့။", en: "I hear it'll rain tomorrow.", answer: "明日は雨が降るそうです。", highlight: "降るそうです", alternatives: [], hints: [] },
+      { id: "n4-g-sou-da-denbun-s2", my: "ဒီ ရုပ်ရှင်က အရမ်း စိတ်ဝင်စားစရာ ကောင်းတယ်တဲ့။", en: "Apparently this film is very interesting.", answer: "この映画はとてもおもしろいそうです。", highlight: "おもしろいそうです", alternatives: [], hints: [] },
+      { id: "n4-g-sou-da-denbun-s3", my: "သတင်းအရ ရထား ရပ်နေတယ်တဲ့။", en: "According to the news, the trains have stopped.", answer: "ニュースによると、電車が止まっているそうです。", highlight: "止まっているそうです", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D2 ---
+  {
+    id: "n4-g-you-da", level: "N4", week: 5, day: 2,
+    pattern: "〜ようだ", formation: "普通形（な-adj：〜な ／ N：〜の）+ ようだ",
+    meaningEn: "it seems that ~ (a judgement from what you notice)", meaningMy: "~ပုံရသည် (သတိထားမိသည့် အချက်ပေါ် အခြေခံ၍)",
+    explanationEn: "ようだ gives a judgement based on what you notice: だれもいないようです (There seems to be nobody here). It's softer than saying it outright. Use な after な-adjectives and の after nouns: 留守のようです. It also makes comparisons: 夢のようです (It's like a dream).",
+    explanationMy: "ようだ က သတိထားမိတဲ့ အချက်အလက်ပေါ် မူတည်ပြီး ဆုံးဖြတ်ပြောတာပါ: だれもいないようです (ဘယ်သူမှ မရှိပုံရတယ်)။ တိုက်ရိုက်ပြောတာထက် ပျော့ပါတယ်။ な-နာမဝိသေသနနောက်မှာ な၊ နာမ်နောက်မှာ の ထည့်ပါ: 留守のようです (အိမ်မှာ မရှိပုံရတယ်)။ နှိုင်းယှဉ်ပြောရာမှာလည်း သုံးပါတယ်: 夢のようです (အိပ်မက်လိုပဲ)။",
+    questions: [
+      { id: "n4-g-you-da-q1", sentence: "「田中さんはいますか。」「さあ、留守（　）ようですね。」", options: ["な", "だ", "の", "で"], answer: 2, full: "「田中さんはいますか。」「さあ、留守のようですね。」", translationEn: "\"Is Mr Tanaka in?\" \"Hmm, he seems to be out.\"", translationMy: "\"တာနာကာစံ ရှိလား။\" \"မသိဘူး၊ အိမ်မှာ မရှိပုံရတယ်။\"" },
+      { id: "n4-g-you-da-q2", sentence: "この町は静か（　）ようです。", options: ["の", "な", "だ", "に"], answer: 1, full: "この町は静かなようです。", translationEn: "This town seems quiet.", translationMy: "ဒီ မြို့က တိတ်ဆိတ်ပုံရတယ်။" },
+      { id: "n4-g-you-da-q3", sentence: "合格できて、（　）のようです。", options: ["夢な", "夢だ", "夢に", "夢"], answer: 3, full: "合格できて、夢のようです。", translationEn: "I passed! It's like a dream.", translationMy: "အောင်သွားလို့ အိပ်မက်လိုပဲ။" },
+    ],
+    sakubun: [
+      { id: "n4-g-you-da-s1", my: "ဘယ်သူမှ မရှိပုံရတယ်။", en: "There seems to be nobody here.", answer: "だれもいないようです。", highlight: "いないようです", alternatives: [], hints: [] },
+      { id: "n4-g-you-da-s2", my: "သူ အဖျားရှိနေပုံရတယ်။", en: "He seems to have a fever.", answer: "彼は熱があるようです。", highlight: "あるようです", alternatives: [], hints: [] },
+      { id: "n4-g-you-da-s3", my: "အိပ်မက်လိုပဲ။", en: "It's like a dream.", answer: "夢のようです。", highlight: "夢のよう", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D2 ---
+  {
+    id: "n4-g-mitai-da", level: "N4", week: 5, day: 2,
+    pattern: "〜みたいだ", formation: "普通形（な-adj・N：〜）+ みたいだ（〜みたいな N ／ 〜みたいに V）",
+    meaningEn: "seems ~; like ~ (the casual ようだ)", meaningMy: "~ပုံရသည်၊ ~လို (ရင်းနှီးသော ようだ)",
+    explanationEn: "みたいだ is the conversational version of ようだ: 雨が降っているみたい (Looks like it's raining). Unlike ようだ, nouns and な-adjectives attach directly: 子どもみたい, 静かみたい. Before a noun it's みたいな (夢みたいな話), and before a verb みたいに (子どもみたいに泣く).",
+    explanationMy: "みたいだ က ようだ ရဲ့ စကားပြောပုံစံပါ: 雨が降っているみたい (မိုးရွာနေပုံရတယ်)။ ようだ နဲ့ မတူတာက နာမ်၊ な-နာမဝိသေသနတွေကို တိုက်ရိုက် ဆက်တာပါ: 子どもみたい (ကလေးလိုပဲ)၊ 静かみたい။ နာမ်ရှေ့မှာ みたいな (夢みたいな話 = အိပ်မက်လို ဇာတ်လမ်း)၊ ကြိယာရှေ့မှာ みたいに (子どもみたいに泣く = ကလေးလို ငိုတယ်) ပါ။",
+    questions: [
+      { id: "n4-g-mitai-da-q1", sentence: "兄はまだ寝ている（　）だよ。", options: ["みたいな", "みたい", "みたく", "みた"], answer: 1, full: "兄はまだ寝ているみたいだよ。", translationEn: "Looks like my brother's still asleep.", translationMy: "အစ်ကို အိပ်နေတုန်းပဲ ထင်တယ်။" },
+      { id: "n4-g-mitai-da-q2", sentence: "あの人、子ども（　）泣いているね。", options: ["みたいだ", "みたいな", "みたいに", "みたい"], answer: 2, full: "あの人、子どもみたいに泣いているね。", translationEn: "That man's crying like a child, isn't he?", translationMy: "အဲဒီလူ ကလေးလို ငိုနေတယ်နော်။" },
+      { id: "n4-g-mitai-da-q3", sentence: "夢（　）話ですね。", options: ["みたいだ", "みたいに", "みたい", "みたいな"], answer: 3, full: "夢みたいな話ですね。", translationEn: "It sounds like something out of a dream.", translationMy: "အိပ်မက်လို ဇာတ်လမ်းပဲနော်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-mitai-da-s1", my: "အပြင်မှာ မိုးရွာနေပုံရတယ်။ (ရင်းရင်းနှီးနှီး)", en: "Looks like it's raining outside. (casual)", answer: "外は雨が降っているみたい。", highlight: "降っているみたい", alternatives: [], hints: [] },
+      { id: "n4-g-mitai-da-s2", my: "အဲဒီ ကလေးက လူကြီးလို စကားပြောတယ်။", en: "That child talks like an adult.", answer: "あの子は大人みたいに話します。", highlight: "大人みたいに", alternatives: [], hints: [] },
+      { id: "n4-g-mitai-da-s3", my: "ပန်းချီကားလို လှတဲ့ ရှုခင်းပါ။", en: "It's a view as pretty as a painting.", answer: "絵みたいなきれいな景色です。", highlight: "絵みたいな", alternatives: [], hints: [{ ja: "景色", reading: "けしき" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D3 ---
+  {
+    id: "n4-g-kamoshirenai", level: "N4", week: 5, day: 3,
+    pattern: "〜かもしれない", formation: "普通形（な-adj・N：〜）+ かもしれません",
+    meaningEn: "might ~; may ~", meaningMy: "~ကောင်း ~လိမ့်မည် (ဖြစ်နိုင်ခြေ)",
+    explanationEn: "かもしれない says something is possible but uncertain, roughly 50/50 or less: 午後は雨が降るかもしれません (It might rain this afternoon). Nouns and な-adjectives attach directly: 病気かもしれない. It's less sure than でしょう.",
+    explanationMy: "かもしれない က ဖြစ်နိုင်ပေမဲ့ မသေချာတာကို ပြောတာပါ (၅၀ ရာခိုင်နှုန်းလောက် ဒါမှမဟုတ် အောက်): 午後は雨が降るかもしれません (နေ့လယ် မိုးရွာကောင်း ရွာမယ်)။ နာမ်၊ な-နာမဝိသေသနကို တိုက်ရိုက် ဆက်ပါ: 病気かもしれない (နေမကောင်းဖြစ်နေကောင်း ဖြစ်နေမယ်)။ でしょう ထက် ပိုမသေချာပါဘူး။",
+    questions: [
+      { id: "n4-g-kamoshirenai-q1", sentence: "道が込んでいるから、少し（　）かもしれません。", options: ["遅れ", "遅れる", "遅れて", "遅れます"], answer: 1, full: "道が込んでいるから、少し遅れるかもしれません。", translationEn: "The roads are busy, so I might be a little late.", translationMy: "လမ်းကျပ်နေလို့ နည်းနည်း နောက်ကျကောင်း နောက်ကျမယ်။" },
+      { id: "n4-g-kamoshirenai-q2", sentence: "田中さんは今日休みです。病気（　）しれません。", options: ["だから", "なのに", "かも", "ので"], answer: 2, full: "田中さんは今日休みです。病気かもしれません。", translationEn: "Mr Tanaka is off today. He might be ill.", translationMy: "တာနာကာစံ ဒီနေ့ မလာဘူး။ နေမကောင်းဖြစ်နေကောင်း ဖြစ်နေမယ်။" },
+      { id: "n4-g-kamoshirenai-q3", sentence: "かばんの中にない？じゃあ、電車に忘れた（　）。", options: ["かもしれなかった", "しれない", "かもない", "かもしれない"], answer: 3, full: "かばんの中にない？じゃあ、電車に忘れたかもしれない。", translationEn: "It's not in your bag? Then you might have left it on the train.", translationMy: "အိတ်ထဲမှာ မရှိဘူးလား။ ဒါဆို ရထားပေါ်မှာ မေ့ကျန်ခဲ့ကောင်း ကျန်ခဲ့မယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-kamoshirenai-s1", my: "နေ့လယ် မိုးရွာကောင်း ရွာမယ်။", en: "It might rain this afternoon.", answer: "午後は雨が降るかもしれません。", highlight: "降るかもしれません", alternatives: [], hints: [] },
+      { id: "n4-g-kamoshirenai-s2", my: "ဒီ အဖြေ မှားကောင်း မှားမယ်။", en: "This answer might be wrong.", answer: "この答えは間違っているかもしれません。", highlight: "間違っているかもしれません", alternatives: [], hints: [] },
+      { id: "n4-g-kamoshirenai-s3", my: "သူ မလာကောင်း မလာဘူး။ (ရင်းရင်းနှီးနှီး)", en: "He might not come. (casual)", answer: "彼は来ないかもしれない。", highlight: "来ないかもしれない", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D3 ---
+  {
+    id: "n4-g-to-itte-imashita", level: "N4", week: 5, day: 3,
+    pattern: "〜と言っていました／〜と伝えてください", formation: "普通形 + と 言って いました ／ と 伝えて ください",
+    meaningEn: "(someone) said that ~ / please tell (someone) that ~", meaningMy: "~ဟု ပြောသွားသည် / ~ဟု ပြောပြပေးပါ",
+    explanationEn: "〜と言っていました passes on what someone said: 田中さんは明日来ないと言っていました (Mr Tanaka said he won't come tomorrow). 〜と伝えてください asks someone to pass a message on: 遅れると伝えてください (Please tell them I'll be late).",
+    explanationMy: "〜と言っていました က တစ်ယောက်ယောက် ပြောခဲ့တာကို ပြန်ပြောပြတာပါ: 田中さんは明日来ないと言っていました (တာနာကာစံက မနက်ဖြန် မလာဘူးလို့ ပြောသွားတယ်)။ 〜と伝えてください က သတင်းစကား ပါးပေးဖို့ တောင်းဆိုတာပါ: 遅れると伝えてください (နောက်ကျမယ်လို့ ပြောပြပေးပါ)။",
+    questions: [
+      { id: "n4-g-to-itte-imashita-q1", sentence: "母は、今日は帰りが遅くなる（　）言っていました。", options: ["を", "と", "に", "が"], answer: 1, full: "母は、今日は帰りが遅くなると言っていました。", translationEn: "My mother said she'd be home late today.", translationMy: "အမေက ဒီနေ့ နောက်ကျမှ ပြန်မယ်လို့ ပြောသွားတယ်။" },
+      { id: "n4-g-to-itte-imashita-q2", sentence: "山田さんに、明日の会議は十時からだと（　）ください。", options: ["伝え", "伝える", "伝えて", "伝えた"], answer: 2, full: "山田さんに、明日の会議は十時からだと伝えてください。", translationEn: "Please tell Mr Yamada that tomorrow's meeting starts at ten.", translationMy: "မနက်ဖြန် အစည်းအဝေးက ဆယ်နာရီကစမယ်လို့ ယာမာဒါစံကို ပြောပြပေးပါ။" },
+      { id: "n4-g-to-itte-imashita-q3", sentence: "先生は、テストは難しくない（　）言っていましたよ。", options: ["に", "が", "を", "と"], answer: 3, full: "先生は、テストは難しくないと言っていましたよ。", translationEn: "The teacher said the test wouldn't be hard.", translationMy: "ဆရာက စာမေးပွဲ မခက်ဘူးလို့ ပြောသွားတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-to-itte-imashita-s1", my: "အဖေက မနက်ဖြန် အလုပ် ပိတ်တယ်လို့ ပြောသွားတယ်။", en: "My father said he has the day off tomorrow.", answer: "父は明日休みだと言っていました。", highlight: "休みだと言っていました", alternatives: [], hints: [] },
+      { id: "n4-g-to-itte-imashita-s2", my: "ဆရာ့ကို ဒီနေ့ မလာနိုင်ဘူးလို့ ပြောပြပေးပါ။", en: "Please tell the teacher I can't come today.", answer: "先生に今日は行けないと伝えてください。", highlight: "行けないと伝えてください", alternatives: [], hints: [] },
+      { id: "n4-g-to-itte-imashita-s3", my: "ညီမလေးက ကိတ်မုန့် စားချင်တယ်လို့ ပြောတယ်။", en: "My younger sister said she wants to eat cake.", answer: "妹はケーキが食べたいと言っていました。", highlight: "食べたいと言っていました", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D4 ---
+  {
+    id: "n4-g-ka-umekomi", level: "N4", week: 5, day: 4,
+    pattern: "〜か（疑問詞の文を入れる）", formation: "疑問詞 + 普通形（な-adj・N：〜）+ か",
+    meaningEn: "embedded question (what / where / when …)", meaningMy: "(မေးခွန်းကို ဝါကျထဲ ထည့်ခြင်း) ~လဲ ဆိုတာ",
+    explanationEn: "To put a question with a question word inside a bigger sentence, end it with か: 駅はどこか教えてください (Please tell me where the station is); 何時に始まるかわかりません (I don't know what time it starts). Use the plain form; nouns and な-adjectives drop だ.",
+    explanationMy: "မေးခွန်းစကားလုံး ပါတဲ့ မေးခွန်းကို ဝါကျကြီးထဲ ထည့်ချင်ရင် နောက်မှာ か ထည့်ပါ: 駅はどこか教えてください (ဘူတာ ဘယ်မှာလဲ ဆိုတာ ပြောပြပေးပါ)၊ 何時に始まるかわかりません (ဘယ်နှနာရီ စမလဲ မသိဘူး)။ ရိုးရိုးပုံစံ သုံးပြီး နာမ်နဲ့ な-နာမဝိသေသနမှာ だ ကို ဖြုတ်ပါ။",
+    questions: [
+      { id: "n4-g-ka-umekomi-q1", sentence: "会議が何時に始まる（　）、知っていますか。", options: ["の", "か", "と", "が"], answer: 1, full: "会議が何時に始まるか、知っていますか。", translationEn: "Do you know what time the meeting starts?", translationMy: "အစည်းအဝေး ဘယ်နှနာရီ စမလဲ သိလား။" },
+      { id: "n4-g-ka-umekomi-q2", sentence: "犯人がだれ（　）、まだわかりません。", options: ["なか", "をか", "か", "にか"], answer: 2, full: "犯人がだれか、まだわかりません。", translationEn: "They still don't know who the culprit is.", translationMy: "တရားခံ ဘယ်သူလဲ မသိရသေးဘူး။" },
+      { id: "n4-g-ka-umekomi-q3", sentence: "どこに財布を（　）か、思い出せません。", options: ["置いて", "置き", "置け", "置いた"], answer: 3, full: "どこに財布を置いたか、思い出せません。", translationEn: "I can't remember where I put my wallet.", translationMy: "ပိုက်ဆံအိတ်ကို ဘယ်မှာ ထားခဲ့လဲ ပြန်မမှတ်မိဘူး။" },
+    ],
+    sakubun: [
+      { id: "n4-g-ka-umekomi-s1", my: "ဘူတာ ဘယ်မှာလဲ ဆိုတာ ပြောပြပေးပါ။", en: "Please tell me where the station is.", answer: "駅はどこか教えてください。", highlight: "どこか", alternatives: ["駅がどこにあるか教えてください。"], hints: [] },
+      { id: "n4-g-ka-umekomi-s2", my: "ပါတီကို ဘယ်နှယောက် လာမလဲ မသိဘူး။", en: "I don't know how many people are coming to the party.", answer: "パーティーに何人来るかわかりません。", highlight: "何人来るか", alternatives: [], hints: [] },
+      { id: "n4-g-ka-umekomi-s3", my: "ဘာ ဝယ်ရမလဲ စဉ်းစားနေတယ်။", en: "I'm thinking about what to buy.", answer: "何を買うか考えています。", highlight: "何を買うか", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D4 ---
+  {
+    id: "n4-g-ka-dou-ka", level: "N4", week: 5, day: 4,
+    pattern: "〜かどうか", formation: "普通形（な-adj・N：〜）+ かどうか",
+    meaningEn: "whether (or not) ~", meaningMy: "~သလား မ~ဘူးလား ဆိုတာ",
+    explanationEn: "For a yes/no question inside a sentence, add かどうか: 明日晴れるかどうかわかりません (I don't know whether it will be sunny tomorrow). Nouns and な-adjectives attach directly: 本当かどうか.",
+    explanationMy: "ဟုတ်/မဟုတ် မေးခွန်းကို ဝါကျထဲ ထည့်ရင် かどうか ထည့်ပါ: 明日晴れるかどうかわかりません (မနက်ဖြန် နေသာမသာ မသိဘူး)။ နာမ်၊ な-နာမဝိသေသနကို တိုက်ရိုက် ဆက်ပါ: 本当かどうか (ဟုတ်မဟုတ်)။",
+    questions: [
+      { id: "n4-g-ka-dou-ka-q1", sentence: "パーティーに行ける（　）、まだわかりません。", options: ["どうか", "かどうか", "かどうかを", "のかど"], answer: 1, full: "パーティーに行けるかどうか、まだわかりません。", translationEn: "I don't know yet whether I can come to the party.", translationMy: "ပါတီကို လာနိုင်မလား မလာနိုင်ဘူးလား မသိသေးဘူး။" },
+      { id: "n4-g-ka-dou-ka-q2", sentence: "その話が本当（　）、田中さんに聞いてみます。", options: ["だかどうか", "なかどうか", "かどうか", "でかどうか"], answer: 2, full: "その話が本当かどうか、田中さんに聞いてみます。", translationEn: "I'll ask Mr Tanaka whether that story is true.", translationMy: "အဲဒီ အကြောင်း ဟုတ်မဟုတ် တာနာကာစံကို မေးကြည့်မယ်။" },
+      { id: "n4-g-ka-dou-ka-q3", sentence: "この服が似合うか（　）か、着てみないとわかりません。", options: ["なに", "いつ", "だれ", "どう"], answer: 3, full: "この服が似合うかどうか、着てみないとわかりません。", translationEn: "I won't know whether these clothes suit me until I try them on.", translationMy: "ဒီ အဝတ် ကိုက်မကိုက် ဝတ်မကြည့်ရင် မသိနိုင်ဘူး။" },
+    ],
+    sakubun: [
+      { id: "n4-g-ka-dou-ka-s1", my: "မနက်ဖြန် နေသာမသာ မသိဘူး။", en: "I don't know whether it'll be sunny tomorrow.", answer: "明日晴れるかどうかわかりません。", highlight: "晴れるかどうか", alternatives: [], hints: [] },
+      { id: "n4-g-ka-dou-ka-s2", my: "ဒီ အဖြေ မှန်မမှန် စစ်ကြည့်ပါ။", en: "Please check whether this answer is correct.", answer: "この答えが正しいかどうか調べてください。", highlight: "正しいかどうか", alternatives: [], hints: [{ ja: "調べる", reading: "しらべる" }] },
+      { id: "n4-g-ka-dou-ka-s3", my: "သူ လာမလာ မေးကြည့်မယ်။", en: "I'll ask whether he's coming.", answer: "彼が来るかどうか聞いてみます。", highlight: "来るかどうか", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D5 ---
+  {
+    id: "n4-g-to-iu", level: "N4", week: 5, day: 5,
+    pattern: "〜という N", formation: "N1 + という + N2",
+    meaningEn: "an N2 called N1", meaningMy: "N1 ဟု ခေါ်သော N2",
+    explanationEn: "という introduces a name the listener may not know: 「さくら」という店 (a shop called Sakura). It's also used to ask what something is called: これは何という花ですか (What is this flower called?).",
+    explanationMy: "という က နားထောင်သူ မသိလောက်တဲ့ နာမည်ကို မိတ်ဆက်တာပါ: 「さくら」という店 (\"ဆာကူရာ\" လို့ ခေါ်တဲ့ ဆိုင်)။ ဘာလို့ ခေါ်လဲ မေးရာမှာလည်း သုံးပါတယ်: これは何という花ですか (ဒါ ဘာပန်းလို့ ခေါ်လဲ)။",
+    questions: [
+      { id: "n4-g-to-iu-q1", sentence: "「タンタン」（　）店を知っていますか。", options: ["といって", "という", "とした", "となる"], answer: 1, full: "「タンタン」という店を知っていますか。", translationEn: "Do you know a shop called Tantan?", translationMy: "\"တန်တန်\" လို့ ခေါ်တဲ့ ဆိုင်ကို သိလား။" },
+      { id: "n4-g-to-iu-q2", sentence: "これは何（　）花ですか。", options: ["とした", "となる", "という", "とある"], answer: 2, full: "これは何という花ですか。", translationEn: "What is this flower called?", translationMy: "ဒါ ဘာပန်းလို့ ခေါ်လဲ။" },
+      { id: "n4-g-to-iu-q3", sentence: "私は「マウン」（　）者です。どうぞよろしく。", options: ["とした", "となる", "とある", "という"], answer: 3, full: "私は「マウン」という者です。どうぞよろしく。", translationEn: "My name is Maung. Pleased to meet you.", translationMy: "ကျွန်တော့်ကို \"မောင်\" လို့ ခေါ်ပါတယ်။ ခင်ခင်မင်မင် ဆက်ဆံပေးပါ။" },
+    ],
+    sakubun: [
+      { id: "n4-g-to-iu-s1", my: "\"ယုမိ\" လို့ ခေါ်တဲ့ ဆိုင်မှာ ညစာ စားခဲ့တယ်။", en: "I had dinner at a restaurant called Yumi.", answer: "「ゆみ」という店で晩ご飯を食べました。", highlight: "という店", alternatives: [], hints: [] },
+      { id: "n4-g-to-iu-s2", my: "ဒါ ဘာလို့ ခေါ်တဲ့ ဟင်းလဲ။", en: "What is this dish called?", answer: "これは何という料理ですか。", highlight: "何という", alternatives: [], hints: [] },
+      { id: "n4-g-to-iu-s3", my: "မန္တလေး လို့ ခေါ်တဲ့ မြို့ကနေ လာခဲ့တာပါ။", en: "I come from a city called Mandalay.", answer: "マンダレーという町から来ました。", highlight: "という町", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D6 ---
+  {
+    id: "n4-g-sugiru", level: "N4", week: 5, day: 6,
+    pattern: "〜すぎる", formation: "V-ます形 ／ い-adj（〜い）／ な-adj + すぎる（いい → よすぎる、ない → なさすぎる）",
+    meaningEn: "too ~; ~ too much", meaningMy: "လွန်ကဲစွာ ~သည်",
+    explanationEn: "すぎる means too much: 食べすぎました (I ate too much); この問題は難しすぎます (This question is too hard). Drop ます or the final い and add すぎる. It usually has a negative feel.",
+    explanationMy: "すぎる က 'လွန်လွန်းတယ်' ပါ: 食べすぎました (စားတာ များသွားတယ်)၊ この問題は難しすぎます (ဒီ ပုစ္ဆာက ခက်လွန်းတယ်)။ ます ဒါမှမဟုတ် နောက်ဆုံး い ကို ဖြုတ်ပြီး すぎる ထည့်ပါ။ များသောအားဖြင့် အဆိုးဘက် အဓိပ္ပာယ် ဆောင်ပါတယ်။",
+    questions: [
+      { id: "n4-g-sugiru-q1", sentence: "昨日の夜、お酒を（　）すぎて、頭が痛いです。", options: ["飲む", "飲み", "飲んで", "飲ん"], answer: 1, full: "昨日の夜、お酒を飲みすぎて、頭が痛いです。", translationEn: "I drank too much last night, and now I have a headache.", translationMy: "မနေ့ညက အရက် သောက်လွန်သွားလို့ ခေါင်းကိုက်နေတယ်။" },
+      { id: "n4-g-sugiru-q2", sentence: "このかばんは（　）すぎて、買えません。", options: ["高い", "高く", "高", "高さ"], answer: 2, full: "このかばんは高すぎて、買えません。", translationEn: "This bag is too expensive for me to buy.", translationMy: "ဒီ အိတ်က ဈေးကြီးလွန်းလို့ မဝယ်နိုင်ဘူး။" },
+      { id: "n4-g-sugiru-q3", sentence: "この部屋は（　）すぎて、勉強できません。", options: ["うるさく", "うるさな", "うるさい", "うるさ"], answer: 3, full: "この部屋はうるさすぎて、勉強できません。", translationEn: "This room is too noisy to study in.", translationMy: "ဒီ အခန်းက ဆူညံလွန်းလို့ စာ မကျက်နိုင်ဘူး။" },
+    ],
+    sakubun: [
+      { id: "n4-g-sugiru-s1", my: "စားတာ များသွားတယ်။", en: "I ate too much.", answer: "食べすぎました。", highlight: "食べすぎました", alternatives: [], hints: [] },
+      { id: "n4-g-sugiru-s2", my: "ဒီ ဖိနပ်က ကြီးလွန်းတယ်။", en: "These shoes are too big.", answer: "この靴は大きすぎます。", highlight: "大きすぎます", alternatives: [], hints: [] },
+      { id: "n4-g-sugiru-s3", my: "အလုပ် လုပ်လွန်းရင် နေမကောင်း ဖြစ်မယ်နော်။", en: "If you work too much, you'll get ill.", answer: "働きすぎると、病気になりますよ。", highlight: "働きすぎる", alternatives: [], hints: [] },
+    ],
+  },
 ];

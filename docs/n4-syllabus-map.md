@@ -56,4 +56,4 @@ Per study day: **4 Kanji cards · 10 Goi words · 1–2 grammar patterns** (D1�
 
 **Goi:** 10 words a day on the day's theme (W1 written: family, abilities, time ahead, frequency adverbs, describing things, excuses and mishaps).
 
-**Status (2026-12-01):** Weeks 1–4 written. Reviews: docs/review/n4-w1.md…n4-w4.md (W1 approved with the casual cue fix).
+**Status (2026-12-01):** Weeks 1–5 written. Reviews: docs/review/n4-w1.md…n4-w5.md (W1 approved with the casual cue fix).

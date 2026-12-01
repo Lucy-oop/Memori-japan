@@ -606,4 +606,154 @@ export const N4_KANJI: KanjiCard[] = [
     meaningEn: "brown", meaningMy: "အညိုရောင်",
     parts: [C.茶, C.色],
   },
+  // ---- Week 5 「ようす・うわさ」, Day 1 · ようす
+  {
+    id: "n4-k-kibun", level: "N4", week: 5, day: 1,
+    compound: "気分", reading: "きぶん",
+    meaningEn: "mood; how one feels", meaningMy: "စိတ်အခြေအနေ",
+    parts: [C.気, C.分],
+  },
+  {
+    id: "n4-k-koe", level: "N4", week: 5, day: 1,
+    compound: "声", reading: "こえ",
+    meaningEn: "voice", meaningMy: "(လူ၊ တိရစ္ဆာန်) အသံ",
+    parts: [C.声],
+  },
+  {
+    id: "n4-k-oto", level: "N4", week: 5, day: 1,
+    compound: "音", reading: "おと",
+    meaningEn: "sound; noise", meaningMy: "(ပစ္စည်း) အသံ",
+    parts: [C.音],
+  },
+  {
+    id: "n4-k-kimochi", level: "N4", week: 5, day: 1,
+    compound: "気持ち", reading: "きもち",
+    meaningEn: "feeling", meaningMy: "ခံစားချက်",
+    parts: [C.気, C.持],
+  },
+  // ---- Week 5 「ようす・うわさ」, Day 2 · 読む・書く
+  {
+    id: "n4-k-shinbun", level: "N4", week: 5, day: 2,
+    compound: "新聞", reading: "しんぶん",
+    meaningEn: "newspaper", meaningMy: "သတင်းစာ",
+    parts: [C.新, C.聞],
+  },
+  {
+    id: "n4-k-moji", level: "N4", week: 5, day: 2,
+    compound: "文字", reading: "もじ",
+    meaningEn: "letter; written character", meaningMy: "စာလုံး",
+    parts: [C.文, C.字],
+  },
+  {
+    id: "n4-k-kanji", level: "N4", week: 5, day: 2,
+    compound: "漢字", reading: "かんじ",
+    meaningEn: "kanji (Chinese characters)", meaningMy: "ခန်းဂျီး (တရုတ်အက္ခရာ)",
+    parts: [C.漢, C.字],
+  },
+  {
+    id: "n4-k-sakubun", level: "N4", week: 5, day: 2,
+    compound: "作文", reading: "さくぶん",
+    meaningEn: "composition; essay", meaningMy: "စာစီစာကုံး",
+    parts: [C.作, C.文],
+  },
+  // ---- Week 5 「ようす・うわさ」, Day 3 · くらし
+  {
+    id: "n4-k-seikatsu", level: "N4", week: 5, day: 3,
+    compound: "生活", reading: "せいかつ",
+    meaningEn: "daily life; living", meaningMy: "နေထိုင်မှုဘဝ",
+    parts: [C.生, C.活],
+  },
+  {
+    id: "n4-k-sewa", level: "N4", week: 5, day: 3,
+    compound: "世話", reading: "せわ",
+    meaningEn: "care; looking after", meaningMy: "ပြုစုစောင့်ရှောက်ခြင်း",
+    parts: [C.世, C.話],
+  },
+  {
+    id: "n4-k-shourai", level: "N4", week: 5, day: 3,
+    compound: "将来", reading: "しょうらい",
+    meaningEn: "the future", meaningMy: "အနာဂတ်",
+    parts: [C.将, C.来],
+  },
+  {
+    id: "n4-k-yume", level: "N4", week: 5, day: 3,
+    compound: "夢", reading: "ゆめ",
+    meaningEn: "dream", meaningMy: "အိပ်မက်၊ ရည်မှန်းချက်",
+    parts: [C.夢],
+  },
+  // ---- Week 5 「ようす・うわさ」, Day 4 · 動物
+  {
+    id: "n4-k-doubutsu", level: "N4", week: 5, day: 4,
+    compound: "動物", reading: "どうぶつ",
+    meaningEn: "animal", meaningMy: "တိရစ္ဆာန်",
+    parts: [C.動, C.物],
+  },
+  {
+    id: "n4-k-tori", level: "N4", week: 5, day: 4,
+    compound: "鳥", reading: "とり",
+    meaningEn: "bird", meaningMy: "ငှက်",
+    parts: [C.鳥],
+  },
+  {
+    id: "n4-k-inu", level: "N4", week: 5, day: 4,
+    compound: "犬", reading: "いぬ",
+    meaningEn: "dog", meaningMy: "ခွေး",
+    parts: [C.犬],
+  },
+  {
+    id: "n4-k-hanami", level: "N4", week: 5, day: 4,
+    compound: "花見", reading: "はなみ",
+    meaningEn: "cherry-blossom viewing", meaningMy: "ချယ်ရီပန်း ကြည့်ပွဲ",
+    parts: [C.花, C.見],
+  },
+  // ---- Week 5 「ようす・うわさ」, Day 5 · 自然
+  {
+    id: "n4-k-umi", level: "N4", week: 5, day: 5,
+    compound: "海", reading: "うみ",
+    meaningEn: "sea", meaningMy: "ပင်လယ်",
+    parts: [C.海],
+  },
+  {
+    id: "n4-k-mori", level: "N4", week: 5, day: 5,
+    compound: "森", reading: "もり",
+    meaningEn: "forest", meaningMy: "သစ်တော",
+    parts: [C.森],
+  },
+  {
+    id: "n4-k-hayashi", level: "N4", week: 5, day: 5,
+    compound: "林", reading: "はやし",
+    meaningEn: "woods; grove", meaningMy: "တောအုပ်",
+    parts: [C.林],
+  },
+  {
+    id: "n4-k-ike", level: "N4", week: 5, day: 5,
+    compound: "池", reading: "いけ",
+    meaningEn: "pond", meaningMy: "ရေကန်",
+    parts: [C.池],
+  },
+  // ---- Week 5 「ようす・うわさ」, Day 6 · ようすを言う
+  {
+    id: "n4-k-futoi", level: "N4", week: 5, day: 6,
+    compound: "太い", reading: "ふとい",
+    meaningEn: "thick; fat", meaningMy: "တုတ်သော",
+    parts: [C.太],
+  },
+  {
+    id: "n4-k-mijikai", level: "N4", week: 5, day: 6,
+    compound: "短い", reading: "みじかい",
+    meaningEn: "short", meaningMy: "တိုသော",
+    parts: [C.短],
+  },
+  {
+    id: "n4-k-kurai", level: "N4", week: 5, day: 6,
+    compound: "暗い", reading: "くらい",
+    meaningEn: "dark", meaningMy: "မှောင်သော",
+    parts: [C.暗],
+  },
+  {
+    id: "n4-k-akarui", level: "N4", week: 5, day: 6,
+    compound: "明るい", reading: "あかるい",
+    meaningEn: "bright; cheerful", meaningMy: "လင်းသော၊ ရွှင်ပျသော",
+    parts: [C.明],
+  },
 ];
