@@ -1,0 +1,14 @@
+// N5 Day 7 test questions: one exam-style question per pattern, kept out of
+// the daily quizzes. Original sentences; Burmese is a draft pending review.
+// Merged into each pattern as `test`.
+
+import type { GrammarQuestion } from "../types";
+
+export const N5_TESTS: Record<string, GrammarQuestion> = {
+  "n5-g-wa-desu": { id: "n5-g-wa-desu-t1", sentence: "「すみません、山田さんですか。」「いいえ、山田（　）。木村です。」", options: ["です", "じゃありません", "ですか", "は"], answer: 1, full: "「すみません、山田さんですか。」「いいえ、山田じゃありません。木村です。」", translationEn: "\"Excuse me, are you Mr Yamada?\" \"No, I'm not Yamada. I'm Kimura.\"", translationMy: "\"တစ်ဆိတ်လောက်၊ ယာမာဒါစံလား။\" \"ဟင့်အင်း၊ ယာမာဒါ မဟုတ်ပါဘူး။ ကိမူရ ပါ။\"" },
+  "n5-g-kore-sore-are": { id: "n5-g-kore-sore-are-t1", sentence: "「すみません、（　）靴はいくらですか。」「三千円です。」", options: ["あれ", "あの", "あそこ", "あちら"], answer: 1, full: "「すみません、あの靴はいくらですか。」「三千円です。」", translationEn: "\"Excuse me, how much are those shoes over there?\" \"3,000 yen.\"", translationMy: "\"တစ်ဆိတ်လောက်၊ ဟိုက ဖိနပ် ဘယ်လောက်လဲ။\" \"သုံးထောင် ယန်းပါ။\"" },
+  "n5-g-kara-made": { id: "n5-g-kara-made-t1", sentence: "「テストは何時（　）ですか。」「十一時までです。」", options: ["から", "まで", "に", "で"], answer: 1, full: "「テストは何時までですか。」「十一時までです。」", translationEn: "\"Until what time is the test?\" \"Until eleven.\"", translationMy: "\"စာမေးပွဲက ဘယ်နှနာရီအထိလဲ။\" \"ဆယ့်တစ်နာရီအထိပါ။\"" },
+  "n5-g-masu": { id: "n5-g-masu-t1", sentence: "明日は朝七時に（　）。", options: ["起きます", "起きました", "起きませんでした", "起きて"], answer: 0, full: "明日は朝七時に起きます。", translationEn: "Tomorrow I'll get up at seven.", translationMy: "မနက်ဖြန် မနက် ခုနစ်နာရီမှာ အိပ်ရာထမယ်။" },
+  "n5-g-e-iku": { id: "n5-g-e-iku-t1", sentence: "冬休みに国（　）帰ります。", options: ["へ", "を", "で", "と"], answer: 0, full: "冬休みに国へ帰ります。", translationEn: "I'm going back to my country for the winter holidays.", translationMy: "ဆောင်းရာသီ ပိတ်ရက်မှာ ကိုယ့်နိုင်ငံကို ပြန်မယ်။" },
+  "n5-g-de-shudan": { id: "n5-g-de-shudan-t1", sentence: "レポートは日本語（　）書いてください。", options: ["で", "に", "へ", "が"], answer: 0, full: "レポートは日本語で書いてください。", translationEn: "Please write the report in Japanese.", translationMy: "အစီရင်ခံစာကို ဂျပန်လိုနဲ့ ရေးပါ။" },
+};

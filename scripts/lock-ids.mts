@@ -3,13 +3,14 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { assembleLevel } from "../src/content/assemble";
 import { collectIds, diffLock, type IdLock } from "../src/content/idLock";
+import { AVAILABLE_LEVELS } from "../src/content/levels";
 import { LEVEL_SOURCES } from "../src/content/sources";
-import type { JlptLevel } from "../src/lib/profile";
 
 const path = "src/content/id-lock.json";
 const old: IdLock = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : {};
 const levels = await Promise.all(
-  (Object.keys(LEVEL_SOURCES) as JlptLevel[]).map(async (l) => assembleLevel(l, await LEVEL_SOURCES[l]!.modules())),
+  // Shipped levels only: a level's ids lock when it joins AVAILABLE_LEVELS.
+  AVAILABLE_LEVELS.map(async (l) => assembleLevel(l, await LEVEL_SOURCES[l]!.modules())),
 );
 const now = collectIds(levels);
 const { removed, unlocked } = diffLock(old, now);

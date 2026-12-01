@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { N3_FURIGANA } from "@/content/n3/furigana";
-import { N3_GRAMMAR } from "@/content/n3/grammar";
-import { N3_TESTS } from "@/content/n3/tests";
+import { loadFurigana, loadLevel } from "@/content";
+import { LEVEL_SOURCES } from "@/content/sources";
+import { JLPT_LEVELS } from "@/lib/profile";
 import { parseRuby, plainText } from "./ruby";
 
 describe("parseRuby", () => {
@@ -18,23 +18,26 @@ describe("parseRuby", () => {
   });
 });
 
-describe("N3 furigana", () => {
-  it("matches every sentence, filled sentence and 作文 answer exactly", () => {
-    for (const p of N3_GRAMMAR) {
-      for (const q of [...p.questions, N3_TESTS[p.id]]) {
-        expect(plainText(N3_FURIGANA[`${q.id}:s`]), q.id).toBe(q.sentence);
-        expect(plainText(N3_FURIGANA[`${q.id}:f`]), q.id).toBe(q.full);
+describe.each(JLPT_LEVELS.filter((l) => LEVEL_SOURCES[l]))("%s furigana", (level) => {
+  it("matches every sentence, filled sentence and 作文 answer exactly", async () => {
+    const content = await loadLevel(level);
+    const fur = await loadFurigana(level);
+    expect(content.grammar.length, level).toBeGreaterThan(0);
+    for (const p of content.grammar) {
+      for (const q of [...p.questions, ...(p.test ? [p.test] : [])]) {
+        expect(plainText(fur[`${q.id}:s`] ?? ""), q.id).toBe(q.sentence);
+        expect(plainText(fur[`${q.id}:f`] ?? ""), q.id).toBe(q.full);
         q.options.forEach((o, i) => {
-          const m = N3_FURIGANA[`${q.id}:o${i}`];
+          const m = fur[`${q.id}:o${i}`];
           if (m) expect(plainText(m), `${q.id}:o${i}`).toBe(o);
         });
       }
-      for (const s of p.sakubun) expect(plainText(N3_FURIGANA[s.id]), s.id).toBe(s.answer);
+      for (const s of p.sakubun) expect(plainText(fur[s.id] ?? ""), s.id).toBe(s.answer);
     }
   });
 
-  it("only uses hiragana in readings", () => {
-    for (const [k, m] of Object.entries(N3_FURIGANA))
+  it("only uses hiragana in readings", async () => {
+    for (const [k, m] of Object.entries(await loadFurigana(level)))
       for (const seg of parseRuby(m)) if ("rt" in seg && seg.rt !== undefined) expect(/^[ぁ-ゖー]+$/.test(seg.rt), `${k}: ${seg.rt}`).toBe(true);
   });
 });

@@ -21,6 +21,28 @@ describe("built-in content", async () => {
     ...l.grammar.flatMap((g) => [g.id, ...g.questions.map((q) => q.id), ...(g.test ? [g.test.id] : []), ...g.sakubun.map((s) => s.id)]),
   ]);
 
+  it("never repeats a Kanji compound or a Goi word across levels", () => {
+    const kanji = levels.flatMap((l) => l.kanji.map((k) => `${k.compound} (${l.level})`));
+    const goi = levels.flatMap((l) => l.goi.map((g) => `${g.kana}|${g.kanji ?? ""} (${l.level})`));
+    const repeats = (list: string[]) => {
+      const bare = list.map((x) => x.replace(/ \(N\d\)$/, ""));
+      return list.filter((_, i) => bare.indexOf(bare[i]) !== i || bare.lastIndexOf(bare[i]) !== i);
+    };
+    expect(repeats(kanji)).toEqual([]);
+    expect(repeats(goi)).toEqual([]);
+  });
+
+  it("gives each kanji the same data at every level (one shared table)", () => {
+    const seen = new Map<string, string>();
+    for (const l of levels)
+      for (const k of l.kanji)
+        for (const p of k.parts) {
+          const data = JSON.stringify(p);
+          expect(seen.get(p.char) ?? data, `${k.id} ${p.char}`).toBe(data);
+          seen.set(p.char, data);
+        }
+  });
+
   it("has unique ids across every level", () => {
     const dupes = allIds.filter((id, i) => allIds.indexOf(id) !== i);
     expect(dupes).toEqual([]);
