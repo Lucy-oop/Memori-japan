@@ -545,4 +545,112 @@ export const N5_GRAMMAR: GrammarPattern[] = [
       { id: "n5-g-toki-s3", my: "အားတဲ့အခါ ဂျပန်စာ လေ့လာတယ်။", en: "When I'm free, I study Japanese.", answer: "暇なとき、日本語を勉強します。", highlight: "暇なとき", alternatives: ["ひまなとき、日本語を勉強します。"], hints: [{ ja: "暇", reading: "ひま" }] },
     ],
   },
+  // ------------------------------------------------------------ W6 D1 ---
+  {
+    id: "n5-g-deshou", level: "N5", week: 6, day: 1,
+    pattern: "〜でしょう", formation: "V・い-adj（普通形）／ な-adj・N + でしょう",
+    meaningEn: "probably ~ (a guess); ~, right?", meaningMy: "~လိမ့်မည် (ခန့်မှန်းခြင်း)",
+    explanationEn: "でしょう marks a guess: 明日は雨でしょう (It'll probably rain tomorrow). It's the weather forecast's favourite word. Said with rising intonation (〜でしょう？) it checks that the listener agrees: …, right?",
+    explanationMy: "でしょう က ခန့်မှန်းတာကို ပြပါတယ်: 明日は雨でしょう (မနက်ဖြန် မိုးရွာလိမ့်မယ်)။ မိုးလေဝသ ခန့်မှန်းချက်တွေမှာ အသုံးများပါတယ်။ အသံ မြှင့်ပြီး 〜でしょう？ လို့ ပြောရင် 'ဟုတ်တယ်မလား' လို့ အတည်ပြု မေးတာ ဖြစ်ပါတယ်။",
+    questions: [
+      { id: "n5-g-deshou-q1", sentence: "明日は雨が（　）でしょう。", options: ["降ります", "降る", "降って", "降った"], answer: 1, full: "明日は雨が降るでしょう。", translationEn: "It will probably rain tomorrow.", translationMy: "မနက်ဖြန် မိုးရွာလိမ့်မယ်။" },
+      { id: "n5-g-deshou-q2", sentence: "北海道の冬はとても（　）でしょう。", options: ["寒いです", "寒くて", "寒い", "寒かったです"], answer: 2, full: "北海道の冬はとても寒いでしょう。", translationEn: "Winter in Hokkaido must be very cold.", translationMy: "ဟော့ကိုင်းဒိုးရဲ့ ဆောင်းရာသီက အရမ်း အေးမှာပဲ။" },
+      { id: "n5-g-deshou-q3", sentence: "田中さんは今日、来ない（　）。", options: ["ましょう", "ません", "ください", "でしょう"], answer: 3, full: "田中さんは今日、来ないでしょう。", translationEn: "Mr Tanaka probably won't come today.", translationMy: "တာနာကာစံ ဒီနေ့ လာမှာ မဟုတ်လောက်ဘူး။" },
+    ],
+    sakubun: [
+      { id: "n5-g-deshou-s1", my: "မနက်ဖြန် နေသာလိမ့်မယ်။", en: "It'll probably be sunny tomorrow.", answer: "明日は晴れるでしょう。", highlight: "晴れるでしょう", alternatives: ["明日は晴れでしょう。"], hints: [{ ja: "晴れる", reading: "はれる" }] },
+      { id: "n5-g-deshou-s2", my: "ဒီ စာမေးပွဲက လွယ်လိမ့်မယ်။", en: "This test will probably be easy.", answer: "このテストは簡単でしょう。", highlight: "簡単でしょう", alternatives: [], hints: [{ ja: "簡単", reading: "かんたん" }] },
+      { id: "n5-g-deshou-s3", my: "သူ အခု အိမ်မှာ ရှိလိမ့်မယ်။", en: "He's probably at home now.", answer: "彼は今、家にいるでしょう。", highlight: "いるでしょう", alternatives: ["彼は今家にいるでしょう。"], hints: [{ ja: "彼", reading: "かれ" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D2 ---
+  {
+    id: "n5-g-to-omou", level: "N5", week: 6, day: 2,
+    pattern: "〜と 思います", formation: "普通形 + と 思います（な-adj・N + だと 思います）",
+    meaningEn: "I think (that) ~", meaningMy: "~ဟု ထင်သည်",
+    explanationEn: "と思います gives your opinion or guess softly: この本はおもしろいと思います (I think this book is interesting). Use the plain form before と, adding だ after な-adjectives and nouns: 便利だと思います. Ask for someone's opinion with 〜をどう思いますか.",
+    explanationMy: "と思います က ကိုယ့်အမြင် ဒါမှမဟုတ် ခန့်မှန်းချက်ကို ပျော့ပျော့ ပြောတာပါ: この本はおもしろいと思います (ဒီ စာအုပ်က စိတ်ဝင်စားစရာ ကောင်းတယ်လို့ ထင်တယ်)။ と ရှေ့မှာ ရိုးရိုးပုံစံ သုံးပြီး な-နာမဝိသေသန၊ နာမ်ဆိုရင် だ ထည့်ပါ: 便利だと思います။ သူများရဲ့ အမြင် မေးရင် 〜をどう思いますか လို့ မေးပါ။",
+    questions: [
+      { id: "n5-g-to-omou-q1", sentence: "明日は雨が降る（　）思います。", options: ["を", "と", "が", "に"], answer: 1, full: "明日は雨が降ると思います。", translationEn: "I think it will rain tomorrow.", translationMy: "မနက်ဖြန် မိုးရွာမယ်လို့ ထင်တယ်။" },
+      { id: "n5-g-to-omou-q2", sentence: "このレストランはとても（　）と思います。", options: ["おいしいです", "おいしくて", "おいしいだ", "おいしい"], answer: 3, full: "このレストランはとてもおいしいと思います。", translationEn: "I think this restaurant is very good.", translationMy: "ဒီ စားသောက်ဆိုင်က အရမ်း အရသာရှိတယ်လို့ ထင်တယ်။" },
+      { id: "n5-g-to-omou-q3", sentence: "地下鉄はとても（　）と思います。", options: ["便利", "便利な", "便利だ", "便利です"], answer: 2, full: "地下鉄はとても便利だと思います。", translationEn: "I think the subway is very convenient.", translationMy: "မြေအောက်ရထားက အရမ်း အဆင်ပြေတယ်လို့ ထင်တယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-to-omou-s1", my: "ဒီ ရုပ်ရှင်က စိတ်ဝင်စားစရာ ကောင်းတယ်လို့ ထင်တယ်။", en: "I think this film is interesting.", answer: "この映画はおもしろいと思います。", highlight: "おもしろいと思います", alternatives: [], hints: [] },
+      { id: "n5-g-to-omou-s2", my: "တာနာကာစံ မနက်ဖြန် လာမယ်လို့ ထင်တယ်။", en: "I think Mr Tanaka will come tomorrow.", answer: "田中さんは明日来ると思います。", highlight: "来ると思います", alternatives: ["明日、田中さんは来ると思います。"], hints: [] },
+      { id: "n5-g-to-omou-s3", my: "ဒီ အဘိဓာန်က အသုံးဝင်တယ်လို့ ထင်တယ်။", en: "I think this dictionary is handy.", answer: "この辞書は便利だと思います。", highlight: "便利だと思います", alternatives: [], hints: [{ ja: "便利", reading: "べんり" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D3 ---
+  {
+    id: "n5-g-tsumori", level: "N5", week: 6, day: 3,
+    pattern: "〜つもりです", formation: "V-る形 ／ V-ない形 + つもりです",
+    meaningEn: "intend to ~; plan to ~", meaningMy: "~ရန် ရည်ရွယ်သည်",
+    explanationEn: "V-る + つもりです states a plan you've already made: 来年、日本へ行くつもりです (I plan to go to Japan next year). For a plan not to do something, use V-ない + つもりです.",
+    explanationMy: "V-る + つもりです က ဆုံးဖြတ်ထားပြီးသား အစီအစဉ်ကို ပြောတာပါ: 来年、日本へ行くつもりです (နောက်နှစ် ဂျပန် သွားဖို့ ရည်ရွယ်ထားတယ်)။ မလုပ်ဖို့ ရည်ရွယ်ရင် V-ない + つもりです ကို သုံးပါ။",
+    questions: [
+      { id: "n5-g-tsumori-q1", sentence: "夏休みに国へ（　）つもりです。", options: ["帰ります", "帰る", "帰って", "帰った"], answer: 1, full: "夏休みに国へ帰るつもりです。", translationEn: "I plan to go back to my country in the summer holidays.", translationMy: "နွေရာသီ ပိတ်ရက်မှာ ကိုယ့်နိုင်ငံကို ပြန်ဖို့ ရည်ရွယ်ထားတယ်။" },
+      { id: "n5-g-tsumori-q2", sentence: "もうたばこは（　）つもりです。", options: ["吸う", "吸って", "吸わない", "吸った"], answer: 2, full: "もうたばこは吸わないつもりです。", translationEn: "I'm not going to smoke any more.", translationMy: "ဆေးလိပ် မသောက်တော့ဖို့ ဆုံးဖြတ်ထားတယ်။" },
+      { id: "n5-g-tsumori-q3", sentence: "「週末は何をするつもりですか。」「友だちと山に（　）つもりです。」", options: ["登ります", "登って", "登った", "登る"], answer: 3, full: "「週末は何をするつもりですか。」「友だちと山に登るつもりです。」", translationEn: "\"What are you planning to do at the weekend?\" \"I'm planning to climb a mountain with friends.\"", translationMy: "\"စနေတနင်္ဂနွေမှာ ဘာလုပ်ဖို့ ရည်ရွယ်ထားလဲ။\" \"သူငယ်ချင်းတွေနဲ့ တောင်တက်ဖို့ ရည်ရွယ်ထားတယ်။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-tsumori-s1", my: "နောက်နှစ် ဂျပန်ကို သွားဖို့ ရည်ရွယ်ထားတယ်။", en: "I plan to go to Japan next year.", answer: "来年、日本へ行くつもりです。", highlight: "行くつもりです", alternatives: ["来年、日本に行くつもりです。"], hints: [] },
+      { id: "n5-g-tsumori-s2", my: "ဒီည ဘယ်ကိုမှ မသွားဖို့ စဉ်းစားထားတယ်။", en: "I'm not planning to go anywhere tonight.", answer: "今晩はどこへも行かないつもりです。", highlight: "行かないつもりです", alternatives: ["今晩はどこにも行かないつもりです。"], hints: [{ ja: "今晩", reading: "こんばん" }] },
+      { id: "n5-g-tsumori-s3", my: "ဒီနှစ် ဂျပန်စာ စာမေးပွဲ ဖြေဖို့ ရည်ရွယ်ထားတယ်။", en: "I plan to take a Japanese exam this year.", answer: "今年、日本語の試験を受けるつもりです。", highlight: "受けるつもりです", alternatives: [], hints: [{ ja: "試験", reading: "しけん" }, { ja: "受ける", reading: "うける" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D4 ---
+  {
+    id: "n5-g-mae-ni-ato-de", level: "N5", week: 6, day: 4,
+    pattern: "〜前に／〜た後で", formation: "V-る形 + 前に ／ V-た形 + 後で ／ N の + 前に・後で",
+    meaningEn: "before ~ / after ~", meaningMy: "~မတိုင်မီ / ~ပြီးနောက်",
+    explanationEn: "前に means before and takes the dictionary form, even about the past: 寝る前に歯を磨きます. 後で means after and takes the た-form: 食べた後で、散歩します. With nouns use の: 食事の前に, 授業の後で.",
+    explanationMy: "前に က 'မတိုင်ခင်' ပါ၊ အတိတ်အကြောင်း ပြောရင်တောင် ကြိယာ မူရင်းပုံစံ သုံးပါတယ်: 寝る前に歯を磨きます (မအိပ်ခင် သွားတိုက်တယ်)။ 後で က 'ပြီးနောက်' ပါ၊ た-ပုံစံ သုံးပါတယ်: 食べた後で、散歩します (စားပြီးနောက် လမ်းလျှောက်တယ်)။ နာမ်နဲ့ဆိုရင် の ထည့်ပါ: 食事の前に၊ 授業の後で။",
+    questions: [
+      { id: "n5-g-mae-ni-ato-de-q1", sentence: "寝る（　）、歯を磨きます。", options: ["後で", "前に", "ながら", "たり"], answer: 1, full: "寝る前に、歯を磨きます。", translationEn: "I brush my teeth before going to bed.", translationMy: "မအိပ်ခင် သွားတိုက်တယ်။" },
+      { id: "n5-g-mae-ni-ato-de-q2", sentence: "晩ご飯を（　）後で、テレビを見ます。", options: ["食べる", "食べた", "食べて", "食べない"], answer: 1, full: "晩ご飯を食べた後で、テレビを見ます。", translationEn: "After dinner, I watch TV.", translationMy: "ညစာ စားပြီးနောက် တီဗီ ကြည့်တယ်။" },
+      { id: "n5-g-mae-ni-ato-de-q3", sentence: "授業の（　）、先生に質問しました。", options: ["後ろで", "後の", "後で", "後を"], answer: 2, full: "授業の後で、先生に質問しました。", translationEn: "After class, I asked the teacher a question.", translationMy: "အတန်းပြီးနောက် ဆရာ့ကို မေးခွန်း မေးခဲ့တယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-mae-ni-ato-de-s1", my: "မအိပ်ခင် စာအုပ် ဖတ်တယ်။", en: "I read before going to sleep.", answer: "寝る前に、本を読みます。", highlight: "寝る前に", alternatives: [], hints: [] },
+      { id: "n5-g-mae-ni-ato-de-s2", my: "အလုပ်ပြီးနောက် သူငယ်ချင်းနဲ့ ထမင်းစားခဲ့တယ်။", en: "After work I had a meal with a friend.", answer: "仕事の後で、友だちとご飯を食べました。", highlight: "仕事の後で", alternatives: ["仕事が終わった後で、友だちとご飯を食べました。"], hints: [] },
+      { id: "n5-g-mae-ni-ato-de-s3", my: "ရုပ်ရှင်ကြည့်ပြီးနောက် ကော်ဖီ သောက်ကြမလား။", en: "Shall we have coffee after the film?", answer: "映画を見た後で、コーヒーを飲みませんか。", highlight: "見た後で", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D5 ---
+  {
+    id: "n5-g-nagara", level: "N5", week: 6, day: 5,
+    pattern: "〜ながら", formation: "V-ます形 + ながら、V",
+    meaningEn: "while ~ing (two things at once)", meaningMy: "~ရင်း ~သည်",
+    explanationEn: "The ます-stem + ながら means one person doing two things at the same time: 音楽を聞きながら勉強します (I study while listening to music). The main action comes last.",
+    explanationMy: "V-ます stem + ながら က တစ်ယောက်တည်း လုပ်ရပ် နှစ်ခုကို တစ်ပြိုင်နက် လုပ်တာပါ: 音楽を聞きながら勉強します (သီချင်း နားထောင်ရင်း စာကျက်တယ်)။ အဓိက လုပ်ရပ်ကို နောက်မှာ ထားပါ။",
+    questions: [
+      { id: "n5-g-nagara-q1", sentence: "音楽を（　）ながら、勉強します。", options: ["聞く", "聞き", "聞いて", "聞いた"], answer: 1, full: "音楽を聞きながら、勉強します。", translationEn: "I study while listening to music.", translationMy: "သီချင်း နားထောင်ရင်း စာကျက်တယ်။" },
+      { id: "n5-g-nagara-q2", sentence: "父はいつも新聞を読み（　）、朝ご飯を食べます。", options: ["たり", "てから", "ながら", "前に"], answer: 2, full: "父はいつも新聞を読みながら、朝ご飯を食べます。", translationEn: "My father always eats breakfast while reading the newspaper.", translationMy: "အဖေက အမြဲ သတင်းစာ ဖတ်ရင်း မနက်စာ စားတယ်။" },
+      { id: "n5-g-nagara-q3", sentence: "歩き（　）スマホを見てはいけません。", options: ["てから", "たり", "まで", "ながら"], answer: 3, full: "歩きながらスマホを見てはいけません。", translationEn: "You mustn't look at your phone while walking.", translationMy: "လမ်းလျှောက်ရင်း ဖုန်း မကြည့်ရဘူး။" },
+    ],
+    sakubun: [
+      { id: "n5-g-nagara-s1", my: "တီဗီ ကြည့်ရင်း ထမင်းစားတယ်။", en: "I eat while watching TV.", answer: "テレビを見ながら、ご飯を食べます。", highlight: "見ながら", alternatives: [], hints: [] },
+      { id: "n5-g-nagara-s2", my: "သီချင်းဆိုရင်း ဟင်းချက်တယ်။", en: "I cook while singing.", answer: "歌を歌いながら、料理をします。", highlight: "歌いながら", alternatives: [], hints: [{ ja: "歌う", reading: "うたう" }] },
+      { id: "n5-g-nagara-s3", my: "အလုပ်လုပ်ရင်း ဂျပန်စာ လေ့လာနေတယ်။", en: "I'm studying Japanese while working.", answer: "働きながら、日本語を勉強しています。", highlight: "働きながら", alternatives: [], hints: [{ ja: "働く", reading: "はたらく" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D6 ---
+  {
+    id: "n5-g-kara-ga", level: "N5", week: 6, day: 6,
+    pattern: "〜から（理由）／〜が（でも）", formation: "S1 + から、S2（理由）／ S1 + が、S2（逆のこと）",
+    meaningEn: "because ~ / ~, but ~", meaningMy: "~သောကြောင့် / ~သော်လည်း",
+    explanationEn: "から after a sentence gives the reason: 雨ですから、タクシーで帰ります (It's raining, so I'll take a taxi home). が joins two contrasting sentences: 日本語は難しいですが、おもしろいです (Japanese is hard, but interesting). Here both follow the polite form.",
+    explanationMy: "ဝါကျနောက်က から က အကြောင်းပြချက်ကို ပြပါတယ်: 雨ですから、タクシーで帰ります (မိုးရွာနေလို့ တက္ကစီနဲ့ ပြန်မယ်)။ が က ဆန့်ကျင်ဘက် ဝါကျ နှစ်ခုကို ဆက်ပါတယ်: 日本語は難しいですが、おもしろいです (ဂျပန်စာက ခက်ပေမဲ့ စိတ်ဝင်စားစရာ ကောင်းတယ်)။ ဒီမှာ နှစ်ခုလုံးကို ယဉ်ကျေးပုံစံနောက်မှာ ထားပါတယ်။",
+    questions: [
+      { id: "n5-g-kara-ga-q1", sentence: "時間がありません（　）、タクシーで行きましょう。", options: ["が", "から", "まで", "より"], answer: 1, full: "時間がありませんから、タクシーで行きましょう。", translationEn: "We don't have time, so let's take a taxi.", translationMy: "အချိန် မရှိလို့ တက္ကစီနဲ့ သွားကြစို့။" },
+      { id: "n5-g-kara-ga-q2", sentence: "この店の料理はおいしいです（　）、ちょっと高いです。", options: ["から", "と", "が", "まで"], answer: 2, full: "この店の料理はおいしいですが、ちょっと高いです。", translationEn: "The food at this restaurant is good, but a bit expensive.", translationMy: "ဒီဆိုင်က ဟင်းက စားလို့ ကောင်းပေမဲ့ နည်းနည်း ဈေးကြီးတယ်။" },
+      { id: "n5-g-kara-ga-q3", sentence: "「どうして食べないんですか。」「おなかがいっぱいです（　）。」", options: ["が", "でも", "より", "から"], answer: 3, full: "「どうして食べないんですか。」「おなかがいっぱいですから。」", translationEn: "\"Why aren't you eating?\" \"Because I'm full.\"", translationMy: "\"ဘာလို့ မစားတာလဲ။\" \"ဗိုက်ပြည့်နေလို့ပါ။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-kara-ga-s1", my: "ပင်ပန်းလို့ စောစော အိပ်မယ်။", en: "I'm tired, so I'll go to bed early.", answer: "疲れましたから、早く寝ます。", highlight: "疲れましたから", alternatives: ["疲れたから、早く寝ます。"], hints: [{ ja: "疲れる", reading: "つかれる" }] },
+      { id: "n5-g-kara-ga-s2", my: "ဒီ အိတ်က လှပေမဲ့ လေးတယ်။", en: "This bag is nice, but heavy.", answer: "このかばんはきれいですが、重いです。", highlight: "きれいですが", alternatives: [], hints: [{ ja: "重い", reading: "おもい" }] },
+      { id: "n5-g-kara-ga-s3", my: "မိုးရွာနေလို့ ထီး ယူသွားပါ။", en: "It's raining, so take an umbrella.", answer: "雨が降っていますから、傘を持って行ってください。", highlight: "降っていますから", alternatives: [], hints: [{ ja: "持って行く", reading: "もっていく" }] },
+    ],
+  },
 ];

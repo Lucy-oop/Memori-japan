@@ -576,4 +576,118 @@ export const N5_KANJI: KanjiCard[] = [
     meaningEn: "last week", meaningMy: "ပြီးခဲ့သော အပတ်",
     parts: [C.先, C.週],
   },
+  // ---- Week 6 「気持ちと予定」, Day 1 · 数える①
+  {
+    id: "n5-k-hitotsu", level: "N5", week: 6, day: 1,
+    compound: "一つ", reading: "ひとつ",
+    meaningEn: "one (thing)", meaningMy: "တစ်ခု",
+    parts: [C.一],
+  },
+  {
+    id: "n5-k-futatsu", level: "N5", week: 6, day: 1,
+    compound: "二つ", reading: "ふたつ",
+    meaningEn: "two (things)", meaningMy: "နှစ်ခု",
+    parts: [C.二],
+  },
+  {
+    id: "n5-k-mittsu", level: "N5", week: 6, day: 1,
+    compound: "三つ", reading: "みっつ",
+    meaningEn: "three (things)", meaningMy: "သုံးခု",
+    parts: [C.三],
+  },
+  // ---- Week 6 「気持ちと予定」, Day 2 · 数える②
+  {
+    id: "n5-k-yottsu", level: "N5", week: 6, day: 2,
+    compound: "四つ", reading: "よっつ",
+    meaningEn: "four (things)", meaningMy: "လေးခု",
+    parts: [C.四],
+  },
+  {
+    id: "n5-k-itsutsu", level: "N5", week: 6, day: 2,
+    compound: "五つ", reading: "いつつ",
+    meaningEn: "five (things)", meaningMy: "ငါးခု",
+    parts: [C.五],
+  },
+  {
+    id: "n5-k-muttsu", level: "N5", week: 6, day: 2,
+    compound: "六つ", reading: "むっつ",
+    meaningEn: "six (things)", meaningMy: "ခြောက်ခု",
+    parts: [C.六],
+  },
+  // ---- Week 6 「気持ちと予定」, Day 3 · 数える③
+  {
+    id: "n5-k-nanatsu", level: "N5", week: 6, day: 3,
+    compound: "七つ", reading: "ななつ",
+    meaningEn: "seven (things)", meaningMy: "ခုနစ်ခု",
+    parts: [C.七],
+  },
+  {
+    id: "n5-k-yattsu", level: "N5", week: 6, day: 3,
+    compound: "八つ", reading: "やっつ",
+    meaningEn: "eight (things)", meaningMy: "ရှစ်ခု",
+    parts: [C.八],
+  },
+  {
+    id: "n5-k-kokonotsu", level: "N5", week: 6, day: 3,
+    compound: "九つ", reading: "ここのつ",
+    meaningEn: "nine (things)", meaningMy: "ကိုးခု",
+    parts: [C.九],
+  },
+  // ---- Week 6 「気持ちと予定」, Day 4 · 来年
+  {
+    id: "n5-k-juu", level: "N5", week: 6, day: 4,
+    compound: "十", reading: "じゅう",
+    meaningEn: "ten", meaningMy: "ဆယ်",
+    parts: [C.十],
+  },
+  {
+    id: "n5-k-man", level: "N5", week: 6, day: 4,
+    compound: "万", reading: "まん",
+    meaningEn: "ten thousand", meaningMy: "တစ်သောင်း",
+    parts: [C.万],
+  },
+  {
+    id: "n5-k-rainen", level: "N5", week: 6, day: 4,
+    compound: "来年", reading: "らいねん",
+    meaningEn: "next year", meaningMy: "နောက်နှစ်",
+    parts: [C.来, C.年],
+  },
+  // ---- Week 6 「気持ちと予定」, Day 5 · 毎週
+  {
+    id: "n5-k-konshuu", level: "N5", week: 6, day: 5,
+    compound: "今週", reading: "こんしゅう",
+    meaningEn: "this week", meaningMy: "ယခုအပတ်",
+    parts: [C.今, C.週],
+  },
+  {
+    id: "n5-k-raishuu", level: "N5", week: 6, day: 5,
+    compound: "来週", reading: "らいしゅう",
+    meaningEn: "next week", meaningMy: "နောက်အပတ်",
+    parts: [C.来, C.週],
+  },
+  {
+    id: "n5-k-maishuu", level: "N5", week: 6, day: 5,
+    compound: "毎週", reading: "まいしゅう",
+    meaningEn: "every week", meaningMy: "အပတ်တိုင်း",
+    parts: [C.毎, C.週],
+  },
+  // ---- Week 6 「気持ちと予定」, Day 6 · 外国語
+  {
+    id: "n5-k-nihongo", level: "N5", week: 6, day: 6,
+    compound: "日本語", reading: "にほんご",
+    meaningEn: "Japanese (language)", meaningMy: "ဂျပန်ဘာသာစကား",
+    parts: [C.日, C.本, C.語],
+  },
+  {
+    id: "n5-k-gaikoku", level: "N5", week: 6, day: 6,
+    compound: "外国", reading: "がいこく",
+    meaningEn: "foreign country; abroad", meaningMy: "နိုင်ငံခြား",
+    parts: [C.外, C.国],
+  },
+  {
+    id: "n5-k-otona", level: "N5", week: 6, day: 6,
+    compound: "大人", reading: "おとな",
+    meaningEn: "adult", meaningMy: "လူကြီး",
+    parts: [C.大, C.人],
+  },
 ];
