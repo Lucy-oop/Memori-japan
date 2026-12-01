@@ -19,8 +19,8 @@ export const N4_GRAMMAR: GrammarPattern[] = [
     ],
     sakubun: [
       { id: "n4-g-futsuukei-s1", my: "မနေ့က ဘာလုပ်ခဲ့လဲ။ (သူငယ်ချင်းကို မေးတာ)", en: "What did you do yesterday? (to a friend)", answer: "昨日、何をした？", highlight: "何をした", alternatives: ["昨日何した？"], hints: [] },
-      { id: "n4-g-futsuukei-s2", my: "ဒီနေ့ အလုပ် မသွားဘူး။ (ရင်းနှီးစွာ)", en: "I'm not going to work today. (casual)", answer: "今日は会社に行かない。", highlight: "行かない", alternatives: ["今日は仕事に行かない。"], hints: [] },
-      { id: "n4-g-futsuukei-s3", my: "ဒီ အခန်းက တိတ်ဆိတ်တယ်။ (ရင်းနှီးစွာ)", en: "This room is quiet. (casual)", answer: "この部屋は静かだ。", highlight: "静かだ", alternatives: ["この部屋、静かだね。"], hints: [{ ja: "静か", reading: "しずか" }] },
+      { id: "n4-g-futsuukei-s2", my: "ဒီနေ့ အလုပ် မသွားဘူး။ (ရင်းရင်းနှီးနှီး)", en: "I'm not going to work today. (casual)", answer: "今日は会社に行かない。", highlight: "行かない", alternatives: ["今日は仕事に行かない。"], hints: [] },
+      { id: "n4-g-futsuukei-s3", my: "ဒီ အခန်းက တိတ်ဆိတ်တယ်။ (ရင်းရင်းနှီးနှီး)", en: "This room is quiet. (casual)", answer: "この部屋は静かだ。", highlight: "静かだ", alternatives: ["この部屋、静かだね。"], hints: [{ ja: "静か", reading: "しずか" }] },
     ],
   },
   // ------------------------------------------------------------ W1 D1 ---
@@ -90,7 +90,7 @@ export const N4_GRAMMAR: GrammarPattern[] = [
       { id: "n4-g-ikoukei-q3", sentence: "明日は早いから、もう（　）。", options: ["寝ろう", "寝おう", "寝るよう", "寝よう"], answer: 3, full: "明日は早いから、もう寝よう。", translationEn: "We've got an early start tomorrow, so let's go to bed now.", translationMy: "မနက်ဖြန် စောစော ထရမှာမို့ အခု အိပ်ကြစို့။" },
     ],
     sakubun: [
-      { id: "n4-g-ikoukei-s1", my: "အတူတူ ပြန်ကြစို့။ (ရင်းနှီးစွာ)", en: "Let's go home together. (casual)", answer: "一緒に帰ろう。", highlight: "帰ろう", alternatives: [], hints: [] },
+      { id: "n4-g-ikoukei-s1", my: "အတူတူ ပြန်ကြစို့။ (ရင်းရင်းနှီးနှီး)", en: "Let's go home together. (casual)", answer: "一緒に帰ろう。", highlight: "帰ろう", alternatives: [], hints: [] },
       { id: "n4-g-ikoukei-s2", my: "ဒီည ရုပ်ရှင် ကြည့်ကြစို့။", en: "Let's watch a film tonight.", answer: "今晩、映画を見よう。", highlight: "見よう", alternatives: [], hints: [] },
       { id: "n4-g-ikoukei-s3", my: "နောက်တစ်ခါ ထပ်လာကြစို့။", en: "Let's come here again.", answer: "また来よう。", highlight: "来よう", alternatives: [], hints: [] },
     ],
