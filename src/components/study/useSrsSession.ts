@@ -6,7 +6,7 @@
 // know"). The session components only render the card faces.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AVAILABLE_LEVELS } from "@/content/levels";
+import { levelsUpTo } from "@/content/levels";
 import { loadLevel } from "@/lib/content/packs";
 import type { LevelContent } from "@/content/types";
 import { FLASHCARD_SIZES, lessonItems, pickScope, type GymItem, type Scope, type Signals } from "@/lib/gym";
@@ -82,7 +82,7 @@ export function useSrsSession<C extends { id: string }>({
         loadMyWords(mode, level),
         archive.list(),
       ]);
-      const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? content : loadLevel(l))));
+      const all = await Promise.all(levelsUpTo(level).map((l) => (l === level ? content : loadLevel(l))));
       if (cancelled) return;
       const start = new Date();
       const snap = track === "kanji" ? kanji : goi;
@@ -106,7 +106,8 @@ export function useSrsSession<C extends { id: string }>({
           checkpoint: cp,
           newAllowance,
           sizes: FLASHCARD_SIZES,
-          seed: `${localDay(start)}|${track}`,
+          // Random mix draws afresh each time; the other scopes keep one order per day.
+          seed: scope === "random" ? `${start.getTime()}|${track}` : `${localDay(start)}|${track}`,
         });
         q = ids.map((cardId) => ({ cardId, isNew: !snap.states[cardId] }));
         // Words saved from the Study Lens: unseen ones join today's lesson.

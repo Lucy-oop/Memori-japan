@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AVAILABLE_LEVELS } from "@/content/levels";
+import { levelsUpTo } from "@/content/levels";
 import { loadLevel } from "@/lib/content/packs";
 import type { GrammarPattern, GrammarQuestion, SakubunItem } from "@/content/types";
 import { allQuestions } from "@/content/types";
@@ -49,7 +49,7 @@ export function useGrammarLesson({
       const cp = trackCheckpoint(plan, "grammar");
       states.current = grammar;
       setLesson(cp);
-      const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? content : loadLevel(l))));
+      const all = await Promise.all(levelsUpTo(level).map((l) => (l === level ? content : loadLevel(l))));
       if (cancelled) return;
       const patterns = all.flatMap((c) => c.grammar);
       if (fixedIds) {
@@ -81,7 +81,7 @@ export function useGrammarLesson({
           checkpoint: cp,
           newAllowance: GRAMMAR_SIZES.mix,
           sizes: GRAMMAR_SIZES,
-          seed: `${localDay(now)}|grammar`,
+          seed: scope === "random" ? `${now.getTime()}|grammar` : `${localDay(now)}|grammar`,
         });
         // 作文 always practises the checkpoint lesson's patterns.
         const lessonPatterns = lessonItems(patterns, level, cp);

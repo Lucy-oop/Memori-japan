@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { saveCheckpoint } from "@/app/(app)/me/actions";
-import { AVAILABLE_LEVELS } from "@/content/levels";
+import { levelsUpTo } from "@/content/levels";
 import { loadLevel } from "@/lib/content/packs";
 import type { LevelContent } from "@/content/types";
 import { NatureScene } from "@/components/illustrations/NatureScene";
@@ -87,7 +87,7 @@ export function TodayPanel({
         getArchiveStore(mode).list(),
         loadMyWords(mode, level),
       ]);
-      const all = await Promise.all(AVAILABLE_LEVELS.map((l) => (l === level ? levelContent : loadLevel(l))));
+      const all = await Promise.all(levelsUpTo(level).map((l) => (l === level ? levelContent : loadLevel(l))));
       if (cancelled) return;
       const at = new Date();
 

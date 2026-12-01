@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { loadFurigana } from "@/lib/content/packs";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -81,31 +81,61 @@ export function RubyText({
 
 // ------------------------------------------------------------- data ---
 
-const cache = new Map<JlptLevel, Promise<Record<string, string>>>();
+// Furigana maps per level, shared by every hook on the page. A level loads the
+// first time one of its keys is asked for, so an N3 learner's mix shows N5/N4
+// sentences with furigana while an N5 learner never fetches the N3 pack.
+const loaded = new Map<JlptLevel, Record<string, string>>();
+const loading = new Map<JlptLevel, Promise<void>>();
 
-/** Furigana lookups for grammar ids (any level): markup by key, and choices by their text. */
+function levelOfKey(key: string): JlptLevel | null {
+  const l = key.slice(0, key.indexOf("-")).toUpperCase();
+  return isLevel(l) ? l : null;
+}
+
+function ensureLevel(level: JlptLevel): Promise<void> {
+  let p = loading.get(level);
+  if (!p) {
+    p = loadFurigana(level).then((m) => void loaded.set(level, m));
+    loading.set(level, p);
+  }
+  return p;
+}
+
+/** Furigana lookups for grammar ids of any level: markup by key, and choices by their text. */
 export function useFurigana() {
-  const [maps, setMaps] = useState<Record<string, string>>({});
+  const [version, bump] = useReducer((x: number) => x + 1, 0);
+  const wanted = useRef(new Set<JlptLevel>());
+
+  // After each render, load any level a lookup asked for and re-render once it arrives.
   useEffect(() => {
     let cancelled = false;
-    const level: JlptLevel = "N3";
-    if (!cache.has(level)) cache.set(level, loadFurigana(level));
-    void cache.get(level)!.then((m) => !cancelled && setMaps(m));
+    const missing = [...wanted.current].filter((l) => !loaded.has(l));
+    if (missing.length) void Promise.all(missing.map(ensureLevel)).then(() => !cancelled && bump());
     return () => {
       cancelled = true;
     };
-  }, []);
+  });
+
   const byText = useMemo(() => {
     const out = new Map<string, string>();
-    for (const [k, v] of Object.entries(maps)) if (/:o\d$/.test(k)) out.set(plainText(v), v);
+    for (const m of loaded.values()) for (const [k, v] of Object.entries(m)) if (/:o\d$/.test(k)) out.set(plainText(v), v);
     return out;
-  }, [maps]);
+    // `version` changes when a level finishes loading.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [version]);
+
   return useMemo(
     () => ({
-      get: (key: string) => (isLevel(key.split("-")[0]?.toUpperCase()) ? maps[key] : undefined),
+      get: (key: string) => {
+        const level = levelOfKey(key);
+        if (!level) return undefined;
+        const m = loaded.get(level);
+        if (!m) wanted.current.add(level);
+        return m?.[key];
+      },
       option: (text: string) => byText.get(text),
     }),
-    [maps, byText],
+    [byText],
   );
 }
 

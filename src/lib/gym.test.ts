@@ -66,22 +66,19 @@ describe("scopes", () => {
     expect(ids.every((id) => id.startsWith("n3-2-"))).toBe(true);
   });
 
-  it("mix: 20 cards, ~55/30/15, never past the checkpoint, deterministic", () => {
+  it("mix: 20 cards, 30/30/40 (all older from N4 when it's the only easier level), never past the checkpoint, deterministic", () => {
     const map = {
       ...seenAll((i) => i.level === "N3" && i.week === 2), // recent-ish, studied
       ...seenAll((i) => i.level === "N3" && i.week === 1 && i.day <= 3, { due: true }), // due
-      ...seenAll((i) => i.level === "N4"), // rust
     };
     const sig = signalsFrom(map);
     const ids = pickScope({ ...base, scope: "mix", signals: sig, newAllowance: 4 });
     expect(ids).toHaveLength(20);
     expect(new Set(ids).size).toBe(20);
     expect(ids.some((id) => id.startsWith("n3-3-"))).toBe(false); // locked
-    const due = ids.filter((id) => sig(id).due).length;
-    const rust = ids.filter((id) => id.startsWith("n4-")).length;
-    expect(due).toBeGreaterThanOrEqual(6);
-    expect(rust).toBeGreaterThanOrEqual(3);
-    expect(ids.filter((id) => !sig(id).seen).length).toBeLessThanOrEqual(4); // new-card limit
+    expect(ids.filter((id) => sig(id).due).length).toBeGreaterThanOrEqual(6);
+    expect(ids.filter((id) => id.startsWith("n4-")).length).toBe(6); // only 6 N4 items exist; the rest hand on
+    expect(ids.filter((id) => !sig(id).seen && id.startsWith("n3-")).length).toBeLessThanOrEqual(4); // new-card limit
     expect(pickScope({ ...base, scope: "mix", signals: sig, newAllowance: 4 })).toEqual(ids);
   });
 
@@ -106,6 +103,88 @@ describe("scopes", () => {
   });
 });
 
+
+// Three full levels for the 30/30/40 split: N5 and N4 W1–W6, N3 W1–W3.
+function levelPool(level: "N5" | "N4" | "N3", weeks: number): GymItem[] {
+  const out: GymItem[] = [];
+  for (let w = 1; w <= weeks; w++)
+    for (let d = 1; d <= 6; d++) for (let k = 0; k < 4; k++) out.push({ id: `${level.toLowerCase()}-${w}-${d}-${k}`, level, week: w, day: d });
+  return out;
+}
+const three = [...levelPool("N5", 6), ...levelPool("N4", 6), ...levelPool("N3", 3)];
+const seenIn = (pool: GymItem[], pred: (i: GymItem) => boolean, extra: Partial<Signals> = {}) =>
+  Object.fromEntries(pool.filter(pred).map((i) => [i.id, { seen: true, lastSeen: "2026-11-01T00:00:00Z", ...extra }]));
+const count = (ids: string[], prefix: string) => ids.filter((id) => id.startsWith(prefix)).length;
+
+describe("cumulative mix 30 / 30 / 40", () => {
+  const sig = signalsFrom({
+    ...seenIn(three, (i) => i.level !== "N3"), // easier levels all studied
+    ...seenIn(three, (i) => i.level === "N3" && i.week === 2),
+    ...seenIn(three, (i) => i.level === "N3" && i.week === 1, { due: true }),
+  });
+
+  it("N3: ~25% N4 + ~15% N5 older, 30% recent, 30% due", () => {
+    const ids = pickScope({ ...base, items: three, scope: "mix", signals: sig, newAllowance: 4 });
+    expect(ids).toHaveLength(20);
+    expect(count(ids, "n4-")).toBe(5);
+    expect(count(ids, "n5-")).toBe(3);
+    expect(count(ids, "n3-")).toBe(12);
+    expect(ids.filter((id) => sig(id).due).length).toBe(6);
+  });
+
+  it("N4: all of the older 40% from N5", () => {
+    const n4Only = three.filter((i) => i.level !== "N3");
+    const ids = pickScope({ ...base, items: n4Only, level: "N4", scope: "mix", signals: sig, newAllowance: 4 });
+    expect(ids).toHaveLength(20);
+    expect(count(ids, "n5-")).toBe(8);
+  });
+
+  it("N5: no easier level, so the older share rolls into recent and due", () => {
+    const n5 = levelPool("N5", 6);
+    const s5 = signalsFrom({
+      ...seenIn(n5, (i) => i.week === 2 && i.day >= 3),
+      ...seenIn(n5, (i) => i.week === 1, { due: true }),
+    });
+    const ids = pickScope({ ...base, items: n5, level: "N5", scope: "mix", signals: s5, newAllowance: 4 });
+    expect(ids).toHaveLength(20);
+    expect(ids.filter((id) => s5(id).due).length).toBe(10);
+    expect(ids.every((id) => id.startsWith("n5-"))).toBe(true);
+  });
+
+  it("grammar size (10): 3 recent, 3 due, 3 N4 + 1 N5", () => {
+    const ids = pickScope({ ...base, items: three, scope: "mix", signals: sig, newAllowance: 10, sizes: { week: 12, mix: 10, sprint: 5 } });
+    expect(ids).toHaveLength(10);
+    expect(count(ids, "n4-")).toBe(3);
+    expect(count(ids, "n5-")).toBe(1);
+  });
+});
+
+describe("random mix · all levels", () => {
+  const sig = signalsFrom(seenIn(three, (i) => i.level !== "N3" || lessonIndex(i) <= 13));
+
+  it("draws an equal share from every unlocked level, never past the checkpoint", () => {
+    const ids = pickScope({ ...base, items: three, scope: "random", signals: sig, newAllowance: 0 });
+    expect(ids).toHaveLength(20);
+    expect(new Set(ids).size).toBe(20);
+    for (const p of ["n5-", "n4-", "n3-"]) expect(count(ids, p)).toBeGreaterThanOrEqual(6);
+    expect(ids.some((id) => id.startsWith("n3-3-"))).toBe(false);
+  });
+
+  it("only offers the learner's level and easier ones, minus archived cards", () => {
+    const archived = new Set(levelPool("N5", 6).slice(0, 100).map((i) => i.id));
+    const items = three.filter((i) => !archived.has(i.id));
+    const ids = pickScope({ ...base, items, level: "N4", checkpoint: { week: 6, day: 7 }, scope: "random", signals: sig, newAllowance: 0 });
+    expect(ids).toHaveLength(20);
+    expect(ids.some((id) => id.startsWith("n3-") || archived.has(id))).toBe(false);
+    expect(count(ids, "n5-")).toBe(10);
+  });
+
+  it("differs by seed", () => {
+    const a = pickScope({ ...base, items: three, scope: "random", signals: sig, newAllowance: 0, seed: "1" });
+    const b = pickScope({ ...base, items: three, scope: "random", signals: sig, newAllowance: 0, seed: "2" });
+    expect(a).not.toEqual(b);
+  });
+});
 
 describe("lessonStatus", () => {
   it("counts the checkpoint lesson per track and unlocked due reviews", () => {

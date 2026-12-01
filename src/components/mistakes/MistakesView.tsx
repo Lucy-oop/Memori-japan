@@ -11,6 +11,7 @@ import { Highlighted } from "@/components/study/Highlighted";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { CLEAR_STREAK } from "@/lib/mistakes";
 import { fadeUp, snappyTap, softSpring, stagger, pillSpring } from "@/lib/motion";
+import { levelsOf } from "@/content/levels";
 import { buildMistakes, loadAllContentWithMine, type MistakeEntry, type MistakeTrack } from "@/lib/mistakesList";
 import { archiveKey, getArchiveStore } from "@/lib/progress/archiveStore";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
@@ -38,13 +39,14 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
     let cancelled = false;
     (async () => {
       const progress = getProgressStore(mode);
-      const [contents, kanji, goi, grammar, archivedList] = await Promise.all([
-        loadAllContentWithMine(mode),
+      const [kanji, goi, grammar, archivedList] = await Promise.all([
         progress.load("kanji"),
         progress.load("goi"),
         getGrammarStore(mode).load(),
         getArchiveStore(mode).list(),
       ]);
+      // Only the levels the learner has actually practised (never a pack they don't need).
+      const contents = await loadAllContentWithMine(mode, levelsOf([...Object.keys(kanji.states), ...Object.keys(goi.states), ...Object.keys(grammar)]));
       if (!cancelled) setEntries(buildMistakes({ contents, kanji, goi, grammar, now: new Date(), archived: new Set(archivedList.map((a) => archiveKey(a.track, a.cardId))) }));
     })();
     return () => {

@@ -2,6 +2,7 @@
 // `buildMistakes` is pure (unit-tested); `loadMistakes` fetches the inputs.
 
 import { AVAILABLE_LEVELS } from "@/content/levels";
+import type { JlptLevel } from "@/lib/profile";
 import { loadLevel } from "@/lib/content/packs";
 import type { GoiCard, GrammarPattern, GrammarQuestion, KanjiCard, LevelContent, SakubunItem } from "@/content/types";
 import { allQuestions } from "@/content/types";
@@ -85,13 +86,14 @@ export function practiceGroups(entries: MistakeEntry[]): { kind: PracticeKind; i
   );
 }
 
-export async function loadAllContent(): Promise<LevelContent[]> {
-  return Promise.all(AVAILABLE_LEVELS.map((l) => loadLevel(l)));
+/** Built-in content for these levels (default: every shipped level). */
+export async function loadAllContent(levels: readonly JlptLevel[] = AVAILABLE_LEVELS): Promise<LevelContent[]> {
+  return Promise.all(levels.map((l) => loadLevel(l)));
 }
 
 /** Built-in levels plus the learner's personal words (saved from the Study Lens). */
-export async function loadAllContentWithMine(mode: "demo" | "supabase"): Promise<LevelContent[]> {
+export async function loadAllContentWithMine(mode: "demo" | "supabase", only?: readonly JlptLevel[]): Promise<LevelContent[]> {
   const { loadMyWords } = await import("@/lib/progress/myWordsStore");
-  const [levels, mine] = await Promise.all([loadAllContent(), loadMyWords(mode, AVAILABLE_LEVELS[0])]);
+  const [levels, mine] = await Promise.all([loadAllContent(only), loadMyWords(mode, AVAILABLE_LEVELS[AVAILABLE_LEVELS.length - 1])]);
   return [...levels, mine.personal];
 }

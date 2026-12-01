@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChartLine, Settings } from "lucide-react";
-import { AVAILABLE_LEVELS, loadLevel } from "@/content";
+import { levelsUpTo, loadLevel } from "@/content";
 import { Wordmark } from "@/components/brand/SakuraMark";
 import { TodayPanel } from "@/components/home/TodayPanel";
 import { PAGE_MAIN_WIDE } from "@/components/shell/pageMain";
@@ -19,7 +19,7 @@ export default async function HomePage() {
 
   // Server first paint: the checkpoint lesson with no progress. TodayPanel then
   // loads the learner's progress in the browser (demo storage or Supabase).
-  const pools = gymPools(await Promise.all(AVAILABLE_LEVELS.map((l) => loadLevel(l))));
+  const pools = gymPools(await Promise.all(levelsUpTo(level).map((l) => loadLevel(l))));
   const unseen = () => ({ seen: false, due: false, weak: false, lastSeen: null });
   const initial = lessonStatus({
     level,

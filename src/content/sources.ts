@@ -10,7 +10,6 @@ type LevelSource = {
 };
 
 export const LEVEL_SOURCES: Partial<Record<JlptLevel, LevelSource>> = {
-  // N5 and N4 are written but not in AVAILABLE_LEVELS yet (D5), so not shipped or packed.
   N5: {
     modules: async () => {
       const [{ N5_KANJI }, { N5_GOI }, { N5_GRAMMAR }, { N5_TESTS }] = await Promise.all([

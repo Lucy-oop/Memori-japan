@@ -12,6 +12,7 @@ import { SakubunSession } from "@/components/study/SakubunSession";
 import { StudyLoading, type SessionProps } from "@/components/study/StudyShell";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { softSpring } from "@/lib/motion";
+import { levelsOf } from "@/content/levels";
 import { buildMistakes, loadAllContentWithMine, practiceGroups, type MistakeTrack, type PracticeKind } from "@/lib/mistakesList";
 import { archiveKey, getArchiveStore } from "@/lib/progress/archiveStore";
 import { getGrammarStore } from "@/lib/progress/grammarStore";
@@ -51,13 +52,14 @@ export function MistakesPractice({
     let cancelled = false;
     (async () => {
       const progress = getProgressStore(base.mode);
-      const [contents, kanji, goi, grammar, archivedList] = await Promise.all([
-        loadAllContentWithMine(base.mode),
+      const [kanji, goi, grammar, archivedList] = await Promise.all([
         progress.load("kanji"),
         progress.load("goi"),
         getGrammarStore(base.mode).load(),
         getArchiveStore(base.mode).list(),
       ]);
+      // Only the levels the learner has actually practised (never a pack they don't need).
+      const contents = await loadAllContentWithMine(base.mode, levelsOf([...Object.keys(kanji.states), ...Object.keys(goi.states), ...Object.keys(grammar)]));
       if (cancelled) return;
       const entries = buildMistakes({ contents, kanji, goi, grammar, now: new Date(), archived: new Set(archivedList.map((a) => archiveKey(a.track, a.cardId))) }).filter(
         (e) => (track === "all" || e.track === track) && (includeToday || e.ready) && (!only || only.includes(e.id)),

@@ -3,13 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeftRight, Search, StarOff, Trash2, X } from "lucide-react";
-import { AVAILABLE_LEVELS } from "@/content/levels";
+import { levelsUpTo } from "@/content/levels";
 import { loadLevel } from "@/lib/content/packs";
 import type { Confusable, LevelContent } from "@/content/types";
 import { PeekSheet } from "@/components/confusables/ConfusableNotes";
 import { SpeakButton } from "@/components/study/SpeakButton";
 import { resolveRef, type PeekItem } from "@/lib/confusables";
-import { isUnlocked, LEVEL_RANK } from "@/lib/gym";
+import { isUnlocked } from "@/lib/gym";
 import { fold } from "@/lib/library";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { pillSpring, snappyTap } from "@/lib/motion";
@@ -53,12 +53,16 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
   const [mine, setMine] = useState<MyWord[]>([]);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  const [levelFilter, setLevelFilter] = useState<"all" | JlptLevel>("all");
+  const levelChoices = useMemo(() => levelsUpTo(level).reverse(), [level]);
+  const multiLevel = levelChoices.length > 1;
   const [shown, setShown] = useState(PAGE);
   const [peek, setPeek] = useState<{ item: PeekItem; level: JlptLevel } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    const levels = AVAILABLE_LEVELS.filter((l) => LEVEL_RANK[l] <= LEVEL_RANK[level]);
+    // The learner's own level first, then the easier ones.
+    const levels = levelsUpTo(level).reverse();
     void Promise.all([Promise.all(levels.map(loadLevel)), store.list()]).then(([c, w]) => {
       if (cancelled) return;
       setContents(c);
@@ -99,14 +103,14 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
   const q = fold(query.trim());
   const visible = useMemo(() => {
     if (filter === "pairs") return [];
-    return entries.filter((e) => (filter === "all" || e.kind === filter) && (!q || e.search.includes(q)));
-  }, [entries, filter, q]);
+    return entries.filter((e) => (filter === "all" || e.kind === filter) && (levelFilter === "all" || e.level === levelFilter) && (!q || e.search.includes(q)));
+  }, [entries, filter, levelFilter, q]);
   const visiblePairs = useMemo(
-    () => (filter === "pairs" || (filter === "all" && q) ? pairs.filter(({ note }) => !q || fold(note.items.map((r) => ("text" in r ? r.text : r.id)).join(" ") + note.noteEn + note.noteMy).includes(q) || note.items.some((r) => "id" in r && entries.some((e) => e.key === r.id && e.search.includes(q)))) : []),
-    [pairs, filter, q, entries],
+    () => (filter === "pairs" || (filter === "all" && q) ? pairs.filter(({ content }) => (levelFilter === "all" || content.level === levelFilter)).filter(({ note }) => !q || fold(note.items.map((r) => ("text" in r ? r.text : r.id)).join(" ") + note.noteEn + note.noteMy).includes(q) || note.items.some((r) => "id" in r && entries.some((e) => e.key === r.id && e.search.includes(q)))) : []),
+    [pairs, filter, levelFilter, q, entries],
   );
 
-  useEffect(() => setShown(PAGE), [filter, q]);
+  useEffect(() => setShown(PAGE), [filter, levelFilter, q]);
 
   // Optimistic: the row leaves at once; a failed request puts it back.
   const remove = async (w: MyWord) => {
@@ -158,6 +162,20 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
           );
         })}
       </div>
+
+      {multiLevel && (
+        <div className="flex gap-1.5" role="radiogroup" aria-label="JLPT">
+          {(["all", ...levelChoices] as const).map((l) => {
+            const active = levelFilter === l;
+            return (
+              <button key={l} type="button" role="radio" aria-checked={active} onClick={() => setLevelFilter(l)}
+                className={`min-h-8 rounded-full px-3 text-xs font-bold transition-colors ${active ? "bg-ink text-washi dark:bg-ink dark:text-[#1B2430]" : "border border-hairline text-ink-muted hover:text-ink"}`}>
+                {l === "all" ? t("library.filter.all") : l}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {!contents ? (
         <div className="h-40 animate-pulse rounded-card bg-sand/60" aria-hidden />
@@ -211,6 +229,9 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
                         <span lang="en"> · {e.meaningEn}</span>
                       </span>
                     </button>
+                    {e.lesson && multiLevel && (
+                      <span className="tabular shrink-0 rounded-full bg-sand px-1.5 py-0.5 text-[10px] font-bold text-ink-muted">{e.level}</span>
+                    )}
                     {e.lesson && <span className="tabular hidden shrink-0 text-[11px] font-semibold text-ink-muted/70 sm:inline">W{e.lesson.week}·D{e.lesson.day}</span>}
                     {e.kind !== "grammar" && <SpeakButton size={18} text={e.reading ?? e.label} />}
                     {e.word && (

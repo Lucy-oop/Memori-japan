@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, RotateCcw } from "lucide-react";
 import type { LevelContent } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { levelsOf } from "@/content/levels";
 import { loadAllContentWithMine } from "@/lib/mistakesList";
 import { softSpring } from "@/lib/motion";
 import { getArchiveStore, type Archived } from "@/lib/progress/archiveStore";
@@ -19,8 +20,10 @@ export function ArchivedList({ mode }: { mode: "demo" | "supabase" }) {
   const [busy, setBusy] = useState<string | null>(null);
 
   useEffect(() => {
-    void store.list().then(setList);
-    void loadAllContentWithMine(mode).then(setContents);
+    void store.list().then((l) => {
+      setList(l);
+      return loadAllContentWithMine(mode, levelsOf(l.map((a) => a.cardId))).then(setContents);
+    });
   }, [store, mode]);
 
   const describe = (a: Archived) => {

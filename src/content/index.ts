@@ -5,7 +5,7 @@ import { assembleLevel } from "./assemble";
 import { LEVEL_SOURCES } from "./sources";
 import type { LevelContent } from "./types";
 
-export { AVAILABLE_LEVELS, byLesson, inPlanOrder } from "./levels";
+export { AVAILABLE_LEVELS, byLesson, inPlanOrder, levelsOf, levelsUpTo } from "./levels";
 
 /** One level's content; empty for levels that have none yet. */
 export async function loadLevel(level: JlptLevel): Promise<LevelContent> {

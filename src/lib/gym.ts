@@ -2,16 +2,18 @@
 // flashcard tracks and the grammar quiz.
 //
 // The learner's checkpoint (e.g. N3 · W2D6) unlocks every easier level plus
-// the current level up to that lesson. Four scopes pick from that pool:
+// the current level up to that lesson. Five scopes pick from that pool:
 //   today  — the checkpoint lesson (a Day 7 checkpoint = the week's review)
 //   week   — Day 1 of the checkpoint week up to the checkpoint
-//   mix    — weighted sample: ~55% recent, ~30% due & weak, ~15% rust checks
+//   mix    — weighted sample: 30% recent, 30% due & weak, 40% older levels
+//            (N3: ~25% N4 + ~15% N5; N5 has no older level, so recent/due share it)
 //   sprint — a short weighted sample with no new items (unseen fill if needed)
+//   random — an equal random draw from every unlocked level
 
 import type { LevelContent } from "@/content/types";
 import { PLAN_DAYS, lessonIndex, type GymTrack, type JlptLevel, type Lesson } from "./profile";
 
-export const SCOPES = ["today", "week", "mix", "sprint"] as const;
+export const SCOPES = ["today", "week", "mix", "sprint", "random"] as const;
 export type Scope = (typeof SCOPES)[number];
 
 export function isScope(v: unknown): v is Scope {
@@ -21,7 +23,9 @@ export function isScope(v: unknown): v is Scope {
 /** Easier levels rank lower. */
 export const LEVEL_RANK: Record<JlptLevel, number> = { N5: 0, N4: 1, N3: 2, N2: 3 };
 
-export const MIX_WEIGHTS = { recent: 0.55, dueWeak: 0.3, rust: 0.15 } as const;
+export const MIX_WEIGHTS = { recent: 0.3, dueWeak: 0.3, older: 0.4 } as const;
+/** How the older share splits when there are two easier levels: the nearer one gets more. */
+export const OLDER_SPLIT = { nearer: 0.25, further: 0.15 } as const;
 
 export type ScopeSizes = { week: number; mix: number; sprint: number };
 export const FLASHCARD_SIZES: ScopeSizes = { week: 40, mix: 20, sprint: 10 };
@@ -123,6 +127,8 @@ export function pickScope(o: PickOptions): string[] {
     return o.scope === "week" ? ordered.slice(0, o.sizes.week) : ordered;
   }
 
+  if (o.scope === "random") return randomSample({ ...o, size: o.sizes.mix });
+
   const size = o.scope === "mix" ? o.sizes.mix : o.sizes.sprint;
   const allowance = o.scope === "mix" ? o.newAllowance : 0;
   const picked = weightedSample({ ...o, size, newAllowance: allowance });
@@ -141,8 +147,11 @@ export function pickScope(o: PickOptions): string[] {
 }
 
 /**
- * The ~55 / 30 / 15 mix. Buckets that run short hand their slots on, so the
- * session is only smaller than `size` when the whole unlocked pool is.
+ * The 30 / 30 / 40 mix. The older 40% comes from easier levels: all of it from
+ * one easier level, or ~25% nearer + ~15% further when there are two or more.
+ * With no easier level (N5) it goes to recent and due. Buckets that run short
+ * hand their slots on, so the session is only smaller than `size` when the
+ * whole unlocked pool is.
  */
 export function weightedSample(o: PickOptions & { size: number }): string[] {
   const { signals: sig, level, checkpoint: cp, size } = o;
@@ -153,7 +162,7 @@ export function weightedSample(o: PickOptions & { size: number }): string[] {
   const sameLevel = (i: GymItem) => i.level === level;
   const lower = (i: GymItem) => LEVEL_RANK[i.level] < LEVEL_RANK[level];
   const recent = (i: GymItem) => isPersonal(i) || (sameLevel(i) && idx(i) > cpIdx - 7);
-  const old = (i: GymItem) => lower(i) || (sameLevel(i) && !isPersonal(i) && idx(i) <= cpIdx - 14);
+  const sameOld = (i: GymItem) => sameLevel(i) && !isPersonal(i) && idx(i) <= cpIdx - 14;
   const seen = (i: GymItem) => sig(i.id).seen;
   const oldestFirst = byLastSeen(sig);
 
@@ -168,12 +177,16 @@ export function weightedSample(o: PickOptions & { size: number }): string[] {
   const dueWeak = unlocked
     .filter((i) => seen(i) && (sig(i.id).due || sig(i.id).weak))
     .sort((a, b) => Number(sig(b.id).due) - Number(sig(a.id).due) || oldestFirst(a, b));
-  const rust = [
-    ...unlocked.filter((i) => old(i) && seen(i)).sort(oldestFirst),
-    // Easier levels never studied in Memori: rust checks, not new lessons
-    // (mix only — a sprint stays review-only).
-    ...(o.scope === "mix" ? shuffle(unlocked.filter((i) => lower(i) && !seen(i)), rand) : []),
-  ];
+  // Easier levels, nearest first. Each: studied cards oldest first, then (mix
+  // only — a sprint stays review-only) cards never studied in Memori, as
+  // shuffled rust checks rather than new lessons.
+  const lowerLevels = [...new Set(unlocked.filter(lower).map((i) => i.level))].sort((a, b) => LEVEL_RANK[b] - LEVEL_RANK[a]);
+  const olderOf = (l: JlptLevel) => {
+    const mine = unlocked.filter((i) => i.level === l);
+    return [...mine.filter(seen).sort(oldestFirst), ...(o.scope === "mix" ? shuffle(mine.filter((i) => !seen(i)), rand) : [])];
+  };
+  const older = lowerLevels.map(olderOf);
+  const sameRust = unlocked.filter((i) => sameOld(i) && seen(i)).sort(oldestFirst);
 
   const chosen: GymItem[] = [];
   const taken = new Set<string>();
@@ -192,19 +205,75 @@ export function weightedSample(o: PickOptions & { size: number }): string[] {
     }
   };
 
-  const nRecent = Math.round(size * MIX_WEIGHTS.recent);
-  const nDue = Math.round(size * MIX_WEIGHTS.dueWeak);
+  const olderShare = older.length > 0 ? MIX_WEIGHTS.older : 0;
+  const nRecent = Math.round(size * (MIX_WEIGHTS.recent + (MIX_WEIGHTS.older - olderShare) / 2));
+  const nDue = Math.round(size * (MIX_WEIGHTS.dueWeak + (MIX_WEIGHTS.older - olderShare) / 2));
+  const nOlder = Math.max(0, size - nRecent - nDue);
   take(recentMixed, nRecent);
   take(dueWeak, nDue);
-  take(rust, size - nRecent - nDue);
+  if (older.length === 1) take(older[0], nOlder);
+  else if (older.length > 1) {
+    const nNearer = Math.round(size * OLDER_SPLIT.nearer);
+    take(older[0], nNearer);
+    // The further levels share the rest, round-robin.
+    const further = older.slice(1);
+    const want = nOlder - nNearer;
+    for (let k = 0, got = 0; got < want && further.some((l) => l.some((i) => !taken.has(i.id))); k++) {
+      const before = chosen.length;
+      take(further[k % further.length], 1);
+      if (chosen.length > before) got++;
+      if (k > size * further.length * 4) break;
+    }
+  }
 
-  // Hand on unfilled slots: due/weak, recent, rust, any studied item, then new.
+  // Hand on unfilled slots: due/weak, recent, older levels, same-level rust, any studied item, then new.
   const anySeen = unlocked.filter(seen).sort(oldestFirst);
   const anyNew = unlocked
     .filter((i) => !seen(i) && (o.scope === "mix" || !lower(i)))
     .sort((a, b) => Math.abs(cpIdx - idx(a)) - Math.abs(cpIdx - idx(b)));
-  for (const list of [dueWeak, recentMixed, rust, anySeen, anyNew]) take(list, size);
+  for (const list of [dueWeak, recentMixed, ...older, sameRust, anySeen, anyNew]) take(list, size);
 
+  return shuffle(chosen, rand).map((i) => i.id);
+}
+
+/**
+ * Random mix · all levels: an equal share from each unlocked level (personal
+ * words count with the learner's level), drawn at random. New cards at the
+ * learner's own level still respect the new-card allowance; easier levels'
+ * unseen cards are rust checks. Short levels hand their slots on.
+ */
+export function randomSample(o: PickOptions & { size: number }): string[] {
+  const { signals: sig, level, checkpoint: cp, size } = o;
+  const rand = rng(`${o.seed}|random`);
+  const unlocked = o.items.filter((i) => isUnlocked(i, level, cp));
+  const lower = (i: GymItem) => LEVEL_RANK[i.level] < LEVEL_RANK[level];
+  const levels = [...new Set(unlocked.map((i) => i.level))].sort((a, b) => LEVEL_RANK[a] - LEVEL_RANK[b]);
+  const pools = levels.map((l) => shuffle(unlocked.filter((i) => i.level === l), rand));
+
+  const chosen: GymItem[] = [];
+  const taken = new Set<string>();
+  let newLeft = Math.max(0, o.newAllowance);
+  const take = (list: GymItem[], n: number) => {
+    let got = 0;
+    for (const i of list) {
+      if (got >= n || chosen.length >= size) break;
+      if (taken.has(i.id)) continue;
+      const counts = !sig(i.id).seen && !lower(i);
+      if (counts && newLeft <= 0) continue;
+      if (counts) newLeft--;
+      chosen.push(i);
+      taken.add(i.id);
+      got++;
+    }
+  };
+  // Equal shares; the remainder goes to the learner's own level and the nearest below it.
+  const base = levels.length ? Math.floor(size / levels.length) : 0;
+  let extra = size - base * levels.length;
+  for (let k = pools.length - 1; k >= 0; k--) {
+    take(pools[k], base + (extra > 0 ? 1 : 0));
+    if (extra > 0) extra--;
+  }
+  for (const p of [...pools].reverse()) take(p, size);
   return shuffle(chosen, rand).map((i) => i.id);
 }
 

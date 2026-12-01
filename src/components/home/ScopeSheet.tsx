@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { BookOpenCheck, CalendarRange, Layers, Zap, type LucideIcon } from "lucide-react";
+import { BookOpenCheck, CalendarRange, Layers, Shuffle, Zap, type LucideIcon } from "lucide-react";
 import { Sheet } from "@/components/shell/Sheet";
 import { SCOPES, isScope, type Scope } from "@/lib/gym";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -11,7 +11,7 @@ import { pillSpring, snappyTap } from "@/lib/motion";
 import type { GymTrack } from "@/lib/profile";
 
 const LAST_SCOPE_KEY = "memori-scope-v1";
-const ICON: Record<Scope, LucideIcon> = { today: BookOpenCheck, week: CalendarRange, mix: Layers, sprint: Zap };
+const ICON: Record<Scope, LucideIcon> = { today: BookOpenCheck, week: CalendarRange, mix: Layers, sprint: Zap, random: Shuffle };
 
 function lastScope(): Scope {
   try {

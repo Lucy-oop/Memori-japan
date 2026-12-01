@@ -8,6 +8,8 @@ import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
 import type { LevelContent } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
+import { levelsUpTo } from "@/content/levels";
+import type { JlptLevel } from "@/lib/profile";
 import { loadAllContent } from "@/lib/mistakesList";
 import { fadeUp, snappyTap, softSpring, stagger, pillSpring } from "@/lib/motion";
 import { getMyWordsStore, newPersonalId, type MyWord } from "@/lib/progress/myWordsStore";
@@ -49,7 +51,7 @@ function readRecent(): Recent[] {
 
 const wordKey = (w: { word: string; reading: string }) => `${w.word}|${w.reading}`;
 
-export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) {
+export function StudyLens({ mode: sessionMode, level }: { mode: "demo" | "supabase"; level: JlptLevel }) {
   const { t, locale } = useLocale();
   const words = useMemo(() => getMyWordsStore(sessionMode), [sessionMode]);
 
@@ -78,7 +80,7 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
 
   useEffect(() => {
     setRecent(readRecent());
-    void loadAllContent().then(setContents);
+    void loadAllContent(levelsUpTo(level)).then(setContents);
     void words.list().then(setMine);
     void fetch("/api/translate")
       .then((r) => r.json())
@@ -92,7 +94,7 @@ export function StudyLens({ mode: sessionMode }: { mode: "demo" | "supabase" }) 
       window.removeEventListener("online", sync);
       window.removeEventListener("offline", sync);
     };
-  }, [words]);
+  }, [words, level]);
 
   const zawgyi = mode === "text" && looksLikeZawgyi(text);
   const outOfCredits = quota !== null && !quota.sample && quota.remaining <= 0;
