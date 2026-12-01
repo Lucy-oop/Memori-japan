@@ -756,4 +756,154 @@ export const N4_KANJI: KanjiCard[] = [
     meaningEn: "bright; cheerful", meaningMy: "လင်းသော၊ ရွှင်ပျသော",
     parts: [C.明],
   },
+  // ---- Week 6 「される・させる」, Day 1 · 仕事
+  {
+    id: "n4-k-shigoto", level: "N4", week: 6, day: 1,
+    compound: "仕事", reading: "しごと",
+    meaningEn: "work; job", meaningMy: "အလုပ်",
+    parts: [C.仕, C.事],
+  },
+  {
+    id: "n4-k-koujou", level: "N4", week: 6, day: 1,
+    compound: "工場", reading: "こうじょう",
+    meaningEn: "factory", meaningMy: "စက်ရုံ",
+    parts: [C.工, C.場],
+  },
+  {
+    id: "n4-k-sangyou", level: "N4", week: 6, day: 1,
+    compound: "産業", reading: "さんぎょう",
+    meaningEn: "industry", meaningMy: "စက်မှုလုပ်ငန်း",
+    parts: [C.産, C.業],
+  },
+  {
+    id: "n4-k-shachou", level: "N4", week: 6, day: 1,
+    compound: "社長", reading: "しゃちょう",
+    meaningEn: "company president", meaningMy: "ကုမ္ပဏီ ဥက္ကဋ္ဌ",
+    parts: [C.社, C.長],
+  },
+  // ---- Week 6 「される・させる」, Day 2 · 運動
+  {
+    id: "n4-k-shiai", level: "N4", week: 6, day: 2,
+    compound: "試合", reading: "しあい",
+    meaningEn: "match; game", meaningMy: "ပြိုင်ပွဲ",
+    parts: [C.試, C.合],
+  },
+  {
+    id: "n4-k-undou", level: "N4", week: 6, day: 2,
+    compound: "運動", reading: "うんどう",
+    meaningEn: "exercise; sport", meaningMy: "လေ့ကျင့်ခန်း၊ အားကစား",
+    parts: [C.運, C.動],
+  },
+  {
+    id: "n4-k-hashiru", level: "N4", week: 6, day: 2,
+    compound: "走る", reading: "はしる",
+    meaningEn: "to run", meaningMy: "ပြေးသည်",
+    parts: [C.走],
+  },
+  {
+    id: "n4-k-aruku", level: "N4", week: 6, day: 2,
+    compound: "歩く", reading: "あるく",
+    meaningEn: "to walk", meaningMy: "လမ်းလျှောက်သည်",
+    parts: [C.歩],
+  },
+  // ---- Week 6 「される・させる」, Day 3 · 学校
+  {
+    id: "n4-k-kyoushitsu", level: "N4", week: 6, day: 3,
+    compound: "教室", reading: "きょうしつ",
+    meaningEn: "classroom", meaningMy: "စာသင်ခန်း",
+    parts: [C.教, C.室],
+  },
+  {
+    id: "n4-k-kyoukasho", level: "N4", week: 6, day: 3,
+    compound: "教科書", reading: "きょうかしょ",
+    meaningEn: "textbook", meaningMy: "ပြဋ္ဌာန်းစာအုပ်",
+    parts: [C.教, C.科, C.書],
+  },
+  {
+    id: "n4-k-shitsumon", level: "N4", week: 6, day: 3,
+    compound: "質問", reading: "しつもん",
+    meaningEn: "question", meaningMy: "မေးခွန်း",
+    parts: [C.質, C.問],
+  },
+  {
+    id: "n4-k-toshokan", level: "N4", week: 6, day: 3,
+    compound: "図書館", reading: "としょかん",
+    meaningEn: "library", meaningMy: "စာကြည့်တိုက်",
+    parts: [C.図, C.書, C.館],
+  },
+  // ---- Week 6 「される・させる」, Day 4 · 町の施設
+  {
+    id: "n4-k-ginkou", level: "N4", week: 6, day: 4,
+    compound: "銀行", reading: "ぎんこう",
+    meaningEn: "bank", meaningMy: "ဘဏ်",
+    parts: [C.銀, C.行],
+  },
+  {
+    id: "n4-k-byouin", level: "N4", week: 6, day: 4,
+    compound: "病院", reading: "びょういん",
+    meaningEn: "hospital", meaningMy: "ဆေးရုံ",
+    parts: [C.病, C.院],
+  },
+  {
+    id: "n4-k-yuubinkyoku", level: "N4", week: 6, day: 4,
+    compound: "郵便局", reading: "ゆうびんきょく",
+    meaningEn: "post office", meaningMy: "စာတိုက်",
+    parts: [C.郵, C.便, C.局],
+  },
+  {
+    id: "n4-k-bijutsukan", level: "N4", week: 6, day: 4,
+    compound: "美術館", reading: "びじゅつかん",
+    meaningEn: "art museum", meaningMy: "အနုပညာ ပြတိုက်",
+    parts: [C.美, C.術, C.館],
+  },
+  // ---- Week 6 「される・させる」, Day 5 · 売り買い
+  {
+    id: "n4-k-uru", level: "N4", week: 6, day: 5,
+    compound: "売る", reading: "うる",
+    meaningEn: "to sell", meaningMy: "ရောင်းသည်",
+    parts: [C.売],
+  },
+  {
+    id: "n4-k-kaimono", level: "N4", week: 6, day: 5,
+    compound: "買い物", reading: "かいもの",
+    meaningEn: "shopping", meaningMy: "ဈေးဝယ်ခြင်း",
+    parts: [C.買, C.物],
+  },
+  {
+    id: "n4-k-yuumei", level: "N4", week: 6, day: 5,
+    compound: "有名", reading: "ゆうめい",
+    meaningEn: "famous", meaningMy: "နာမည်ကြီးသော",
+    parts: [C.有, C.名],
+  },
+  {
+    id: "n4-k-omoi", level: "N4", week: 6, day: 5,
+    compound: "重い", reading: "おもい",
+    meaningEn: "heavy", meaningMy: "လေးသော",
+    parts: [C.重],
+  },
+  // ---- Week 6 「される・させる」, Day 6 · 人生
+  {
+    id: "n4-k-shinu", level: "N4", week: 6, day: 6,
+    compound: "死ぬ", reading: "しぬ",
+    meaningEn: "to die", meaningMy: "သေဆုံးသည်",
+    parts: [C.死],
+  },
+  {
+    id: "n4-k-umareru", level: "N4", week: 6, day: 6,
+    compound: "生まれる", reading: "うまれる",
+    meaningEn: "to be born", meaningMy: "မွေးဖွားသည်",
+    parts: [C.生],
+  },
+  {
+    id: "n4-k-sumu", level: "N4", week: 6, day: 6,
+    compound: "住む", reading: "すむ",
+    meaningEn: "to live (somewhere)", meaningMy: "နေထိုင်သည်",
+    parts: [C.住],
+  },
+  {
+    id: "n4-k-okiru", level: "N4", week: 6, day: 6,
+    compound: "起きる", reading: "おきる",
+    meaningEn: "to get up; to wake up", meaningMy: "အိပ်ရာထသည်",
+    parts: [C.起],
+  },
 ];

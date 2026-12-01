@@ -905,4 +905,184 @@ export const N4_GRAMMAR: GrammarPattern[] = [
       { id: "n4-g-sugiru-s3", my: "အလုပ် လုပ်လွန်းရင် နေမကောင်း ဖြစ်မယ်နော်။", en: "If you work too much, you'll get ill.", answer: "働きすぎると、病気になりますよ。", highlight: "働きすぎる", alternatives: [], hints: [] },
     ],
   },
+  // ------------------------------------------------------------ W6 D1 ---
+  {
+    id: "n4-g-ukemi", level: "N4", week: 6, day: 1,
+    pattern: "受身（〜られる）", formation: "グループ1: 〜a + れる（書く→書かれる）／ グループ2: 〜られる（見る→見られる）／ する→される、来る→来られる；A は B に V-受身",
+    meaningEn: "passive: be ~ed (by someone)", meaningMy: "~ခံရသည် (ပြုလုပ်ခံရခြင်း)",
+    explanationEn: "The passive puts the person or thing the action happens to first, and marks the doer with に: 私は先生にほめられました (I was praised by the teacher). Group 1 verbs change the last sound to the a-row + れる (書く→書かれる), group 2 add られる (見る→見られる), and する/来る become される/来られる. When the doer is people in general, it's often left out: この本は世界中で読まれています.",
+    explanationMy: "受身 က လုပ်ဆောင်ချက်ကို ခံရတဲ့သူ (ဒါမှမဟုတ် အရာ) ကို ရှေ့ထားပြီး လုပ်တဲ့သူကို に နဲ့ ပြတာပါ: 私は先生にほめられました (ကျွန်တော် ဆရာ့ဆီက ချီးကျူးခံရတယ်)။ グループ1 ကြိယာက နောက်ဆုံးအသံကို あ-တန်း ပြောင်းပြီး れる (書く→書かれる)၊ グループ2 က られる (見る→見られる)၊ する/来る က される/来られる ဖြစ်ပါတယ်။ လုပ်တဲ့သူက လူအများ ဆိုရင် မပြောဘဲ ချန်ထားလေ့ ရှိတယ်: この本は世界中で読まれています။",
+    questions: [
+      { id: "n4-g-ukemi-q1", sentence: "私は先生に（　）。", options: ["ほめました", "ほめられました", "ほめれました", "ほめらりました"], answer: 1, full: "私は先生にほめられました。", translationEn: "I was praised by the teacher.", translationMy: "ကျွန်တော် ဆရာ့ဆီက ချီးကျူးခံရတယ်။" },
+      { id: "n4-g-ukemi-q2", sentence: "この寺は六百年前に（　）。", options: ["建てられました", "建たれました", "建てれられました", "建てらせました"], answer: 0, full: "この寺は六百年前に建てられました。", translationEn: "This temple was built six hundred years ago.", translationMy: "ဒီ ဘုရားကျောင်းကို လွန်ခဲ့တဲ့ နှစ်ခြောက်ရာက ဆောက်ခဲ့တာပါ။" },
+      { id: "n4-g-ukemi-q3", sentence: "このアニメは世界中で（　）います。", options: ["見られて", "見らせて", "見れられて", "見かれて"], answer: 0, full: "このアニメは世界中で見られています。", translationEn: "This anime is watched all over the world.", translationMy: "ဒီ ကာတွန်းကို ကမ္ဘာအနှံ့မှာ ကြည့်ကြတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-ukemi-s1", my: "ဆရာက ကျွန်တော့်ကို ချီးကျူးခဲ့တယ်။ (ကျွန်တော့် ဘက်က 受身 နဲ့ ပြောပါ)", en: "I was praised by the teacher.", answer: "私は先生にほめられました。", highlight: "ほめられました", alternatives: ["先生にほめられました。"], hints: [] },
+      { id: "n4-g-ukemi-s2", my: "ဒီ စာအုပ်ကို လူအများကြီး ဖတ်ကြတယ်။ (စာအုပ်ကို ရှေ့ထားပြီး ပြောပါ)", en: "This book is read by many people.", answer: "この本はたくさんの人に読まれています。", highlight: "読まれています", alternatives: ["この本は多くの人に読まれています。"], hints: [] },
+      { id: "n4-g-ukemi-s3", my: "အမေက ကျွန်မကို မနက် ခြောက်နာရီမှာ နှိုးတယ်။ (ကျွန်မ ဘက်က 受身 နဲ့ ပြောပါ)", en: "I'm woken up by my mother at six in the morning.", answer: "私は母に朝六時に起こされます。", highlight: "起こされます", alternatives: ["私は朝六時に母に起こされます。", "母に朝六時に起こされます。"], hints: [{ ja: "起こす", reading: "おこす" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D1 ---
+  {
+    id: "n4-g-meiwaku-ukemi", level: "N4", week: 6, day: 1,
+    pattern: "迷惑の受身", formation: "A は B に V-受身（自動詞も：雨に降られる）／ A は B に（A の）N を V-受身",
+    meaningEn: "suffering passive: have something (unwelcome) happen to you", meaningMy: "(မလိုလားဘဲ) ခံလိုက်ရသည်",
+    explanationEn: "Japanese often uses the passive when something someone did caused you trouble. Even intransitive verbs can do this: 雨に降られました (I got rained on), 赤ちゃんに泣かれて… (The baby cried and I…). When something of yours is affected, the thing keeps を and you are the subject: 弟にケーキを食べられました (My brother ate my cake — and I'm not happy).",
+    explanationMy: "ဂျပန်လို တစ်ယောက်ယောက် လုပ်လိုက်တာကြောင့် ကိုယ် ဒုက္ခရောက်တဲ့အခါ 受身 ကို သုံးလေ့ ရှိတယ်။ 自動詞 (ကံမဲ့ ကြိယာ) တွေလည်း ရပါတယ်: 雨に降られました (မိုးမိသွားတယ်)၊ 赤ちゃんに泣かれて… (ကလေးက ငိုလို့…)။ ကိုယ့် ပစ္စည်းကို ထိခိုက်ရင် ပစ္စည်းက を နဲ့ ကျန်ပြီး ကိုယ်က ကတ္တားဖြစ်ပါတယ်: 弟にケーキを食べられました (ညီလေးက ကိတ်မုန့်ကို စားသွားလို့ ဝမ်းနည်းတယ်)။",
+    questions: [
+      { id: "n4-g-meiwaku-ukemi-q1", sentence: "電車の中で、知らない人に足を（　）。", options: ["踏みました", "踏まれました", "踏まらました", "踏めました"], answer: 1, full: "電車の中で、知らない人に足を踏まれました。", translationEn: "On the train, a stranger stepped on my foot.", translationMy: "ရထားပေါ်မှာ မသိတဲ့လူက ကျွန်တော့် ခြေထောက်ကို နင်းသွားတယ်။" },
+      { id: "n4-g-meiwaku-ukemi-q2", sentence: "帰り道で雨に（　）、服がぬれてしまいました。", options: ["降って", "降られて", "降らせて", "降れて"], answer: 1, full: "帰り道で雨に降られて、服がぬれてしまいました。", translationEn: "I got caught in the rain on the way home and my clothes got wet.", translationMy: "အိမ်ပြန်လမ်းမှာ မိုးမိပြီး အဝတ်တွေ စိုသွားတယ်။" },
+      { id: "n4-g-meiwaku-ukemi-q3", sentence: "弟に私のケーキを（　）、悲しかったです。", options: ["食べて", "食べられて", "食べらせて", "食べさられて"], answer: 1, full: "弟に私のケーキを食べられて、悲しかったです。", translationEn: "My little brother ate my cake, and I was sad.", translationMy: "ညီလေးက ကျွန်တော့် ကိတ်မုန့်ကို စားသွားလို့ ဝမ်းနည်းတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-meiwaku-ukemi-s1", my: "ခရီးသွားတုန်း မိုးမိသွားတယ်။ (受身 နဲ့)", en: "I got caught in the rain on my trip.", answer: "旅行中に雨に降られました。", highlight: "雨に降られました", alternatives: ["旅行のとき、雨に降られました。", "旅行中、雨に降られました。"], hints: [] },
+      { id: "n4-g-meiwaku-ukemi-s2", my: "ဘေးခန်းက လူက တစ်ညလုံး ဆူညံနေလို့ အိပ်မပျော်ခဲ့ဘူး။ (受身 နဲ့)", en: "The person next door was noisy all night, so I couldn't sleep.", answer: "隣の人に一晩中騒がれて、眠れませんでした。", highlight: "騒がれて", alternatives: ["隣の人に一晩中騒がれて、寝られませんでした。"], hints: [{ ja: "騒ぐ", reading: "さわぐ" }, { ja: "一晩中", reading: "ひとばんじゅう" }] },
+      { id: "n4-g-meiwaku-ukemi-s3", my: "ရထားပေါ်မှာ ပိုက်ဆံအိတ် အခိုးခံလိုက်ရတယ်။", en: "I had my wallet stolen on the train.", answer: "電車で財布を盗まれました。", highlight: "盗まれました", alternatives: ["電車の中で財布を盗まれました。"], hints: [{ ja: "盗む", reading: "ぬすむ" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D2 ---
+  {
+    id: "n4-g-shieki", level: "N4", week: 6, day: 2,
+    pattern: "使役（〜させる）", formation: "グループ1: 〜a + せる（行く→行かせる）／ グループ2: 〜させる（食べる→食べさせる）／ する→させる、来る→来させる；人を V（自動詞）／ 人に N を V（他動詞）",
+    meaningEn: "causative: make / let someone ~", meaningMy: "~စေသည်၊ ~ခိုင်းသည်၊ ~ခွင့်ပေးသည်",
+    explanationEn: "The causative says someone makes or lets another person do something: 母は弟に野菜を食べさせました (Mum made my brother eat vegetables); 子どもを公園で遊ばせました (I let the children play in the park). Group 1: a-row + せる, group 2: させる, する→させる, 来る→来させる. With a verb that already has を, the person takes に; with a verb that doesn't, the person takes を.",
+    explanationMy: "使役 က တစ်ယောက်က တခြားသူကို တစ်ခုခု လုပ်ခိုင်းတာ ဒါမှမဟုတ် လုပ်ခွင့်ပေးတာကို ပြောတာပါ: 母は弟に野菜を食べさせました (အမေက ညီလေးကို ဟင်းသီးဟင်းရွက် စားခိုင်းခဲ့တယ်)၊ 子どもを公園で遊ばせました (ကလေးတွေကို ပန်းခြံမှာ ကစားခွင့်ပေးခဲ့တယ်)။ グループ1: あ-တန်း + せる၊ グループ2: させる၊ する→させる၊ 来る→来させる။ を ပါပြီးသား ကြိယာဆိုရင် လူကို に နဲ့၊ を မပါတဲ့ ကြိယာဆိုရင် လူကို を နဲ့ ပြပါတယ်။",
+    questions: [
+      { id: "n4-g-shieki-q1", sentence: "母は弟に野菜を（　）。", options: ["食べました", "食べさせました", "食べらせました", "食べさせさせました"], answer: 1, full: "母は弟に野菜を食べさせました。", translationEn: "Mum made my little brother eat his vegetables.", translationMy: "အမေက ညီလေးကို ဟင်းသီးဟင်းရွက် စားခိုင်းခဲ့တယ်။" },
+      { id: "n4-g-shieki-q2", sentence: "先生は遅れて来た学生を廊下に（　）。", options: ["立たせました", "立てさせました", "立たれました", "立ちせました"], answer: 0, full: "先生は遅れて来た学生を廊下に立たせました。", translationEn: "The teacher made the student who came late stand in the corridor.", translationMy: "ဆရာက နောက်ကျပြီး ရောက်လာတဲ့ ကျောင်းသားကို စင်္ကြံမှာ မတ်တပ်ရပ်ခိုင်းခဲ့တယ်။" },
+      { id: "n4-g-shieki-q3", sentence: "部長は田中さんに会議の資料を（　）。", options: ["コピーさせました", "コピーしせました", "コピーさせりました", "コピーしられました"], answer: 0, full: "部長は田中さんに会議の資料をコピーさせました。", translationEn: "The manager had Tanaka copy the meeting documents.", translationMy: "ဌာနမှူးက တာနာကာစံကို အစည်းအဝေး စာရွက်တွေ မိတ္တူကူးခိုင်းခဲ့တယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-shieki-s1", my: "အမေက ညီလေးကို အခန်း သန့်ရှင်းရေး လုပ်ခိုင်းခဲ့တယ်။", en: "My mother made my little brother clean his room.", answer: "母は弟に部屋を掃除させました。", highlight: "掃除させました", alternatives: ["母は弟に部屋の掃除をさせました。"], hints: [] },
+      { id: "n4-g-shieki-s2", my: "ဆရာက ကျောင်းသားတွေကို စာအုပ် ဖတ်ခိုင်းခဲ့တယ်။", en: "The teacher had the students read a book.", answer: "先生は学生に本を読ませました。", highlight: "読ませました", alternatives: ["先生は学生たちに本を読ませました。"], hints: [] },
+      { id: "n4-g-shieki-s3", my: "ကလေးကို ပန်းခြံမှာ ကစားခွင့်ပေးခဲ့တယ်။", en: "I let my child play in the park.", answer: "子どもを公園で遊ばせました。", highlight: "遊ばせました", alternatives: ["子どもを公園で遊ばせてあげました。"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D2 ---
+  {
+    id: "n4-g-sasete-kudasai", level: "N4", week: 6, day: 2,
+    pattern: "〜させてください", formation: "V-使役て形 + ください（帰る→帰らせてください、休む→休ませてください）",
+    meaningEn: "please let me ~", meaningMy: "~ခွင့်ပြုပါ",
+    explanationEn: "The causative て-form + ください politely asks permission to do something yourself: 今日は早く帰らせてください (Please let me go home early today). It sounds more humble than 〜てもいいですか, so it's common at work: 少し考えさせてください (Please let me think it over).",
+    explanationMy: "使役 ရဲ့ て-ပုံစံ + ください က ကိုယ်တိုင် တစ်ခုခု လုပ်ခွင့် ယဉ်ယဉ်ကျေးကျေး တောင်းတာပါ: 今日は早く帰らせてください (ဒီနေ့ စောစော ပြန်ခွင့်ပြုပါ)။ 〜てもいいですか ထက် ပိုနှိမ့်ချတဲ့ လေသံ ဖြစ်လို့ အလုပ်မှာ အသုံးများတယ်: 少し考えさせてください (နည်းနည်း စဉ်းစားခွင့်ပေးပါ)။",
+    questions: [
+      { id: "n4-g-sasete-kudasai-q1", sentence: "すみません、頭が痛いので、今日は早く（　）ください。", options: ["帰って", "帰らせて", "帰られて", "帰させて"], answer: 1, full: "すみません、頭が痛いので、今日は早く帰らせてください。", translationEn: "Excuse me, I have a headache, so please let me go home early today.", translationMy: "တစ်ဆိတ်လောက်၊ ခေါင်းကိုက်နေလို့ ဒီနေ့ စောစော ပြန်ခွင့်ပြုပါ။" },
+      { id: "n4-g-sasete-kudasai-q2", sentence: "その仕事、ぜひ私に（　）ください。私がやりたいんです。", options: ["やって", "やらせて", "やられて", "やりさせて"], answer: 1, full: "その仕事、ぜひ私にやらせてください。私がやりたいんです。", translationEn: "Please let me do that job. I want to do it.", translationMy: "အဲဒီ အလုပ်ကို ကျွန်တော့်ကို လုပ်ခွင့်ပေးပါ။ ကျွန်တော် လုပ်ချင်လို့ပါ။" },
+      { id: "n4-g-sasete-kudasai-q3", sentence: "おいしそうですね。私にも少し（　）ください。", options: ["食べて", "食べさせて", "食べられて", "食べさせられて"], answer: 1, full: "おいしそうですね。私にも少し食べさせてください。", translationEn: "That looks delicious. Please let me have a little too.", translationMy: "စားလို့ကောင်းပုံရတယ်နော်။ ကျွန်တော့်ကိုလည်း နည်းနည်း စားခွင့်ပေးပါ။" },
+    ],
+    sakubun: [
+      { id: "n4-g-sasete-kudasai-s1", my: "ဒီနေ့ စောစော ပြန်ခွင့်ပြုပါ။", en: "Please let me go home early today.", answer: "今日は早く帰らせてください。", highlight: "帰らせてください", alternatives: ["今日は早めに帰らせてください。"], hints: [] },
+      { id: "n4-g-sasete-kudasai-s2", my: "နည်းနည်း စဉ်းစားခွင့်ပေးပါ။", en: "Please let me think about it a little.", answer: "少し考えさせてください。", highlight: "考えさせてください", alternatives: ["ちょっと考えさせてください。"], hints: [] },
+      { id: "n4-g-sasete-kudasai-s3", my: "ကိုယ့်ကိုယ်ကို မိတ်ဆက်ခွင့်ပြုပါ။", en: "Please allow me to introduce myself.", answer: "自己紹介させてください。", highlight: "自己紹介させてください", alternatives: ["自己紹介をさせてください。"], hints: [{ ja: "自己紹介", reading: "じこしょうかい" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D3 ---
+  {
+    id: "n4-g-shieki-ukemi", level: "N4", week: 6, day: 3,
+    pattern: "使役受身（〜させられる）", formation: "グループ1: 〜a + される（行く→行かされる。〜す の動詞は 話させられる）／ グループ2: 〜させられる（食べる→食べさせられる）／ する→させられる、来る→来させられる",
+    meaningEn: "causative-passive: be made to ~ (against your will)", meaningMy: "(မလုပ်ချင်ဘဲ) လုပ်ခိုင်းခံရသည်",
+    explanationEn: "Combining the causative and the passive says you were made to do something you didn't want to: 子どものとき、母に野菜を食べさせられました (As a child, my mother made me eat vegetables). The person who made you takes に. For group 1 verbs the short form 〜される is normal (行かされる, 待たされる), but verbs ending in す use させられる (話させられる).",
+    explanationMy: "使役 နဲ့ 受身 ပေါင်းရင် မလုပ်ချင်ပေမဲ့ လုပ်ခိုင်းခံရတာကို ပြောတာပါ: 子どものとき、母に野菜を食べさせられました (ငယ်ငယ်တုန်းက အမေက ဟင်းသီးဟင်းရွက် စားခိုင်းလို့ စားခဲ့ရတယ်)။ ခိုင်းတဲ့သူကို に နဲ့ ပြပါတယ်။ グループ1 ကြိယာတွေမှာ အတို 〜される ကို များသောအားဖြင့် သုံးတယ် (行かされる၊ 待たされる)၊ ဒါပေမဲ့ す နဲ့ ဆုံးတဲ့ ကြိယာက させられる ပါ (話させられる)။",
+    questions: [
+      { id: "n4-g-shieki-ukemi-q1", sentence: "子どものとき、母に嫌いな野菜を（　）。", options: ["食べさせられました", "食べられさせました", "食べさせれました", "食べさらせました"], answer: 0, full: "子どものとき、母に嫌いな野菜を食べさせられました。", translationEn: "As a child, my mother made me eat vegetables I didn't like.", translationMy: "ငယ်ငယ်တုန်းက အမေက မကြိုက်တဲ့ ဟင်းသီးဟင်းရွက်တွေ စားခိုင်းလို့ စားခဲ့ရတယ်။" },
+      { id: "n4-g-shieki-ukemi-q2", sentence: "昨日は部長に遅くまで（　）、とても疲れました。", options: ["働かされて", "働かさせれて", "働きされて", "働かせれて"], answer: 0, full: "昨日は部長に遅くまで働かされて、とても疲れました。", translationEn: "Yesterday the manager made me work late, and I was exhausted.", translationMy: "မနေ့က ဌာနမှူးက နောက်ကျတဲ့အထိ အလုပ်လုပ်ခိုင်းလို့ အရမ်း ပင်ပန်းတယ်။" },
+      { id: "n4-g-shieki-ukemi-q3", sentence: "高校生のとき、毎日グラウンドを十周（　）。", options: ["走らされました", "走られさせました", "走りさせられました", "走らせれました"], answer: 0, full: "高校生のとき、毎日グラウンドを十周走らされました。", translationEn: "At high school, I was made to run ten laps of the field every day.", translationMy: "အထက်တန်း ကျောင်းသားတုန်းက နေ့တိုင်း ကွင်းကို ဆယ်ပတ် ပြေးခိုင်းခံရတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-shieki-ukemi-s1", my: "ဆရာက အတန်းရှေ့မှာ သီချင်းဆိုခိုင်းလို့ ဆိုခဲ့ရတယ်။ (ကျွန်တော့် ဘက်က 使役受身 နဲ့ ပြောပါ)", en: "I was made to sing in front of the class by the teacher.", answer: "私は先生にクラスの前で歌を歌わされました。", highlight: "歌わされました", alternatives: ["先生にクラスの前で歌を歌わされました。", "私は先生にクラスの前で歌を歌わせられました。"], hints: [] },
+      { id: "n4-g-shieki-ukemi-s2", my: "ကုမ္ပဏီမှာ ညဆယ်နာရီထိ အလုပ်လုပ်ခိုင်းခံရတယ်။", en: "At the company I was made to work until ten at night.", answer: "会社で夜十時まで働かされました。", highlight: "働かされました", alternatives: ["会社で夜の十時まで働かされました。"], hints: [] },
+      { id: "n4-g-shieki-ukemi-s3", my: "ငယ်ငယ်တုန်းက အမေက နေ့တိုင်း စာကျက်ခိုင်းလို့ ကျက်ခဲ့ရတယ်။ (ကျွန်မ ဘက်က ပြောပါ)", en: "As a child, I was made to study every day by my mother.", answer: "子どものとき、母に毎日勉強させられました。", highlight: "勉強させられました", alternatives: ["子どものころ、母に毎日勉強させられました。"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D3 ---
+  {
+    id: "n4-g-yasui-nikui", level: "N4", week: 6, day: 3,
+    pattern: "〜やすい／〜にくい", formation: "V-ます形 + やすい／にくい（い-adjective のように活用：やすくて、にくかった）",
+    meaningEn: "easy to ~ / hard to ~", meaningMy: "~ရလွယ်သော／~ရခက်သော",
+    explanationEn: "Add やすい or にくい to a verb stem to say something is easy or hard to do: この本は読みやすいです (This book is easy to read); この薬は飲みにくいです (This medicine is hard to take). The result works like an い-adjective: 読みやすくて, わかりにくかった.",
+    explanationMy: "ကြိယာ stem နောက်မှာ やすい ဒါမှမဟုတ် にくい တွဲရင် လုပ်ရလွယ်တာ၊ ခက်တာကို ပြောတာပါ: この本は読みやすいです (ဒီ စာအုပ်က ဖတ်ရလွယ်တယ်)၊ この薬は飲みにくいです (ဒီ ဆေးက သောက်ရခက်တယ်)။ い-နာမဝိသေသန လို ပြောင်းပါတယ်: 読みやすくて၊ わかりにくかった။",
+    questions: [
+      { id: "n4-g-yasui-nikui-q1", sentence: "このペンは書き（　）、とても便利です。", options: ["やすくて", "にくくて", "やすいで", "やすいて"], answer: 0, full: "このペンは書きやすくて、とても便利です。", translationEn: "This pen is easy to write with and very handy.", translationMy: "ဒီ ဘောပင်က ရေးရလွယ်ပြီး အရမ်း အသုံးဝင်တယ်။" },
+      { id: "n4-g-yasui-nikui-q2", sentence: "先生の字は小さくて、読み（　）です。", options: ["やすい", "にくい", "やすく", "にくく"], answer: 1, full: "先生の字は小さくて、読みにくいです。", translationEn: "The teacher's handwriting is small and hard to read.", translationMy: "ဆရာ့ လက်ရေးက သေးလို့ ဖတ်ရခက်တယ်။" },
+      { id: "n4-g-yasui-nikui-q3", sentence: "この靴は軽くて、（　）やすいです。", options: ["歩く", "歩き", "歩いて", "歩か"], answer: 1, full: "この靴は軽くて、歩きやすいです。", translationEn: "These shoes are light and easy to walk in.", translationMy: "ဒီ ဖိနပ်က ပေါ့ပြီး လမ်းလျှောက်ရ လွယ်တယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-yasui-nikui-s1", my: "ဒီ ဆရာရဲ့ ရှင်းပြချက်က နားလည်ရလွယ်တယ်။", en: "This teacher's explanations are easy to understand.", answer: "この先生の説明はわかりやすいです。", highlight: "わかりやすい", alternatives: ["この先生の説明は分かりやすいです。"], hints: [] },
+      { id: "n4-g-yasui-nikui-s2", my: "ဒီ ဆေးက သောက်ရခက်တယ်။", en: "This medicine is hard to take.", answer: "この薬は飲みにくいです。", highlight: "飲みにくい", alternatives: [], hints: [] },
+      { id: "n4-g-yasui-nikui-s3", my: "ဒီ ဖိနပ်က စီးပြီး လမ်းလျှောက်ရလွယ်တယ်။", en: "These shoes are easy to walk in.", answer: "この靴は歩きやすいです。", highlight: "歩きやすい", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D4 ---
+  {
+    id: "n4-g-kata", level: "N4", week: 6, day: 4,
+    pattern: "〜方（かた）", formation: "V-ます形 + 方（使う→使い方）；N を V → N の V-方（漢字を読む → 漢字の読み方）",
+    meaningEn: "how to ~; the way of ~ing", meaningMy: "~ပုံ၊ ~နည်း",
+    explanationEn: "A verb stem + 方 makes a noun meaning 'the way of doing': 使い方 (how to use), 行き方 (how to get there). It's a noun, so the object takes の, not を: 漢字の読み方 (how to read the kanji).",
+    explanationMy: "ကြိယာ stem + 方 က 'လုပ်ပုံ၊ လုပ်နည်း' ဆိုတဲ့ နာမ် ဖြစ်သွားတာပါ: 使い方 (သုံးနည်း)၊ 行き方 (သွားရမယ့်လမ်း)။ နာမ် ဖြစ်လို့ ကံပုဒ်က を မဟုတ်ဘဲ の ကို သုံးပါတယ်: 漢字の読み方 (ခန်းဂျီး ဖတ်နည်း)။",
+    questions: [
+      { id: "n4-g-kata-q1", sentence: "すみません、この機械の（　）を教えてください。", options: ["使い方", "使う方", "使って方", "使った方"], answer: 0, full: "すみません、この機械の使い方を教えてください。", translationEn: "Excuse me, please tell me how to use this machine.", translationMy: "တစ်ဆိတ်လောက်၊ ဒီ စက်ကို သုံးနည်း သင်ပေးပါ။" },
+      { id: "n4-g-kata-q2", sentence: "駅への（　）がわかりません。", options: ["行き方", "行く方", "行った方", "行って方"], answer: 0, full: "駅への行き方がわかりません。", translationEn: "I don't know how to get to the station.", translationMy: "ဘူတာကို သွားရမယ့်လမ်း မသိဘူး။" },
+      { id: "n4-g-kata-q3", sentence: "この漢字（　）読み方を教えてください。", options: ["の", "を", "が", "に"], answer: 0, full: "この漢字の読み方を教えてください。", translationEn: "Please tell me how to read this kanji.", translationMy: "ဒီ ခန်းဂျီးကို ဖတ်နည်း ပြောပြပါ။" },
+    ],
+    sakubun: [
+      { id: "n4-g-kata-s1", my: "ဒီ ဖုန်း သုံးနည်းကို သင်ပေးပါ။", en: "Please teach me how to use this phone.", answer: "この電話の使い方を教えてください。", highlight: "使い方", alternatives: ["このスマホの使い方を教えてください。", "この携帯の使い方を教えてください。"], hints: [] },
+      { id: "n4-g-kata-s2", my: "ဘဏ်ကို သွားရမယ့်လမ်း မသိဘူး။", en: "I don't know how to get to the bank.", answer: "銀行への行き方がわかりません。", highlight: "行き方", alternatives: ["銀行への行き方が分かりません。", "銀行の行き方がわかりません。"], hints: [] },
+      { id: "n4-g-kata-s3", my: "အဘွားဆီက မုန့်ဟင်းခါး ချက်နည်းကို သင်ခဲ့တယ်။", en: "I learned how to make mohinga from my grandmother.", answer: "祖母にモヒンガーの作り方を習いました。", highlight: "作り方", alternatives: ["祖母からモヒンガーの作り方を習いました。"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D4 ---
+  {
+    id: "n4-g-ku-naru", level: "N4", week: 6, day: 4,
+    pattern: "〜く／〜になる", formation: "い-adj（〜い → 〜く）+ なる（いい → よくなる）／ な-adj・N + に + なる",
+    meaningEn: "to become ~", meaningMy: "~လာသည်၊ ~ဖြစ်လာသည်",
+    explanationEn: "なる means 'become'. い-adjectives change い to く: 寒くなりました (It's got cold); いい becomes よくなる. な-adjectives and nouns take に: 静かになりました (It's gone quiet), 医者になりたいです (I want to become a doctor).",
+    explanationMy: "なる က 'ဖြစ်လာသည်' ပါ။ い-နာမဝိသေသနက い ကို く ပြောင်းတယ်: 寒くなりました (အေးလာပြီ)၊ いい က よくなる ဖြစ်ပါတယ်။ な-နာမဝိသေသနနဲ့ နာမ်က に တွဲတယ်: 静かになりました (တိတ်ဆိတ်သွားပြီ)၊ 医者になりたいです (ဆရာဝန် ဖြစ်ချင်တယ်)။",
+    questions: [
+      { id: "n4-g-ku-naru-q1", sentence: "夏になって、だんだん（　）なりました。", options: ["暑く", "暑い", "暑に", "暑"], answer: 0, full: "夏になって、だんだん暑くなりました。", translationEn: "Summer has come, and it's gradually got hot.", translationMy: "နွေရာသီ ရောက်လာပြီး တဖြည်းဖြည်း ပူလာတယ်။" },
+      { id: "n4-g-ku-naru-q2", sentence: "薬を飲んで、体の具合が（　）なりました。", options: ["よく", "いく", "いいく", "よい"], answer: 0, full: "薬を飲んで、体の具合がよくなりました。", translationEn: "I took the medicine and I feel better.", translationMy: "ဆေးသောက်ပြီး နေကောင်းလာတယ်။" },
+      { id: "n4-g-ku-naru-q3", sentence: "駅ができて、この町はとても（　）なりました。", options: ["便利に", "便利く", "便利", "便利な"], answer: 0, full: "駅ができて、この町はとても便利になりました。", translationEn: "A station was built, and this town has become very convenient.", translationMy: "ဘူတာ ဆောက်ပြီးတော့ ဒီ မြို့က အရမ်း အဆင်ပြေလာတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-ku-naru-s1", my: "ဈေးနှုန်းတွေ ဈေးကြီးလာပြီ။", en: "Prices have gone up.", answer: "値段が高くなりました。", highlight: "高くなりました", alternatives: ["物の値段が高くなりました。"], hints: [{ ja: "値段", reading: "ねだん" }] },
+      { id: "n4-g-ku-naru-s2", my: "ဒီ မြို့က တိတ်ဆိတ်သွားပြီ။", en: "This town has become quiet.", answer: "この町は静かになりました。", highlight: "静かになりました", alternatives: [], hints: [] },
+      { id: "n4-g-ku-naru-s3", my: "ကျွန်တော် ဆရာဝန် ဖြစ်ချင်တယ်။", en: "I want to become a doctor.", answer: "私は医者になりたいです。", highlight: "医者になりたい", alternatives: ["医者になりたいです。"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D5 ---
+  {
+    id: "n4-g-dake-shika", level: "N4", week: 6, day: 5,
+    pattern: "〜だけ／〜しか〜ない", formation: "N（数量）+ だけ（肯定でも否定でも）／ N（数量）+ しか + V-ない（否定だけ）",
+    meaningEn: "only ~ (だけ neutral; しか…ない 'no more than')", meaningMy: "~သာ၊ ~ပဲ",
+    explanationEn: "だけ simply means 'only': 一杯だけ飲みました (I only drank one cup). しか also means 'only', but it always goes with a negative verb and stresses that it's not enough: 千円しかありません (I've only got 1,000 yen). Don't use しか with a positive verb.",
+    explanationMy: "だけ က ရိုးရိုး 'ပဲ၊ သာ' ပါ: 一杯だけ飲みました (တစ်ခွက်ပဲ သောက်ခဲ့တယ်)။ しか လည်း 'ပဲ' ဆိုပေမဲ့ အမြဲ ငြင်းဆိုတဲ့ ကြိယာ (〜ない) နဲ့ တွဲပြီး 'မလုံလောက်ဘူး' ဆိုတဲ့ ခံစားချက် ပါတယ်: 千円しかありません (တစ်ထောင်ယန်းပဲ ရှိတော့တယ်)။ しか ကို အဟုတ် ကြိယာနဲ့ မတွဲရပါဘူး။",
+    questions: [
+      { id: "n4-g-dake-shika-q1", sentence: "財布に百円（　）ありません。", options: ["しか", "で", "を", "まで"], answer: 0, full: "財布に百円しかありません。", translationEn: "I've only got 100 yen in my wallet.", translationMy: "ပိုက်ဆံအိတ်ထဲမှာ တစ်ရာယန်းပဲ ရှိတယ်။" },
+      { id: "n4-g-dake-shika-q2", sentence: "クラスで漢字が全部書けるのは私（　）です。", options: ["だけ", "しか", "も", "に"], answer: 0, full: "クラスで漢字が全部書けるのは私だけです。", translationEn: "I'm the only one in the class who can write all the kanji.", translationMy: "အတန်းထဲမှာ ခန်းဂျီး အကုန် ရေးနိုင်တာ ကျွန်တော် တစ်ယောက်ပဲ။" },
+      { id: "n4-g-dake-shika-q3", sentence: "冷蔵庫には卵が二つ（　）入っていません。", options: ["しか", "まで", "が", "を"], answer: 0, full: "冷蔵庫には卵が二つしか入っていません。", translationEn: "There are only two eggs in the fridge.", translationMy: "ရေခဲသေတ္တာထဲမှာ ကြက်ဥ နှစ်လုံးပဲ ရှိတယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-dake-shika-s1", my: "ပိုက်ဆံ တစ်ထောင်ယန်းပဲ ရှိတော့တယ်။ (しか နဲ့)", en: "I only have 1,000 yen left.", answer: "千円しかありません。", highlight: "千円しか", alternatives: ["もう千円しかありません。", "お金が千円しかありません。", "お金は千円しかありません。"], hints: [] },
+      { id: "n4-g-dake-shika-s2", my: "ဒီနေ့ ကော်ဖီ တစ်ခွက်ပဲ သောက်ခဲ့တယ်။ (だけ နဲ့)", en: "Today I only drank one cup of coffee.", answer: "今日はコーヒーを一杯だけ飲みました。", highlight: "一杯だけ", alternatives: [], hints: [{ ja: "一杯", reading: "いっぱい" }] },
+      { id: "n4-g-dake-shika-s3", my: "အတန်းကို ကျောင်းသား ငါးယောက်ပဲ လာခဲ့တယ်။ (しか နဲ့)", en: "Only five students came to class.", answer: "クラスには学生が五人しか来ませんでした。", highlight: "五人しか", alternatives: ["授業には学生が五人しか来ませんでした。"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W6 D6 ---
+  {
+    id: "n4-g-no-wa-no-ga", level: "N4", week: 6, day: 6,
+    pattern: "〜のは〜だ／〜のが好き", formation: "普通形 + のは ～ だ（強調）／ V-辞書形 + のが 好き・嫌い・上手・下手",
+    meaningEn: "it's ~ that…; (I) like ~ing", meaningMy: "~တာက ~ဖြစ်သည်၊ ~ရတာကို နှစ်သက်သည်",
+    explanationEn: "の turns a verb phrase into a noun. With のは…だ you put the part you want to stress at the end: 私が生まれたのはヤンゴンです (It was in Yangon that I was born). With 好き, 嫌い, 上手 and 下手 the verb phrase takes のが: 妹は歌うのが好きです (My sister likes singing).",
+    explanationMy: "の က ကြိယာ အပိုင်းကို နာမ် ဖြစ်အောင် ပြောင်းပေးတာပါ။ のは…だ နဲ့ အလေးပေးချင်တဲ့ အပိုင်းကို နောက်ဆုံးမှာ ထားတယ်: 私が生まれたのはヤンゴンです (ကျွန်တော် မွေးတာက ရန်ကုန်မှာပါ)။ 好き၊ 嫌い၊ 上手၊ 下手 နဲ့ဆိုရင် ကြိယာ အပိုင်းက のが ယူတယ်: 妹は歌うのが好きです (ညီမက သီချင်းဆိုရတာ ကြိုက်တယ်)။",
+    questions: [
+      { id: "n4-g-no-wa-no-ga-q1", sentence: "私は料理を（　）好きです。", options: ["作るのが", "作るが", "作りのが", "作ったのを"], answer: 0, full: "私は料理を作るのが好きです。", translationEn: "I like cooking.", translationMy: "ကျွန်တော် ဟင်းချက်ရတာ ကြိုက်တယ်။" },
+      { id: "n4-g-no-wa-no-ga-q2", sentence: "私が日本に来た（　）、三年前です。", options: ["のは", "ので", "のを", "のに"], answer: 0, full: "私が日本に来たのは、三年前です。", translationEn: "It was three years ago that I came to Japan.", translationMy: "ကျွန်တော် ဂျပန်ကို ရောက်လာတာ လွန်ခဲ့တဲ့ သုံးနှစ်ကပါ။" },
+      { id: "n4-g-no-wa-no-ga-q3", sentence: "弟は絵を（　）が上手です。", options: ["かくの", "かく", "かくと", "かいて"], answer: 0, full: "弟は絵をかくのが上手です。", translationEn: "My little brother is good at drawing.", translationMy: "ညီလေးက ပုံဆွဲတာ တော်တယ်။" },
+    ],
+    sakubun: [
+      { id: "n4-g-no-wa-no-ga-s1", my: "ကျွန်တော် မွေးတာက ရန်ကုန်မှာပါ။ (のは နဲ့)", en: "It was in Yangon that I was born.", answer: "私が生まれたのはヤンゴンです。", highlight: "生まれたのは", alternatives: ["生まれたのはヤンゴンです。"], hints: [] },
+      { id: "n4-g-no-wa-no-ga-s2", my: "ညီမက သီချင်းဆိုရတာ ကြိုက်တယ်။", en: "My younger sister likes singing.", answer: "妹は歌を歌うのが好きです。", highlight: "歌うのが好き", alternatives: ["妹は歌うのが好きです。"], hints: [] },
+      { id: "n4-g-no-wa-no-ga-s3", my: "မနက်စောစော ထရတာ မကြိုက်ဘူး။ (ရင်းရင်းနှီးနှီး)", en: "I don't like getting up early. (casual)", answer: "朝早く起きるのが好きじゃない。", highlight: "起きるのが", alternatives: ["朝早く起きるのは好きじゃない。", "朝早く起きるのが嫌い。", "朝早く起きるのは嫌い。"], hints: [] },
+    ],
+  },
 ];

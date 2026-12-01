@@ -7,7 +7,7 @@ Per study day: **4 Kanji cards · 10 Goi words · 1–2 grammar patterns** (D1�
 - **No repeats across levels:** no Kanji compound already in the N5 or N3 Kanji decks, no Goi word already in their Goi decks, and no grammar pattern N3 or N5 already teach (N3 has ように／ようになる／たばかり／はずだ／まま／ずに, so N4 leaves them out). Tests enforce the Kanji/Goi rules.
 - **Same level:** a level's Goi words never repeat its own Kanji cards.
 - **Ids:** `n4-k-*`, `n4-v-*`, `n4-g-*`. Locked when N4 ships (D5).
-- Weeks 2–6 are the **plan**; word choices may still move before they're written. Week 1 is written.
+- All six weeks are written. Swaps from the first plan: 予定→予習, 必要→無理, 案内→招待, 予約→出発, 空港/観光→見物, 事故→自転車, 危ない→不安, 準備→家事, 付ける→入れる, 様子→気分, 授業→教科書.
 
 | Week · Day | Theme | Kanji | Grammar |
 |---|---|---|---|
@@ -56,4 +56,4 @@ Per study day: **4 Kanji cards · 10 Goi words · 1–2 grammar patterns** (D1�
 
 **Goi:** 10 words a day on the day's theme (W1 written: family, abilities, time ahead, frequency adverbs, describing things, excuses and mishaps).
 
-**Status (2026-12-01):** Weeks 1–5 written. Reviews: docs/review/n4-w1.md…n4-w5.md (W1 approved with the casual cue fix).
+**Status (2026-12-01):** N4 complete: 144 Kanji · 360 Goi · 60 grammar (each with 3 quiz questions, a Day 7 test question, 3 作文 items and furigana). Reviews: docs/review/n4-w1.md…n4-w6.md (W1 approved with the casual cue fix). N4 ships with D5 (AVAILABLE_LEVELS), when its ids lock.
