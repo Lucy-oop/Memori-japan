@@ -55,4 +55,4 @@ Per study day: **3 Kanji cards · 8 Goi words · 1 grammar pattern** → 108 Kan
 
 **Goi:** 8 words per day on the day's theme (W1 written: self-introduction, things, time, daily life, places, family and transport). Goi words don't repeat Kanji cards of the same level.
 
-**Status (2026-12-01):** Weeks 1–4 written. Reviews: docs/review/n5-w1.md…n5-w4.md (W1: no fixes sent).
+**Status (2026-12-01):** Weeks 1–5 written. Reviews: docs/review/n5-w1.md…n5-w5.md (W1: no fixes sent).

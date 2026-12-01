@@ -462,4 +462,118 @@ export const N5_KANJI: KanjiCard[] = [
     meaningEn: "to write", meaningMy: "ရေးသည်",
     parts: [C.書],
   },
+  // ---- Week 5 「経験と比べること」, Day 1 · 見る・聞く
+  {
+    id: "n5-k-miru", level: "N5", week: 5, day: 1,
+    compound: "見る", reading: "みる",
+    meaningEn: "to see; to watch", meaningMy: "ကြည့်သည်၊ မြင်သည်",
+    parts: [C.見],
+  },
+  {
+    id: "n5-k-kiku", level: "N5", week: 5, day: 1,
+    compound: "聞く", reading: "きく",
+    meaningEn: "to listen; to ask", meaningMy: "နားထောင်သည်၊ မေးသည်",
+    parts: [C.聞],
+  },
+  {
+    id: "n5-k-hanasu", level: "N5", week: 5, day: 1,
+    compound: "話す", reading: "はなす",
+    meaningEn: "to speak; to talk", meaningMy: "စကားပြောသည်",
+    parts: [C.話],
+  },
+  // ---- Week 5 「経験と比べること」, Day 2 · 人に会う
+  {
+    id: "n5-k-iu", level: "N5", week: 5, day: 2,
+    compound: "言う", reading: "いう",
+    meaningEn: "to say", meaningMy: "ပြောဆိုသည်",
+    parts: [C.言],
+  },
+  {
+    id: "n5-k-au", level: "N5", week: 5, day: 2,
+    compound: "会う", reading: "あう",
+    meaningEn: "to meet", meaningMy: "တွေ့သည်",
+    parts: [C.会],
+  },
+  {
+    id: "n5-k-tatsu", level: "N5", week: 5, day: 2,
+    compound: "立つ", reading: "たつ",
+    meaningEn: "to stand", meaningMy: "ရပ်သည်",
+    parts: [C.立],
+  },
+  // ---- Week 5 「経験と比べること」, Day 3 · 多い・少ない
+  {
+    id: "n5-k-ooi", level: "N5", week: 5, day: 3,
+    compound: "多い", reading: "おおい",
+    meaningEn: "many; a lot", meaningMy: "များသော",
+    parts: [C.多],
+  },
+  {
+    id: "n5-k-sukunai", level: "N5", week: 5, day: 3,
+    compound: "少ない", reading: "すくない",
+    meaningEn: "few; little", meaningMy: "နည်းသော",
+    parts: [C.少],
+  },
+  {
+    id: "n5-k-koukou", level: "N5", week: 5, day: 3,
+    compound: "高校", reading: "こうこう",
+    meaningEn: "high school", meaningMy: "အထက်တန်းကျောင်း",
+    parts: [C.高, C.校],
+  },
+  // ---- Week 5 「経験と比べること」, Day 4 · 家族
+  {
+    id: "n5-k-onna", level: "N5", week: 5, day: 4,
+    compound: "女", reading: "おんな",
+    meaningEn: "woman; female", meaningMy: "မိန်းမ",
+    parts: [C.女],
+  },
+  {
+    id: "n5-k-kodomo", level: "N5", week: 5, day: 4,
+    compound: "子ども", reading: "こども",
+    meaningEn: "child", meaningMy: "ကလေး",
+    parts: [C.子],
+  },
+  {
+    id: "n5-k-hitori", level: "N5", week: 5, day: 4,
+    compound: "一人", reading: "ひとり",
+    meaningEn: "one person; alone", meaningMy: "တစ်ယောက်",
+    parts: [C.一, C.人],
+  },
+  // ---- Week 5 「経験と比べること」, Day 5 · 体①
+  {
+    id: "n5-k-me", level: "N5", week: 5, day: 5,
+    compound: "目", reading: "め",
+    meaningEn: "eye", meaningMy: "မျက်စိ",
+    parts: [C.目],
+  },
+  {
+    id: "n5-k-mimi", level: "N5", week: 5, day: 5,
+    compound: "耳", reading: "みみ",
+    meaningEn: "ear", meaningMy: "နား",
+    parts: [C.耳],
+  },
+  {
+    id: "n5-k-kuchi", level: "N5", week: 5, day: 5,
+    compound: "口", reading: "くち",
+    meaningEn: "mouth", meaningMy: "ပါးစပ်",
+    parts: [C.口],
+  },
+  // ---- Week 5 「経験と比べること」, Day 6 · 体②
+  {
+    id: "n5-k-te", level: "N5", week: 5, day: 6,
+    compound: "手", reading: "て",
+    meaningEn: "hand", meaningMy: "လက်",
+    parts: [C.手],
+  },
+  {
+    id: "n5-k-ashi", level: "N5", week: 5, day: 6,
+    compound: "足", reading: "あし",
+    meaningEn: "foot; leg", meaningMy: "ခြေထောက်",
+    parts: [C.足],
+  },
+  {
+    id: "n5-k-senshuu", level: "N5", week: 5, day: 6,
+    compound: "先週", reading: "せんしゅう",
+    meaningEn: "last week", meaningMy: "ပြီးခဲ့သော အပတ်",
+    parts: [C.先, C.週],
+  },
 ];

@@ -437,4 +437,112 @@ export const N5_GRAMMAR: GrammarPattern[] = [
       { id: "n5-g-nakute-mo-ii-s3", my: "ဒီနေ့ အိမ်စာ မလုပ်လည်း ရလား။", en: "Is it OK if I don't do the homework today?", answer: "今日は宿題をしなくてもいいですか。", highlight: "しなくてもいいですか", alternatives: [], hints: [{ ja: "宿題", reading: "しゅくだい" }] },
     ],
   },
+  // ------------------------------------------------------------ W5 D1 ---
+  {
+    id: "n5-g-ta-koto-ga-aru", level: "N5", week: 5, day: 1,
+    pattern: "〜たことが あります", formation: "V-た形 + ことが あります／ありません",
+    meaningEn: "have (ever) done ~ (experience)", meaningMy: "~ဖူးသည် (အတွေ့အကြုံ)",
+    explanationEn: "V-た + ことがあります talks about experience: 富士山に登ったことがあります (I have climbed Mount Fuji). ことがありません means never. It describes your life so far, so it isn't used with a specific time like 昨日.",
+    explanationMy: "V-た + ことがあります က အတွေ့အကြုံကို ပြောတာပါ: 富士山に登ったことがあります (ဖူဂျီတောင် တက်ဖူးတယ်)။ ことがありません ဆိုရင် 'တစ်ခါမှ မ~ဖူးဘူး' ပါ။ ဘဝတစ်လျှောက် အတွေ့အကြုံ ဖြစ်လို့ 昨日 (မနေ့က) လို တိကျတဲ့ အချိန်နဲ့ မသုံးပါဘူး။",
+    questions: [
+      { id: "n5-g-ta-koto-ga-aru-q1", sentence: "私は日本の映画を（　）ことがあります。", options: ["見て", "見た", "見ます", "見ました"], answer: 1, full: "私は日本の映画を見たことがあります。", translationEn: "I have seen a Japanese film.", translationMy: "ကျွန်တော် ဂျပန် ရုပ်ရှင် ကြည့်ဖူးတယ်။" },
+      { id: "n5-g-ta-koto-ga-aru-q2", sentence: "「すしを食べたことがありますか。」「いいえ、一度も（　）。」", options: ["あります", "ありません", "ました", "いません"], answer: 1, full: "「すしを食べたことがありますか。」「いいえ、一度もありません。」", translationEn: "\"Have you ever eaten sushi?\" \"No, never.\"", translationMy: "\"ဆူရှီ စားဖူးလား။\" \"ဟင့်အင်း၊ တစ်ခါမှ မစားဖူးဘူး။\"" },
+      { id: "n5-g-ta-koto-ga-aru-q3", sentence: "北海道へ行った（　）がありますか。", options: ["もの", "こと", "ところ", "とき"], answer: 1, full: "北海道へ行ったことがありますか。", translationEn: "Have you ever been to Hokkaido?", translationMy: "ဟော့ကိုင်းဒိုးကို ရောက်ဖူးလား။" },
+    ],
+    sakubun: [
+      { id: "n5-g-ta-koto-ga-aru-s1", my: "ကျွန်မ ဂျပန်ကို သွားဖူးတယ်။", en: "I have been to Japan.", answer: "私は日本へ行ったことがあります。", highlight: "行ったことがあります", alternatives: ["日本に行ったことがあります。"], hints: [] },
+      { id: "n5-g-ta-koto-ga-aru-s2", my: "ဆူမို တစ်ခါမှ မကြည့်ဖူးဘူး။", en: "I've never watched sumo.", answer: "相撲を一度も見たことがありません。", highlight: "見たことがありません", alternatives: ["相撲は一度も見たことがありません。"], hints: [{ ja: "相撲", reading: "すもう" }, { ja: "一度も", reading: "いちども" }] },
+      { id: "n5-g-ta-koto-ga-aru-s3", my: "ဂျပန် ဟင်းလျာ ချက်ဖူးလား။", en: "Have you ever cooked Japanese food?", answer: "日本料理を作ったことがありますか。", highlight: "作ったことがありますか", alternatives: [], hints: [{ ja: "作る", reading: "つくる" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D2 ---
+  {
+    id: "n5-g-tari-tari", level: "N5", week: 5, day: 2,
+    pattern: "〜たり〜たり します", formation: "V1-たり、V2-たり + します",
+    meaningEn: "do things like ~ and ~", meaningMy: "~လိုက် ~လိုက် ပြုလုပ်သည်",
+    explanationEn: "Lists a few example actions, not all of them and in no special order: 日曜日は掃除をしたり、買い物に行ったりします (On Sundays I do things like cleaning and shopping). Make たり from the た-form and finish with します.",
+    explanationMy: "လုပ်တဲ့ အရာတွေထဲက ဥပမာ တချို့ကိုပဲ အစဉ်မလိုက်ဘဲ ပြောတာပါ: 日曜日は掃除をしたり、買い物に行ったりします (တနင်္ဂနွေနေ့ဆို သန့်ရှင်းရေး လုပ်လိုက်၊ ဈေးဝယ် သွားလိုက် လုပ်တယ်)။ た-ပုံစံကနေ たり ကို လုပ်ပြီး နောက်ဆုံးမှာ します နဲ့ အဆုံးသတ်ပါ။",
+    questions: [
+      { id: "n5-g-tari-tari-q1", sentence: "休みの日は本を読んだり、音楽を（　）します。", options: ["聞くたり", "聞いたり", "聞いて", "聞いた"], answer: 1, full: "休みの日は本を読んだり、音楽を聞いたりします。", translationEn: "On days off I do things like reading and listening to music.", translationMy: "ပိတ်ရက်ဆို စာအုပ်ဖတ်လိုက်၊ သီချင်း နားထောင်လိုက် လုပ်တယ်။" },
+      { id: "n5-g-tari-tari-q2", sentence: "昨日は友だちと話したり、ゲームをしたり（　）。", options: ["します", "ません", "しました", "たり"], answer: 2, full: "昨日は友だちと話したり、ゲームをしたりしました。", translationEn: "Yesterday I chatted and played games with friends.", translationMy: "မနေ့က သူငယ်ချင်းတွေနဲ့ စကားပြောလိုက်၊ ဂိမ်းကစားလိုက် လုပ်ခဲ့တယ်။" },
+      { id: "n5-g-tari-tari-q3", sentence: "夏休みは海で（　）、山に登ったりしたいです。", options: ["泳ぐたり", "泳がたり", "泳いだ", "泳いだり"], answer: 3, full: "夏休みは海で泳いだり、山に登ったりしたいです。", translationEn: "In the summer holidays I want to do things like swimming in the sea and climbing mountains.", translationMy: "နွေရာသီ ပိတ်ရက်မှာ ပင်လယ်မှာ ရေကူးလိုက်၊ တောင်တက်လိုက် လုပ်ချင်တယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-tari-tari-s1", my: "ညဘက်ဆို တီဗီ ကြည့်လိုက်၊ စာအုပ် ဖတ်လိုက် လုပ်တယ်။", en: "In the evenings I do things like watching TV and reading.", answer: "夜はテレビを見たり、本を読んだりします。", highlight: "見たり、本を読んだり", alternatives: [], hints: [] },
+      { id: "n5-g-tari-tari-s2", my: "မနေ့က ပန်းခြံမှာ လမ်းလျှောက်လိုက်၊ ဓာတ်ပုံ ရိုက်လိုက် လုပ်ခဲ့တယ်။", en: "Yesterday I walked in the park and took photos, among other things.", answer: "昨日は公園を散歩したり、写真を撮ったりしました。", highlight: "散歩したり、写真を撮ったり", alternatives: [], hints: [{ ja: "撮る", reading: "とる" }] },
+      { id: "n5-g-tari-tari-s3", my: "ပိတ်ရက်ဆို သီချင်းဆိုလိုက်၊ ဂီတာ တီးလိုက် လုပ်တယ်။", en: "On days off I do things like singing and playing the guitar.", answer: "休みの日は歌を歌ったり、ギターをひいたりします。", highlight: "歌ったり、ギターをひいたり", alternatives: [], hints: [{ ja: "歌う", reading: "うたう" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D3 ---
+  {
+    id: "n5-g-yori", level: "N5", week: 5, day: 3,
+    pattern: "A は B より〜", formation: "A は B より + adjective ／ A と B と どちらが〜ですか",
+    meaningEn: "A is more ~ than B", meaningMy: "A သည် B ထက် ပို၍ ~သည်",
+    explanationEn: "より marks what you compare against: 東京は大阪より大きいです (Tokyo is bigger than Osaka). To ask which, say AとBとどちらが〜ですか and answer Aのほうが〜です.",
+    explanationMy: "より က နှိုင်းယှဉ်တဲ့ အရာကို ပြပါတယ်: 東京は大阪より大きいです (တိုကျိုက အိုဆာကာထက် ကြီးတယ်)။ ဘယ်ဟာလဲ မေးချင်ရင် AとBとどちらが〜ですか လို့ မေးပြီး Aのほうが〜です လို့ ဖြေပါ။",
+    questions: [
+      { id: "n5-g-yori-q1", sentence: "今日は昨日（　）暑いです。", options: ["から", "より", "まで", "ほう"], answer: 1, full: "今日は昨日より暑いです。", translationEn: "Today is hotter than yesterday.", translationMy: "ဒီနေ့က မနေ့ကထက် ပူတယ်။" },
+      { id: "n5-g-yori-q2", sentence: "「バスと電車と（　）が速いですか。」「電車のほうが速いです。」", options: ["どれ", "どこ", "どちら", "なに"], answer: 2, full: "「バスと電車とどちらが速いですか。」「電車のほうが速いです。」", translationEn: "\"Which is faster, the bus or the train?\" \"The train is faster.\"", translationMy: "\"ဘတ်စ်ကားနဲ့ ရထား ဘယ်ဟာ ပိုမြန်လဲ။\" \"ရထားက ပိုမြန်တယ်။\"" },
+      { id: "n5-g-yori-q3", sentence: "「肉と魚とどちらが好きですか。」「魚の（　）が好きです。」", options: ["より", "から", "の", "ほう"], answer: 3, full: "「肉と魚とどちらが好きですか。」「魚のほうが好きです。」", translationEn: "\"Which do you like better, meat or fish?\" \"I like fish better.\"", translationMy: "\"အသားနဲ့ ငါး ဘယ်ဟာ ပိုကြိုက်လဲ။\" \"ငါးကို ပိုကြိုက်တယ်။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-yori-s1", my: "ရန်ကုန်က မန္တလေးထက် ကြီးတယ်။", en: "Yangon is bigger than Mandalay.", answer: "ヤンゴンはマンダレーより大きいです。", highlight: "マンダレーより", alternatives: [], hints: [] },
+      { id: "n5-g-yori-s2", my: "ကော်ဖီနဲ့ လက်ဖက်ရည် ဘယ်ဟာ ပိုကြိုက်လဲ။", en: "Which do you like better, coffee or tea?", answer: "コーヒーとお茶とどちらが好きですか。", highlight: "どちらが", alternatives: ["コーヒーと紅茶とどちらが好きですか。"], hints: [] },
+      { id: "n5-g-yori-s3", my: "ညီမလေးက ကျွန်မထက် အရပ်ရှည်တယ်။", en: "My younger sister is taller than me.", answer: "妹は私より背が高いです。", highlight: "私より", alternatives: [], hints: [{ ja: "背", reading: "せ" }] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D4 ---
+  {
+    id: "n5-g-ichiban", level: "N5", week: 5, day: 4,
+    pattern: "〜の中で〜が いちばん〜", formation: "N（グループ）の中で + X が いちばん + adjective",
+    meaningEn: "X is the most ~ of (a group)", meaningMy: "(အုပ်စု)ထဲတွင် X သည် အ~ဆုံး ဖြစ်သည်",
+    explanationEn: "いちばん (一番) means most: 家族の中で父がいちばん背が高いです (My father is the tallest in my family). Ask with 〜の中で何／だれ／どこ／いつがいちばん〜ですか.",
+    explanationMy: "いちばん (一番) က 'အ~ဆုံး' ပါ: 家族の中で父がいちばん背が高いです (မိသားစုထဲမှာ အဖေက အရပ်အရှည်ဆုံး)။ မေးချင်ရင် 〜の中で何／だれ／どこ／いつがいちばん〜ですか လို့ မေးပါ။",
+    questions: [
+      { id: "n5-g-ichiban-q1", sentence: "果物の中で、りんごが（　）好きです。", options: ["より", "いちばん", "ほう", "どちら"], answer: 1, full: "果物の中で、りんごがいちばん好きです。", translationEn: "Of all fruits, I like apples the most.", translationMy: "သစ်သီးတွေထဲမှာ ပန်းသီးကို အကြိုက်ဆုံးပဲ။" },
+      { id: "n5-g-ichiban-q2", sentence: "クラスの（　）で、だれがいちばん背が高いですか。", options: ["間", "上", "中", "前"], answer: 2, full: "クラスの中で、だれがいちばん背が高いですか。", translationEn: "Who is the tallest in the class?", translationMy: "အတန်းထဲမှာ ဘယ်သူက အရပ်အရှည်ဆုံးလဲ။" },
+      { id: "n5-g-ichiban-q3", sentence: "「一年で（　）がいちばん好きですか。」「春がいちばん好きです。」", options: ["どれ", "だれ", "どこ", "いつ"], answer: 3, full: "「一年でいつがいちばん好きですか。」「春がいちばん好きです。」", translationEn: "\"Which time of year do you like best?\" \"I like spring best.\"", translationMy: "\"တစ်နှစ်ထဲမှာ ဘယ်အချိန်ကို အကြိုက်ဆုံးလဲ။\" \"နွေဦးကို အကြိုက်ဆုံးပဲ။\"" },
+    ],
+    sakubun: [
+      { id: "n5-g-ichiban-s1", my: "မိသားစုထဲမှာ အမေက အစောဆုံး အိပ်ရာထတယ်။", en: "In my family, my mother gets up the earliest.", answer: "家族の中で母がいちばん早く起きます。", highlight: "いちばん早く", alternatives: [], hints: [] },
+      { id: "n5-g-ichiban-s2", my: "ဂျပန် ဟင်းလျာထဲမှာ ဘာကို အကြိုက်ဆုံးလဲ။", en: "Which Japanese dish do you like best?", answer: "日本料理の中で何がいちばん好きですか。", highlight: "何がいちばん", alternatives: [], hints: [] },
+      { id: "n5-g-ichiban-s3", my: "ဒီဆိုင်မှာ ဒီ ကိတ်မုန့်က အရသာ အရှိဆုံးပဲ။", en: "This cake is the most delicious in this shop.", answer: "この店で、このケーキがいちばんおいしいです。", highlight: "いちばんおいしい", alternatives: [], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D5 ---
+  {
+    id: "n5-g-ga-suki", level: "N5", week: 5, day: 5,
+    pattern: "〜が 好きです／上手です", formation: "N が + 好き・きらい・上手・下手 です",
+    meaningEn: "like / be good at ~ (with が)", meaningMy: "~ကို ကြိုက်သည် / ~တွင် တော်သည်",
+    explanationEn: "好き (like), きらい (dislike), 上手 (good at) and 下手 (bad at) take が for their object: 私はサッカーが好きです. They are な-adjectives, so the negative is 好きじゃありません. Use 上手 about other people; said about yourself it can sound like boasting.",
+    explanationMy: "好き (ကြိုက်)၊ きらい (မုန်း)၊ 上手 (တော်)၊ 下手 (ညံ့) တို့က ကံကို が နဲ့ ပြပါတယ်: 私はサッカーが好きです (ဘောလုံး ကြိုက်တယ်)။ な-နာမဝိသေသနတွေမို့ အငြင်းက 好きじゃありません (မကြိုက်ဘူး) ပါ။ 上手 ကို တခြားလူအတွက် သုံးပါ၊ ကိုယ့်ကိုယ်ကို ပြောရင် ကြွားသလို ဖြစ်တတ်ပါတယ်။",
+    questions: [
+      { id: "n5-g-ga-suki-q1", sentence: "私は甘いもの（　）好きです。", options: ["を", "が", "に", "で"], answer: 1, full: "私は甘いものが好きです。", translationEn: "I like sweet things.", translationMy: "ကျွန်တော် အချိုတွေ ကြိုက်တယ်။" },
+      { id: "n5-g-ga-suki-q2", sentence: "田中さんは歌が（　）ですね。", options: ["上手な", "上手に", "上手", "上手の"], answer: 2, full: "田中さんは歌が上手ですね。", translationEn: "Mr Tanaka is good at singing, isn't he?", translationMy: "တာနာကာစံက သီချင်းဆို တော်တယ်နော်။" },
+      { id: "n5-g-ga-suki-q3", sentence: "私は野菜があまり（　）。", options: ["好きくないです", "好きません", "好きじゃありません", "好きでした"], answer: 2, full: "私は野菜があまり好きじゃありません。", translationEn: "I don't like vegetables very much.", translationMy: "ကျွန်တော် ဟင်းသီးဟင်းရွက် သိပ် မကြိုက်ဘူး။" },
+    ],
+    sakubun: [
+      { id: "n5-g-ga-suki-s1", my: "ကျွန်တော် ဘောလုံး ကြိုက်တယ်။", en: "I like football.", answer: "私はサッカーが好きです。", highlight: "サッカーが好き", alternatives: [], hints: [] },
+      { id: "n5-g-ga-suki-s2", my: "ညီလေးက ပုံဆွဲ တော်တယ်။", en: "My younger brother is good at drawing.", answer: "弟は絵が上手です。", highlight: "絵が上手", alternatives: [], hints: [{ ja: "絵", reading: "え" }, { ja: "上手", reading: "じょうず" }] },
+      { id: "n5-g-ga-suki-s3", my: "ကျွန်မ ခွေး သိပ် မကြိုက်ဘူး။", en: "I don't like dogs very much.", answer: "私は犬があまり好きじゃありません。", highlight: "好きじゃありません", alternatives: ["私は犬があまり好きではありません。"], hints: [] },
+    ],
+  },
+  // ------------------------------------------------------------ W5 D6 ---
+  {
+    id: "n5-g-toki", level: "N5", week: 5, day: 6,
+    pattern: "〜とき", formation: "V（る／た）・い-adj・な-adj な・N の + とき",
+    meaningEn: "when ~; at the time of ~", meaningMy: "~သည့်အခါ",
+    explanationEn: "とき means when: 子どものとき (as a child), 暇なとき (when I'm free), 寒いとき (when it's cold). With verbs, the る-form means the action hasn't happened yet (日本へ行くとき, on the way to Japan) and the た-form means it already has (日本へ行ったとき, when I was in Japan).",
+    explanationMy: "とき က 'အခါ၊ တုန်းက' ပါ: 子どものとき (ကလေးတုန်းက)၊ 暇なとき (အားတဲ့အခါ)၊ 寒いとき (အေးတဲ့အခါ)။ ကြိယာနဲ့ဆိုရင် る-ပုံစံက မဖြစ်သေးခင် (日本へ行くとき = ဂျပန်ကို သွားတုန်း)၊ た-ပုံစံက ဖြစ်ပြီးနောက် (日本へ行ったとき = ဂျပန်ရောက်တုန်း) ကို ပြပါတယ်။",
+    questions: [
+      { id: "n5-g-toki-q1", sentence: "子ども（　）とき、よくこの公園で遊びました。", options: ["の", "な", "に", "で"], answer: 0, full: "子どものとき、よくこの公園で遊びました。", translationEn: "When I was a child, I often played in this park.", translationMy: "ကလေးတုန်းက ဒီ ပန်းခြံမှာ ခဏခဏ ကစားခဲ့တယ်။" },
+      { id: "n5-g-toki-q2", sentence: "暇（　）とき、何をしますか。", options: ["の", "な", "に", "だ"], answer: 1, full: "暇なとき、何をしますか。", translationEn: "What do you do when you're free?", translationMy: "အားတဲ့အခါ ဘာလုပ်လဲ။" },
+      { id: "n5-g-toki-q3", sentence: "道が（　）とき、人に聞きます。", options: ["わからなくて", "わからないの", "わからない", "わからないな"], answer: 2, full: "道がわからないとき、人に聞きます。", translationEn: "When I don't know the way, I ask someone.", translationMy: "လမ်း မသိတဲ့အခါ လူကို မေးတယ်။" },
+    ],
+    sakubun: [
+      { id: "n5-g-toki-s1", my: "ကလေးတုန်းက ရန်ကုန်မှာ နေခဲ့တယ်။", en: "When I was a child, I lived in Yangon.", answer: "子どものとき、ヤンゴンに住んでいました。", highlight: "子どものとき", alternatives: [], hints: [{ ja: "住む", reading: "すむ" }] },
+      { id: "n5-g-toki-s2", my: "ခေါင်းကိုက်တဲ့အခါ ဒီဆေးကို သောက်ပါ။", en: "Take this medicine when you have a headache.", answer: "頭が痛いとき、この薬を飲んでください。", highlight: "痛いとき", alternatives: [], hints: [{ ja: "痛い", reading: "いたい" }] },
+      { id: "n5-g-toki-s3", my: "အားတဲ့အခါ ဂျပန်စာ လေ့လာတယ်။", en: "When I'm free, I study Japanese.", answer: "暇なとき、日本語を勉強します。", highlight: "暇なとき", alternatives: ["ひまなとき、日本語を勉強します。"], hints: [{ ja: "暇", reading: "ひま" }] },
+    ],
+  },
 ];
