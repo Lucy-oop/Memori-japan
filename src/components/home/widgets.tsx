@@ -212,7 +212,7 @@ export function TrackPill({
       type="button"
       onClick={onClick}
       whileTap={snappyTap}
-      className={`flex w-full items-center gap-3.5 rounded-[24px] p-4 text-left ${s.wash} dark:border dark:border-hairline dark:bg-surface`}
+      className={`flex w-full items-center gap-3.5 rounded-[24px] p-4 text-left md:min-h-44 md:flex-col md:items-stretch md:gap-3 md:p-5 ${s.wash} dark:border dark:border-hairline dark:bg-surface`}
     >
       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface shadow-card dark:bg-sand dark:shadow-none">
         <span lang="ja" className={`font-serif-jp text-2xl leading-none font-semibold ${s.ink}`}>
@@ -221,9 +221,9 @@ export function TrackPill({
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-bold text-ink">{title}</span>
-        <span className="tabular block truncate text-sm text-ink-muted">{detail}</span>
+        <span className="tabular block truncate text-sm text-ink-muted md:line-clamp-2 md:whitespace-normal">{detail}</span>
       </span>
-      <span className={`grid size-11 shrink-0 place-items-center rounded-full text-white ${s.button}`} aria-hidden>
+      <span className={`grid size-11 shrink-0 place-items-center rounded-full text-white md:self-end ${s.button}`} aria-hidden>
         <ArrowRight size={20} strokeWidth={2.4} />
       </span>
     </motion.button>

@@ -40,7 +40,7 @@ export function StudyShell({
   // Card 1 of 10 already shows 10%: the bar tracks the card you're on.
   const shown = count && count.total ? Math.max(progress, count.n / count.total) : progress;
   return (
-    <main className="mx-auto flex h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),0.75rem)] md:max-w-2xl md:px-8 md:pt-8">
+    <main className="mx-auto flex h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),0.75rem)] md:max-w-2xl md:px-8 md:pt-8 lg:max-w-4xl">
       <header className="flex h-12 shrink-0 items-center gap-3">
         <Link
           href={closeHref}

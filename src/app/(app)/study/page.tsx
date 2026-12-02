@@ -21,13 +21,9 @@ export default async function StudyPage() {
   return (
     <main className={PAGE_MAIN_WIDE}>
       <PageHeader title={t("nav.study")} />
-      {/* Desktop: weekly tests beside the Library. */}
-      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:items-start lg:gap-8">
-        {ready && (
-          <div className="lg:sticky lg:top-10">
-            <WeeklyTests mode={session.mode} level={level} plan={plan} />
-          </div>
-        )}
+      {/* Weekly tests on top (3 across on tablets, 6 on wide screens), then the Library. */}
+      <div className="flex flex-col gap-4 md:gap-6">
+        {ready && <WeeklyTests mode={session.mode} level={level} plan={plan} />}
         <Library mode={session.mode} level={level} plan={plan} />
       </div>
     </main>

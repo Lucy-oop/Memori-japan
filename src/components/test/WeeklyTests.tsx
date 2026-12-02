@@ -24,7 +24,7 @@ export function WeeklyTests({ mode, level, plan }: { mode: "demo" | "supabase"; 
         <span lang="ja" className="font-serif-jp text-lg text-terracotta">試</span>
         {t("test.weekly")} · {level}
       </h2>
-      <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-2">
+      <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-6">
         {Array.from({ length: PLAN_WEEKS }, (_, i) => i + 1).map((w) => {
           const b = best.get(w);
           const detail = !open(w) ? t("test.locked") : b ? t("test.best", { r: b.right, t: b.total }) : t("test.notTaken");

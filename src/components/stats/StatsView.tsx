@@ -7,7 +7,7 @@ import { CalendarClock, Check, Flame } from "lucide-react";
 import { saveExamSession } from "@/app/(app)/me/actions";
 import { ART, FramedIllustration } from "@/components/brand/Illustration";
 import { Sheet } from "@/components/shell/Sheet";
-import { AVAILABLE_LEVELS } from "@/content/levels";
+import { AVAILABLE_LEVELS, levelsUpTo } from "@/content/levels";
 import { loadLevel } from "@/lib/content/packs";
 import type { LevelContent } from "@/content/types";
 import type { GrammarStates } from "@/lib/progress/grammarStore";
@@ -43,6 +43,8 @@ const LAST_LESSON = PLAN_WEEKS * PLAN_DAYS;
 type Data = {
   rows: ActivityRow[];
   content: LevelContent;
+  /** The learner's level and every easier one, easiest first (for the comparison grid). */
+  levels: LevelContent[];
   kanji: ProgressSnapshot;
   goi: ProgressSnapshot;
   grammar: GrammarStates;
@@ -58,15 +60,31 @@ export function StatsView({ mode, level, plan, savedExam }: { mode: "demo" | "su
     let cancelled = false;
     setNow(new Date());
     const progress = getProgressStore(mode);
-    void Promise.all([loadActivity(mode), loadLevel(level), progress.load("kanji"), progress.load("goi"), getGrammarStore(mode).load(), getWeekTestStore(mode).list(level)]).then(
-      ([rows, content, kanji, goi, grammar, tests]) => !cancelled && setData({ rows, content, kanji, goi, grammar, tests }),
-    );
+    void Promise.all([
+      loadActivity(mode),
+      Promise.all(levelsUpTo(level).map((l) => loadLevel(l))),
+      progress.load("kanji"),
+      progress.load("goi"),
+      getGrammarStore(mode).load(),
+      getWeekTestStore(mode).list(level),
+    ]).then(([rows, levels, kanji, goi, grammar, tests]) => {
+      if (cancelled) return;
+      const content = levels.find((c) => c.level === level) ?? { level, kanji: [], goi: [], grammar: [] };
+      setData({ rows, content, levels, kanji, goi, grammar, tests });
+    });
     return () => {
       cancelled = true;
     };
   }, [mode, level]);
 
-  if (!data || !now) return <div className="h-64 animate-pulse rounded-card bg-sand/60" aria-hidden />;
+  if (!data || !now)
+    return (
+      <div className="grid gap-4 md:grid-cols-2" aria-hidden>
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="h-40 rounded-card bg-sand/60 motion-safe:animate-pulse" />
+        ))}
+      </div>
+    );
   const studied = data.rows.some((r) => r.answers > 0) || Object.keys(data.kanji.states).length + Object.keys(data.goi.states).length > 0;
   if (!studied) return <EmptyStats />;
   return <Stats data={data} now={now} level={level} plan={plan} savedExam={savedExam} />;
@@ -101,6 +119,12 @@ function Stats({ data, now, level, plan, savedExam }: { data: Data; now: Date; l
       <motion.div variants={fadeUp}>
         <ReadinessCard data={data} now={now} level={level} />
       </motion.div>
+      {/* Tablets and up: every unlocked level side by side. */}
+      {data.levels.length > 1 && (
+        <motion.div variants={fadeUp} className="hidden md:col-span-2 md:block">
+          <LevelCompare data={data} now={now} level={level} />
+        </motion.div>
+      )}
     </motion.div>
   );
 }
@@ -399,7 +423,7 @@ function ReadinessCard({ data, now, level }: { data: Data; now: Date; level: Jlp
   const R = 34;
 
   return (
-    <section className={`${CARD} md:col-span-2`}>
+    <section className={CARD}>
       <p className="text-sm font-semibold text-ink-muted">{t("stats.readiness")}</p>
       <div className="mt-3 flex items-center gap-5">
         <div className="relative grid shrink-0 place-items-center" style={{ width: SIZE, height: SIZE }}>
@@ -473,6 +497,59 @@ function ReadinessCard({ data, now, level }: { data: Data; now: Date; level: Jlp
         </ul>
       </div>
       {others.length > 0 && <p className="mt-4 text-xs text-ink-muted">{t("stats.otherLevels", { levels: others.join(" · ") })}</p>}
+    </section>
+  );
+}
+
+/** N5 / N4 / N3 readiness side by side: mastered share per level and per track. */
+function LevelCompare({ data, now, level }: { data: Data; now: Date; level: JlptLevel }) {
+  const { t } = useLocale();
+  const still = useStill();
+  const per = useMemo(
+    () =>
+      data.levels.map((c) => {
+        const r = readiness({ content: c, kanji: data.kanji.states, goi: data.goi.states, grammar: data.grammar, rows: data.rows, now });
+        const total = r.kanji.total + r.goi.total + r.grammar.total;
+        const mastered = r.kanji.mastered + r.goi.mastered + r.grammar.mastered;
+        return { level: c.level, r, ratio: total ? mastered / total : 0, mastered, total };
+      }),
+    [data, now],
+  );
+  return (
+    <section className={CARD}>
+      <p className="text-sm font-semibold text-ink-muted">{t("stats.compare")}</p>
+      <ul className={`mt-4 grid gap-3 ${per.length >= 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+        {per.map((x) => (
+          <li key={x.level} className={`rounded-[20px] p-4 ${x.level === level ? "bg-peach/30 ring-2 ring-terracotta/40 dark:bg-terracotta/10" : "bg-sand/60"}`}>
+            <p className="flex items-baseline justify-between gap-2">
+              <span className="font-serif-jp text-2xl font-bold text-ink">{x.level}</span>
+              <span className="tabular text-lg font-bold text-ink">{Math.round(x.ratio * 100)}%</span>
+            </p>
+            <p className="tabular text-xs text-ink-muted">
+              {x.mastered} / {x.total} {t("stats.mastered")}
+            </p>
+            <ul className="mt-3 flex flex-col gap-2">
+              {(["kanji", "goi", "grammar"] as const).map((tr, i) => {
+                const pct = x.r[tr].total ? x.r[tr].mastered / x.r[tr].total : 0;
+                return (
+                  <li key={tr} className="grid grid-cols-[1.25rem_1fr_2.5rem] items-center gap-2">
+                    <span lang="ja" className={`font-serif-jp text-base ${TRACK_STYLE[tr].text}`}>{TRACK_STYLE[tr].glyph}</span>
+                    <span className="h-2 overflow-hidden rounded-full bg-surface dark:bg-black/20">
+                      <motion.span
+                        className={`block h-full origin-left rounded-full ${TRACK_STYLE[tr].bar}`}
+                        initial={still ? false : { scaleX: 0 }}
+                        animate={{ scaleX: pct }}
+                        transition={{ ...softSpring, delay: still ? 0 : 0.1 + i * 0.06 }}
+                      />
+                    </span>
+                    <span className="tabular text-right text-xs font-bold text-ink">{Math.round(pct * 100)}%</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

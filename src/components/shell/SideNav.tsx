@@ -9,6 +9,7 @@ import { SakuraMark, Wordmark } from "@/components/brand/SakuraMark";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { MessageKey } from "@/lib/i18n/dictionary";
 import { pillSpring } from "@/lib/motion";
+import type { JlptLevel } from "@/lib/profile";
 import { TABS, isActive } from "./navRoutes";
 
 const EXTRA: { href: string; label: MessageKey; icon: LucideIcon }[] = [
@@ -22,7 +23,7 @@ const EXTRA: { href: string; label: MessageKey; icon: LucideIcon }[] = [
  * wordmark and inline labels from lg up. Progress and Settings sit at the
  * bottom, since there is room for them here.
  */
-export function SideNav() {
+export function SideNav({ level }: { level: JlptLevel }) {
   const pathname = usePathname();
   const { t } = useLocale();
   // Same optimistic highlight as the phone pill.
@@ -36,7 +37,7 @@ export function SideNav() {
         prefetch
         onClick={() => setTapped(href)}
         aria-current={isActive(pathname, href) ? "page" : undefined}
-        className={`relative flex min-h-16 touch-manipulation flex-col items-center justify-center gap-1 rounded-[20px] px-1 text-[11px] leading-tight font-semibold transition-[color,transform] duration-100 active:scale-[0.97] lg:min-h-12 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-full lg:px-4 lg:text-[15px] ${
+        className={`relative flex min-h-16 touch-manipulation flex-col items-center justify-center gap-1 rounded-[20px] px-1 text-[11px] leading-tight font-semibold transition-[color,transform] duration-100 active:scale-[0.97] lg:min-h-12 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-full lg:px-3.5 lg:text-[15px] ${
           active ? "text-terracotta" : "text-ink-muted hover:text-ink"
         }`}
       >
@@ -57,7 +58,7 @@ export function SideNav() {
   return (
     <nav
       aria-label={t("nav.label")}
-      className="fixed inset-y-0 left-0 z-40 hidden w-24 flex-col border-r border-hairline bg-washi px-2 pt-[max(env(safe-area-inset-top),1.5rem)] pb-[max(env(safe-area-inset-bottom),1.25rem)] md:flex lg:w-64 lg:px-4"
+      className="fixed inset-y-0 left-0 z-40 hidden w-20 flex-col border-r border-hairline bg-washi px-1.5 pt-[max(env(safe-area-inset-top),1.5rem)] pb-[max(env(safe-area-inset-bottom),1.25rem)] md:flex lg:w-[220px] lg:px-3"
     >
       <Link href="/" className="mb-8 flex justify-center lg:justify-start lg:px-3" aria-label="Memori">
         <span className="lg:hidden">
@@ -66,6 +67,10 @@ export function SideNav() {
         <span className="hidden lg:block">
           <Wordmark />
         </span>
+      </Link>
+      <Link href="/me" className="mb-5 hidden items-center gap-2 rounded-full bg-sand px-3 py-1.5 text-xs font-bold text-ink-muted transition-colors hover:text-ink lg:flex">
+        <span className="rounded-full bg-navy px-2 py-0.5 text-[11px] text-white dark:bg-[#9DB0C6] dark:text-[#1B2430]">{level}</span>
+        <span className="truncate">{t(`level.${level}`)}</span>
       </Link>
       <ul className="flex flex-col gap-1.5">{TABS.map(({ href, label, icon }) => item(href, label, icon, on(href), true))}</ul>
       <ul className="mt-auto flex flex-col gap-1.5">{EXTRA.map(({ href, label, icon }) => item(href, label, icon, on(href), false))}</ul>

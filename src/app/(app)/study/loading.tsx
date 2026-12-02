@@ -1,5 +1,5 @@
-import { TabSkeleton } from "@/components/shell/Skeleton";
+import { StudySkeleton } from "@/components/shell/Skeleton";
 
 export default function Loading() {
-  return <TabSkeleton wide />;
+  return <StudySkeleton />;
 }

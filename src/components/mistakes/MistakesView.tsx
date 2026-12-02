@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, MoonStar, RotateCcw, X } from "lucide-react";
 import { ART, FramedIllustration } from "@/components/brand/Illustration";
 import { SakuraFall } from "@/components/illustrations/SakuraFall";
-import { PAGE_MAIN, PageHeader } from "@/components/shell/PageHeader";
+import { PAGE_MAIN_WIDE, PageHeader } from "@/components/shell/PageHeader";
 import { Highlighted } from "@/components/study/Highlighted";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { CLEAR_STREAK } from "@/lib/mistakes";
@@ -70,7 +70,7 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
     `/mistakes/practice?track=${filter}${includeToday ? "&today=1" : ""}`;
 
   return (
-    <main className={PAGE_MAIN}>
+    <main className={PAGE_MAIN_WIDE}>
       <PageHeader
         title={t("nav.mistakes")}
         subtitle={entries && entries.length > 0 ? t("mistakes.toClear", { n: entries.length }) : undefined}
@@ -82,7 +82,9 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
         <AllClear />
       ) : (
         <>
-          <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none]" role="tablist" aria-label={t("mistakes.filter")}>
+          {/* Wide screens: filters and the practice action share one compact bar. */}
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+          <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:min-w-0 lg:flex-1 lg:px-0" role="tablist" aria-label={t("mistakes.filter")}>
             <div className="flex w-max gap-2 py-1">
               {FILTERS.map((f) => {
                 const active = filter === f.key;
@@ -119,12 +121,8 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
             </div>
           </div>
 
-          {shown.length === 0 ? (
-            <p className="rounded-panel border border-dashed border-hairline py-8 text-center text-sm text-ink-muted">
-              {t("mistakes.filterEmpty")}
-            </p>
-          ) : (
-            <>
+            {shown.length > 0 && (
+              <div className="md:max-w-md lg:w-80 lg:max-w-none lg:shrink-0">
               {ready > 0 ? (
                 <div>
                   <MotionLink
@@ -156,14 +154,22 @@ export function MistakesView({ mode }: { mode: "demo" | "supabase" }) {
                 </div>
               )}
 
-              <motion.ul key={filter} variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3">
+              </div>
+            )}
+          </div>
+
+          {shown.length === 0 ? (
+            <p className="rounded-panel border border-dashed border-hairline py-8 text-center text-sm text-ink-muted">
+              {t("mistakes.filterEmpty")}
+            </p>
+          ) : (
+              <motion.ul key={filter} variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 md:grid md:grid-cols-2 md:items-start">
                 {shown.map((e) => (
                   <motion.li key={e.id} variants={fadeUp} layout="position">
                     <MistakeRow entry={e} open={open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />
                   </motion.li>
                 ))}
               </motion.ul>
-            </>
           )}
         </>
       )}

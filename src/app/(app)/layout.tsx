@@ -10,7 +10,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!session.profile.onboarded) redirect("/onboarding");
   return (
     <>
-      <AppFrame>{children}</AppFrame>
+      <AppFrame level={session.profile.targetLevel ?? "N3"}>{children}</AppFrame>
       <SyncAgent userId={session.mode === "supabase" ? session.userId : null} />
     </>
   );

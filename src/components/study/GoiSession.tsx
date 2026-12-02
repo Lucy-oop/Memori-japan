@@ -126,9 +126,10 @@ export function GoiSession({
         tag={current.week > 0 ? `W${current.week} · D${current.day}` : undefined}
         backFooter={<ArchiveButton onArchive={() => void s.archiveCurrent()} />}
         back={
-          <div className="flex flex-col gap-5">
+          // Landscape / desktop (1024px+): the Japanese and audio on the left, meanings and example on the right.
+          <div className="flex flex-col gap-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10">
             {/* The prompt, small, so the back stands alone. */}
-            <div className="flex flex-col items-center gap-1.5 text-center">
+            <div className="flex flex-col items-center gap-1.5 text-center lg:col-start-2 lg:row-start-1 lg:items-start lg:text-left">
               {pos}
               <p lang="my" className="text-my font-semibold text-ink">
                 {current.meaningMy}
@@ -139,7 +140,7 @@ export function GoiSession({
             </div>
 
             {/* The recalled answer is the spoken word: kana big, kanji form underneath. */}
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:self-center">
               <CenteredAudioRow text={current.kana}>
                 <p lang="ja" className="text-jp text-[2.5rem] leading-tight font-semibold text-ink">
                   {current.kana}
@@ -157,7 +158,7 @@ export function GoiSession({
             </div>
 
             {current.example.ja && (
-              <Timeline>
+              <div className="lg:col-start-2"><Timeline>
                 <TimelineItem label={t("goi.example")}>
                   <div className="flex items-start gap-1">
                     <p lang="ja" className="text-jp flex-1 pt-0.5 text-lg text-ink">
@@ -178,9 +179,9 @@ export function GoiSession({
                     {current.example.en}
                   </p>
                 </TimelineItem>
-              </Timeline>
+              </Timeline></div>
             )}
-            <ConfusableNotes itemId={current.id} />
+            <ConfusableNotes itemId={current.id} className="lg:col-start-2" />
           </div>
         }
       />

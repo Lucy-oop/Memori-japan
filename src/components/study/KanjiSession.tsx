@@ -45,8 +45,9 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, scope
         tag={`W${current.week} · D${current.day}`}
         backFooter={<ArchiveButton onArchive={() => void s.archiveCurrent()} />}
         back={
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-col items-center text-center">
+          // Landscape / desktop (1024px+): the word and audio on the left, the breakdown on the right.
+          <div className="flex flex-col gap-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10">
+            <div className="flex flex-col items-center text-center lg:sticky lg:top-0 lg:row-span-2 lg:self-center">
               <h2 lang="ja" className="font-serif-jp text-[3rem] leading-tight font-semibold tracking-wide text-ink">
                 {current.compound}
               </h2>
@@ -64,7 +65,7 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, scope
               </p>
             </div>
 
-            <section>
+            <section className="lg:col-start-2">
               <p className="mb-3 text-xs font-semibold text-ink-muted">{t("kanji.parts")}</p>
               <Timeline>
                 {current.parts.map((p, i) => (
@@ -100,7 +101,7 @@ export function KanjiSession({ mode, level, plan, dailyNewLimit, fixedIds, scope
                 ))}
               </Timeline>
             </section>
-            <ConfusableNotes itemId={current.id} />
+            <ConfusableNotes itemId={current.id} className="lg:col-start-2" />
           </div>
         }
       />

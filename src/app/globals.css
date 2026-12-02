@@ -4,6 +4,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  /* Tablet layouts start at 700px (10–11" tablets in portrait are ~720–800 CSS px):
+     md = tablet (rail, centered dialogs, grids), lg = 1024px landscape/desktop (sidebar). */
+  --breakpoint-md: 43.75rem;
+
   --font-serif-jp: var(--font-shippori-mincho), "Noto Serif JP", serif;
   --font-sans-ui: var(--font-plus-jakarta), var(--font-noto-sans-jp), var(--font-noto-sans-myanmar), sans-serif;
   --font-myanmar: var(--font-noto-sans-myanmar), sans-serif;

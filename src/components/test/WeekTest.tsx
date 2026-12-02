@@ -185,7 +185,7 @@ export function WeekTest({ mode, level, plan, week }: { mode: "demo" | "supabase
               showFuri={showFuri}
               fill={answered && (q.section === "grammar" || q.section === "goiContext") ? q.options[q.answer] : undefined}
             />
-            <ul className="flex flex-col gap-2.5" role="list">
+            <ul className="flex flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-3" role="list">
               {q.options.map((opt, i) => (
                 <li key={`${q.id}-${i}`}>
                   <Choice

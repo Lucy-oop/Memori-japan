@@ -298,9 +298,9 @@ export function StudyLens({ mode: sessionMode, level }: { mode: "demo" | "supaba
       variants={stagger}
       initial="hidden"
       animate="show"
-      className={PAGE_MAIN}
+      className={`${PAGE_MAIN} lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-x-8 lg:gap-y-4`}
     >
-      <motion.div variants={fadeUp}>
+      <motion.div variants={fadeUp} className="lg:col-span-2">
         <PageHeader
           title={t("lens.title")}
           icon={<Sparkles size={22} className="text-terracotta" aria-hidden />}
@@ -314,6 +314,8 @@ export function StudyLens({ mode: sessionMode, level }: { mode: "demo" | "supaba
         />
       </motion.div>
 
+      {/* Wide screens (1024px+): input on the left, the result pinned on the right. Phones keep one column (order-*). */}
+      <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
       <motion.div variants={fadeUp} role="radiogroup" aria-label={t("lens.inputMode")} className="inline-flex self-start rounded-full bg-sand p-1">
         {(["text", "image"] as const).map((m) => (
           <button
@@ -494,60 +496,8 @@ export function StudyLens({ mode: sessionMode, level }: { mode: "demo" | "supaba
         {error && hint && <p className="mt-1 text-center font-mono text-xs text-ink-muted">dev: {hint}</p>}
       </motion.div>
 
-      {/* The empty-state art steps aside once a photo is picked, so the preview stays the focus. */}
-      {!current && !(mode === "image" && image) && (
-        <motion.figure
-          variants={fadeUp}
-          className="flex flex-col gap-3 rounded-[28px] bg-surface p-3 shadow-card dark:border dark:border-hairline dark:shadow-none"
-        >
-          <FramedIllustration src={ART.lensEmpty} className="aspect-[16/9]" priority />
-          <figcaption className="px-2 text-center text-sm text-ink-muted">{t("lens.emptyHint")}</figcaption>
-          <div className="flex flex-wrap justify-center gap-2 px-1 pb-2">
-            <p className="w-full text-center text-xs font-semibold text-ink-muted">{t("lens.quickTry")}</p>
-            <motion.button
-              type="button"
-              whileTap={snappyTap}
-              onClick={() => {
-                setMode("text");
-                setText(QUICK_TRY);
-              }}
-              className="min-h-10 rounded-full bg-goi-soft px-4 text-sm text-ink dark:bg-goi/15"
-            >
-              <span lang="ja" className="text-jp">{QUICK_TRY}</span>
-            </motion.button>
-            <motion.button
-              type="button"
-              whileTap={snappyTap}
-              onClick={() => {
-                setMode("image");
-                void loadSamplePhoto();
-              }}
-              className="flex min-h-10 items-center gap-1.5 rounded-full bg-sand px-4 text-sm font-semibold text-ink"
-            >
-              <ImageUp size={15} aria-hidden />
-              {t("lens.samplePhoto")}
-            </motion.button>
-          </div>
-        </motion.figure>
-      )}
-
-      <AnimatePresence mode="wait">
-        {current && (
-          <motion.div ref={resultRef} className="scroll-mt-4" key={current.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={softSpring}>
-            <ResultCard
-              result={current.result}
-              sample={current.sample}
-              vocab={vocab}
-              grammar={grammar}
-              onToggleSave={(v) => void toggleSave(v)}
-              kanaDefault={current.source === "image"}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {recent.filter((r) => r.id !== current?.id).length > 0 && (
-        <motion.section variants={fadeUp}>
+        <motion.section variants={fadeUp} className="max-lg:order-2">
           <h2 className="mb-2 text-sm font-semibold text-ink-muted">{t("lens.recent")}</h2>
           <ul className="flex flex-col gap-2">
             {recent
@@ -572,7 +522,7 @@ export function StudyLens({ mode: sessionMode, level }: { mode: "demo" | "supaba
       )}
 
       {mine.length > 0 && (
-        <motion.section variants={fadeUp} className="rounded-[24px] bg-surface shadow-card dark:border dark:border-hairline dark:shadow-none">
+        <motion.section variants={fadeUp} className="rounded-[24px] bg-surface shadow-card max-lg:order-3 dark:border dark:border-hairline dark:shadow-none">
           <button
             type="button"
             onClick={() => setShowMine((s) => !s)}
@@ -618,6 +568,61 @@ export function StudyLens({ mode: sessionMode, level }: { mode: "demo" | "supaba
           </AnimatePresence>
         </motion.section>
       )}
+      </div>
+
+      <div className="contents lg:sticky lg:top-10 lg:col-start-2 lg:row-start-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
+      {/* The empty-state art steps aside once a photo is picked, so the preview stays the focus. */}
+      {!current && !(mode === "image" && image) && (
+        <motion.figure
+          variants={fadeUp}
+          className="flex flex-col gap-3 rounded-[28px] bg-surface p-3 shadow-card max-lg:order-1 dark:border dark:border-hairline dark:shadow-none"
+        >
+          <FramedIllustration src={ART.lensEmpty} className="aspect-[16/9]" priority />
+          <figcaption className="px-2 text-center text-sm text-ink-muted">{t("lens.emptyHint")}</figcaption>
+          <div className="flex flex-wrap justify-center gap-2 px-1 pb-2">
+            <p className="w-full text-center text-xs font-semibold text-ink-muted">{t("lens.quickTry")}</p>
+            <motion.button
+              type="button"
+              whileTap={snappyTap}
+              onClick={() => {
+                setMode("text");
+                setText(QUICK_TRY);
+              }}
+              className="min-h-10 rounded-full bg-goi-soft px-4 text-sm text-ink dark:bg-goi/15"
+            >
+              <span lang="ja" className="text-jp">{QUICK_TRY}</span>
+            </motion.button>
+            <motion.button
+              type="button"
+              whileTap={snappyTap}
+              onClick={() => {
+                setMode("image");
+                void loadSamplePhoto();
+              }}
+              className="flex min-h-10 items-center gap-1.5 rounded-full bg-sand px-4 text-sm font-semibold text-ink"
+            >
+              <ImageUp size={15} aria-hidden />
+              {t("lens.samplePhoto")}
+            </motion.button>
+          </div>
+        </motion.figure>
+      )}
+
+      <AnimatePresence mode="wait">
+        {current && (
+          <motion.div ref={resultRef} className="scroll-mt-4 max-lg:order-1" key={current.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={softSpring}>
+            <ResultCard
+              result={current.result}
+              sample={current.sample}
+              vocab={vocab}
+              grammar={grammar}
+              onToggleSave={(v) => void toggleSave(v)}
+              kanaDefault={current.source === "image"}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      </div>
     </motion.main>
   );
 }

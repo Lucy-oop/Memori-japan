@@ -114,7 +114,7 @@ export function GrammarQuiz(props: SessionProps) {
           </p>
         </motion.section>
 
-        <ul className="flex flex-col gap-2.5" role="list">
+        <ul className="flex flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-3" role="list">
           {q.options.map((opt, i) => (
             <li key={`${q.id}-${i}`}>
               <Choice
@@ -305,7 +305,7 @@ export function Choice({
       animate={feedback}
       whileTap={disabled ? undefined : { scale: 0.97, transition: { type: "spring", stiffness: 520, damping: 26 } }}
       aria-label={labelNode ? `${n}. ${label}` : undefined}
-      className={`flex min-h-14 w-full items-center gap-3 rounded-[22px] px-3.5 py-2 text-left transition-colors ${styles}`}
+      className={`flex min-h-14 w-full items-center gap-3 rounded-[22px] px-3.5 py-2 text-left transition-colors md:h-full md:min-h-20 md:px-4 ${styles}`}
     >
       <span className={`tabular grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${medallion}`}>
         {state === "right" ? <DrawnCheck /> : state === "wrong" ? <X size={16} strokeWidth={3} aria-hidden /> : n}

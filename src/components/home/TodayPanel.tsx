@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { BookMarked, ChevronDown, ChevronRight, Layers, Lock, Shuffle, Trophy } from "lucide-react";
 import { saveCheckpoint } from "@/app/(app)/me/actions";
 import { levelsUpTo } from "@/content/levels";
 import { loadLevel } from "@/lib/content/packs";
@@ -71,6 +71,7 @@ export function TodayPanel({
   const [cpFailed, setCpFailed] = useState(false);
   const [scopeFor, setScopeFor] = useState<"all" | GymTrack | null>(null);
   const [nudgeHidden, setNudgeHidden] = useState(true);
+  const [myWords, setMyWords] = useState(0);
 
   useEffect(() => setPlan(serverPlan), [serverPlan]);
 
@@ -131,6 +132,7 @@ export function TodayPanel({
       setMistakes(countMistakes(grammar) + flashcardMistakes);
       setContent(levelContent);
       setDays(active);
+      setMyWords(mine.pinned.goi.length + mine.pinned.kanji.length);
       setNow(at);
     })();
     return () => {
@@ -215,11 +217,13 @@ export function TodayPanel({
   const custom = Boolean(plan.tracks);
 
   return (
-    <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8">
+    <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-5 md:grid md:grid-cols-6 md:gap-4 lg:gap-5">
       {/* Hero: the scene, with the Today card rising over its lower edge. Left column on desktop. */}
-      <motion.section variants={fadeUp} className="lg:row-span-5">
-        <div className="relative overflow-hidden rounded-[28px]">
-          <NatureScene className="block aspect-[400/250] w-full" />
+      {/* Tablet+ (bento): the scene fills the left half of the top row; the Today card,
+          Start and stats stack on the right. Phones keep the card rising over the scene. */}
+      <motion.section variants={fadeUp} className="md:contents">
+        <div className="relative overflow-hidden rounded-[28px] md:col-span-3 md:col-start-1 md:row-span-3 md:row-start-1 md:min-h-[24rem]">
+          <NatureScene className="block aspect-[400/250] w-full md:absolute md:inset-0 md:aspect-auto md:h-full" />
           <div className="absolute top-4 left-5">
             <Greeting name={name} />
           </div>
@@ -227,7 +231,7 @@ export function TodayPanel({
         <motion.div
           layout
           transition={softSpring}
-          className="relative mx-3 -mt-10 rounded-[28px] bg-surface p-5 shadow-card dark:border dark:border-hairline dark:shadow-none"
+          className="relative mx-3 -mt-10 rounded-[28px] bg-surface p-5 shadow-card md:col-span-3 md:col-start-4 md:row-start-1 md:mx-0 md:mt-0 dark:border dark:border-hairline dark:shadow-none"
         >
           <div className="flex items-center justify-between gap-4">
             <div className="min-w-0">
@@ -262,7 +266,7 @@ export function TodayPanel({
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={softSpring}
-            className="overflow-hidden"
+            className="overflow-hidden md:col-span-6"
           >
             <div className="rounded-[24px] bg-correct-soft p-4 dark:border dark:border-correct/40 dark:bg-surface">
               <p className="font-semibold text-ink">{t("cp.nudge", { done: cpLabel(shared), next: cpLabel(next) })}</p>
@@ -279,13 +283,13 @@ export function TodayPanel({
         )}
       </AnimatePresence>
 
-      <motion.section variants={popGroup} className="grid grid-cols-3 gap-3">
+      <motion.section variants={popGroup} className="grid grid-cols-3 gap-3 md:col-span-3 md:col-start-4 md:row-start-3">
         <DomeTile tone="sage" value={totals.left} label={t("home.leftToday")} />
         <DomeTile tone="peach" value={mistakes} label={t("nav.mistakes")} href="/mistakes" />
         <DomeTile tone="navy" value={streak} label={t("home.streak")} href="/progress" />
       </motion.section>
 
-      <motion.div variants={fadeUp}>
+      <motion.div variants={fadeUp} className="md:col-span-3 md:col-start-4 md:row-start-2">
         {testDay ? (
           <>
             <ContinueCard
@@ -310,7 +314,7 @@ export function TodayPanel({
         )}
       </motion.div>
 
-      <motion.section variants={fadeUp} className="flex flex-col gap-3" aria-label={t("home.tracks")}>
+      <motion.section variants={fadeUp} className="flex flex-col gap-3 md:col-span-6 md:grid md:grid-cols-3 md:gap-4" aria-label={t("home.tracks")}>
         {(["goi", "kanji"] as const).map((tr) => (
           <TrackPill
             key={tr}
@@ -326,6 +330,47 @@ export function TodayPanel({
           title={t("track.grammar")}
           detail={t("home.questionsAt", { n: status.grammar.total, lesson: cpLabel(status.grammar.checkpoint) })}
         />
+      </motion.section>
+
+      {/* Tablet+ bottom row: this week's test and quick practice. */}
+      <motion.section variants={fadeUp} className="hidden md:col-span-3 md:flex">
+        <Link
+          href={testDay && testHref ? testHref : "/study"}
+          className="flex w-full flex-col justify-between gap-4 rounded-[28px] border border-hairline bg-surface p-5 shadow-card transition-colors hover:border-terracotta/40 dark:shadow-none"
+        >
+          <span className="flex items-center gap-3">
+            <span className={`grid size-11 place-items-center rounded-full ${testDay ? "bg-terracotta text-white" : "bg-sand text-ink-muted"}`}>
+              {testDay ? <Trophy size={20} aria-hidden /> : <Lock size={18} aria-hidden />}
+            </span>
+            <span className="min-w-0">
+              <span className="block font-bold text-ink">{t("test.homeTitle", { n: shared.week })}</span>
+              <span className="block text-sm text-ink-muted">
+                {testDay ? (testBest ? t("test.homeBest", { r: testBest.right, t: testBest.total }) : t("test.homeSub", { n: PAPER_SIZE, m: 5 })) : t("test.locked")}
+              </span>
+            </span>
+          </span>
+          <span className="flex items-center gap-1 text-sm font-semibold text-terracotta">
+            {t("test.weekly")}
+            <ChevronRight size={16} aria-hidden />
+          </span>
+        </Link>
+      </motion.section>
+      <motion.section variants={fadeUp} className="hidden flex-col gap-3 rounded-[28px] border border-hairline bg-surface p-5 shadow-card md:col-span-3 md:flex dark:shadow-none">
+        <p className="font-bold text-ink">{t("home.quick")}</p>
+        <div className="grid grid-cols-2 gap-2">
+          {(["mix", "random"] as const).map((s) => (
+            <button key={s} type="button" onClick={() => router.push(`/study/session?scope=${s}`)}
+              className="flex min-h-12 items-center gap-2 rounded-2xl bg-sand px-3 text-left text-sm font-semibold text-ink transition-colors hover:bg-hairline">
+              {s === "mix" ? <Layers size={18} className="shrink-0 text-terracotta" aria-hidden /> : <Shuffle size={18} className="shrink-0 text-terracotta" aria-hidden />}
+              <span className="line-clamp-2">{t(`scope.${s}.short`)}</span>
+            </button>
+          ))}
+        </div>
+        <Link href="/study" className="flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-muted hover:text-ink">
+          <BookMarked size={18} aria-hidden />
+          {t("home.myWords", { n: myWords })}
+          <ChevronRight size={16} className="ml-auto" aria-hidden />
+        </Link>
       </motion.section>
 
       <CheckpointSheet

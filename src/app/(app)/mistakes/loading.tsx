@@ -1,5 +1,5 @@
-import { TabSkeleton } from "@/components/shell/Skeleton";
+import { MistakesSkeleton } from "@/components/shell/Skeleton";
 
 export default function Loading() {
-  return <TabSkeleton lead={false} rows={6} />;
+  return <MistakesSkeleton />;
 }

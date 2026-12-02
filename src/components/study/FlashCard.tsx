@@ -160,7 +160,11 @@ export function FlashCard({
             <p className="mt-2 text-center text-xs text-ink-muted">{t("study.swipeHint")}</p>
           </>
         ) : (
-          <PrimaryButton onClick={onReveal}>{t("study.showAnswer")}</PrimaryButton>
+          <PrimaryButton onClick={onReveal}>
+            {t("study.showAnswer")}
+            {/* Keycap hint for tablet keyboards (700px+). */}
+            <kbd className="hidden rounded-md border border-white/40 px-1.5 text-[11px] leading-5 font-bold text-white/80 md:inline">Space</kbd>
+          </PrimaryButton>
         )}
       </div>
     </>

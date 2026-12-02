@@ -55,8 +55,10 @@ export function RatingBar({
             disabled={disabled}
             onClick={() => onRate(grade)}
             aria-keyshortcuts={String(grade)}
-            className={`flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-[20px] border px-1 disabled:opacity-60 ${className}`}
+            className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-[20px] border px-1 disabled:opacity-60 ${className}`}
           >
+            {/* Keycap hint for tablet keyboards (700px+). */}
+            <kbd className="tabular absolute top-1.5 right-2 hidden rounded-md border border-current/25 px-1 text-[10px] leading-4 font-bold opacity-60 md:block">{grade}</kbd>
             <span className="text-sm font-bold">{t(label)}</span>
             <span className="tabular text-[13px] font-semibold tracking-wide opacity-85">{parts ? t(parts.key, { n: parts.n }) : "…"}</span>
           </motion.button>

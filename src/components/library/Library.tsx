@@ -7,6 +7,10 @@ import { levelsUpTo } from "@/content/levels";
 import { loadLevel } from "@/lib/content/packs";
 import type { Confusable, LevelContent } from "@/content/types";
 import { PeekSheet } from "@/components/confusables/ConfusableNotes";
+import { Sheet } from "@/components/shell/Sheet";
+import { CardInspector, type InspectTarget } from "./CardInspector";
+import { archiveKey, getArchiveStore, type Archived } from "@/lib/progress/archiveStore";
+import { TABLET_QUERY, WIDE_QUERY, useMedia } from "@/lib/useBreakpoint";
 import { SpeakButton } from "@/components/study/SpeakButton";
 import { resolveRef, type PeekItem } from "@/lib/confusables";
 import { isUnlocked } from "@/lib/gym";
@@ -32,6 +36,8 @@ type Entry = {
   level: JlptLevel;
   search: string;
   word?: MyWord;
+  /** What the inspector shows. */
+  target: InspectTarget;
 };
 
 const STYLE: Record<Entry["kind"], { glyph: string; chip: string; text: string }> = {
@@ -53,6 +59,16 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
   const [mine, setMine] = useState<MyWord[]>([]);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  // Tablets: tap opens a centered detail dialog. Wide screens: a sticky inspector beside the list.
+  const tablet = useMedia(TABLET_QUERY);
+  const wide = useMedia(WIDE_QUERY);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
+  const archive = useMemo(() => getArchiveStore(mode), [mode]);
+  const [archived, setArchived] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    void archive.list().then((l: Archived[]) => setArchived(new Set(l.map((a) => archiveKey(a.track, a.cardId)))));
+  }, [archive]);
   const [levelFilter, setLevelFilter] = useState<"all" | JlptLevel>("all");
   const levelChoices = useMemo(() => levelsUpTo(level).reverse(), [level]);
   const multiLevel = levelChoices.length > 1;
@@ -83,19 +99,19 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
       const open = (tr: GymTrack, item: { id: string; level: JlptLevel; week: number; day: number }) => isUnlocked(item, level, cp(tr));
       for (const k of c.kanji)
         if (open("kanji", k))
-          out.push({ key: k.id, kind: "kanji", label: k.compound, reading: k.reading, meaningMy: k.meaningMy, meaningEn: k.meaningEn, lesson: k, level: c.level, search: fold([k.compound, k.reading, k.meaningEn, k.meaningMy].join(" ")) });
+          out.push({ key: k.id, kind: "kanji", label: k.compound, reading: k.reading, meaningMy: k.meaningMy, meaningEn: k.meaningEn, lesson: k, level: c.level, target: { kind: "kanji", card: k, level: c.level }, search: fold([k.compound, k.reading, k.meaningEn, k.meaningMy].join(" ")) });
       for (const g of c.goi)
         if (g.week > 0 && open("goi", g))
-          out.push({ key: g.id, kind: "goi", label: g.kanji ?? g.kana, reading: g.kanji ? g.kana : undefined, meaningMy: g.meaningMy, meaningEn: g.meaningEn, lesson: g, level: c.level, search: fold([g.kanji ?? "", g.kana, g.meaningEn, g.meaningMy].join(" ")) });
+          out.push({ key: g.id, kind: "goi", label: g.kanji ?? g.kana, reading: g.kanji ? g.kana : undefined, meaningMy: g.meaningMy, meaningEn: g.meaningEn, lesson: g, level: c.level, target: { kind: "goi", card: g, level: c.level }, search: fold([g.kanji ?? "", g.kana, g.meaningEn, g.meaningMy].join(" ")) });
       for (const p of c.grammar)
         if (open("grammar", p))
-          out.push({ key: p.id, kind: "grammar", label: p.pattern, formation: p.formation, meaningMy: p.meaningMy, meaningEn: p.meaningEn, lesson: p, level: c.level, search: fold([p.pattern, p.formation, p.meaningEn, p.meaningMy].join(" ")) });
+          out.push({ key: p.id, kind: "grammar", label: p.pattern, formation: p.formation, meaningMy: p.meaningMy, meaningEn: p.meaningEn, lesson: p, level: c.level, target: { kind: "grammar", card: p, level: c.level }, search: fold([p.pattern, p.formation, p.meaningEn, p.meaningMy].join(" ")) });
       // A pair shows only once every deck item in it is unlocked (no spoilers).
       const unlocked = new Set(out.map((e) => e.key));
       for (const n of c.confusables ?? []) if (n.items.every((r) => !("id" in r) || unlocked.has(r.id))) pairNotes.push({ note: n, content: c });
     }
     for (const w of mine)
-      out.push({ key: `mine:${w.cardId}`, kind: "mine", label: w.word, reading: w.word !== w.reading ? w.reading : undefined, meaningMy: w.meaningMy, meaningEn: w.meaningEn, lesson: null, level, search: fold([w.word, w.reading, w.meaningEn, w.meaningMy].join(" ")), word: w });
+      out.push({ key: `mine:${w.cardId}`, kind: "mine", label: w.word, reading: w.word !== w.reading ? w.reading : undefined, meaningMy: w.meaningMy, meaningEn: w.meaningEn, lesson: null, level, target: { kind: "mine", card: w, level }, search: fold([w.word, w.reading, w.meaningEn, w.meaningMy].join(" ")), word: w });
     return { entries: out, pairs: pairNotes };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- cp() reads `plan`
   }, [contents, mine, plan, level]);
@@ -122,11 +138,43 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
     }
   };
 
+  const selectedEntry = useMemo(() => entries.find((e) => e.key === selected) ?? null, [entries, selected]);
+  // Wide screens never show an empty inspector while there is something to show.
+  useEffect(() => {
+    if (wide && filter !== "pairs" && visible.length > 0 && !visible.some((e) => e.key === selected)) setSelected(visible[0].key);
+  }, [wide, filter, visible, selected]);
+  const selectedArchived = selectedEntry ? archived.has(archiveKey(selectedEntry.kind === "kanji" ? "kanji" : "goi", selectedEntry.key)) : false;
+  const toggleArchive = async () => {
+    const e = selectedEntry;
+    if (!e || (e.kind !== "kanji" && e.kind !== "goi")) return;
+    const k = archiveKey(e.kind, e.key);
+    const was = archived.has(k);
+    const flip = (on: boolean) =>
+      setArchived((a) => {
+        const n = new Set(a);
+        if (on) n.add(k);
+        else n.delete(k);
+        return n;
+      });
+    flip(!was); // optimistic
+    try {
+      await (was ? archive.restore(e.kind, e.key) : archive.archive(e.kind, e.key));
+    } catch {
+      flip(was);
+    }
+  };
+  const inspect = (e: Entry) => {
+    if (!tablet) return openPeek(e);
+    setSelected(e.key);
+    if (!wide) setDetailOpen(true);
+  };
+
   const openPeek = (e: Entry) =>
     setPeek({ item: { key: e.key, kind: e.kind === "mine" ? "goi" : e.kind, label: e.label, reading: e.reading, formation: e.formation, meaningMy: e.meaningMy, meaningEn: e.meaningEn, lesson: e.lesson }, level: e.level });
 
   return (
-    <section className="flex flex-col gap-3" aria-label={t("library.title")}>
+    <section className="lg:grid lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] lg:items-start lg:gap-6" aria-label={t("library.title")}>
+    <div className="flex min-w-0 flex-col gap-3">
       <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-muted">
         <Search size={16} aria-hidden />
         {t("library.title")}
@@ -212,14 +260,16 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
           )}
 
           {filter !== "pairs" && (
-            <ul className="overflow-hidden rounded-card border border-hairline bg-surface shadow-card dark:shadow-none">
+            <ul className="overflow-hidden rounded-card border border-hairline bg-surface shadow-card md:grid md:grid-cols-2 md:gap-2.5 md:overflow-visible md:rounded-none md:border-0 md:bg-transparent md:shadow-none lg:grid-cols-1 lg:gap-2 dark:shadow-none">
               <AnimatePresence initial={false}>
                 {visible.slice(0, shown).map((e) => (
-                  <motion.li key={e.key} layout="position" exit={{ opacity: 0, height: 0 }} className="flex items-center gap-3 border-b border-sand px-3.5 py-2.5 last:border-b-0">
+                  <motion.li key={e.key} layout="position" exit={{ opacity: 0, height: 0 }} className={`flex items-center gap-3 border-b border-sand px-3.5 py-2.5 last:border-b-0 md:rounded-2xl md:border md:border-hairline md:bg-surface md:py-3 md:shadow-card md:last:border-b md:dark:shadow-none ${
+                      wide && selected === e.key ? "lg:border-terracotta lg:ring-2 lg:ring-terracotta/40" : ""
+                    }`}>
                     <span lang="ja" className={`grid size-9 shrink-0 place-items-center rounded-full font-serif-jp text-base ${STYLE[e.kind].chip}`} aria-hidden>
                       {STYLE[e.kind].glyph}
                     </span>
-                    <button type="button" onClick={() => openPeek(e)} className="min-w-0 flex-1 text-left">
+                    <button type="button" onClick={() => inspect(e)} aria-current={wide && selected === e.key ? "true" : undefined} className="min-w-0 flex-1 text-left">
                       <span className="flex items-baseline gap-2">
                         <span lang="ja" className={`text-jp truncate font-semibold ${e.kind === "grammar" ? STYLE.grammar.text : "text-ink"}`}>{e.label}</span>
                         {e.reading && <span lang="ja" className="text-jp truncate text-xs text-ink-muted">{e.reading}</span>}
@@ -245,7 +295,7 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
                 ))}
               </AnimatePresence>
               {visible.length === 0 && (
-                <li className="px-4 py-6 text-center text-sm text-ink-muted">
+                <li className="px-4 py-6 text-center text-sm text-ink-muted md:col-span-2 lg:col-span-1">
                   {filter === "mine" && !q ? t("library.mineEmpty") : t("library.none", { q: query.trim() })}
                 </li>
               )}
@@ -264,7 +314,19 @@ export function Library({ mode, level, plan }: { mode: "demo" | "supabase"; leve
         </>
       )}
 
+    </div>
+
+      {/* Wide screens: the inspector stays beside the list. */}
+      <aside className="hidden lg:sticky lg:top-10 lg:block lg:max-h-[calc(100dvh-5rem)] lg:overflow-y-auto lg:rounded-card lg:border lg:border-hairline lg:bg-surface lg:p-6 lg:shadow-card lg:dark:shadow-none" aria-label={t("library.inspector")}>
+        {wide && <CardInspector target={selectedEntry?.target ?? null} archived={selectedArchived} onToggleArchive={() => void toggleArchive()} />}
+      </aside>
+
       <PeekSheet item={peek?.item ?? null} level={peek?.level ?? level} onClose={() => setPeek(null)} />
+      <Sheet open={tablet && !wide && detailOpen && selectedEntry !== null} onClose={() => setDetailOpen(false)} label={selectedEntry?.label ?? ""}>
+        <div className="pb-2">
+          <CardInspector target={selectedEntry?.target ?? null} archived={selectedArchived} onToggleArchive={() => void toggleArchive()} />
+        </div>
+      </Sheet>
     </section>
   );
 }
