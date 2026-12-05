@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { levelsUpTo } from "@/content/levels";
 import { loadLevel } from "@/lib/content/packs";
 import type { LevelContent } from "@/content/types";
-import { FLASHCARD_SIZES, lessonItems, pickScope, type GymItem, type Scope, type Signals } from "@/lib/gym";
+import { FLASHCARD_SIZES, REST_DAYS, lessonItems, pickScope, type GymItem, type Scope, type Signals } from "@/lib/gym";
 import { applyMistake, gradeResult, LEECH_MISSES, localDay } from "@/lib/mistakes";
 import { trackCheckpoint, type JlptLevel, type LevelPlan } from "@/lib/profile";
 import { archivedIds, getArchiveStore } from "@/lib/progress/archiveStore";
@@ -107,6 +107,9 @@ export function useSrsSession<C extends { id: string }>({
           checkpoint: cp,
           newAllowance,
           sizes: FLASHCARD_SIZES,
+          // Practice sessions don't repeat: a card studied in the last two weeks waits
+          // (unless its review is due) while there are others to practise.
+          ...(scope === "mix" || scope === "random" || scope === "sprint" ? { avoidRecent: { days: REST_DAYS, now: start } } : {}),
           // Random mix draws afresh each time; the other scopes keep one order per day.
           seed: scope === "random" ? `${start.getTime()}|${track}` : `${localDay(start)}|${track}`,
         });

@@ -31,8 +31,9 @@ export const OLDER_SPLIT = { nearer: 0.25, further: 0.15 } as const;
 export type ScopeSizes = { week: number; mix: number; sprint: number; today?: number };
 export const FLASHCARD_SIZES: ScopeSizes = { week: 40, mix: 20, sprint: 10 };
 export const GRAMMAR_SIZES: ScopeSizes = { week: 12, mix: 10, sprint: 5, today: 12 };
-/** Grammar questions answered this recently wait while others are available. */
-export const GRAMMAR_REST_DAYS = 14;
+/** Practised this recently (and not due) = waits while others are available: Kanji, Goi and Grammar. */
+export const REST_DAYS = 14;
+export const GRAMMAR_REST_DAYS = REST_DAYS;
 
 /** Something to practise. week/day 0 = a personal word (no lesson; counts as recent). */
 export type GymItem = { id: string; level: JlptLevel; week: number; day: number };
@@ -111,7 +112,7 @@ export type PickOptions = {
   sizes: ScopeSizes;
   /** Seeds the shuffle, e.g. the date: the same day gives the same order. */
   seed: string;
-  /** Items practised within `days` sit out while enough other items remain (grammar: no repeats). */
+  /** Items practised within `days` (and not due or weak) sit out while enough other items remain: no repeats. */
   avoidRecent?: { days: number; now: Date };
   /** Groups to interleave when `sizes.today` cuts a lesson short (grammar: the pattern), so every group shows. */
   groupOf?: (id: string) => string;
@@ -124,9 +125,10 @@ const byLastSeen = (sig: PickOptions["signals"]) => (a: GymItem, b: GymItem) =>
 export function pickScope(o: PickOptions): string[] {
   if (!o.avoidRecent) return pickCore(o);
   const cutoff = o.avoidRecent.now.getTime() - o.avoidRecent.days * 86_400_000;
+  // Due reviews (Again / Hard / Good on their date) and weak items may always come back.
   const recent = (id: string) => {
-    const at = o.signals(id).lastSeen;
-    return at !== null && new Date(at).getTime() > cutoff;
+    const s = o.signals(id);
+    return s.lastSeen !== null && !s.due && !s.weak && new Date(s.lastSeen).getTime() > cutoff;
   };
   const full = pickCore(o);
   const rested = pickCore({ ...o, items: o.items.filter((i) => !recent(i.id)) });
@@ -288,7 +290,11 @@ export function randomSample(o: PickOptions & { size: number }): string[] {
   const unlocked = o.items.filter((i) => isUnlocked(i, level, cp));
   const lower = (i: GymItem) => LEVEL_RANK[i.level] < LEVEL_RANK[level];
   const levels = [...new Set(unlocked.map((i) => i.level))].sort((a, b) => LEVEL_RANK[a] - LEVEL_RANK[b]);
-  const pools = levels.map((l) => shuffle(unlocked.filter((i) => i.level === l), rand));
+  // Coverage first: never-practised items, then the longest-ago ones (random among equals),
+  // so over time every unlocked item gets its turn before anything repeats.
+  const byAge = (list: GymItem[]) =>
+    shuffle(list, rand).sort((a, b) => (sig(a.id).lastSeen ?? "").localeCompare(sig(b.id).lastSeen ?? ""));
+  const pools = levels.map((l) => byAge(unlocked.filter((i) => i.level === l)));
 
   const chosen: GymItem[] = [];
   const taken = new Set<string>();

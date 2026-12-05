@@ -230,3 +230,30 @@ describe("grammar: no repeats and a capped lesson", () => {
     expect(new Set(ids).size).toBe(12);
   });
 });
+
+describe("flashcards: cover everything before repeating", () => {
+  const pool: GymItem[] = [];
+  for (const lv of ["N5", "N4", "N3"] as const) for (let k = 0; k < 30; k++) pool.push({ id: `${lv}-${k}`, level: lv, week: 1, day: 1 });
+  const now = new Date("2026-12-05T12:00:00Z");
+  const opts = { level: "N3" as const, checkpoint: { week: 1, day: 1 }, sizes: FLASHCARD_SIZES, newAllowance: 30, avoidRecent: { days: 14, now } };
+
+  it("random: recently studied cards wait, due ones may come back", () => {
+    // Half of every level studied yesterday; two of them are due again.
+    const map: Record<string, Partial<Signals>> = {};
+    for (const i of pool) if (Number(i.id.split("-")[1]) < 15) map[i.id] = { seen: true, lastSeen: "2026-12-04T00:00:00Z" };
+    map["N5-0"] = { ...map["N5-0"], due: true };
+    const sig = signalsFrom(map);
+    const ids = pickScope({ ...opts, items: pool, scope: "random", signals: sig, seed: "s" });
+    expect(ids).toHaveLength(20);
+    const recentNotDue = ids.filter((id) => sig(id).seen && !sig(id).due);
+    expect(recentNotDue).toEqual([]);
+  });
+
+  it("random: never-seen and longest-ago cards come first in each level", () => {
+    const map: Record<string, Partial<Signals>> = {};
+    pool.forEach((i, n) => (map[i.id] = { seen: true, lastSeen: `2026-1${n % 2 ? "0" : "1"}-01T00:00:00Z` })); // all seen long ago
+    const sig = signalsFrom(map);
+    const ids = pickScope({ ...opts, items: pool, scope: "random", signals: sig, seed: "t" });
+    expect(ids.every((id) => sig(id).lastSeen?.startsWith("2026-10"))).toBe(true); // the older half first
+  });
+});
