@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, X } from "lucide-react";
-import type { GrammarPattern } from "@/content/types";
+import { ORDER_STAR, type GrammarPattern } from "@/content/types";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { softSpring } from "@/lib/motion";
 import { PrimaryButton } from "./FlashCard";
@@ -103,13 +103,21 @@ export function GrammarQuiz(props: SessionProps) {
         >
           {/* Grammar's dusk-navy marker. */}
           <span aria-hidden className="absolute top-5 bottom-5 left-0 w-1 rounded-r-full bg-grammar/70 dark:bg-[#9DB0C6]/70" />
-          <p className="text-xs font-semibold text-ink-muted">{t("grammar.choose")}</p>
+          <p className="text-xs font-semibold text-ink-muted">{t(q.order ? "grammar.order" : "grammar.choose")}</p>
           <p lang="ja" className={`text-jp mt-2 text-[1.2rem] text-pretty text-ink [line-break:strict] ${showFuri ? "leading-[2.3]" : "leading-[1.9]"}`}>
             <RubyText
               markup={furi.get(`${q.id}:s`)}
               text={q.sentence}
               show={showFuri}
-              blank={<Blank fill={answered ? q.options[q.answer] : null} fillMarkup={furi.option(q.options[q.answer])} showFuri={showFuri} />}
+              blank={
+                q.order
+                  ? (token, n) => {
+                      // 問題2: four slots; once answered they fill with the pieces in order, ★ in sage.
+                      const piece = q.options[q.order![n] ?? 0];
+                      return <OrderSlot star={token === ORDER_STAR} fill={answered ? piece : null} fillMarkup={furi.option(piece)} showFuri={showFuri} />;
+                    }
+                  : <Blank fill={answered ? q.options[q.answer] : null} fillMarkup={furi.option(q.options[q.answer])} showFuri={showFuri} />
+              }
             />
           </p>
         </motion.section>
@@ -216,6 +224,26 @@ function Blank({ fill, fillMarkup, showFuri }: { fill: string | null; fillMarkup
         </motion.span>
       )}
     </span>
+  );
+}
+
+/** One 問題2 slot: an underline (★ marked) until answered, then its piece; the ★ piece in sage. */
+function OrderSlot({ star, fill, fillMarkup, showFuri }: { star: boolean; fill: string | null; fillMarkup?: string; showFuri: boolean }) {
+  if (fill === null)
+    return (
+      <span className="mx-0.5 inline-flex h-[1.55em] min-w-12 items-end justify-center border-b-2 border-ink-muted/50 px-1.5 align-middle leading-none">
+        {star && <span className="text-base text-terracotta" aria-label="★">★</span>}
+      </span>
+    );
+  return (
+    <motion.span
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 420, damping: 24 }}
+      className={`mx-0.5 inline-block rounded-md px-1 ${star ? "bg-correct-soft font-semibold text-[#2F5A3D] ring-1 ring-correct/40 dark:bg-correct/20 dark:text-[#A3C8AD]" : "border-b border-ink-muted/40"}`}
+    >
+      <RubyText markup={fillMarkup} text={fill} show={showFuri} />
+    </motion.span>
   );
 }
 

@@ -66,3 +66,7 @@ Per pattern, 8 questions:
 - **3 × 問題2 文の組み立て** — four pieces, `＿＿ ＿＿ ★ ＿＿`, choose the piece that goes in ★ (the full sentence shows after answering).
 - Day 7 test adds **問題3 文章の文法** — a short passage with numbered blanks.
 Only one option may ever be grammatical. Daily quizzes skip questions answered in the last 14 days while unseen ones remain.
+
+## Status
+- **2026-12-05:** Week 1 written in `src/content/n3v2/` (13 patterns × 8 questions, test question, 3 作文, furigana); review sheet `docs/review/n3-grammar-w1.md`. The app still uses the old N3 grammar until all six weeks are written; then v2 replaces it and the 24 retired patterns are removed.
+- The app already supports 問題2 (★ ordering) questions (`order` on GrammarQuestion).

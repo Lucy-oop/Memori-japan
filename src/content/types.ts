@@ -73,17 +73,26 @@ export type GoiCard = LessonRef & {
 
 // -------------------------------------------------------------- Grammar ---
 
+/** 問題2 (文の組み立て) slots: three plain ones and the ★ one, written in `sentence`. */
+export const ORDER_SLOT = "＿＿＿";
+export const ORDER_STAR = "＿★＿";
+
 export type GrammarQuestion = {
   /** Stable id, e.g. "n3-g-bakari-q1". */
   id: string;
-  /** Japanese sentence with one blank written as "（　）". */
+  /**
+   * Japanese sentence. 問題1 (文法形式の判断): one blank written as "（　）".
+   * 問題2 (文の組み立て, when `order` is set): four slots, ORDER_SLOT ×3 and ORDER_STAR ×1.
+   */
   sentence: string;
-  /** Exactly four choices. */
+  /** Exactly four choices (問題2: the four pieces, shuffled). */
   options: [string, string, string, string];
-  /** Index of the correct option. */
+  /** Index of the correct option (問題2: the piece that goes in ★). */
   answer: 0 | 1 | 2 | 3;
-  /** The full sentence with the blank filled in. */
+  /** The full sentence with the blank filled in (問題2: the pieces in order). */
   full: string;
+  /** 問題2 only: the option indexes in sentence order (slot 1 → slot 4). */
+  order?: [number, number, number, number];
   translationEn: string;
   translationMy: string;
 };
@@ -158,3 +167,10 @@ export type LevelContent = {
   /** "Don't confuse with…" notes (selective, high-signal). */
   confusables?: Confusable[];
 };
+
+/** The sentence with every blank / slot filled: 問題1 with the answer, 問題2 with the pieces in order. */
+export function filledSentence(q: Pick<GrammarQuestion, "sentence" | "options" | "answer" | "order">): string {
+  if (!q.order) return q.sentence.replace("（　）", q.options[q.answer]);
+  let k = 0;
+  return q.sentence.replace(/＿＿＿|＿★＿/g, () => q.options[q.order![k++]]);
+}

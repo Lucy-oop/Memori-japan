@@ -8,7 +8,8 @@ import { snappyTap } from "@/lib/motion";
 import { isLevel, type JlptLevel } from "@/lib/profile";
 import { parseRuby, plainText } from "@/lib/ruby";
 
-const BLANK = "（　）";
+/** Blanks a quiz can fill: 問題1 （　）, and 問題2's slots ＿＿＿ / ＿★＿. */
+const TOKENS = /（　）|＿＿＿|＿★＿/g;
 
 /**
  * Japanese with optional furigana (overhanging readings). `markup` uses 漢字{かんじ} and "|" phrase
@@ -29,14 +30,15 @@ export function RubyText({
   /** Plain substring to mark (e.g. the answer in the filled sentence). */
   highlight?: string;
   highlightClass?: string;
-  /** Rendered in place of （　）. */
-  blank?: React.ReactNode;
+  /** Rendered in place of （　）; a function also gets 問題2's slots (token, nth slot). */
+  blank?: React.ReactNode | ((token: string, n: number) => React.ReactNode);
 }) {
   const segs = useMemo(() => (markup && plainText(markup) === text ? parseRuby(markup) : [{ base: text }]), [markup, text]);
   const at = highlight ? text.indexOf(highlight) : -1;
   const end = at + (highlight?.length ?? 0);
 
   let pos = 0;
+  let slot = 0;
   const nodes: React.ReactNode[] = [];
   segs.forEach((seg, i) => {
     if ("boundary" in seg) {
@@ -60,9 +62,15 @@ export function RubyText({
           </span>,
         ),
       );
-    } else if (blank !== undefined && seg.base.includes(BLANK)) {
-      const [b, a] = seg.base.split(BLANK);
-      nodes.push(<Fragment key={i}>{b}{blank}{a}</Fragment>);
+    } else if (blank !== undefined && new RegExp(TOKENS.source).test(seg.base)) {
+      const parts = seg.base.split(/(（　）|＿＿＿|＿★＿)/);
+      nodes.push(
+        <Fragment key={i}>
+          {parts.map((part, j) =>
+            j % 2 === 0 ? part : <Fragment key={j}>{typeof blank === "function" ? blank(part, slot++) : blank}</Fragment>,
+          )}
+        </Fragment>,
+      );
     } else if (at >= 0 && marked && (start < at || pos > end)) {
       // Plain text that only partly overlaps the highlight: mark just that slice.
       const from = Math.max(at - start, 0);

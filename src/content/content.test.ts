@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { JLPT_LEVELS } from "@/lib/profile";
 import { loadLevel } from "./index";
-import type { LevelContent } from "./types";
+import { ORDER_SLOT, ORDER_STAR, filledSentence, type GrammarQuestion, type LevelContent } from "./types";
 
 const KANA = /^[ぁ-ゖァ-ヺー・]+$/;
 const KANA_SENTENCE = /^[ぁ-ゖァ-ヺー、。！？「」・\s〜]+$/;
@@ -132,17 +132,15 @@ describe("built-in content", async () => {
   });
 
   describe.each(levels.filter((l) => l.grammar.length > 0).map((l) => [l.level, l] as const))("%s grammar", (_, l) => {
-    it("has three well-formed quiz questions per pattern", () => {
+    it("has well-formed quiz questions (3, or 8 in JLPT formats)", () => {
       for (const g of l.grammar) {
-        expect(g.questions, g.id).toHaveLength(3);
-        for (const q of g.questions) {
-          expect(q.options, q.id).toHaveLength(4);
-          expect(new Set(q.options).size, `${q.id} distinct options`).toBe(4);
-          expect([0, 1, 2, 3], q.id).toContain(q.answer);
-          expect(q.sentence.includes("（　）"), `${q.id} blank`).toBe(true);
-          expect(q.full, `${q.id} full`).toBe(q.sentence.replace("（　）", q.options[q.answer]));
-          expect(MYANMAR.test(q.translationMy) && q.translationEn.trim() !== "", q.id).toBe(true);
-        }
+        expect([3, 8], g.id).toContain(g.questions.length);
+        for (const q of g.questions) checkQuestion(q);
+        // 8-question patterns: 5 × 問題1 (blank) then 3 × 問題2 (★ ordering).
+        if (g.questions.length === 8) expect(g.questions.map((q) => (q.order ? 2 : 1)), g.id).toEqual([1, 1, 1, 1, 1, 2, 2, 2]);
+        // No two questions of a pattern share a sentence.
+        const sentences = g.questions.map((q) => q.full);
+        expect(sentences.filter((x, i) => sentences.indexOf(x) !== i), g.id).toEqual([]);
       }
     });
 
@@ -187,3 +185,21 @@ describe("built-in content", async () => {
     });
   });
 });
+
+function checkQuestion(q: GrammarQuestion) {
+  expect(q.options, q.id).toHaveLength(4);
+  expect(new Set(q.options).size, `${q.id} distinct options`).toBe(4);
+  expect([0, 1, 2, 3], q.id).toContain(q.answer);
+  if (q.order) {
+    // 問題2: three plain slots + one ★, every piece used once, ★ holds the answer.
+    expect(q.sentence.split(ORDER_SLOT).length - 1, `${q.id} slots`).toBe(3);
+    expect(q.sentence.split(ORDER_STAR).length - 1, `${q.id} star`).toBe(1);
+    expect([...q.order].sort(), `${q.id} order`).toEqual([0, 1, 2, 3]);
+    const star = q.sentence.match(/＿＿＿|＿★＿/g)!.indexOf(ORDER_STAR);
+    expect(q.order[star], `${q.id} ★ piece`).toBe(q.answer);
+  } else {
+    expect(q.sentence.split("（　）").length, `${q.id} one blank`).toBe(2);
+  }
+  expect(q.full, `${q.id} full`).toBe(filledSentence(q));
+  expect(MYANMAR.test(q.translationMy) && q.translationEn.trim() !== "", q.id).toBe(true);
+}
