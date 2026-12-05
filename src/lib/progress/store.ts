@@ -81,7 +81,11 @@ type DemoData = Partial<Record<Track, { states: Record<string, StoredCard>; log:
 const demoStore: ProgressStore = {
   async load(track) {
     const data = readJson<DemoData>(DEMO_KEY, {})[track] ?? { states: {}, log: [] };
-    return { states: data.states, ...summarizeLog(data.log) };
+    // Cards rated before lastRating existed: take it from the review log.
+    const states = { ...data.states };
+    for (const l of data.log)
+      if (l.rating && states[l.cardId] && !data.states[l.cardId].lastRating) states[l.cardId] = { ...states[l.cardId], lastRating: l.rating as 1 | 2 | 3 | 4 };
+    return { states, ...summarizeLog(data.log) };
   },
   async save(r) {
     const all = readJson<DemoData>(DEMO_KEY, {});
@@ -116,6 +120,8 @@ type CardRow = {
   mistake_streak: number | null;
   misses: number | null;
   last_step_on: string | null;
+  /** Absent until the 20261205 migration has run. */
+  last_rating?: number | null;
 };
 
 function fromRow(r: CardRow): StoredCard {
@@ -138,6 +144,7 @@ function fromRow(r: CardRow): StoredCard {
       misses: r.misses ?? 0,
       lastStepOn: r.last_step_on,
     },
+    ...(r.last_rating ? { lastRating: r.last_rating as 1 | 2 | 3 | 4 } : {}),
   };
 }
 
@@ -160,12 +167,22 @@ function toRow(track: Track, c: StoredCard) {
     mistake_streak: c.mistake?.streak ?? 0,
     misses: c.mistake?.misses ?? 0,
     last_step_on: c.mistake?.lastStepOn ?? null,
+    ...(c.lastRating && hasLastRating ? { last_rating: c.lastRating } : {}),
   };
 }
 
+// Until the last_rating migration has run, the column is missing: drop it and
+// keep syncing everything else (the rating is still kept in the local copy).
+let hasLastRating = true;
+const missingLastRating = (e: { message?: string; code?: string }) => /last_rating/.test(e.message ?? "") || e.code === "PGRST204";
+
 async function send(r: ReviewRecord) {
   const sb = getSupabaseBrowserClient();
-  const state = await sb.from("card_states").upsert(toRow(r.track, r.card), { onConflict: "user_id,track,card_id" });
+  let state = await sb.from("card_states").upsert(toRow(r.track, r.card), { onConflict: "user_id,track,card_id" });
+  if (state.error && hasLastRating && missingLastRating(state.error)) {
+    hasLastRating = false;
+    state = await sb.from("card_states").upsert(toRow(r.track, r.card), { onConflict: "user_id,track,card_id" });
+  }
   if (state.error) throw state.error;
   if (r.checkOnly) return;
   const log = await sb.from("review_logs").upsert(

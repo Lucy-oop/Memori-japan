@@ -95,7 +95,8 @@ export function useSrsSession<C extends { id: string }>({
         q = fixedIds.filter((id) => known.has(id) && !gone.has(id)).map((cardId) => ({ cardId, isNew: false }));
       } else {
         const cp = trackCheckpoint(plan, track);
-        const items = deck.filter((c) => !gone.has(c.id));
+        // Random mix never brings back a card whose last rating was Easy.
+        const items = deck.filter((c) => !gone.has(c.id) && !(scope === "random" && snap.states[c.id]?.lastRating === 4));
         // Daily new-card limit, split between Kanji and Goi.
         const newAllowance = Math.max(0, Math.ceil(dailyNewLimit / 2) - snap.introducedToday.length);
         const ids = pickScope({
@@ -162,6 +163,7 @@ export function useSrsSession<C extends { id: string }>({
       const result = gradeResult(grade);
       out.card.mistake =
         result === "wrong" && out.stateBefore < 2 ? prev?.mistake : applyMistake(prev?.mistake, result, at);
+      out.card.lastRating = grade;
       void store.save({
         track,
         cardId: current.id,

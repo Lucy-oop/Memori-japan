@@ -44,6 +44,8 @@ export type StoredCard = {
   lapses: number;
   /** Mistakes-list state (not FSRS). Absent until the card is first missed. */
   mistake?: MistakeState;
+  /** Most recent rating (1 Again · 2 Hard · 3 Good · 4 Easy). Absent for cards never rated since it was added. */
+  lastRating?: 1 | 2 | 3 | 4;
 };
 
 let scheduler: Promise<Scheduler> | null = null;

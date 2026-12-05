@@ -6,7 +6,7 @@ import { loadLevel } from "@/lib/content/packs";
 import type { GrammarPattern, GrammarQuestion, SakubunItem } from "@/content/types";
 import { allQuestions } from "@/content/types";
 import { applyResult, type GrammarItemState, type GrammarKind, type GrammarResult } from "@/lib/grammar/progress";
-import { GRAMMAR_SIZES, lessonItems, pickScope, type GymItem, type Scope } from "@/lib/gym";
+import { GRAMMAR_REST_DAYS, GRAMMAR_SIZES, lessonItems, pickScope, type GymItem, type Scope } from "@/lib/gym";
 import { localDay } from "@/lib/mistakes";
 import { trackCheckpoint, type JlptLevel, type Lesson, type LevelPlan } from "@/lib/profile";
 import { getGrammarStore, type GrammarStates } from "@/lib/progress/grammarStore";
@@ -81,6 +81,9 @@ export function useGrammarLesson({
           checkpoint: cp,
           newAllowance: GRAMMAR_SIZES.mix,
           sizes: GRAMMAR_SIZES,
+          // No repeats: a question answered in the last two weeks waits while others remain.
+          avoidRecent: { days: GRAMMAR_REST_DAYS, now },
+          groupOf: (id) => byId.get(id)?.pattern.id ?? id,
           seed: scope === "random" ? `${now.getTime()}|grammar` : `${localDay(now)}|grammar`,
         });
         // 作文 always practises the checkpoint lesson's patterns.

@@ -197,3 +197,36 @@ describe("lessonStatus", () => {
     expect(s.goi).toEqual({ checkpoint: cp, total: 4, done: 1, due: 1 });
   });
 });
+
+describe("grammar: no repeats and a capped lesson", () => {
+  // Two patterns on N3 W1D1, 8 questions each.
+  const qs: GymItem[] = [];
+  for (const p of ["a", "b"]) for (let k = 1; k <= 8; k++) qs.push({ id: `n3-g-${p}-q${k}`, level: "N3", week: 1, day: 1 });
+  const now = new Date("2026-12-05T12:00:00Z");
+  const opts = { level: "N3" as const, checkpoint: { week: 1, day: 1 }, seed: "x", sizes: { week: 12, mix: 10, sprint: 5, today: 12 }, newAllowance: 10 };
+  const groupOf = (id: string) => id.replace(/-q\d+$/, "");
+
+  it("today: capped at 12 and interleaved so both patterns show", () => {
+    const ids = pickScope({ ...opts, items: qs, scope: "today", signals: signalsFrom({}), groupOf });
+    expect(ids).toHaveLength(12);
+    expect(ids.filter((id) => id.includes("-a-")).length).toBe(6);
+    expect(ids.slice(0, 2).map(groupOf).sort()).toEqual(["n3-g-a", "n3-g-b"]);
+  });
+
+  it("skips questions answered in the last 14 days while others remain", () => {
+    const recent = Object.fromEntries(qs.slice(0, 4).map((q) => [q.id, { seen: true, lastSeen: "2026-12-03T00:00:00Z" }]));
+    const old = Object.fromEntries(qs.slice(4, 8).map((q) => [q.id, { seen: true, lastSeen: "2026-11-01T00:00:00Z" }]));
+    const sig = signalsFrom({ ...recent, ...old });
+    const ids = pickScope({ ...opts, items: qs, scope: "mix", signals: sig, avoidRecent: { days: 14, now } });
+    expect(ids).toHaveLength(10);
+    expect(ids.some((id) => recent[id])).toBe(false);
+  });
+
+  it("tops up with the least recent ones when everything was seen lately", () => {
+    const all = Object.fromEntries(qs.map((q, i) => [q.id, { seen: true, lastSeen: `2026-12-0${(i % 4) + 1}T00:00:00Z` }]));
+    const sig = signalsFrom(all);
+    const ids = pickScope({ ...opts, items: qs, scope: "today", signals: sig, avoidRecent: { days: 14, now }, groupOf });
+    expect(ids).toHaveLength(12);
+    expect(new Set(ids).size).toBe(12);
+  });
+});

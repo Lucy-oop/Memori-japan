@@ -27,9 +27,12 @@ export const MIX_WEIGHTS = { recent: 0.3, dueWeak: 0.3, older: 0.4 } as const;
 /** How the older share splits when there are two easier levels: the nearer one gets more. */
 export const OLDER_SPLIT = { nearer: 0.25, further: 0.15 } as const;
 
-export type ScopeSizes = { week: number; mix: number; sprint: number };
+/** `today` (optional) caps the checkpoint lesson; flashcards always show the whole lesson. */
+export type ScopeSizes = { week: number; mix: number; sprint: number; today?: number };
 export const FLASHCARD_SIZES: ScopeSizes = { week: 40, mix: 20, sprint: 10 };
-export const GRAMMAR_SIZES: ScopeSizes = { week: 12, mix: 10, sprint: 5 };
+export const GRAMMAR_SIZES: ScopeSizes = { week: 12, mix: 10, sprint: 5, today: 12 };
+/** Grammar questions answered this recently wait while others are available. */
+export const GRAMMAR_REST_DAYS = 14;
 
 /** Something to practise. week/day 0 = a personal word (no lesson; counts as recent). */
 export type GymItem = { id: string; level: JlptLevel; week: number; day: number };
@@ -108,6 +111,10 @@ export type PickOptions = {
   sizes: ScopeSizes;
   /** Seeds the shuffle, e.g. the date: the same day gives the same order. */
   seed: string;
+  /** Items practised within `days` sit out while enough other items remain (grammar: no repeats). */
+  avoidRecent?: { days: number; now: Date };
+  /** Groups to interleave when `sizes.today` cuts a lesson short (grammar: the pattern), so every group shows. */
+  groupOf?: (id: string) => string;
 };
 
 const byLastSeen = (sig: PickOptions["signals"]) => (a: GymItem, b: GymItem) =>
@@ -115,6 +122,36 @@ const byLastSeen = (sig: PickOptions["signals"]) => (a: GymItem, b: GymItem) =>
 
 /** Item ids for a session, in the order to show them. */
 export function pickScope(o: PickOptions): string[] {
+  if (!o.avoidRecent) return pickCore(o);
+  const cutoff = o.avoidRecent.now.getTime() - o.avoidRecent.days * 86_400_000;
+  const recent = (id: string) => {
+    const at = o.signals(id).lastSeen;
+    return at !== null && new Date(at).getTime() > cutoff;
+  };
+  const full = pickCore(o);
+  const rested = pickCore({ ...o, items: o.items.filter((i) => !recent(i.id)) });
+  if (rested.length >= full.length) return rested;
+  // Not enough rested items: top up with recent ones, the least recent first.
+  const have = new Set(rested);
+  const topUp = full.filter((id) => !have.has(id)).sort((a, b) => (o.signals(a).lastSeen ?? "").localeCompare(o.signals(b).lastSeen ?? ""));
+  return [...rested, ...topUp].slice(0, full.length);
+}
+
+/** Round-robin across groups, keeping each group's order. */
+function interleave(ids: string[], groupOf: (id: string) => string): string[] {
+  const groups = new Map<string, string[]>();
+  for (const id of ids) {
+    const g = groupOf(id);
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g)!.push(id);
+  }
+  const lists = [...groups.values()];
+  const out: string[] = [];
+  for (let k = 0; out.length < ids.length; k++) for (const l of lists) if (l[k]) out.push(l[k]);
+  return out;
+}
+
+function pickCore(o: PickOptions): string[] {
   const { items, signals: sig, level, checkpoint: cp } = o;
 
   if (o.scope === "today" || o.scope === "week") {
@@ -124,7 +161,10 @@ export function pickScope(o: PickOptions): string[] {
     if (o.scope === "week") fresh = fresh.slice(0, Math.max(0, o.newAllowance));
     const rest = pool.filter((i) => sig(i.id).seen && !sig(i.id).due).sort(byLastSeen(sig));
     const ordered = [...due, ...fresh, ...rest].map((i) => i.id);
-    return o.scope === "week" ? ordered.slice(0, o.sizes.week) : ordered;
+    if (o.scope === "week") return ordered.slice(0, o.sizes.week);
+    const cap = o.sizes.today;
+    if (cap === undefined || ordered.length <= cap) return ordered;
+    return (o.groupOf ? interleave(ordered, o.groupOf) : ordered).slice(0, cap);
   }
 
   if (o.scope === "random") return randomSample({ ...o, size: o.sizes.mix });
