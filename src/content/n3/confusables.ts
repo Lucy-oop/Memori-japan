@@ -47,12 +47,6 @@ export const N3_CONFUSABLES: Confusable[] = [
     noteMy: "ことはない — ~ဖို့ မလိုပါဘူး (急ぐことはない = လောဖို့ မလိုဘူး)။ ないことはない — အငြင်း နှစ်ထပ်၊ 'မလုပ်နိုင်တာတော့ မဟုတ်ဘူး' — လုပ်နိုင်ပေမဲ့ သိပ် စိတ်မပါဘူး (食べられないことはない)။",
   },
   {
-    id: "n3-c-tabakari-tatokoro",
-    items: [g("ta-bakari"), g("tokoro-da")],
-    noteEn: "たところ: literally just now, a moment ago. たばかり: it feels recent to the speaker — it can be weeks ago (先月買ったばかり).",
-    noteMy: "たところ — ခုလေးတင်၊ အခုပဲ ပြီးသွားတာ။ たばかり — ပြောသူအတွက် မကြာသေးဘူးလို့ ခံစားရတာ၊ တစ်လလောက် ကြာပြီလည်း သုံးလို့ရတယ် (先月買ったばかり)။",
-  },
-  {
     id: "n3-c-okage-sei",
     items: [g("okage-de"), g("sei-de")],
     noteEn: "おかげで: the result is good — thanks to. せいで: the result is bad — blame. Same grammar, opposite feeling.",
@@ -66,7 +60,7 @@ export const N3_CONFUSABLES: Confusable[] = [
   },
   {
     id: "n3-c-hazu-wake",
-    items: [g("hazu-da"), g("hazu-ga-nai"), { text: "〜わけがない", reading: "わけがない", meaningMy: "~စရာ လုံးဝ အကြောင်းမရှိ", meaningEn: "no way ~; it makes no sense that ~" }],
+    items: [g("hazu-da"), g("hazu-ga-nai"), g("wake-ga-nai")],
     noteEn: "はずだ: 'should be' — expected from the facts. はずがない: 'can't be' — a calm, logical conclusion that the facts rule it out. わけがない: 'no way!' — stronger and more emotional; to the speaker it makes zero sense.",
     noteMy: "はずだ — အချက်အလက်အရ ~ဖြစ်သင့်တယ်။ はずがない — အချက်အလက်ကို ကြည့်ပြီး 'ဖြစ်နိုင်စရာ မရှိဘူး' လို့ ယုတ္တိနဲ့ တည်တည်ငြိမ်ငြိမ် ကောက်ချက်ချတာ။ わけがない — 'ဘယ်လိုမှ မဖြစ်နိုင်ဘူး' — ပိုပြင်းပြီး ခံစားချက် ပါတယ်၊ ပြောသူအတွက် လုံးဝ အဓိပ္ပာယ်မရှိတဲ့ သဘော။",
   },
@@ -77,20 +71,8 @@ export const N3_CONFUSABLES: Confusable[] = [
     noteMy: "っぽい — ~နဲ့ တူတယ်၊ ဒါပေမဲ့ တကယ် မဟုတ်ဘူး (子どもっぽい大人 = ကလေးဆန်တဲ့ လူကြီး)။ らしい — တကယ့် ~ပီပီ (子どもらしい子ども = ကလေးပီသတဲ့ ကလေး)။",
   },
   {
-    id: "n3-c-gachi-gimi",
-    items: [g("gachi"), g("gimi")],
-    noteEn: "がち: it tends to happen often — a habit (忘れがち). 気味: you feel slightly that way right now (風邪気味 — a touch of a cold).",
-    noteMy: "がち — မကြာခဏ ဖြစ်တတ်တယ်၊ အကျင့်လို (忘れがち = မေ့တတ်တယ်)။ 気味 — အခု နည်းနည်း ~သလို ခံစားရတယ် (風邪気味 = အအေးမိချင်သလို)။",
-  },
-  {
-    id: "n3-c-change-trio",
-    items: [g("ni-tsurete"), g("to-tomo-ni"), g("ni-shitagatte")],
-    noteEn: "All three can mean 'as X changes, Y changes'. につれて is the everyday one, only for gradual change. とともに is more formal and can also mean 'together with'. に従って can also mean 'following (rules, instructions)'.",
-    noteMy: "သုံးခုလုံး 'X ပြောင်းလာတာနဲ့အမျှ Y ပြောင်းတယ်' လို့ သုံးနိုင်တယ်။ につれて က နေ့စဉ်သုံး၊ တဖြည်းဖြည်း ပြောင်းတာအတွက်ပဲ။ とともに က ပိုတရားဝင်ပြီး '~နဲ့အတူ' အဓိပ္ပာယ်လည်း ရှိတယ်။ に従って က '(စည်းကမ်း၊ ညွှန်ကြားချက်) အတိုင်း' အဓိပ္ပာယ်လည်း ရှိတယ်။",
-  },
-  {
     id: "n3-c-warini-nishitewa",
-    items: [g("wari-ni"), g("ni-shite-wa")],
+    items: [{ text: "〜わりに", reading: "わりに", meaningMy: "~နဲ့စာရင်", meaningEn: "for (its) ~; considering ~" }, g("ni-shite-wa")],
     noteEn: "わりに: compared with a quality or amount (値段のわりに — for the price). にしては: compared with what someone or something is (初めてにしては — for a first try), usually about one specific case.",
     noteMy: "わりに — အရည်အသွေး၊ ပမာဏနဲ့ နှိုင်းယှဉ်တာ (値段のわりに = ဈေးနှုန်းနဲ့စာရင်)။ にしては — အဲဒီလူ၊ အရာ ဖြစ်တာနဲ့ နှိုင်းယှဉ်တာ (初めてにしては = ပထမဆုံးအကြိမ်ဆိုတာနဲ့စာရင်)၊ များသောအားဖြင့် ကိစ္စ တစ်ခုတည်းအတွက်။",
   },
@@ -102,7 +84,7 @@ export const N3_CONFUSABLES: Confusable[] = [
   },
   {
     id: "n3-c-karakoso-karatoitte",
-    items: [g("kara-koso"), g("kara-to-itte")],
+    items: [g("kara-koso"), { text: "〜からといって", reading: "からといって", meaningMy: "~လို့ ~ဆိုတာ မဟုတ်", meaningEn: "just because ~ doesn't mean" }],
     noteEn: "からこそ: 'precisely because' — the reason really counts (心配だからこそ言う). からといって: 'just because… doesn't mean' — the reason isn't enough, and a negative ending follows.",
     noteMy: "からこそ — '~လို့ပဲ' — အကြောင်းပြချက်ကို အလေးပေးတာ (心配だからこそ言う = စိုးရိမ်လို့ပဲ ပြောတာ)။ からといって — '~လို့ ~ဆိုတာ မဟုတ်ဘူး' — အကြောင်းပြချက် မလုံလောက်ဘူး၊ နောက်မှာ အငြင်းပုံစံ လိုက်တယ်။",
   },

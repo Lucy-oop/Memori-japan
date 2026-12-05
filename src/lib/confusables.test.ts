@@ -8,9 +8,9 @@ describe("N3 confusables", async () => {
   const n3 = await loadLevel("N3");
   const notes = n3.confusables ?? [];
 
-  it("has the 26 agreed notes with unique ids", () => {
-    expect(notes).toHaveLength(26);
-    expect(new Set(notes.map((c) => c.id)).size).toBe(26);
+  it("has the 23 agreed notes with unique ids", () => {
+    expect(notes).toHaveLength(23);
+    expect(new Set(notes.map((c) => c.id)).size).toBe(23);
   });
 
   it("names only real deck items, at least one per note, in both languages", () => {
@@ -35,7 +35,7 @@ describe("N3 confusables", async () => {
     expect(note.others.map((o) => o.label)).toEqual(["試験", "経験", "検索"]);
     const [okage] = confusablesFor(n3, "n3-g-okage-de");
     expect(okage.others.map((o) => o.label)).toEqual(["〜せいで"]);
-    expect(confusablesFor(n3, "n3-g-hazu-ga-nai")[0].others.map((o) => o.kind)).toEqual(["grammar", "text"]);
+    expect(confusablesFor(n3, "n3-g-hazu-ga-nai")[0].others.map((o) => o.kind)).toEqual(["grammar", "grammar"]); // はずだ and わけがない (now a deck item)
     expect(confusablesFor(n3, "n3-v-gaishoku")).toEqual([]);
   });
 });

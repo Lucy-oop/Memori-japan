@@ -1,14 +1,12 @@
-// The N3 grammar rebuild (総まとめ 文法 order), checked while it is written week
-// by week and before it replaces src/content/n3/grammar.ts.
+// N3 grammar (総まとめ 文法 order): JLPT formats, furigana, no N4/N5 repeats.
 import { describe, expect, it } from "vitest";
 import { plainText } from "@/lib/ruby";
-import { N3_GRAMMAR } from "../n3/grammar";
 import { N4_GRAMMAR } from "../n4/grammar";
 import { N5_GRAMMAR } from "../n5/grammar";
 import { ORDER_SLOT, ORDER_STAR, filledSentence, type GrammarQuestion } from "../types";
-import { N3_FURIGANA_V2 } from "./furigana";
-import { N3_GRAMMAR_V2 } from "./grammar";
-import { N3_TESTS_V2 } from "./tests";
+import { N3_FURIGANA as N3_FURIGANA_V2 } from "./furigana";
+import { N3_GRAMMAR as N3_GRAMMAR_V2 } from "./grammar";
+import { N3_TESTS as N3_TESTS_V2 } from "./tests";
 
 const MYANMAR = /[က-႟]/;
 /** "〜ちゃう／〜とく" → ["ちゃう", "とく"]: the forms a pattern name lists. */
@@ -37,7 +35,7 @@ function check(q: GrammarQuestion) {
   }
 }
 
-describe("N3 grammar v2 (総まとめ order)", () => {
+describe("N3 grammar (総まとめ order)", () => {
   it("has 8 questions per pattern: 5 × 問題1 then 3 × 問題2", () => {
     for (const g of N3_GRAMMAR_V2) {
       expect(g.questions.map((q) => (q.order ? 2 : 1)), g.id).toEqual([1, 1, 1, 1, 1, 2, 2, 2]);
@@ -69,15 +67,6 @@ describe("N3 grammar v2 (総まとめ order)", () => {
     for (const g of N3_GRAMMAR_V2) {
       expect(g.week >= 1 && g.week <= 6 && g.day >= 1 && g.day <= 6, g.id).toBe(true);
       expect(MYANMAR.test(g.meaningMy) && MYANMAR.test(g.explanationMy), g.id).toBe(true);
-    }
-  });
-
-  it("keeps the questions, test and 作文 ids of patterns carried over from the old deck", () => {
-    const old = new Map(N3_GRAMMAR.map((g) => [g.id, g]));
-    for (const g of N3_GRAMMAR_V2.filter((g) => old.has(g.id))) {
-      const before = old.get(g.id)!;
-      expect(g.questions.slice(0, 3).map((q) => q.id), g.id).toEqual(before.questions.map((q) => q.id));
-      expect(g.sakubun.map((s) => s.id), g.id).toEqual(before.sakubun.map((s) => s.id));
     }
   });
 

@@ -68,5 +68,6 @@ Per pattern, 8 questions:
 Only one option may ever be grammatical. Daily quizzes skip questions answered in the last 14 days while unseen ones remain.
 
 ## Status
-- **2026-12-05:** Weeks 1–6 written (103 patterns) in `src/content/n3v2/` (13 patterns × 8 questions, test question, 3 作文, furigana); review sheets `docs/review/n3-grammar-w1.md`…. The app still uses the old N3 grammar until all six weeks are written; then v2 replaces it and the 24 retired patterns are removed.
-- The app already supports 問題2 (★ ordering) questions (`order` on GrammarQuestion).
+- **2026-12-05: live.** All six weeks written (103 patterns: 48 kept with their ids, 55 new; 8 questions each — 5 × 問題1, 3 × 問題2 ★; Day 7 test question, 3 作文, furigana). The app's N3 grammar now follows the book; review sheets `docs/review/n3-grammar-w1.md`…`w6.md`.
+- The 24 retired patterns (and 3 "Don't confuse" notes that only named them) are listed in `src/content/retired-ids.json`; the id lock allows exactly those to leave.
+- Next: 問題3 (文章の文法) passages in the Day 7 test.

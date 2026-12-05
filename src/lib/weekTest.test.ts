@@ -62,15 +62,17 @@ describe("buildPaper (N3)", () => {
 
     if (!full(week)) continue;
 
-    it(`week ${week}: papers A and B share nothing and together use all 12 grammar test questions`, () => {
+    it(`week ${week}: papers A and B share nothing; each tests one grammar pattern per day`, () => {
       const a = buildPaper(N3, week, "A").questions;
       const b = buildPaper(N3, week, "B").questions;
       expect(b).toHaveLength(18);
       const aIds = new Set(a.map((q) => q.itemId));
       expect(b.filter((q) => aIds.has(q.itemId))).toEqual([]);
-      const grammar = [...a, ...b].filter((q) => q.section === "grammar").map((q) => q.itemId).sort();
-      const all = GRAMMAR.filter((p) => p.week === week).map((p) => p.test!.id).sort();
-      expect(grammar).toEqual(all);
+      // A day can have 2–4 patterns now (総まとめ order), so the two papers use 12 of them.
+      const grammar = [...a, ...b].filter((q) => q.section === "grammar").map((q) => q.itemId);
+      expect(new Set(grammar).size).toBe(12);
+      const tests = new Set(GRAMMAR.filter((p) => p.week === week).map((p) => p.test!.id));
+      expect(grammar.every((id) => tests.has(id))).toBe(true);
     });
 
     it(`week ${week}: 18 questions from the week's lessons, four distinct options, one answer`, () => {
